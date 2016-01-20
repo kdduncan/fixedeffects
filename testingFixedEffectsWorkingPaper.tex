@@ -1,0 +1,111 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+\usepackage[ampersand]{easylist}
+
+\newtheorem{assumption}{Assumption}
+\newtheorem{lemma}{Lemma}
+
+\begin{document}
+
+\title{Working Draft: Testing Fixed Effect Equality when k/n is Large}
+\author{Kevin D. Duncan}
+\maketitle
+
+\section{Introduction}
+
+Let us have $i = 1,...,n$ individuals. Then, the usual linear model takes the form,
+\begin{equation}\label{naive} y_{n,i} = x_{n,i}'\beta + e_{n,i} \end{equation}
+
+Where $x_{n,i}$ is a $1 \times k_{n}$ array, and $\beta$ is a $k_{n} \times 1$ vector, for all individuals ($i$) in our sample. However, it is common for researchers to believe that Equation (\ref{naive}) does not hold across all $i$. As a result, researchers often provide robustness tests where they assume that there is a sorting characteristic that splits each $i$ into one of $J_{n}$ different subgroups. 
+
+Researchers then estimate models of the form,
+\begin{align*}\label{fixedeffect} y_{n,i} &= \sum_{j=1}^{J}\ x_{n,i,j}'I[i \in j]\beta_{j} + e_{it} \\   &= X_{n,i}'\beta + e_{n,i}\end{align*}
+
+Where now $X_{n,i}$ is a $N \times J_{n}k_{n}$ array, $\beta$ is $J_{n}k_{n} \times 1$ vector. This setup clearly suffers from cases where researchers let the number of groups, $J_{n}$, grow as the number of observations does as well. Alternatively, researchers may fix the number of proposed groups, but instead let the number of regressors grow. These conditions imply $k' = J_{n}k_{n} \to \infty$ as $n \to \infty$.
+
+In the later case, the number of available multiple hypothesis tests one can do, $Q_{n} \to \infty$ as well.
+
+\section{Asymptotic Theory}
+
+We index both by $n$ to be the current number of observations we see, and then index observations by $i$.
+
+\begin{assumption}
+Define the random array $\{x_{n,i},e_{n,t}: i = 1,...,n\}$ and
+
+$$X_{n} = (X_{n,1},...,X_{n,n})'$$
+$$e_{n} = (e_{n,1},...,e_{n,n})'$$
+The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $E(e_{n,i}|X_{n}) = 0$ and $E(e_{n,i}^{2}|X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
+\end{assumption}
+
+\begin{assumption}
+The dependent and independent variables are related through the equation
+\begin{equation} y_{n,i} = x_{n,i}'\beta_{n} + e_{n,i}\quad i = 1,...,n \end{equation}
+With $|\beta_{n}| = O(1)$ as $n \to \infty$
+\end{assumption}
+
+The null hypothesis of interest is
+\begin{equation}\label{null} H_{0}:\ R_{n}\beta_{n} = r_{n} \end{equation}
+
+\begin{assumption}
+$\{R_{n}\}$ is a sequence of $q_{n} \times k_{n}$ matrixes of deterministic restrictions, each with full rank, and $r_{n}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
+\end{assumption}
+
+To minimize confusion between the F statistic, the F distribution, and the F-test, we denote the conventional F statistic for the hypothesis \label{null} as $\hat F_{n}$.
+
+$$\hat F_{n} = \frac{\sum_{i=1}^{n}(e_{n,i,0}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_{i=1}^{n}e_{n,i}^{2}/(n-k_{n})}$$
+
+\subsection{Distribution of $\hat F$ and Asymptotic Correction}
+
+\begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then,
+
+\begin{equation} \frac{e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{var(e_{n}'P_{n}^{*}e_{n}|X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
+
+and
+
+\begin{equation} \frac{e_{n}'(I_{n}-P_{n})e_{n}-(n-k_{n})\sigma^{2}}{var(e_{n}'(I-_{n}-P_{n})e_{n}|X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
+\end{lemma}
+
+\begin{lemma}\label{asymnorm}
+Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
+
+\begin{equation} \frac{\sqrt{q_{n}}}{\nu_{n}}(\hat F_{N} - 1) \to^{d} N(0,1) \end{equation}
+
+with
+
+$$\nu_{n}^{2} = 2(1+c_{n})+q_{n}^{-1}\sum_{t=1}^{n}\kappa_{n,t}D_{n,t}$$
+$$D_{n,t} = (P_{n,tt}^{*}+c_{n}P_{n,tt}-c_{n})^{2}$$
+$$P_{n}^{*} = X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}'$$
+$$P_{n} = X_{n}(X_{n}'X_{n})^{-1}X_{n}'$$
+$$c_{n} = (\frac{n-k_{n}}{n-k_{n}-2})^{2}\frac{q_{n}+n-k_{n}-2}{n-k_{n}-4}-1$$
+
+and
+
+$$\kappa_{n,t} = E(e_{n,t}^{4}|X_{n})/\sigma^{4} - 3$$
+\end{lemma}
+
+\begin{proof}
+
+Under the null hypothesis, we have
+
+\begin{align*} \sqrt{q_{n}} (\hat F_{n} - 1) &= \frac{q_{n}^{-1/2}e'_{n}P_{n}^{*}e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} - q_{n}^{-1/2} \\
+&= \frac{q_{n}^{-1/2}e'_{n}P_{n}^{*}e_{n} - (n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}q_{n}^{-1/2}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} \\
+&= \frac{q_{n}^{-1/2}[e'_{n}P_{n}^{*}e_{n} - (n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}]}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} \\
+&= \frac{q_{n}^{-1}[e_{n}'P_{n}^{*}e_{n}-(c_{n}+o(1))e_{n}'(I_{n}-P_{n})e_{n}]}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} \end{align*}
+
+as
+
+\begin{align*}c_{n} &= (\frac{n-k_{n}}{n-k_{n}-2})^{2}\frac{q_{n}+n-k_{n}-2}{n-k_{n}-4}-1 \\
+&= \frac{(n-k_{n})^{2}(q_{n}+n-k_{n}-2)}{(n-k_{n}-2)^{3}-2(n-k_{n}-2))}-1 \\
+&= \frac{(n-k_{n})^{2}(q_{n}+n-k_{n}-2)-(n-k_{n}-2)^{3}+2(n-k_{n}-2))}{(n-k_{n}-2)^{3}-2(n-k_{n}-2))}
+\end{align*}
+
+Then,
+$$E(e_{n}'P_{n}^{*}e_{n} - c_{n}e_{n}'(I_{n}-P_{n})e_{n}|X_{n}) = 0$$
+and
+$$q_{n}^{-1} var(e_{n}'P_{n}^{*}e_{n} - c_{n}e_{n}'(I_{n}-P_{n})e_{n}|X_{n}) = \nu_{n}^{2}$$
+\end{proof}
+
+\end{document}
