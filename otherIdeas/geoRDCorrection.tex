@@ -1,0 +1,64 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\usepackage[ampersand]{easylist}
+
+\begin{document}
+
+\title{Geographic RD County Estimator Correction}
+\author{Kevin D. Duncan \thanks{Otavio currently has a WP that tries to correct for the bias by using a finer density estimator running under the higher level observed variable. Clearly this is very narrow (i.e. why wouldn't the reacher just similarly use the finer running variable?). So I don't think that the problem is currently well solved}}
+\maketitle
+
+\begin{abstract}
+Stuff
+\end{abstract}
+
+Let us define a country by a closed, connected set $\Theta \in \mathbb{R}^{2}$, which is broken up into a countable collection of open sets $\theta_{i},\ i = 1,...,n$, such that for any $i \neq j,\ \theta_{i} \cap \theta_{j} = \emptyset$, and letting the closure of $\theta_{i}$ be denoted, $\bar \theta_{i}$, $\cup_{i=1}^{k}\bar \theta_{i} = C$.\footnote{The point of this is to think of $\Theta$ as a country, and $\theta$ as a collection of states. This process will be iterated into local counties as well. I state that they are all open under the perception that the border is not in any particular object, but exists in the limit. Finally, $\mathcal{F}$ defines the data generating process on the set of points around each border.}
+
+Moreover, two sets $\theta_{i}, \theta_{j}$ are denoted \textit{adjacent} if $\bar \theta_{i} \cap \bar \theta_{j} \neq 0$, for $i \neq j$, and that the cardinality, $\# (\bar \theta_{i} \cap \bar \theta_{j}) = \infty$.\footnote{i.e. state pairs have to be connected at more than a finite number of points} Then for two adjacent counties, $i,j$, we denote their border by $B_{ij} = \bar A_{i} \cap A_{j}$. Further, they are \textit{cornered} if  $\bar A_{i} \cap \bar A_{j} \neq 0,\ i \neq j$, and $\#(\bar \theta_{i} \cap \bar \theta_{j}) < \infty$.
+
+We now make the following definitions.\footnote{The $B$ take all the border points into a set and a state-pair respectively. The $H$, take all the points in each state that fit a fixed bandwidth for each point along the borders.}
+
+\begin{equation} B = \{ b \in \bar \theta_{i} \cap \theta_{j}, \forall i, j,\ i \neq j\} \end{equation}
+
+\begin{equation} B_{ij} = \{ b \in \bar \theta_{i} \cap \bar \theta_{j},\ i \neq j\} \end{equation}
+
+\begin{equation} H(\epsilon) = \{\cup_{b \in B}\left((\mathcal{B}_{\epsilon}(b)\cap\theta_{i})\cup(\mathcal{B}_{\epsilon}(b)\cap\theta_{j})\right),\ \forall i,j,\ i \neq j\} \end{equation}
+
+Where, $\mathcal{B}_{\epsilon}(b)$ denotes the epsilon ball around a point $b$.
+
+\begin{equation} H_{ij}(\epsilon) = \cup_{b \in B_{ij}}(\mathcal{B}_{\epsilon}(b)\cap\theta_{i})\cup(\mathcal{B}_{\epsilon}(b)\cap\theta_{j}) \end{equation}
+
+\begin{equation} H_{ij}^{k}(\epsilon) = \cup_{b \in B_{ij}}(\mathcal{B}_{\epsilon}(b)\cap\theta_{k}),\ k = i\text{ or } j\end{equation}
+
+
+Now let $X$ be a set of deterministic covariates on $\Theta$, such that for each $a \in \Theta$, there exists $X_{a} \in X$. Then, define $f: X_{ij} \to \mathbb{R}$, then we can equivalently define them as.
+
+\begin{equation} \mathcal{F} = \cup_{h \in H_{ij}} f(h) \end{equation}
+
+\begin{equation} \mathcal{F}_{ij} = \cup_{h \in H_{ij}} f(h) \end{equation}
+
+\begin{equation} \mathcal{F}_{ij}^{k} = \cup_{h \in H_{ij}^{k}} f(h),\ k = i,j \end{equation}
+
+\subsection{To Do}
+
+\begin{easylist}
+& Calculate expectations for each $\mathcal{F}_{ij}^{i}$, and for each $ij$ pair, need to calculate some treatment/regression model in a non-parametric form
+& Create an estimator using blocks from each of the states instead.
+& Calculate bias from this estimator.
+\end{easylist}
+
+\newpage
+
+Then, for any $c_{1} = (x_{1},y_{1}) \in A_{1}$ and $c_{2} = (x_{2},y_{2}) \in A_{2}$ we can use the regular Euclidean distance $d(c_{1},c_{2}) = \sqrt{(x_{1}-x_{2})^{2}+(y_{1}-y_{2})^{2}}$ on the metric space on $\mathbb{R}^{2}$. Now, let us have a function $f(c)$ be a function defined on $C$, which is $\langle \mathbb{R}^{2},\mathcal{B}(\mathbb{R})\rangle$-measurable.
+
+Now, let us define the set of points between a pair of points, $c_{1},c_{2}$.
+$$X(c_{1}) = \{c_{1} \in A_{i} : c_{1} = \lambda c_{1}+(1-\lambda) c_{2},\ \forall \lambda \in [0,1]\}$$
+$$X(c_{2}) = \{c_{2} \in A_{j} : c_{2} = \lambda c_{1}+(1-\lambda) c_{2},\ \forall \lambda \in [0,1]\}$$
+
+For a given bandwidth $h$, and a pair of adjacent counties $A_{i},A_{j}$, we define $H_{A_{i}} = \{c \in A_{i}: \min d(c,\bar A_{i} \cap \bar A_{j}) \leq h\}$. Then, we are given the value over $A_{i}$
+$$E[F(A_{i})] = \int_{x}\int_{y}f(x,y)du$$
+\end{document}
