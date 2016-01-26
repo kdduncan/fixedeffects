@@ -40,6 +40,7 @@ $$e_{n} = (e_{n,1},...,e_{n,n})'$$
 The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $E(e_{n,i}|X_{n}) = 0$ and $E(e_{n,i}^{2}|X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
 \end{assumption}
 
+
 \begin{assumption}
 The dependent and independent variables are related through the equation
 \begin{equation} y_{n,i} = x_{n,i}'\beta_{n} + e_{n,i}\quad i = 1,...,n \end{equation}
@@ -68,6 +69,23 @@ and
 \begin{equation} \frac{e_{n}'(I_{n}-P_{n})e_{n}-(n-k_{n})\sigma^{2}}{var(e_{n}'(I-_{n}-P_{n})e_{n}|X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
 \end{lemma}
 
+
+\begin{proof}
+The numerator can be written as
+$$q_{n}^{-1/2}(e_{n}'P_{n}^{*}e_{n} - \sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n,i}^{2}-\sigma^{2})P_{n,ii}^{*} + q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i} e_{n,i}e_{n,s}P_{n,is}^{*}$$
+
+But now note that $\sum_{i=1}^{n} = \sum_{j=1}^{J}\sum_{n_{j} = 1}^{N_{j}}$, so
+
+$$q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n}^{2}-\sigma^{2}) = q_{n}^{2}\sum_{j=1}^{J}\left( \sum_{n_{j}=1}^{N_{j}}(e_{n,n_{j}}^{2}-\sigma )P_{n,jj}^{*}\right) = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{j}^{2}-\sigma)P_{n,jj}^{*}$$
+
+
+Where $e_{j}^{2}$ is a $1 \times N_{j}$ array, and $P_{n,jj}^{*}$ is a $N_{j} \times 1$ vector ($N_{j} \times J_{n}k_{n}$?). and
+
+\begin{align*}q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i}^{n} e_{n,i}e_{n,s}P_{n,si} &= q_{n}^{-1/2}\sum_{j=1}^{J}\left(\sum_{n_{j}=1}^{N_{j}} \left( \sum_{j'=1}^{J} (\sum_{(j',n_{j}') \neq (j,n_{j})}^{N_{j}} e_{n,n_{j}}e_{n,n_{j}'}P_{n,n_{j}n_{j}'} )\right)\right) \\
+&= \sum_{j=1}^{J}e_{jj'}P_{n,jj'}
+\end{align*}
+\end{proof}
+
 \begin{lemma}\label{asymnorm}
 Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
 
@@ -87,6 +105,35 @@ $$\kappa_{n,t} = E(e_{n,t}^{4}|X_{n})/\sigma^{4} - 3$$
 \end{lemma}
 
 \begin{proof}
+
+\noindent Some general dimensions to remember.
+
+\noindent $X_{n}$ is $n \times J_{n}k_{n}$
+
+\noindent $R_{n}$ is $q_{n} \times J_{n}k_{n}$
+
+\noindent Then, $P_{n} = (X_{n}(X_{n}'X_{n})^{-1}X_{n}')$ is $(n \times J_{n}k_{n}) (J_{n}k_{n} \times J_{n}k_{n})( J_{n}k_{n} \times n)$ so $n \times n$
+ 
+\noindent $P_{n}^{*} = X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}'$ is broken up into three parts. 
+
+\noindent $X_{n}(X_{n}'X_{n})^{-1}R_{n}' = (n \times J_{n}k_{n})(J_{n}k_{n} \times J_{n}k_{n})(J_{n}k_{n} \times q_{n}$, so is $n \times q_{n}$.
+
+\noindent Thus, $R_{n}(X_{n}'X_{n})^{-1}X_{n}'$ is $q_{n} \times n$, and $(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}$ is $q_{n} \times q_{n}$, so $P_{n}^{*}$ is $n \times n$.
+
+\noindent trace $P_{n} = \text{trace}(X_{n}(X_{n}'X_{n})^{-1}X_{n}')$ as $\text{trace}(AB) = \text{trace} = (BA)$, so let $A = X_{n}$, and $B = (X_{n}'X_{n})^{-1}X_{n}'$.
+
+$$\text{trace}((X_{n}'X_{n})^{-1}X_{n}'X_{n}) = \text{trace}(I_{k_{n}}) = k_{n}$$
+
+\noindent trace($P_{n}^{*}) = \text{trace}(X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}')$. Again, let $A = X_{n}(X_{n}'X_{n})^{-1}R_{n}'$ and $B = (R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}'$
+$$ = \text{trace}((R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}'X_{n}(X_{n}'X_{n})^{-1}R_{n}')$$
+
+$$=\text{trace}(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}I_{n}R_{n}') = \text{trace}(I_{q_{n}}) = q_{n}$$
+
+
+If the design matrix $X_{n}$ is balanced, so that $P_{n,ss} = P_{n,ii}$ and $P_{n,ss}^{*} = P_{n,tt}^{*}$ for all $s$ and $i$, then all of the elements $D_{n,t}$ are equal. In that case, since both $P_{n}^{*}$ and $P_{n}$ are idempotent matrices,
+
+$$P_{n,ii} = n^{-1}\text{trace}(P_{n}) = k_{n}/n$$
+$$P_{n,ii}^{*} = n^{-1}\text{trace}(P_{n}^{*}) = q_{n}/n$$
 
 Under the null hypothesis, we have
 
