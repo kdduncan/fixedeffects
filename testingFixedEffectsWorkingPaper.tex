@@ -71,19 +71,26 @@ and
 
 
 \begin{proof}
+
 The numerator can be written as
-$$q_{n}^{-1/2}(e_{n}'P_{n}^{*}e_{n} - \sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n,i}^{2}-\sigma^{2})P_{n,ii}^{*} + q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i} e_{n,i}e_{n,s}P_{n,is}^{*}$$
+$$q_{n}^{-1/2}(e_{n}'P_{n}^{*}e_{n} - q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n,i}^{2}-\sigma^{2})P_{n,ii}^{*} + q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i} e_{n,i}e_{n,s}P_{n,is}^{*}$$
 
-But now note that $\sum_{i=1}^{n} = \sum_{j=1}^{J}\sum_{n_{j} = 1}^{N_{j}}$, so
+But now we can rewrite this with respect to fixed effects. Note that $\sum_{i=1}^{n} = \sum_{j=1}^{J}\sum_{n_{j} = 1}^{N_{j}}$, so
 
-$$q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n}^{2}-\sigma^{2}) = q_{n}^{2}\sum_{j=1}^{J}\left( \sum_{n_{j}=1}^{N_{j}}(e_{n,n_{j}}^{2}-\sigma )P_{n,jj}^{*}\right) = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{j}^{2}-\sigma)P_{n,jj}^{*}$$
+$$q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n}^{2}-\sigma^{2}) = q_{n}^{2}\sum_{j=1}^{J}\left( \sum_{n_{j}=1}^{N_{j}}(e_{n,n_{j}}^{2}-\sigma )P_{n,jj}^{*}\right) = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{j}P_{n,jj}^{*}e_{j}'-\sigma^{2}I_{n_{j}})$$
 
 
-Where $e_{j}^{2}$ is a $1 \times N_{j}$ array, and $P_{n,jj}^{*}$ is a $N_{j} \times 1$ vector ($N_{j} \times J_{n}k_{n}$?). and
-
+Where $e_{j}^{2}$ is a $1 \times N_{j}$ array, and $P_{n,jj}^{*}$ is a $N_{j} \times N_{j}$ matrix. Then,
 \begin{align*}q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i}^{n} e_{n,i}e_{n,s}P_{n,si} &= q_{n}^{-1/2}\sum_{j=1}^{J}\left(\sum_{n_{j}=1}^{N_{j}} \left( \sum_{j'=1}^{J} (\sum_{(j',n_{j}') \neq (j,n_{j})}^{N_{j}} e_{n,n_{j}}e_{n,n_{j}'}P_{n,n_{j}n_{j}'} )\right)\right) \\
 &= \sum_{j=1}^{J}e_{jj'}P_{n,jj'}
 \end{align*}
+
+We want rewrite this with respect to fixed effects. First, $e_{n}$ is a $N \times 1$ vector, and $P_{n}^{*}$ i $N \times N$. Since errors are homoskedastic, without loss of generality we can reorder our data such that the first $N_{1}$ observations are all those corresponding to the first group, the next $N_{2}$ respond to the second group, etc.\footnote{Note, doing this if we don't have homoskedasticity is probably very difficult to deal with, since now we both need to be able to control for possible correlation across groups as well} As a result, we can rewrite, where $e_{J} = (e_{n,1},e_{n,2},...)'$, and $e_{n,j}$ is a $N_{j} \times 1$ vector, and $P_{J}$ is a $J \times J$ matrix, where each $P_{n,jj'}$ is $N_{j} \times N_{j'}$ Thus, $e_{n}'P_{n}^{*}e_{n} = e_{J}P_{J}^{*}e_{J}$, and
+
+$$e_{n}'P_{n}^{*}e_{n} - \sigma I_{n} = e_{J}'P_{J}^{*}e_{J} - \sigma N I_{J}$$
+
+Where $N = (N_{1} N_{2} ... N_{J})'$ is a $N_{J} \times 1$ column vector, and $I_{J}$ is a $J \times J$ identitity matrix.
+
 \end{proof}
 
 \begin{lemma}\label{asymnorm}
