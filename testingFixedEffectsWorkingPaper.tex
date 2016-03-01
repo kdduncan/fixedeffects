@@ -5,6 +5,7 @@
 \usepackage{amsthm}
 \usepackage[ampersand]{easylist}
 
+\newtheorem{theorem}{Theorem}
 \newtheorem{assumption}{Assumption}
 \newtheorem{lemma}{Lemma}
 
@@ -18,6 +19,20 @@
 This paper develops a multiple hypothesis test for fixed effects when the number of regressors and or groups is allowed to increase with the number of observatons. Thus, the ratio of the composite number of regressors $k$ and the number of observations, $n$ remain positive in the limit. This test is useful for papers that are starting to utilize large administrative data sets in the microeconometrics literature, such that researchers may want to carry out multiple hypothesis relating to the equality of fixed effects across different groups. Further, this joint asymptotic work reflects the procedure that many applied econometricians tacitly carry out in applied work.
 \end{abstract}
 
+\section{Notes for the Week}
+
+\begin{itemize}
+\item What exactly is a balanced matrix?
+\begin{itemize}
+\item a $n \times m$ matrix A with non-negative entries is $(n, l; m,k)$-balanced if the sums of the largest $k$ elements (out of $m$) in each row are all equal (to say R), and the sums of the largest $l$ elments (out of n) in each column are all equal (to say C).
+\end{itemize}
+\item ``asymptotic distribution of $\sqrt{q_{n}}\hat F_{n}$ is not pivotal''?
+\begin{itemize}
+\item In statistics, a pivotal quantity or pivot is a function of observations and unobservable parameters whose probability distribution does not depend on the unknown parameters
+\end{itemize}
+\item working on theorem 2.A, having problems with the asymptotic normality proof.
+
+\end{itemize}
 \section{Introduction}
 
 Let us have $i = 1,...,N$ individuals. Then, the usual linear model takes the form,
@@ -68,55 +83,48 @@ $$\hat F_{n} = \frac{\sum_{i=1}^{n}(e_{n,i,0}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_
 
 \begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then,
 
-\begin{equation} \frac{e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{var(e_{n}'P_{n}^{*}e_{n}|X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
+\begin{equation} \frac{e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\text{Var}(e_{n}'P_{n}^{*}e_{n}|X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
 
 and
 
-\begin{equation} \frac{e_{n}'(I_{n}-P_{n})e_{n}-(n-k_{n})\sigma^{2}}{var(e_{n}'(I-_{n}-P_{n})e_{n}|X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
+\begin{equation} \frac{e_{n}'(I_{n}-P_{n})e_{n}-(n-k_{n})\sigma^{2}}{\text{Var}(e_{n}'(I-_{n}-P_{n})e_{n}|X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
 \end{lemma}
 
 
 \begin{proof}
 
-The numerator can be written as\footnote{Remember, that $P_{n,ii}^{*} = \frac{q_{n}}{n}$, which is how we get the $\sigma^{2}P_{n,ii}^{*}$}
-$$q_{n}^{-1/2}(e_{n}'P_{n}^{*}e_{n} - q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n,i}^{2}-\sigma^{2})P_{n,ii}^{*} + q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i} e_{n,i}e_{n,s}P_{n,is}^{*}$$
+First, note that, $P_{n,ii}^{*} = \frac{q_{n}}{n} \implies \sigma^{2}q_{n} = \sum_{i=1}^{N}\sigma^{2}P_{n,ii}^{*}$. Then, we can write 
+$$e_{n}'P_{n}^{*}e_{n}-q_{n}^{2} = q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n,i}^{2}-\sigma^{2})P_{n,ii}^{*} + q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i} e_{n,i}e_{n,s}P_{n,is}^{*}$$
 
-But now we can rewrite this with respect to fixed effects. Note that $\sum_{i=1}^{n} = \sum_{j=1}^{J}\sum_{n_{j} = 1}^{N_{j}}$, so
+Moreover, this numerator can be rewritten with respect to individual groupings, $j \in J_{n}$. Since errors are homoskedastic, without loss of generality we can reorder our data such that the first $N_{1}$ observations are all those corresponding to the first group, the next $N_{2}$ respond to the second group, etc.
 
-$$q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n}^{2}-\sigma^{2})P_{n,ii} = q_{n}^{2}\sum_{j=1}^{J}\left( \sum_{n_{j}=1}^{N_{j}}(e_{n,n_{j}}^{2}-\frac{\sigma}{N_{j}} )P_{n,jj}^{*}\right)$$
+Let $e_{n} = e_{J} = (e_{n,1},e_{n,2},...)'$, where each $e_{n,j},\ j = 1,...,J$ is a $N_{j} \times 1$ vector. Equivalently, define $P_{n}^{*} = P_{J}^{*}$ as a $J \times J$ matrix, where each $P_{J,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then,
 
+$$e_{n}'P_{n}^{*}e_{n} -q_{n} \sigma^{2} = e_{J}'P_{J}^{*}e_{J} -q_{n} \sigma^{2}$$
 
-Where $e_{j}^{2}$ is a $1 \times N_{j}$ array, and $P_{n,jj}^{*}$ is a $N_{j} \times N_{j}$ matrix. Then,
-\begin{align*}q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i}^{n} e_{n,i}e_{n,s}P_{n,si} &= q_{n}^{-1/2}\sum_{j=1}^{J}\left(\sum_{n_{j}=1}^{N_{j}} \left( \sum_{j'=1}^{J} (\sum_{(j',n_{j}') \neq (j,n_{j})}^{N_{j}} e_{n,n_{j}}e_{n,n_{j}'}P_{n,n_{j}n_{j}'} )\right)\right) \\
-&= \sum_{j=1}^{J}e_{jj'}P_{n,jj'}
-\end{align*}
-Where $e_{jj'}$ is a $1 \times N_{j}(\sum_{j'=1}^{J}N_{j'})-1$ and $P_{n,jj'}$ is $N_{j}(\sum_{j'=1}^{J}N_{j'}) -1 \times 1$.
+Then we get the equivalent summations,
 
-Now, we want to be able to reconstruct a matrix form with respect to the fixed effects.  Since errors are homoskedastic, without loss of generality we can reorder our data such that the first $N_{1}$ observations are all those corresponding to the first group, the next $N_{2}$ respond to the second group, etc.\footnote{Note, doing this if we don't have homoskedasticity is probably very difficult to deal with, since now we both need to be able to control for possible correlation across groups as well} As a result, we can rewrite, where $e_{J} = (e_{n,1},e_{n,2},...)'$, and $e_{n,j}$ is a $N_{j} \times 1$ vector, and $P_{J}$ is a $J \times J$ matrix, where each $P_{n,jj'}$ is $N_{j} \times N_{j'}$ Thus, $e_{n}'P_{n}^{*}e_{n} = e_{J}P_{J}^{*}e_{J}$, and
-
-$$e_{n}'P_{n}^{*}e_{n} -q_{n} \sigma = e_{J}'P_{J}^{*}e_{J} -q_{n} \sigma N$$
-
-Where $N = (N_{1}/N N_{2}/N ... N_{J}/N)'$ is a $J \times 1$ column vector containing how many observations we have of each effect. This matrix recovers the above summations.
-
-Then we get the summations
-$$q_{n}^{-1/2}\sum_{j=1}^{J}(e_{j}P_{J,jj}e_{j}' - \sigma^{2}\frac{q_{n}N_{j}}{N}) + q_{n}^{-1/2}\sum_{l=1}^{J}\sum_{k\neq l}e_{j,l}P_{J,jk}e_{n,k}$$
-
-Now, we want to do something with respect to Hall and De Jong....
-
-First, need to show that
-$$q_{n}^{-1/2}\sum_{j=1}^{J}(e_{n,j}'P_{n,jj}e_{n,j}-\sigma^{2}\frac{q_{n}N_{j}}{N})$$
-goes to zero.
-
-$$ = q_{n}^{-1/2}\sum_{j=1}^{J}\sigma (\sum_{i=1}^{N_{j}}\sum_{k= i}^{N_{j}}P_{n,ik} - \frac{q_{n}N_{j}}{N})$$
-
-$$ = q_{n}^{-1/2}\sum_{j=1}^{J} \sigma (\sum_{i=1}^{N_{j}}P_{n,ii}^{*}+\sum_{i=2}^{N_{j}}\sum_{l \leq i}^{N_{j}}P_{n,il}^{*})-\frac{N_{j}q_{n}}{N}$$
-
-Secondly, need to show that,
-$$q_{n}^{-1/2}2\sum_{j=1}^{J}(\sum_{i=1}^{N_{j}}\sum_{k\leq ij, k \neq j}e_{n,j}P_{n,jk}e_{n,k}$$
+\begin{equation} e_{J}'P_{J}^{*}e_{J} -q_{n} \sigma^{2} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}}{J}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}e_{J,l}'P_{J,jk}e_{J,k} \end{equation}
 
 
-goes to zero. Now, define
-$$\psi_{n}^{2} = \text{var}\left(q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k \neq j}e_{n,j}'P_{n,jk}e_{n,k}|X_{n}\right)$$
+Now, we need to show that both parts of this equation satisfy central limit theorems. We apply CLT's to each part in turn.
+
+\begin{equation} q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j}-\sigma^{2}\frac{q_{n}}{J}) \end{equation}
+
+\begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j}-\sigma^{2}\frac{q_{n}}{J}) = \sigma^{2} \sum_{i=1}^{N_{j}}\sum_{k=1}^{N_{j}}P_{J,j,ij} - \frac{q_{n}}{J} \end{align*}
+
+\textbf{At this point I'm having difficulty in figuring out how to proceed. I'm not particularly familiar enough with projection matrices to know how to proceed, and haven't found a good source. The "lazy" way out I feel, which is what I'll try to do, is basically to equate this to summations over the observations for each fixed effect and basically apply the CLT's used in your existing paper. But this feels clunky, as I basically brought it to a "tight" fixed effect notation, and then bring it back out to basically summations over the individuals piecewise.}
+
+$$q_{n}^{-1/2}\sum_{j=1}^{J}e_{j}'P_{J,j}e_{j} - \sigma^{2}q_{n}/J = q_{n}^{-1/2}\sum_{j=1}^{J}\left(\sum_{i=1}^{N_{j}}(e_{j,i}^{2}P_{J,j,ii}-\sigma^{2}\frac{q_{n}}{N_{j}J})+q_{n}^{-1/2}2\sum_{i=1}\sum_{k < i}e_{J,j,i}e_{J,j,k}P_{J,j,ik} \right)$$
+
+
+Now, for the second part,
+\begin{equation} q_{n}^{-1/2}2\sum_{j=1}^{J}\left(\sum_{i=1}^{N_{j}}\sum_{k\leq ij, k \neq j}e_{n,j}P_{n,jk}e_{n,k}\right) \end{equation}
+
+First, in the trivial case where individuals are in only one group, $P_{n,jk}$ is a null $N_{j} \times N_{k}$ matrix. If individuals can be in more than one group, than things become slightly more complex.
+
+Now, define
+$$\psi_{n}^{2} = \text{Var}\left(q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k \neq j}e_{n,j}'P_{n,jk}e_{n,k}|X_{n}\right)$$
 We can assume $\psi_{n}^{2}$ remains uniformly positive, if not, the second term in equation... vanishes and the proof is complete.
 
 Need to prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and,
@@ -149,6 +157,72 @@ $$\kappa_{n,t} = E(e_{n,t}^{4}|X_{n})/\sigma^{4} - 3$$
 
 \begin{proof}
 
+Again, let us rewrite the problem with respect to individual fixed effects.
+
+$$ \sqrt{q_{n}}(\hat F_{N} - 1) = \frac{q_{n}^{-1/2}e_{J}'P_{J}e_{J}}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} - q_{n}^{1/2} $$
+$$  =  \frac{q_{n}^{-1/2}[e_{J}'P_{J}e_{J}-(c_{n}+o(1))e_{J}'(I_{J}-P_{J})e_{J}]}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} $$
+
+Then, straightforward calculation shows that,
+$$E(e_{J}P_{J}e_{J}-c_{n}e_{J}(I_{J}-P_{J})e_{J}| X_{n}) = 0\ a.s.$$
+
+$$ = E(e_{J}(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} | X_{n}) = \sigma^{2}\text{tr}(P_{J}-c_{n}(I_{j}-P_{J}) = \sigma^{2}(q_{n}-c_{n}(n-k_{n})$$
+but $c_{n} = q_{n}/(n-k_{n})\ a.s.$, so $E(e_{J}(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} | X_{n}) = \sigma^{2}(0) = 0\ a.s.$. For variance,
+
+$$\text{Var}(q_{n}^{-1/2}e_{J}P_{J}e_{J}-c_{n}e_{J}(I_{J}-P_{J})e_{J}| X_{n}) = \nu_{n}^{2}\ a.s. $$
+
+So $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{n}}(\hat F_{n}-1)$ and comes from variance of a quadratic form, applied to numerator.\footnote{In the paper you constantly shorthanded this to $\sqrt{q_{n}}\hat F_{n}$, which was confusing in trying to understand where things are coming from.}
+
+First note that $\lim c_{n} = q_{n}/(n-k_{n})$, as $\lim_{n \to \infty} c_{n} = \frac{q_{n}+n-k_{n}-2 - (n - k_{n} -4)}{n-k_{n}-4} = \frac{q_{n}+n-k_{n}-2 - n + k_{n} + 4}{n-k_{n} - 4} \approx \frac{q_{n}}{n-k_{n}}$.
+
+Then,
+
+$$\sqrt{q_{n}}(\hat F_{n}-1) = \frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}^{1/2}(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}}$$
+$$ = \frac{q_{n}^{-1/2}(e_{n}'P_{n}^{*}+(c_{n}+o(1))e_{n}'(I_{n}-P_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})}$$
+$$ = \frac{q_{n}^{-1/2}(e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})}$$
+
+Now define $A = P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}$, then the numerator is $q_{n}^{-1/2}e_{n}'Ae_{n}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\text{E}(e_{n} | X_{n}) = \theta$, common variance $\text{E}(e_{n}^{2} | X_{n} ) = \mu_{2}$, and commmon third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
+
+$$\text{Var}[q_{n}^{-1/2}e_{n}'Ae_{n}] = q_{n}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2} \text{tr}(A^{2}) + 4\mu_{2}\theta'A^{2}\theta + 4\mu_{3}\theta Aa\right)$$
+
+Since for all $i, \theta_{i} = 0$, we get using Seber and Lee (2003), pg 10 for the variance of quadratic forms,
+
+$$\text{Var}[q_{n}^{-1/2}e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}] = q_{n}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right)$$ 
+
+$$ = q_{n}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right)$$
+
+Now, let $k_{n,i} = \text{E}(e_{n,i}^{4}|X_{n})/\sigma^{4}-3$, and $D_{n,i} = (P_{n,ii}^{*}+c_{n}P_{n,ii}-c_{n}I_{n})^{2}$, then,\footnote{isn't this technically dividing the Variance by $\sigma^{4}$?}
+
+$$q_{n}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{n}^{-1}\sum_{i=1}^{n}k_{n,i}D_{n,i}$$
+
+Now, $\text{tr}((P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})^{2}) = \text{tr}((P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}))$
+
+$$(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})$$
+$$ = (P_{n}^{*}P_{n}^{*}+c_{n}P_{n}^{*}P_{n}-c_{n}P_{n}^{*}I_{n}+c_{n}P_{n}P_{n}^{*}+c_{n}^{2}P_{n}P_{n}-c_{n}^{2}P_{n}I_{n} - c_{n}I_{n}P_{n}^{*}-c_{n}^{2}I_{n}P_{n}+c_{n}^{2}I_{n}I_{n})$$
+$$ = (P_{n}^{*}+c_{n}P_{n}^{*}-c_{n}P_{n}^{*}+c_{n}P_{n}^{*}+c_{n}^{2}P_{n}-c_{n}^{2}P_{n}-c_{n}P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n})$$
+$$ = P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n} $$
+
+$$\implies \text{tr}(P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n}) = q_{n}-c_{n}^{2}k_{n}+c_{n}^{2}n = q_{n}+c_{n}^{2}(n-k_{n})$$
+But, $c_{n} \approx q_{n}/(n-k_{n}$, so, $\text{tr}(P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n}) = q_{n}+c_{n}q_{n}$
+
+Then, $q_{n}^{-1}*\text{tr}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}) = (1+c_{n})$
+
+Finally, we get that $\text{Var}(q_{n}^{-1/2}e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}) = \text{Var}(q_{n}^{-1/2}e_{J}'(P_{J}^{*}+c_{n}P_{J}-c_{J}I_{J})e_{J})= 2(1+c_{n})+ q_{n}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$.
+
+Lemma 1 implies that the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
+\end{proof}
+
+
+\begin{theorem}
+Suppose that the conditions of Lemma 2.1 hold, but $q_{n}$ and $k_{n}$ may be bounded. Define the random variable,
+$$G_{n} = \psi_{n} \hat F_{n} + (1-\psi_{n}), \quad \psi_{n} = \frac{\sqrt(2(1+c_{n})}{\nu_{n}}$$
+
+Under (\ref{null}), $P[G_{n} > z_{n,\alpha}] \to \alpha$; each $z_{n,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{n}$ and $n-k_{n}$ degrees of freedom.
+\end{theorem}
+
+\newpage
+
+\section{Notes}
+
 \noindent Some general dimensions to remember.
 
 \noindent $X_{n}$ is $n \times J_{n}k_{n}$
@@ -178,29 +252,8 @@ If the design matrix $X_{n}$ is balanced, so that $P_{n,ss} = P_{n,ii}$ and $P_{
 $$P_{n,ii} = n^{-1}\text{trace}(P_{n}) = k_{n}/n$$
 $$P_{n,ii}^{*} = n^{-1}\text{trace}(P_{n}^{*}) = q_{n}/n$$
 
-Under the null hypothesis, we have
 
-\begin{align*} \sqrt{q_{n}} (\hat F_{n} - 1) &= \frac{q_{n}^{-1/2}e'_{n}P_{n}^{*}e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} - q_{n}^{-1/2} \\
-&= \frac{q_{n}^{-1/2}e'_{n}P_{n}^{*}e_{n} - (n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}q_{n}^{-1/2}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} \\
-&= \frac{q_{n}^{-1/2}[e'_{n}P_{n}^{*}e_{n} - (n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}]}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} \\
-&= \frac{q_{n}^{-1}[e_{n}'P_{n}^{*}e_{n}-(c_{n}+o(1))e_{n}'(I_{n}-P_{n})e_{n}]}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} \end{align*}
 
-as
-
-\begin{align*}c_{n} &= (\frac{n-k_{n}}{n-k_{n}-2})^{2}\frac{q_{n}+n-k_{n}-2}{n-k_{n}-4}-1 \\
-&= \frac{(n-k_{n})^{2}(q_{n}+n-k_{n}-2)}{(n-k_{n}-2)^{3}-2(n-k_{n}-2))}-1 \\
-&= \frac{(n-k_{n})^{2}(q_{n}+n-k_{n}-2)-(n-k_{n}-2)^{3}+2(n-k_{n}-2))}{(n-k_{n}-2)^{3}-2(n-k_{n}-2))}
-\end{align*}
-
-Then,
-$$E(e_{n}'P_{n}^{*}e_{n} - c_{n}e_{n}'(I_{n}-P_{n})e_{n}|X_{n}) = 0$$
-and
-$$q_{n}^{-1} var(e_{n}'P_{n}^{*}e_{n} - c_{n}e_{n}'(I_{n}-P_{n})e_{n}|X_{n}) = \nu_{n}^{2}$$
-\end{proof}
-
-\newpage
-
-\section{Notes}
 
 \section{F-distribution}
 $$f(x,a,b) =\frac{\sqrt{\frac{(ax)^{a}b^{b}}{(ax+b)^{a+b}}}}{x B(a/2,b/2)}$$
@@ -213,30 +266,5 @@ Now want to choose $c_{n}$ such that $2(1+c_{n})/q_{n}$ is equal to the variance
 
 $$2(1+c_{n})/q_{n} = \frac{2(n-k_{n})^{2}}{q_{n}(n-k_{n}-2)^{2}}\frac{(q_{n}+n-k_{n}-2)}{n-k_{n}-4}$$
 
-\section{Quadratic Form Variance}
-
-Let $X_{1},X_{2},...$ be independent random variables with means $\theta_{1},\theta_{2},...,\theta_{n}$ common variance $\mu_{2}$ and common third and forth moments about their means, $\mu_{3},\mu_{4}$, respectively. If $A$ is an $n \times n$ symmetric matrix and $a$ is a column vector of the diagonal elements of $A$, then,
-
-$$\text{Var}[\sqrt{q_{n}}X'AX] =q_{n} (\mu_{4}-3\mu_{2}^{2})a'a + q_{n}2\mu_{2}^{2}\text{tr}(A^{2}) + 4q_{n}\mu_{2}\theta'A^{2}\theta + 4q_{n}\mu_{3}\theta'Aa$$
-
-Now, we've assumed that $\mu_{4}$ exists, but that $\theta = 0$. Thus this becomes
-
-$$ = (\mu_{4}-3\mu_{2}^{2})q_{n}a'a + 2q_{n}\mu_{2}^{2} \text{tr}(A^{2})$$
-
-Dividing by $\mu_{2}^{2}$ gives,
-
-$$ =\frac{(\mu_{4}-3)}{\sigma^{2}}a'a + 2\text{tr}(A^{2})$$
-
-So, in Calhoun (2011) $\text{tr}(A^{2}) = (1+c_{n})$ and $a'a = $
-
-Now, for our case, we want to derive the variance of the numerator of $\hat F_{m}$.
-
-$$\hat F_{n} = \frac{e'_{n}P_{n}^{*}e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}}$$
-
-or (from wikipedia), for random variable $\epsilon$ with variance covariance $\Sigma$ and expected value $\mu$, and a symmetric matrix A
-
-$$ = 2 \text{tr}[A\Sigma A\Sigma] + 4\mu^{4}A\sigma A \mu$$
-
-So for random variable $e_{n}$ with $\mu = 0$ and $\Sigma = (\sigma_{ij})$ and a symmetric matrix $ P_{n}^{*}$, we get...
 
 \end{document}
