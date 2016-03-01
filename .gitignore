@@ -1,3 +1,11 @@
+## R project files
+.Rhistory
+.Rdata
+.RData
+
+## Backup files
+*~
+
 ## Core latex/pdflatex auxiliary files:
 *.aux
 *.lof
@@ -11,10 +19,11 @@
 ## Intermediate documents:
 *.dvi
 *-converted-to.*
-# these rules might exclude image files for figures etc.
-# *.ps
-# *.eps
-# *.pdf
+# these rules might exclude image files for figures etc, but that's okay
+# because you can manually add them with `git add filename.pdf -f`
+*.ps
+*.eps
+*.pdf
 
 ## Bibliography auxiliary files (bibtex/biblatex/biber):
 *.bbl
