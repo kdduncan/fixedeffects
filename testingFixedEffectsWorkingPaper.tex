@@ -9,6 +9,10 @@
 \newtheorem{assumption}{Assumption}
 \newtheorem{lemma}{Lemma}
 
+\newcommand{\E}{\mathrm{E}}
+
+\newcommand{\Var}{\mathrm{Var}} 
+
 \begin{document}
 
 \title{Multiple Hypothesis Testing of Fixed Effect Equality when k/n is Large}
@@ -58,7 +62,7 @@ Define the random array $\{x_{n,i},e_{n,t}: i = 1,...,n\}$ and
 
 $$X_{n} = (X_{n,1},...,X_{n,n})'$$
 $$e_{n} = (e_{n,1},...,e_{n,n})'$$
-The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $E(e_{n,i}|X_{n}) = 0$ and $E(e_{n,i}^{2}|X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
+The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $E(e_{n,i}\mid X_{n}) = 0$ and $E(e_{n,i}^{2}\mid X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
 \end{assumption}
 
 
@@ -83,11 +87,11 @@ $$\hat F_{n} = \frac{\sum_{i=1}^{n}(e_{n,i,0}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_
 
 \begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then,
 
-\begin{equation} \frac{e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\text{Var}(e_{n}'P_{n}^{*}e_{n}|X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
+\begin{equation} \frac{e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(e_{n}'P_{n}^{*}e_{n}\mid X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
 
 and
 
-\begin{equation} \frac{e_{n}'(I_{n}-P_{n})e_{n}-(n-k_{n})\sigma^{2}}{\text{Var}(e_{n}'(I-_{n}-P_{n})e_{n}|X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
+\begin{equation} \frac{e_{n}'(I_{n}-P_{n})e_{n}-(n-k_{n})\sigma^{2}}{\mathrm{Var}(e_{n}'(I-_{n}-P_{n})e_{n}\mid X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
 \end{lemma}
 
 
@@ -124,7 +128,7 @@ Now, for the second part,
 First, in the trivial case where individuals are in only one group, $P_{n,jk}$ is a null $N_{j} \times N_{k}$ matrix. If individuals can be in more than one group, than things become slightly more complex.
 
 Now, define
-$$\psi_{n}^{2} = \text{Var}\left(q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k \neq j}e_{n,j}'P_{n,jk}e_{n,k}|X_{n}\right)$$
+$$\psi_{n}^{2} = \mathrm{Var}\left(q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k \neq j}e_{n,j}'P_{n,jk}e_{n,k}\mid X_{n}\right)$$
 We can assume $\psi_{n}^{2}$ remains uniformly positive, if not, the second term in equation... vanishes and the proof is complete.
 
 Need to prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and,
@@ -144,69 +148,67 @@ Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \t
 
 with
 
-$$\nu_{n}^{2} = 2(1+c_{n})+q_{n}^{-1}\sum_{t=1}^{n}\kappa_{n,t}D_{n,t}$$
-$$D_{n,t} = (P_{n,tt}^{*}+c_{n}P_{n,tt}-c_{n})^{2}$$
-$$P_{n}^{*} = X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}'$$
-$$P_{n} = X_{n}(X_{n}'X_{n})^{-1}X_{n}'$$
-$$c_{n} = (\frac{n-k_{n}}{n-k_{n}-2})^{2}\frac{q_{n}+n-k_{n}-2}{n-k_{n}-4}-1$$
+\begin{align*} &\nu_{n}^{2} = 2(1+c_{n})+q_{n}^{-1}\sum_{t=1}^{n}\kappa_{n,t}D_{n,t} \\
+&D_{n,t} = (P_{n,tt}^{*}+c_{n}P_{n,tt}-c_{n})^{2} \\
+&P_{n}^{*} = X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}' \\
+&P_{n} = X_{n}(X_{n}'X_{n})^{-1}X_{n}' \\
+&c_{n} = (\frac{n-k_{n}}{n-k_{n}-2})^{2}\frac{q_{n}+n-k_{n}-2}{n-k_{n}-4}-1 \end{align*}
 
 and
 
-$$\kappa_{n,t} = E(e_{n,t}^{4}|X_{n})/\sigma^{4} - 3$$
+$$\kappa_{n,t} = E(e_{n,t}^{4}\mid X_{n})/\sigma^{4} - 3$$
 \end{lemma}
 
 \begin{proof}
 
 Again, let us rewrite the problem with respect to individual fixed effects.
 
-$$ \sqrt{q_{n}}(\hat F_{N} - 1) = \frac{q_{n}^{-1/2}e_{J}'P_{J}e_{J}}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} - q_{n}^{1/2} $$
-$$  =  \frac{q_{n}^{-1/2}[e_{J}'P_{J}e_{J}-(c_{n}+o(1))e_{J}'(I_{J}-P_{J})e_{J}]}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} $$
+\begin{align*} \sqrt{q_{n}}(\hat F_{N} - 1) &= \frac{q_{n}^{-1/2}e_{J}'P_{J}e_{J}}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} - q_{n}^{1/2} \\
+ &=  \frac{q_{n}^{-1/2}[e_{J}'P_{J}e_{J}-(c_{n}+o(1))e_{J}'(I_{J}-P_{J})e_{J}]}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} \end{align*}
 
 Then, straightforward calculation shows that,
-$$E(e_{J}P_{J}e_{J}-c_{n}e_{J}(I_{J}-P_{J})e_{J}| X_{n}) = 0\ a.s.$$
+\begin{align*} E(e_{J}P_{J}e_{J}-c_{n}e_{J}(I_{J}-P_{J})e_{J}\mid  X_{n}) &= 0 \text{ a.s.} \\
+\text{as } E(e_{J}(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{n}) &= \sigma^{2}\text{tr}(P_{J}-c_{n}(I_{j}-P_{J})) = \sigma^{2}(q_{n}-c_{n}(n-k_{n}) \\
+\text{but } c_{n} = q_{n}/(n-k_{n})\text{ a.s.} &\implies E(e_{J}(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{n}) = \sigma^{2}(0) = 0\ a.s. \end{align*}
 
-$$ = E(e_{J}(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} | X_{n}) = \sigma^{2}\text{tr}(P_{J}-c_{n}(I_{j}-P_{J}) = \sigma^{2}(q_{n}-c_{n}(n-k_{n})$$
-but $c_{n} = q_{n}/(n-k_{n})\ a.s.$, so $E(e_{J}(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} | X_{n}) = \sigma^{2}(0) = 0\ a.s.$. For variance,
+For variance,
 
-$$\text{Var}(q_{n}^{-1/2}e_{J}P_{J}e_{J}-c_{n}e_{J}(I_{J}-P_{J})e_{J}| X_{n}) = \nu_{n}^{2}\ a.s. $$
+$$\mathrm{Var}(q_{n}^{-1/2}e_{J}P_{J}e_{J}-c_{n}e_{J}(I_{J}-P_{J})e_{J}\mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
 
-So $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{n}}(\hat F_{n}-1)$ and comes from variance of a quadratic form, applied to numerator.\footnote{In the paper you constantly shorthanded this to $\sqrt{q_{n}}\hat F_{n}$, which was confusing in trying to understand where things are coming from.}
-
-First note that $\lim c_{n} = q_{n}/(n-k_{n})$, as $\lim_{n \to \infty} c_{n} = \frac{q_{n}+n-k_{n}-2 - (n - k_{n} -4)}{n-k_{n}-4} = \frac{q_{n}+n-k_{n}-2 - n + k_{n} + 4}{n-k_{n} - 4} \approx \frac{q_{n}}{n-k_{n}}$.
+So $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{n}}(\hat F_{n}-1)$ and comes from variance of a quadratic form, applied to numerator.\footnote{In the paper you constantly shorthanded this to $\sqrt{q_{n}}\hat F_{n}$, which was confusing in trying to understand where things are coming from.} First note that  $\lim c_{n} = q_{n}/(n-k_{n})$, as 
+$$\lim_{n \to \infty} c_{n} = \frac{q_{n}+n-k_{n}-2 - (n - k_{n} -4)}{n-k_{n}-4} \approx \frac{q_{n}}{n-k_{n}} $$
 
 Then,
 
-$$\sqrt{q_{n}}(\hat F_{n}-1) = \frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}^{1/2}(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}}$$
-$$ = \frac{q_{n}^{-1/2}(e_{n}'P_{n}^{*}+(c_{n}+o(1))e_{n}'(I_{n}-P_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})}$$
-$$ = \frac{q_{n}^{-1/2}(e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})}$$
+\begin{align*} 
+\sqrt{q_{n}}(\hat F_{n}-1) &= \frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}^{1/2}(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} \\
+ &= \frac{q_{n}^{-1/2}(e_{n}'P_{n}^{*}+(c_{n}+o(1))e_{n}'(I_{n}-P_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} \\
+&= \frac{q_{n}^{-1/2}(e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} \end{align*}
 
-Now define $A = P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}$, then the numerator is $q_{n}^{-1/2}e_{n}'Ae_{n}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\text{E}(e_{n} | X_{n}) = \theta$, common variance $\text{E}(e_{n}^{2} | X_{n} ) = \mu_{2}$, and commmon third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
+Now define $A = P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}$, then the numerator is $q_{n}^{-1/2}e_{n}'Ae_{n}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(e_{n} \mid  X_{n}) = \theta$, common variance $\mathrm{E}(e_{n}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
 
-$$\text{Var}[q_{n}^{-1/2}e_{n}'Ae_{n}] = q_{n}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2} \text{tr}(A^{2}) + 4\mu_{2}\theta'A^{2}\theta + 4\mu_{3}\theta Aa\right)$$
+$$\mathrm{Var}[q_{n}^{-1/2}e_{n}'Ae_{n}] = q_{n}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2} \text{tr}(A^{2}) + 4\mu_{2}\theta'A^{2}\theta + 4\mu_{3}\theta Aa\right)$$
 
 Since for all $i, \theta_{i} = 0$, we get using Seber and Lee (2003), pg 10 for the variance of quadratic forms,
 
-$$\text{Var}[q_{n}^{-1/2}e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}] = q_{n}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right)$$ 
+\begin{align*} \mathrm{Var}[q_{n}^{-1/2}e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}] &= q_{n}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right) \\
+ &= q_{n}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right) \end{align*}
 
-$$ = q_{n}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right)$$
-
-Now, let $k_{n,i} = \text{E}(e_{n,i}^{4}|X_{n})/\sigma^{4}-3$, and $D_{n,i} = (P_{n,ii}^{*}+c_{n}P_{n,ii}-c_{n}I_{n})^{2}$, then,\footnote{isn't this technically dividing the Variance by $\sigma^{4}$?}
+Now, let $k_{n,i} = \mathrm{E}(e_{n,i}^{4}\mid X_{n})/\sigma^{4}-3$, and $D_{n,i} = (P_{n,ii}^{*}+c_{n}P_{n,ii}-c_{n}I_{n})^{2}$, then,\footnote{isn't this technically dividing the Variance by $\sigma^{4}$?}
 
 $$q_{n}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{n}^{-1}\sum_{i=1}^{n}k_{n,i}D_{n,i}$$
 
 Now, $\text{tr}((P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})^{2}) = \text{tr}((P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}))$
 
-$$(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})$$
-$$ = (P_{n}^{*}P_{n}^{*}+c_{n}P_{n}^{*}P_{n}-c_{n}P_{n}^{*}I_{n}+c_{n}P_{n}P_{n}^{*}+c_{n}^{2}P_{n}P_{n}-c_{n}^{2}P_{n}I_{n} - c_{n}I_{n}P_{n}^{*}-c_{n}^{2}I_{n}P_{n}+c_{n}^{2}I_{n}I_{n})$$
-$$ = (P_{n}^{*}+c_{n}P_{n}^{*}-c_{n}P_{n}^{*}+c_{n}P_{n}^{*}+c_{n}^{2}P_{n}-c_{n}^{2}P_{n}-c_{n}P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n})$$
-$$ = P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n} $$
+\begin{align*} (P_{n}^{*}-c_{n}(I_{n}-P_{n}))^{2} &= (P_{n}^{*}P_{n}^{*}+c_{n}2(_{n}^{*}P_{n}(I_{n}-P_{n})+c_{n}^{2}(I_{n}-P_{n})(I_{n}-P_{n}) \\
+ &= (P_{n}^{*}+c_{n}2P_{n}^{*}(I_{n}-P_{n})+c_{n}^{2}(I_{n}-P_{n})) \\
+ &= P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n} \\
+\implies \text{tr}(P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n}) &= q_{n}-c_{n}^{2}k_{n}+c_{n}^{2}n = q_{n}+c_{n}^{2}(n-k_{n}) \\
+& = q_{n}+c_{n}q_{n} + o(1) \\
+\implies q_{n}^{-1}*\text{tr}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}) &= (1+c_{n}) \end{align*}
 
-$$\implies \text{tr}(P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n}) = q_{n}-c_{n}^{2}k_{n}+c_{n}^{2}n = q_{n}+c_{n}^{2}(n-k_{n})$$
-But, $c_{n} \approx q_{n}/(n-k_{n}$, so, $\text{tr}(P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n}) = q_{n}+c_{n}q_{n}$
-
-Then, $q_{n}^{-1}*\text{tr}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}) = (1+c_{n})$
-
-Finally, we get that $\text{Var}(q_{n}^{-1/2}e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}) = \text{Var}(q_{n}^{-1/2}e_{J}'(P_{J}^{*}+c_{n}P_{J}-c_{J}I_{J})e_{J})= 2(1+c_{n})+ q_{n}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$.
+Finally, we get that 
+$$\mathrm{Var}(q_{n}^{-1/2}e_{J}'(P_{J}^{*}+c_{n}P_{J}-c_{J}I_{J})e_{J})= 2(1+c_{n})+ q_{n}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$$
 
 Lemma 1 implies that the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
 \end{proof}
