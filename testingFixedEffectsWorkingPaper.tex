@@ -23,20 +23,6 @@
 This paper develops a multiple hypothesis test for fixed effects when the number of regressors and or groups is allowed to increase with the number of observatons. Thus, the ratio of the composite number of regressors $k$ and the number of observations, $n$ remain positive in the limit. This test is useful for papers that are starting to utilize large administrative data sets in the microeconometrics literature, such that researchers may want to carry out multiple hypothesis relating to the equality of fixed effects across different groups. Further, this joint asymptotic work reflects the procedure that many applied econometricians tacitly carry out in applied work.
 \end{abstract}
 
-\section{Notes for the Week}
-
-\begin{itemize}
-\item What exactly is a balanced matrix?
-\begin{itemize}
-\item a $n \times m$ matrix A with non-negative entries is $(n, l; m,k)$-balanced if the sums of the largest $k$ elements (out of $m$) in each row are all equal (to say R), and the sums of the largest $l$ elments (out of n) in each column are all equal (to say C).
-\end{itemize}
-\item ``asymptotic distribution of $\sqrt{q_{n}}\hat F_{n}$ is not pivotal''?
-\begin{itemize}
-\item In statistics, a pivotal quantity or pivot is a function of observations and unobservable parameters whose probability distribution does not depend on the unknown parameters
-\end{itemize}
-\item working on theorem 2.A, having problems with the asymptotic normality proof.
-
-\end{itemize}
 \section{Introduction}
 
 Let us have $i = 1,...,N$ individuals. Then, the usual linear model takes the form,
@@ -87,57 +73,57 @@ $$\hat F_{n} = \frac{\sum_{i=1}^{n}(e_{n,i,0}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_
 
 \begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then,
 
-\begin{equation} \frac{e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(e_{n}'P_{n}^{*}e_{n}\mid X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
+\begin{equation}\label{hypot} \frac{e_{J}'P_{J}^{*}e_{J}-q_{n}\sigma^{2}}{\mathrm{Var}(e_{J}'P_{J}^{*}e_{J}\mid X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
 
 and
 
-\begin{equation} \frac{e_{n}'(I_{n}-P_{n})e_{n}-(n-k_{n})\sigma^{2}}{\mathrm{Var}(e_{n}'(I-_{n}-P_{n})e_{n}\mid X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
+\begin{equation} \frac{e_{J}'(I_{n}-P_{J})e_{J}-(n-k_{n})\sigma^{2}}{\mathrm{Var}(e_{J}'(I_{n}-P_{J})e_{J}\mid X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
 \end{lemma}
 
 
 \begin{proof}
+The two proofs are nearly identical, so we only show the asymptotic nomrality of Equation (\ref{hypot}). First, the original problem is with respect to each individual in our sample, and takes the form,
 
-First, note that, $P_{n,ii}^{*} = \frac{q_{n}}{n} \implies \sigma^{2}q_{n} = \sum_{i=1}^{N}\sigma^{2}P_{n,ii}^{*}$. Then, we can write 
-$$e_{n}'P_{n}^{*}e_{n}-q_{n}^{2} = q_{n}^{-1/2}\sum_{i=1}^{n}(e_{n,i}^{2}-\sigma^{2})P_{n,ii}^{*} + q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{s \neq i} e_{n,i}e_{n,s}P_{n,is}^{*}$$
+$$\frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(e_{n}'P_{n}^{*}e_{n})}$$
 
-Moreover, this numerator can be rewritten with respect to individual groupings, $j \in J_{n}$. Since errors are homoskedastic, without loss of generality we can reorder our data such that the first $N_{1}$ observations are all those corresponding to the first group, the next $N_{2}$ respond to the second group, etc.
+We first rewrite this summation to be with respect to each of our fixed effect groups, $J_{n}$. Let us have $J_{n}$ different groupings. We have two cases; (1) each $i$ is in only one group, and (2) each $i$ may be in different multiple groups. We prove our results for both cases. Since errors are homoskedastic, without loss of generality we can reorder our data such that the first $N_{1}$ observations are all those corresponding to the first group, the next $N_{2}$ respond to the second group, etc. Let $e_{n} = e_{J} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,J_{n}})'$, where each $e_{n,j},\ j = 1,...,J_{n}$ is a $N_{j} \times 1$ vector, where $N_{j}$ is the number of observations for the group $j$. Equivalently, define $P_{n}^{*} = P_{J}^{*}$ as a $J \times J$ matrix, where each $P_{J,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then,
 
-Let $e_{n} = e_{J} = (e_{n,1},e_{n,2},...)'$, where each $e_{n,j},\ j = 1,...,J$ is a $N_{j} \times 1$ vector. Equivalently, define $P_{n}^{*} = P_{J}^{*}$ as a $J \times J$ matrix, where each $P_{J,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then,
+$$e_{n}'P_{n}^{*}e_{n} = e_{J}'P_{J}^{*}e_{J}$$
 
-$$e_{n}'P_{n}^{*}e_{n} -q_{n} \sigma^{2} = e_{J}'P_{J}^{*}e_{J} -q_{n} \sigma^{2}$$
+Then we get the expanded summation with respect to our fixed effect blocks to be,
 
-Then we get the equivalent summations,
+\begin{equation}\label{full} e_{J}'P_{J}^{*}e_{J} - q_{n} \sigma^{2} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}e_{J,l}'P_{J,jk}e_{J,k} \end{equation}
 
-\begin{equation} e_{J}'P_{J}^{*}e_{J} -q_{n} \sigma^{2} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}}{J}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}e_{J,l}'P_{J,jk}e_{J,k} \end{equation}
+The first part of this equation is the following component,
 
+\begin{equation*} e_{J}'P_{J}^{*}e_{J}-q_{n}\sigma^{} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{equation*}
 
-Now, we need to show that both parts of this equation satisfy central limit theorems. We apply CLT's to each part in turn.
+Note that 
+$$\mathrm{E}(e_{j}'P_{J,jj}^{*}e_{j}) = \mathrm{tr}(P_{J,jj}\Sigma) = \sigma^{2}\frac{q_{n}N_{j}}{N}$$
+Then, we know that $(e_{j}'P_{J,jj}^{*}e_{j}-\sigma^{2}\frac{q_{n}N_{j}}{N})$ has mean zero for all $j$. Further, we know that we can bound $e_{J,j}'P_{J,jj}e_{j}$ as,
 
-\begin{equation} q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j}-\sigma^{2}\frac{q_{n}}{J}) \end{equation}
+\begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N_{j}}) \leq q_{n}^{-1/2}\sum_{j=1}^{J} (\lambda_{1,j}(P_{J,jj}) e_{j}'e_{j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{align*}
 
-\begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j}-\sigma^{2}\frac{q_{n}}{J}) = \sigma^{2} \sum_{i=1}^{N_{j}}\sum_{k=1}^{N_{j}}P_{J,j,ij} - \frac{q_{n}}{J} \end{align*}
+Where $\lambda_{1,j}(P_{J,jj})$ is the largest Eigenvalue of $P_{J,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix. And $P_{J}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $e_{j}$ has finite $4+\delta$ moments. Thus $lambda_{1,j} \leq 1$. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
 
-\textbf{At this point I'm having difficulty in figuring out how to proceed. I'm not particularly familiar enough with projection matrices to know how to proceed, and haven't found a good source. The "lazy" way out I feel, which is what I'll try to do, is basically to equate this to summations over the observations for each fixed effect and basically apply the CLT's used in your existing paper. But this feels clunky, as I basically brought it to a "tight" fixed effect notation, and then bring it back out to basically summations over the individuals piecewise.}
-
-$$q_{n}^{-1/2}\sum_{j=1}^{J}e_{j}'P_{J,j}e_{j} - \sigma^{2}q_{n}/J = q_{n}^{-1/2}\sum_{j=1}^{J}\left(\sum_{i=1}^{N_{j}}(e_{j,i}^{2}P_{J,j,ii}-\sigma^{2}\frac{q_{n}}{N_{j}J})+q_{n}^{-1/2}2\sum_{i=1}\sum_{k < i}e_{J,j,i}e_{J,j,k}P_{J,j,ik} \right)$$
-
-
-Now, for the second part,
-\begin{equation} q_{n}^{-1/2}2\sum_{j=1}^{J}\left(\sum_{i=1}^{N_{j}}\sum_{k\leq ij, k \neq j}e_{n,j}P_{n,jk}e_{n,k}\right) \end{equation}
-
-First, in the trivial case where individuals are in only one group, $P_{n,jk}$ is a null $N_{j} \times N_{k}$ matrix. If individuals can be in more than one group, than things become slightly more complex.
-
-Now, define
+Now, for the second part, first let us define the variance.
 $$\psi_{n}^{2} = \mathrm{Var}\left(q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k \neq j}e_{n,j}'P_{n,jk}e_{n,k}\mid X_{n}\right)$$
-We can assume $\psi_{n}^{2}$ remains uniformly positive, if not, the second term in equation... vanishes and the proof is complete.
 
-Need to prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and,
+We can assume $\psi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{full}) vanishes and the proof is complete. Now, we want to apply de Jong (1987) theorem 5.2.  However, since we are no longer using independent random variables, we have to rederive the conditions for block independent vectors. Need to prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and,
 
 \begin{itemize}
-\item $\psi_{n}^{2} M_{n}^{4} \max_{s = 1,...,n}\sum_{i\neq s} (q_{n}^{-1/2}P_{n,st})^{2} \to 0$ in probability.
+\item $\psi_{n}^{2} M_{n}^{4} \max_{s = 1,...,n}\sum_{s \neq i} (q_{n}^{-1/2}P_{J,is})^{2} \to 0$ in probability.
 \item $\max_{s=1,...,n} E(e_{n,i}^{2}1\{|e_{n,i}| > M_{n}\}) \to 0$
-\item $\psi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability, with $\Lambda_{n}$ the diagonal matrix with elements $P_{n,i}^{*}$.
+\item $\psi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{J}^{*}-\Lambda_{J})^{2} \to 0$ in probability, with $\Lambda_{J}$ the diagonal matrix with elements $P_{J,jj}^{*}$.
 \end{itemize}
+
+We have two cases, if individuals are in only one group, $P_{n,jk}$ is a null $N_{j} \times N_{k}$ matrix. If individuals can be in more than one group, than things become slightly more complex, apply de Jong's central limit theorem (Theorem 5.2 of de Jong, 1987).
+
+In our case, we are partitioning according to the fixed effect groups, and get block summations instead of term-by-term. For each of the vectors of errors, $e_{j}$, we note that $\mathrm{E}(e_{j}) = 0$ and $\mathrm{Var}(e_{j}) = \sigma^{2}\#(e_{j})$, which in turn is bounded and can be normalized to 1.
+
+Then, as $P$ is idempotent, $\sum_{l < k} P_{kl}^{*}P_{lk}^{*} = P_{kk}^{*}-P_{kk}^{*2}\ a.s.$. Then, $\sum_{l < k} i_{k}'P_{kl}^{*}P_{lk}^{*}i_{k} = i_{k}'(P_{kk}-P_{kk}^{2})i_{k}$
+
+The second condition is satisfied automatically, and $| \lambda_{\max}(P_{J}^{*}-\Lambda_{J}| \leq |\lambda_{\max}(P_{J}^{*}) - \lambda_{\min}(\Lambda_{J})| \leq 1$ by constructing, such that the third condition is met.
 
 \end{proof}
 
