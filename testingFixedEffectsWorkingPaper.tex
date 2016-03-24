@@ -48,9 +48,10 @@ Define the random array $\{x_{n,i},e_{n,t}: i = 1,...,n\}$ and
 
 $$X_{n} = (X_{n,1},...,X_{n,n})'$$
 $$e_{n} = (e_{n,1},...,e_{n,n})'$$
-The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $E(e_{n,i}\mid X_{n}) = 0$ and $E(e_{n,i}^{2}\mid X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
+The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $\mathrm{E}(e_{n,i}\mid X_{n}) = 0$ and $\mathrm{E}(e_{n,i}^{2}\mid X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
 \end{assumption}
 
+This can be extended to the panel case as well, where we instead let $y_{n,i}$ and $e_{n,i}$ be $T \times 1$ vectors, and $X_{n,i}$ be a $T \times k$ vector of observed covariates, with $\mathrm{E}(e_{n,i}e_{n,i}'\mid X_{n}) = \Omega$. 
 
 \begin{assumption}
 The dependent and independent variables are related through the equation
@@ -68,6 +69,32 @@ $\{R_{n}\}$ is a sequence of $q_{n} \times k_{n}$ matrixes of deterministic rest
 To minimize confusion between the F statistic, the F distribution, and the F-test, we denote the conventional F statistic for the hypothesis \label{null} as $\hat F_{n}$.
 
 $$\hat F_{n} = \frac{\sum_{i=1}^{n}(e_{n,i,0}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_{i=1}^{n}e_{n,i}^{2}/(n-k_{n})}$$
+
+\subsection{A CLT for Block Independent Vectors}
+
+In this section we prove an extension of de Jong (1987). de Jong's CLT for generalized quadratic forms is formulated for independent variables, and the crux of our work relies on reformulating the problem in terms of block independent vectors by independent groupings of fixed effects. As a result, direct application isn't possible, but we can prove an equivalent CLT using the same building blocks.
+
+We aim to prove a form of block independent equivalent of de Jong (1987) Theorem 5.2.
+
+\begin{theorem} Let $W(n) = \sum_{j=1}^{J}\sum_{k=1}^{J}e_{j}'Ae_{j}$ be a quadratic form of block independent random vectors. With $e_{j}:\ j = 1, ..., J_{n}$ is a $N_{j} \times 1$ vector, with $\mathrm{E}(e_{j}) = 0, \mathrm{E}(e_{j}e_{j}') = I_{N_{j}}$, and where $\sum_{j=1}^{J_{n}}N_{j} = n$. Let $A$ be a $n \times n$ block partitioned matrix, with eigenvalues $\mu_{1},\ ..., \mu_{n}$, with vanishing diagonal elements such that $\text{tr}(A_{jj}) = 0$, and $A_{ij}$ is a $N_{i} \times N_{j}$ matrix. Then, for any $e_{j}A_{jk}e_{k}$ is block independent. Then, define $\mathrm{E}(W(n)^{2}) = \sigma(n)^{2}$
+\end{theorem}
+
+\begin{proof}
+Define the truncated variables
+$$A_{ij}^{*} = A_{ij}1_{\{|A_{ij}| \leq K(n)\sigma_{ij}\}}$$
+and the clean version of $A_{ij}^{*}$,
+$$A_{ij}^{'} = A_{ij}^{*} - \mathrm{E}(A_{ij}^{*} \mid e_{i}) - \mathrm{E}(A_{ij}^{*} \mid e_{j})+\mathrm{E}(A_{ij}^{*})$$
+$$W'(n) = \sum_{j=1}^{J}\sum_{k=1}^{J} A_{ij}^{'}$$
+
+Note that $A_{ij} - A_{ij}^{'}$ is the clean version of $A_{ij} - A_{ij}^{*}$ and by de Jong Lemma 2.2 we have,
+
+
+\begin{align*} \mathrm{Var}(W(n)-W'(n)) &= \sum_{j=1}\sum_{k=1} \mathrm{E}(A_{ij}^{'}-A_{ij})^{2} \\
+ &= \sum_{j} \sum_{k} \sigma_{ij}^{2} ( \max_{1 \leq i < j \leq J} \sigma_{ij}^{2} \mathrm{E}(A_{ij}^{2} 1_{\{|A_{ij}| > K(n)\sigma_{ij}})) \\
+ &= o(\sigma (n)^{2}) \end{align*}
+
+
+\end{proof}
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
