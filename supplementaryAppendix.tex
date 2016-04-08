@@ -3,6 +3,16 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{amsthm}
+\usepackage[ampersand]{easylist}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{assumption}{Assumption}
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
+
+\newcommand{\E}{\mathrm{E}}
+\newcommand{\Var}{\mathrm{Var}} 
 
 \begin{document}
 
@@ -12,6 +22,213 @@
 
 \section{A CLT for Block Independent Vectors of a Quadratic Form}
 
-Let us have random vectors, $X_{1},\ ...,X_{J}$ that are each in a space $X_{i} \in \mathbb{R}^{N_{i}}$, and a block-symmetric matrix $A$ $X'AX$ is a quadratic form, where $X = (X_{1},\ ...,\ X_{n})$. Thus, we are assuming for the block $A_{ij}$ being an $N_{i} \times N_{j}$ matrix, that $X_{i}'A_{ij}X_{j}$ is block independent for all $i, j, i \neq j$.
+Let us have random vectors, $X_{1},\ ...,X_{J}$ such that $X_{i} \in \mathbb{R}^{N_{i}}, \forall i$, where $N_{i}$ is allowed to vary. Define $n = \sum_{j=1}^{J}N_{i}$, then, let us have a $n \times n$ block-symmetric matrix $A$. Therefore, $X'AX$ is a quadratic form, where $X = (X_{1},\ ...,\ X_{n})$. Define the block $A_{ij}$ to be a $N_{i} \times N_{j}$ matrix, such that that $X_{i}'A_{ij}X_{j}$ is block independent for all $i, j, i \neq j$.
 
+Let $X_{1},\ X_{2},...$ be independent random vectors, and let $w_{ijn}(\cdot,\cdot)$ be Borel functions such that $\mathrm{Var}(w_{ijn}(X_{i},X_{j}))$ is finite. Put
+
+$$W(n) = \sum_{1 \leq i \leq n}\sum_{1 \leq j \leq n} w_{ijn}(X_{i},X_{j})$$
+and
+$$W_{ij} = w_{ijn}(X_{i},X_{j}) +w_{ijn}(X_{j},X_{i})$$
+The index $n$ is suppressed in the notation $W_{ij}$.
+
+\begin{definition}
+$W(m)$ is called clean if the conditional expections of $W_{ij}$ vanish:
+$$\mathrm{E}(W_{ij}|X_{i}) = 0\ a.s. \forall i,j \leq n$$
+\end{definition}
+
+\begin{lemma} Let $W(n)$ be clean. Then (under the assumptions that the appropriate moments are finite).
+
+$$\mathrm{E}(W_{i_{1}j_{1}}W_{i_{2}j_{2}}...W_{i_{k}j_{k}}) = 0$$
+if at least one index has a value occurring only once among $i_{1},j_{1},i_{2},...,i_{k},j_{k}$. Such an index will be called free.
+\end{lemma}
+
+\begin{proof}
+Assume $i_{1} \not \in \{j_{1},i_{2},...,j{k}\}$, then,
+\begin{align*}
+\mathrm{E}W_{i_{1}j_{1}}W_{i_{2}j_{2}}...W_{i_{k}j_{k}} &= \mathrm{E}\mathrm{E}(W_{i_{1}j_{1}}W_{i_{2}j_{2}}...W_{i_{k}j_{k}} \mid X_{j_{1}},X_{i_{2}},...,X_{j_{k}}) \\
+ &= \mathrm{E}W_{i_{2}j_{2}}...W_{i_{k}j_{k}}\mathrm{E}(W_{i_{1}j_{2}} \mid X_{j_{1}}) = 0 \\
+\end{align*}
+
+\end{proof}
+
+\begin{lemma} If $\mathrm{E}(Z_{i} \mid X_{i}) = 0\ a.s.\ i = 1,...,n$ then, $Z_{ij} = \mathrm{E}(Z \mid X_{i}, X_{j})$ for all $i,j$. In particular, $Z^{*} = \sum_{1 \leq i < j \leq n} Z_{ij}$ and $Z - Z^{*}$ are orthogonal and $EZ^{*2} \leq EZ^{2}$
+\end{lemma}
+
+As in Hall (1984) and de Jong (1987), $\sigma(n)^{-1}W(n)$ is written as a sum of martingale differences $U_{kn}$, with 
+
+\begin{equation} U_{kn} = \sigma(n)^{-1}\sum_{1 \leq j \leq k} W_{kj} \end{equation}
+
+$U_{kn}$ is $X_{1},...,X_{k}$-measurable and since $W(n)$ is clean, we have, 
+
+$$\mathrm{E}(U_{kn} \mid X_{1},...,X_{k-1}) = \sigma(n)^{-1}\sum_{1 \leq j < k} \mathrm{E}(W_{kj}\mid X_{j}) = 0\ a.s.$$
+
+To establish the asymptotic normality of $\sigma(n)^{-1}W(M) = \sum_{1 \leq k \leq J}U_{kJ}$ it is sufficient that
+
+\begin{equation}[I]\label{I} \sum_{1 \leq k \leq J}\mathrm{E}|U_{kJ}|^{2+2\delta} \to 0,\ n \to \infty \end{equation}
+\begin{equation}[II]\label{II} \mathrm{E}(\sum_{1 \leq k \leq J}U_{kn}^{2}\mid X_{1},...,X_{k-1})-1|^{1-\delta} \to 0, n \to \infty \end{equation}
+
+(with $\delta \in (0,1]$; we take $\delta = 1$). We shall decompose $\mathrm{E}(W(n)^{4})$ into five terms. See Table 1 and Propsotion.... In Proposition it is shown that if the first four terms are small and the conditions $I$ and $II$ above hold. This will enable us to prove our preferred result. We introduce the notation:
+
+\begin{align*}
+\alpha &= \sum_{1 \leq i < j \leq J}W_{iJ}^{2} \\
+\beta &= \sum_{1 \leq i < j \leq J}\sum_{1 \leq k \leq n}W_{ki}W_{kj} \\
+&= \sum_{1 \leq i < j < k \leq J}(W_{ij}W_{ik}+W_{ji}W_{ju}+W_{ki}W_{kj}) \\
+\gamma &= \sum_{1 \leq i < j < k < l \leq J}(W_{ij}W_{kl}+W_{ik}W_{jl}+W_{il}W_{jk}) \\
+\end{align*}
+
+Now observe that $W(n)^{2} = \alpha + 2\beta + 2\gamma$, and since the $W_{ij}$'s are uncorrelated, we have $\mathrm{E}W(n)^{2} = \mathrm{E}\alpha$.
+
+\begin{proposition} let $W(n)$ be clean. Then the identities summarized in Table 1 hold. \end{proposition}
+\begin{proof}
+This proof is straight forward at $W(n)^{2} = \alpha + 2\beta + 2\gamma$,
+
+$$ \implies \mathrm{E}W(n)^{4} = \mathrm{E}(\alpha^{2}+4\beta^{2}+4\gamma^{2}=4\alpha\beta+ 4\alpha \gamma + 8 \beta \gamma$$
+
+Then, we note the following relationships,
+\begin{center}
+\begin{tabular}{lccccc}
+\hline
+& $G_{I}$ & $G_{II}$ & $G_{III}$ & $G_{IV}$ & $G_{V}$ \\
+\hline
+$\mathrm{E}\alpha^{2}$ & 1 & 2 & & & 2 \\ 
+$\mathrm{E}\alpha\beta$  & & & 1 & & \\  
+$\mathrm{E}\beta^{2}$  & & 1 & 2 & 4 &\\
+$\mathrm{E}\gamma^{2}$ & & & & 2 & 1 \\
+$\mathrm{E}W(n)^{4}$ & 1 & 6 & 12 & 24 & 6 \\
+\hline
+\end{tabular}
+\end{center}
+
+e.g. $\mathrm{E}\alpha^{2} = G_{I} + 2G_{II}+2G_{V}$, etc, where;
+
+\begin{align*}
+G_{I}^{'} &= \sum_{1 \leq i < j < J}\mathrm{E}W_{ij}^{4} \\
+G_{II}^{'} &= \sum_{1 \leq i < j < k < J} (\mathrm{E}W_{iJ}^{2}W_{ik}^{2}+\mathrm{E}W_{ji}^{2}W_{jk}^{2}+\mathrm{E}W_{kl}^{2}W_{kj}^{2})\\
+G_{III} &= \sum_{1 \leq i < j < k \leq J}(\mathrm{E}W_{iJ}^{2}W_{kl}W_{kj}+\mathrm{E}W_{ik}^{2}W_{ji}W_{jk}+\mathrm{E}W_{kj}^{2}W_{ij}W_{ik}) \\
+G_{IV}^{'} &= \sum_{1 \leq i < j < k < l \leq J} (\mathrm{E}W_{iJ}W_{ik}W_{lj}W_{lk}+\mathrm{E}W_{ij}W_{il}W_{kj}W_{kl}+\mathrm{E}W_{ik}W_{il}W_{jk}W_{jl})\\
+G_{V} &= \sum_{1 \leq i < j < k < l \leq J}(\mathrm{E}W_{ij}^{2}W_{kl}^{2}+\mathrm{E}W_{ik}^{2}W_{jl}^{2}+\mathrm{E}W_{il}^{2}W_{jk}^{2}) \\
+\end{align*}
+
+Again, we follow directly from de Jong (1987).
+
+a) $\mathrm{E}\beta \gamma = 0 = \mathrm{E}\alpha \gamma$: This is a result of Lemma 2.1; each term in $\gamma$ contains four free indices and each term in $\beta$ has three indices, consequently each product contains at least one free index and has zero expectation. The same reasoning applies to $\mathrm{E}\alpha \gamma$.
+
+b) Lemma 2.1 implies that the general term in $\alpha \beta, W_{gk}^{2}W_{kl}W_{kj}$ has zero expectation if $\{g,h\} \not = \{i,j\}$. So,
+
+$$\mathrm{E}\alpha \beta = \sum_{1 \leq i < j \leq J}\sum_{1 \leq k \leq J}\mathrm{E}W_{jk}^{2}W_{ki}W_{kj} = G_{III}$$
+
+c) The calculation of $\mathrm{E}\alpha^{2}$ is analogous to that of $W(n)^{2}$ with $W_{iJ}$ replaced with $W_{iJ}^{2}$. Since none of those terms contains a free index. Hence,
+
+$$\mathrm{E}\alpha^{2} = G_{I}+2G_{II}+2G_{V}$$
+
+d) All terms in $W(n)^{4}$ containing five or more different indices have at least one free index, and hence zero expectation. This implies,
+
+$$\mathrm{E}\gamma^{2} = \sum_{1 \leq i < j < k < l \leq J}\mathrm{E}(W_{ij}W_{kl}+W_{ik}W_{jl}+W_{il}W_{jk})^{2} = G_{V} + 2G_{IV}$$
+
+e) $\mathrm{E}\beta^{2}$ contains terms with three and four different indices. All terms with three different indices are contained in,
+
+$$\sum_{1 \leq i < j < k \leq J}\mathrm{E}(W_{ij}W_{ik}+W_{ji}W_{jk}+W_{ki}W_{kj})^{2} = G_{II}+2G_{III}$$
+
+All terms with four indices that have no free index are contained in,
+
+\begin{align*} \sum_{1 \leq i < j \leq J}\mathrm{E}(\sum_{1 \leq k \leq J} W_{ki}W_{kj})^{2} &= G_{II} + 2\sum_{1 \leq i < j \leq J}\sum_{q \leq k < l \leq J}\mathrm{E}W_{ki}W_{kj}W_{li}W_{lj} \\
+& = G_{II}+4G_{IV} \end{align*}
+\end{proof}
+
+Note, we have that $|G_{III}| \leq G_{II}$ as $|2G_{ij}W_{ik}| \leq W_{ij}^{2}+W_{ik}^{2}$.
+
+\begin{proposition} Let $W(n)$ be clean, and let $G_{I}, G_{II}, G_{IV}$ be of lower order than $\sigma(n)^{4}$, then
+
+$$\sigma(n)^{-1}W(n) \to^{d} N(0,1),\ n \to \infty$$
+\end{proposition}
+
+\begin{proof}
+We shall show that Conditions I (eq. \ref{I}) and condition II (eq \ref{II}) hold. Condition I follows from...
+
+\begin{align*} \sum_{1 \leq k \leq J}\mathrm{E}U_{kJ}^{4} &= \sigma_{n}^{-4}\sum_{1 \leq k \leq J}\mathrm{E}(\sum_{1 \leq j < k}W_{kj})^{4} \\
+&= \sigma(n)^{-4}\sum_{1 \leq k \leq J}\mathrm{E}(\sum_{1 \leq j < k}W_{kj}^{2}+2\sum_{1\leq i < j < k}W_{kl}W_{kj})^{2} \\
+&= \sigma(n)^{-4}\sum_{1\leq k \leq J}(\sum_{1 \leq j < k}\mathrm{E}W_{kj}^{4}+6\sum_{1 \leq i < k < k}\mathrm{E}W_{ki}^{2}W_{kj}^{2}) \\
+&= \sigma(n)^{-4}(G_{I}+6G_{II}) = o(1) \\
+\end{align*}
+
+As for Condition II (eq. \ref{II}), straightforward calculation gives,
+
+\begin{align*} \mathrm{Var}&(\sum_{1 \leq k \leq J} \mathrm{E}(U_{kJ}^{2}|X_{1},...,X_{k=1})) \\
+&= \sigma(n)^{-4}\mathrm{Var}(\sum_{1\leq j < k \leq J}\mathrm{E}(W_{kj}^{2}|X_{j}) + 2 \sum_{1 \leq i < j < k \leq J}\mathrm{E}(W_{ki}W_{kj}\mid X_{i}, X_{j})) \\
+&= \sigma(n)^{-4}(\mathrm{Var}(\sum_{1 \leq j < k \leq J}\mathrm{E}(W_{kj}^{2}\mid X_{j}))+4\mathrm{Var}(\sum_{1\leq i < k < j \leq J} \mathrm{E}(W_{ki}W_{kj}\mid X_{i},X_{j}))) \\
+&\leq \sigma(n)^{-4}(G_{I}+2G_{II}+4\mathrm{Var}(\sum_{1 \leq i < j < k \leq J}\mathrm{E}(W_{ki}W_{kj}\mid X_{i},X_{j}))) \\
+&= o(1)
+\end{align*}
+
+The second equality uses orthogonality, which follows from, $\mathrm{E}(W_{ki}W_{kj}\mid X_{g}) = 0\ a.s.\ \text{if}\ i \neq j \forall g,i,j,k$, since the product of $W_{ki}W_{kj}$ has a free index unequal $g$ (see (2) after Lemma 2.1). But this equation implies by Lemma 2.2,
+
+$$\mathrm{Var}(\sum_{1 \leq i < k < j \leq J}\mathrm{E}(W_{ki}W_{kj}\mid X_{i}X_{h}) \leq \mathrm{Var}(\sum_{1 \leq i < j < k \leq J}W_{ki}W_{kj})$$
+With $\beta_{1} = \sum_{1 \leq i < j < k \leq J}(W_{ij}W_{ik}+W_{ji}W_{jk})$, it remains to show:
+
+$$\mathrm{Var}(\beta - \beta_{1}) = o(\sigma(n)^{4})$$
+
+Then,
+
+$$\mathrm{Var}\beta_{1} = \sum_{1 \leq i < j < k \leq J}\mathrm{E}(W_{ij}^{2}W_{ik}^{2}+W_{ji}^{2}W_{jk}^{2}+2W_{ij}^{2}W_{ki}W_{kj}) + 2G_{IV}$$
+
+The first sum is of lower order than $\sigma(n)^{4}$, since $G_{II}$ is of lower order than $\sigma(n)^{4}$. hence, $\mathrm{Var}\beta_{1} = o(\sigma(n)^{4})$ by the assumption of the proposition. And, Table 1 gives,
+
+$$\mathrm{Var}\beta = (G_{II}+2G_{III}+4G_{IV}) = o(\sigma(n)^{4})$$
+which proves $\mathrm{Var}(\beta - \beta_{1}) = o(\sigma(n)^{4})$, and proves the proposition.
+\end{proof}
+
+\begin{lemma}
+For the symmetric matrix $A$ with eigenvalues $\mu_{1},...,\mu_{n}$ and $\sum_{i=1}^{n}\mu_{i} = 1$, the following two statements are equivalent,
+
+(i) $\max_{i} \mu_{i}^{2} \to 0, n \to \infty$
+
+(ii) $\max_{i} \sum_{i=1}^{n} a_{j}^{2} \to 0$ and $G_{IV} \to 0, n \to \infty$
+\end{lemma}
+
+\begin{theorem} Let $W(n) = \sum_{j = 1}^{J}\sum_{k < j}^{J}X_{i}'A_{ij}X_{j}$ be a quadratic form in independent random vectors $X_{i}$ such that $\mathrm{E}(X_{i}) = 0$. $\mathrm{E}(X_{i}X_{i}') = 1_{N_{i}}$, with $\mu_{1},...\mu_{n}$ being the eigenvalues of the symmetric matrix $A$ with vanishing diagonal elements, $\text{tr}(A) = 0$.
+\end{theorem}
+
+\begin{proof}
+Let us have a quadratic form of the form,
+\begin{equation} 2 \sum_{j = 1}^{J}\sum_{k < j}^{J}e_{j}'A_{jk}e_{k} \end{equation}
+
+Then, $W_{ij} = e_{j}'A_{jk}e_{k},\ \forall j,k$, and we can define a truncated variable $W_{ij}' = e_{j}A_{jk}e_{k}I\{e_{j}A_{jk}e_{k} > K(n)\sigma_{ij}\}$. Define
+
+$$W(n)' =  2 \sum_{j = 1}^{J}\sum_{k < j}^{J}W_{ij}'$$
+
+Then, by Lemma 2.2, we get.
+$$\mathrm{Var}(W(n)-W(n)') = 2 \sum_{j = 1}^{J}\sum_{k < j}^{J}\mathrm{E}(W_{ij}'-W_{ij})^{2}$$
+$$ \leq 2 \sum_{j = 1}^{J}\sum_{k < j}^{J}\sigma_{ij}^{2} (\max_{1 \leq k < j \leq J} \sigma_{ij}^{2}\mathrm{E}W_{ij}^{2}I\{e_{j}A_{jk}e_{k} > K(n)\sigma_{ij}\} = o(\sigma(n)^{2})$$
+
+Since $W'(n) \to^{L^{2}} W(n)$, it suffices to check that, $G_{I}, G_{II}$ and $G_{IV}$ are all of order $o(\sigma(n)^{4})$. 
+
+
+\begin{align*}
+\mathrm{E}W_{ij}^{4} &= 2e_{i}'A_{ij}e_{j}e_{i}'A_{ij}e_{j}e_{i}'A_{ij}e_{j}e_{i}'A_{ij}e_{j} \\
+&= \sum_{m_{i} = 1}^{N_{i}}\sum_{m_{j} = 1}^{N_{j}}A_{ij,m_{i}m_{j}} \\
+\implies G_{I} &= \sum_{1 \leq i < j < J}\left(\sum_{m_{i} = 1}^{N_{i}}\sum_{m_{j} = 1}^{N_{j}}A_{ij,m_{i}m_{j}} \right)
+\end{align*}
+
+
+\begin{align*} 
+\mathrm{E}W_{ij}W_{ik}W_{lj}W_{lk} = &\mathrm{E}e_{i}'A_{ij}e_{j}e_{i}'A_{ik}e_{k}e_{l}'A_{lj}e_{j}e_{l}'A_{lk}e_{k} \\
+\text{Define, } \Omega_{ij} = &e_{i}e_{j}'\ \forall i,j \\
+= &\mathrm{E}e_{i}'A_{ij}\Omega_{ji}A_{ik}\Omega_{kl}A_{lj}\Omega_{jl}A_{lk}e_{k} \\
+= \sum_{m_{i} = 1}^{N_{i}}\sum_{m_{j} = 1}^{N_{j}}\sum_{m_{k} = 1}^{N_{k}}\sum_{m_{l} = 1}^{N_{l}}&\mathrm{E}e_{i,m_{i}}A_{ij,m_{i}m_{j}}\Omega_{ji,m_{j}m_{i}}A_{ik,m_{i}m_{k}}\Omega_{kl,m_{k}m_{l}}A_{lj,m_{l}m_{j}}\Omega_{jl,m_{j}m_{l}}A_{lk,m_{l}m_{k}}e_{k,m_{k}} \\
+\text{Now note that } \Omega_{kl,m_{k}m_{l}} = &e_{k,m_{k}}e_{l,m_{l}} \forall k,l \\
+= &\sum_{m_{i} = 1}^{N_{i}}\sum_{m_{j} = 1}^{N_{j}}\sum_{m_{k} = 1}^{N_{k}}\sum_{m_{l} = 1}^{N_{l}} A_{ij,m_{i}m_{j}}A_{ik,m_{i}m_{k}}A_{lj,m_{l}m_{j}}A_{lk,m_{l}m_{k}} \\
+\implies G_{IV} &=   \sum_{1 \leq i < j < k < l \leq J}\left(\sum_{m_{i} = 1}^{N_{i}}\sum_{m_{j} = 1}^{N_{j}}\sum_{m_{k} = 1}^{N_{k}}\sum_{m_{l} = 1}^{N_{l}} A_{ij,m_{i}m_{j}}A_{ik,m_{i}m_{k}}A_{lj,m_{l}m_{j}}A_{lk,m_{l}m_{k}}\right)
+\end{align*}
+
+\end{proof}
+
+\section{Some Notes}
+
+Note that if $W(n)$ is a block quadratic form
+
+Then, $W_{ij}^{2N} = e_{i}'A_{ij}e_{j}e_{i}A_{ij}e_{j}$ is still a singleton, making $W_{ij}$ a Borel measurable function.
+
+Then, $W_{ki}W_{kj} = e_{k}'A_{ki}e_{i}e_{k}'A_{kj}e_{j}$ is also a singleton
+
+$\sigma(n)^{2} = \sum_{1 \leq i < j \leq n} \sigma_{ij}^{2}$
 \end{document}
