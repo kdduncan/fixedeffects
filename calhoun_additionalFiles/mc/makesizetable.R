@@ -1,5 +1,5 @@
 set.seed(209)
-nsim <- 5000
+nsim <- 10
 require(ftestLargeK)
 require(lmtest)
 require(sandwich)
@@ -82,4 +82,4 @@ mc.hom <- domc(mcdesign, nsim, FALSE)
 ## heteroskedastic monte carlo
 mc.het <- domc(mcdesign, nsim, TRUE)
 
-save(mc.hom, mc.het, file = "mc/makesizetable.Rdata")
+save(mc.hom, mc.het, file = "mc/makesizetable_calhoun.Rdata")

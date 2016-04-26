@@ -70,32 +70,6 @@ To minimize confusion between the F statistic, the F distribution, and the F-tes
 
 $$\hat F_{n} = \frac{\sum_{i=1}^{n}(e_{n,i,0}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_{i=1}^{n}e_{n,i}^{2}/(n-k_{n})}$$
 
-\subsection{A CLT for Block Independent Vectors}
-
-In this section we prove an extension of de Jong (1987). de Jong's CLT for generalized quadratic forms is formulated for independent variables, and the crux of our work relies on reformulating the problem in terms of block independent vectors by independent groupings of fixed effects. As a result, direct application isn't possible, but we can prove an equivalent CLT using the same building blocks.
-
-We aim to prove a form of block independent equivalent of de Jong (1987) Theorem 5.2.
-
-\begin{theorem} Let $W(n) = \sum_{j=1}^{J}\sum_{k=1}^{J}e_{j}'Ae_{j}$ be a quadratic form of block independent random vectors. With $e_{j}:\ j = 1, ..., J_{n}$ is a $N_{j} \times 1$ vector, with $\mathrm{E}(e_{j}) = 0, \mathrm{E}(e_{j}e_{j}') = I_{N_{j}}$, and where $\sum_{j=1}^{J_{n}}N_{j} = n$. Let $A$ be a $n \times n$ block partitioned matrix, with eigenvalues $\mu_{1},\ ..., \mu_{n}$, with vanishing diagonal elements such that $\text{tr}(A_{jj}) = 0$, and $A_{ij}$ is a $N_{i} \times N_{j}$ matrix. Then, for any $e_{j}A_{jk}e_{k}$ is block independent. Then, define $\mathrm{E}(W(n)^{2}) = \sigma(n)^{2}$
-\end{theorem}
-
-\begin{proof}
-Define the truncated variables
-$$A_{ij}^{*} = A_{ij}1_{\{|A_{ij}| \leq K(n)\sigma_{ij}\}}$$
-and the clean version of $A_{ij}^{*}$,
-$$A_{ij}^{'} = A_{ij}^{*} - \mathrm{E}(A_{ij}^{*} \mid e_{i}) - \mathrm{E}(A_{ij}^{*} \mid e_{j})+\mathrm{E}(A_{ij}^{*})$$
-$$W'(n) = \sum_{j=1}^{J}\sum_{k=1}^{J} A_{ij}^{'}$$
-
-Note that $A_{ij} - A_{ij}^{'}$ is the clean version of $A_{ij} - A_{ij}^{*}$ and by de Jong Lemma 2.2 we have,
-
-
-\begin{align*} \mathrm{Var}(W(n)-W'(n)) &= \sum_{j=1}\sum_{k=1} \mathrm{E}(A_{ij}^{'}-A_{ij})^{2} \\
- &= \sum_{j} \sum_{k} \sigma_{ij}^{2} ( \max_{1 \leq i < j \leq J} \sigma_{ij}^{2} \mathrm{E}(A_{ij}^{2} 1_{\{|A_{ij}| > K(n)\sigma_{ij}})) \\
- &= o(\sigma (n)^{2}) \end{align*}
-
-
-\end{proof}
-
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
 \begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then,
@@ -140,17 +114,14 @@ We can assume $\psi_{n}^{2}$ remains uniformly positive, if not, the second term
 
 \begin{itemize}
 \item $\psi_{n}^{2} M_{n}^{4} \max_{s = 1,...,n}\sum_{s \neq i} (q_{n}^{-1/2}P_{J,is})^{2} \to 0$ in probability.
-\item $\max_{s=1,...,n} E(e_{n,i}^{2}1\{|e_{n,i}| > M_{n}\}) \to 0$
+\item $\max_{s=1,...,n} E(e_{n,i}'e_{n,i}1\{||e_{n,i}|| > M_{n}\}) \to 0$
 \item $\psi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{J}^{*}-\Lambda_{J})^{2} \to 0$ in probability, with $\Lambda_{J}$ the diagonal matrix with elements $P_{J,jj}^{*}$.
 \end{itemize}
 
-We have two cases, if individuals are in only one group, $P_{n,jk}$ is a null $N_{j} \times N_{k}$ matrix. If individuals can be in more than one group, than things become slightly more complex, apply de Jong's central limit theorem (Theorem 5.2 of de Jong, 1987).
+We apply our random vector central limit theorem for quadratic forms. The first condition is met as $P$ is idempotent. Therefore, $\sum_{l < k} P_{kl}^{*}P_{lk}^{*} = P_{kk}^{*}-P_{kk}^{*2}\ a.s.$, which in turn is less than one. Therefore, the first condition is met for $M_{n} = o(q_{n}^{-1/2})$. The second condition is satisfies automatically as $e_{n,i}$ has bounded $r$th moments and $M_{n} \to \infty$.
 
-In our case, we are partitioning according to the fixed effect groups, and get block summations instead of term-by-term. For each of the vectors of errors, $e_{j}$, we note that $\mathrm{E}(e_{j}) = 0$ and $\mathrm{Var}(e_{j}) = \sigma^{2}\#(e_{j})$, which in turn is bounded and can be normalized to 1.
-
-Then, as $P$ is idempotent, $\sum_{l < k} P_{kl}^{*}P_{lk}^{*} = P_{kk}^{*}-P_{kk}^{*2}\ a.s.$. Then, $\sum_{l < k} i_{k}'P_{kl}^{*}P_{lk}^{*}i_{k} = i_{k}'(P_{kk}-P_{kk}^{2})i_{k}$
-
-The second condition is satisfied automatically, and $| \lambda_{\max}(P_{J}^{*}-\Lambda_{J}| \leq |\lambda_{\max}(P_{J}^{*}) - \lambda_{\min}(\Lambda_{J})| \leq 1$ by constructing, such that the third condition is met.
+Finally,
+$$| \lambda_{\max}(P_{J}^{*}-\Lambda_{J}| \leq |\lambda_{\max}(P_{J}^{*}) - \lambda_{\min}(\Lambda_{J})| \leq 1$$ by constructing, such that the third condition is met.
 
 \end{proof}
 
@@ -235,6 +206,24 @@ Under (\ref{null}), $P[G_{n} > z_{n,\alpha}] \to \alpha$; each $z_{n,a}$ is the 
 \end{theorem}
 
 \newpage
+
+\section{Monte Carlo Simulations}
+
+To study the size of these tests, we simulate data for the equation,
+
+$$y_{n,i} = X_{n,i}'\beta + X_{n,i}I(\{i \in 1\})\beta_{1}+X_{n,2}I(\{i \in 2\})\beta_{2} + \epsilon_{n}$$
+
+where $\beta$ is a shared $p$-vector, and $\beta_{1}, \beta_{2}$ are all $q$-vectors to specific groups, where each $i$ is in either $1$ or $2$. Further, $\beta, \beta_{1}, \beta_{2}$ are all equal to zero. Each element $x_{t}$ is drawn from the same distribution, either Normal or Cauchy, and $\epsilon_{n}$ is drawn from either the Student's t-distribution with 5 or 30 degrees of freedom, or from a centered Exponential distribution. These distributions let us study the effects of heavy tails and asymmetric errors on the test statistics.
+
+Each simulation constructs four tests of the null hypothesis, where for some $r < q$, we have
+
+$$\beta_{1,1}=\beta_{1,2}=...=\beta_{1,r}=\beta_{2,1}=\beta_{2,2}=...=\beta_{2,r} = 0$$
+
+We produce these tests for the F test, the Normal approximation, and the Wald test.
+
+NOTE: CURRENTLY HAVE THIS PROGRAMMED WRONG
+
+
 
 \section{Notes}
 

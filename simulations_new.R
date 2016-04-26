@@ -1,5 +1,5 @@
 set.seed(1989)
-nsim <- 100
+nsim <- 10
 
 require(lmtest)
 require(sandwich)
@@ -15,17 +15,30 @@ mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
 row.names(mcdesign) <- seq_along(mcdesign$n)
 
+
+
 rpval <- function(n, rx, px, re, j, k, nrst, het = FALSE) {
   kP <- n*j*n*k # composite regressor share
   kG <- n*k # regressors per group
-  x <- cbind(1, matrix(rx(kP-1), n, kP-1)) # matrix of n*(k-1) cauchy or normal draws
+  kK <- n*j # number of groups
+
+  # matrix that does group assignment
+  g <- t(do.call("rbind", replicate(kG, diag(kK), simplify = FALSE)))
+  g <- do.call("rbind", replicate(n/kK, g, simplify = FALSE))
   
+  # matrix of covariates
+  x <- cbind(matrix(1,n,kK), matrix(rx(n*kK*(kG-1)), n, kK*(kG-1)))
+
+  # filters the matrix to be a series of binary variable assignments
+  x <- x * g
+  
+  # dep variable
   y <- if(het) {
     re(n) * (1 + px(x[,2]))
-  } else re(n) # just also draws from either rt or re2?
+  } else re(n)
 
-  # need to edit this
-  stats <- AllStats(y, X.null = x[,c(1:(kG-nrst),(kG+1):(2*kG-nrst)), drop = FALSE], X.alt = x)
+  # calculates the f and normal approximation for now
+  stats <- AllStats(y, X.null = x[,1:(kK*(kG-nrst)), drop = FALSE], X.alt = x)
   
   d <- data.frame(y, x)
   mfull <- lm(formula(paste("y ~ ", paste(paste("X", 1:3, sep = ""), collapse = " + "), "-1")), d)
@@ -51,8 +64,9 @@ domc <- function(mcdesign, nsim, het = FALSE, size = 0.05) {
       rx <- eval(parse(text = paste("r", x, sep = ""))) # rnorm or rcauchy gives draws from the distribution
       px <- eval(parse(text = paste("p", x, sep = ""))) # pnorm gives distribution function
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-      k <- k # number of regressors
       nrst <- eval(parse(text = nrest)) # nrest
+      k <- k
+      j <- j
       rpval(n, rx, px, re, j, k, nrst, het) #rpval...
     })) < size)
     data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
@@ -135,10 +149,26 @@ sdf.pop <-
       sqrt(2 * (1 + cterm(nobs, nreg, nrst)) / nrst)
     }
   }
+
 P <- function(x,...) {
   QR <- qr(x,...)
   tcrossprod(qr.Q(QR)[, QR$pivot[seq_len(QR$rank)], drop = FALSE])
 }
+
+nstat <-
+  function(Y, X.null, X.alt, P.null = P(X.null), P.alt = P(X.alt)) {
+    dim(Y) <- NULL
+    X.null <- as.matrix(X.null)
+    X.alt <- as.matrix(X.alt)
+    
+    nobs <- length(Y)
+    nreg <- ncol(X.alt)
+    nrst <- nreg - ncol(X.null)
+    
+{(fstat(Y, X.null, X.alt, P.null, P.alt) - 1) /
+   max(sdf.pop(Y, X.null, X.alt), sdf(Y, X.null, X.alt, P.null, P.alt))}
+  }
+
 
 ekurtosis <- function(Y, X, P.X = P(X)) {
   nobs <- nrow(X)
@@ -162,7 +192,7 @@ mc.hom.Wald <- mc.hom[mc.hom$stat == "Wald",]
 ## heteroskedastic monte carlo
 # mc.het <- domc(mcdesign, nsim, TRUE)
 
-#save(mc.hom, mc.het, file = "makesizetable.Rdata")
+save(mc.hom, file = "makesizetable.Rdata")
 
 
 # two cases, first balanced, first unbalanced... so we want to let T be varied based on n
