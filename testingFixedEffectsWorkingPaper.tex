@@ -8,6 +8,9 @@
 \newtheorem{theorem}{Theorem}
 \newtheorem{assumption}{Assumption}
 \newtheorem{lemma}{Lemma}
+\newtheorem{claim}{Claim}
+\newtheorem{definition}{Definition}
+\newtheorem{proposition}{Proposition}
 
 \newcommand{\E}{\mathrm{E}}
 
@@ -49,14 +52,16 @@ Define the random array $\{x_{n,i},e_{n,t}: i = 1,...,n\}$ and
 $$X_{n} = (X_{n,1},...,X_{n,n})'$$
 $$e_{n} = (e_{n,1},...,e_{n,n})'$$
 The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $\mathrm{E}(e_{n,i}\mid X_{n}) = 0$ and $\mathrm{E}(e_{n,i}^{2}\mid X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
+
+Each $X_{n,i}$ exists in a group $j_{n} = 1,...,J_{n}$ such that we can rewrite this as a random array $\{X_{J_{n},j_{n}} e_{J_{n},j_{n}}; j_{n} = 1,...,J_{n}\}$, where $\#(X_{J_{n},j_{n}}) = \#(e_{J_{n},j_{n}}) = N_{j_{n}} < \infty$, $\mathrm{E}(e_{J_{n},j_{n}}) = 0$, $\mathrm{E}(e_{J_{n},j_{n}}e_{J_{n},j_{n}}') = \sigma I_{N_{j_{n}}}$, and $\mathrm{E}(e_{J_{n},j_{n}}'e_{J_{n},j_{n}}) = \sigma N_{j_{n}}$.
 \end{assumption}
 
-This can be extended to the panel case as well, where we instead let $y_{n,i}$ and $e_{n,i}$ be $T \times 1$ vectors, and $X_{n,i}$ be a $T \times k$ vector of observed covariates, with $\mathrm{E}(e_{n,i}e_{n,i}'\mid X_{n}) = \Omega$. 
+
 
 \begin{assumption}
-The dependent and independent variables are related through the equation
+For each individual, the dependent and independent variables are related through the equation
 \begin{equation} y_{n,i} = x_{n,i}'\beta_{n} + e_{n,i}\quad i = 1,...,n \end{equation}
-With $|\beta_{n}| = O(1)$ as $n \to \infty$
+Where $x_{n,i}$ is a $1 \times k_{n}J_{n}$ vector of variables and $\beta_{n}$ is a $k_{n}J_{n} \times 1$ vector, with $|\beta_{n}| = O(1)$ as $n \to \infty$
 \end{assumption}
 
 The null hypothesis of interest is
@@ -100,30 +105,52 @@ The first part of this equation is the following component,
 \begin{equation*} e_{J}'P_{J}^{*}e_{J}-q_{n}\sigma^{} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{equation*}
 
 Note that 
-$$\mathrm{E}(e_{j}'P_{J,jj}^{*}e_{j}) = \mathrm{tr}(P_{J,jj}\Sigma) = \sigma^{2}\frac{q_{n}N_{j}}{N}$$
-Then, we know that $(e_{j}'P_{J,jj}^{*}e_{j}-\sigma^{2}\frac{q_{n}N_{j}}{N})$ has mean zero for all $j$. Further, we know that we can bound $e_{J,j}'P_{J,jj}e_{j}$ as,
+\begin{align*} \mathrm{E}(e_{j}'P_{J,jj}^{*}e_{j}) = \mathrm{tr}(P_{J,jj}\Sigma) &= \sigma^{2}\frac{q_{n}N_{j}}{N} \\
+\implies \mathrm{E}(e_{j}'P_{J,jj}^{*}e_{j}-\sigma^{2}\frac{q_{n}N_{j}}{N}) &= 0\quad \forall j \end{align*}
+Further, we know that we can bound $e_{J,j}'P_{J,jj}e_{j}$ as,
 
 \begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N_{j}}) \leq q_{n}^{-1/2}\sum_{j=1}^{J} (\lambda_{1,j}(P_{J,jj}) e_{j}'e_{j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{align*}
 
-Where $\lambda_{1,j}(P_{J,jj})$ is the largest Eigenvalue of $P_{J,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix. And $P_{J}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $e_{j}$ has finite $4+\delta$ moments. Thus $lambda_{1,j} \leq 1$. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
+Where $\lambda_{1,j}(P_{J,jj})$ is the largest Eigenvalue of $P_{J,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{J}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $e_{j}$ has finite $4+\delta$ moments. Thus $\lambda_{1,j} \leq 1$. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
 
-Now, for the second part, first let us define the variance.
-$$\psi_{n}^{2} = \mathrm{Var}\left(q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k \neq j}e_{n,j}'P_{n,jk}e_{n,k}\mid X_{n}\right)$$
+Now, for the second part, we have the quadratic equation,
+\begin{equation} \label{eq:quad} W(J) = 2 q_{J}^{-1/2}\sum_{1 \leq i \leq J}\sum_{j < i} e_{i}'P_{ij}^{*}e_{j} \end{equation}
 
-We can assume $\psi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{full}) vanishes and the proof is complete. Now, we want to apply de Jong (1987) theorem 5.2.  However, since we are no longer using independent random variables, we have to rederive the conditions for block independent vectors. Need to prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and,
+We apply a multivariate version of de Jong (1987) Theorem 5.1 to solve for this. The major deviation from his work is that we define the function $W_{ij} = e_{i}'P_{ij}^{*}e_{j} \forall i,j$ to be a multivariate clean random variable from $\mathbb{R}^{N_{i} \times N_{j}} \to \mathbb{R}$. The results of the rest of his paper follow directly. First, define the variance as,
 
-\begin{itemize}
-\item $\psi_{n}^{2} M_{n}^{4} \max_{s = 1,...,n}\sum_{s \neq i} (q_{n}^{-1/2}P_{J,is})^{2} \to 0$ in probability.
-\item $\max_{s=1,...,n} E(e_{n,i}'e_{n,i}1\{||e_{n,i}|| > M_{n}\}) \to 0$
-\item $\psi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{J}^{*}-\Lambda_{J})^{2} \to 0$ in probability, with $\Lambda_{J}$ the diagonal matrix with elements $P_{J,jj}^{*}$.
-\end{itemize}
+$$\sigma(J)^{2} = \mathrm{Var}\left(2 q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k < j}e_{j}'P_{jk}e_{k} \mid \boldsymbol{X}_{J} \right)$$
 
-We apply our random vector central limit theorem for quadratic forms. The first condition is met as $P$ is idempotent. Therefore, $\sum_{l < k} P_{kl}^{*}P_{lk}^{*} = P_{kk}^{*}-P_{kk}^{*2}\ a.s.$, which in turn is less than one. Therefore, the first condition is met for $M_{n} = o(q_{n}^{-1/2})$. The second condition is satisfies automatically as $e_{n,i}$ has bounded $r$th moments and $M_{n} \to \infty$.
+$$\sigma_{ij}^{2} = \mathrm{E}(2 q_{n}^{-1/2} e_{j}'P_{jk}e_{k} e_{j}'P_{jk}e_{k}) = 4q_{n}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{jk,m_{1}m_{2}}^{2}$$
 
-Finally,
-$$| \lambda_{\max}(P_{J}^{*}-\Lambda_{J}| \leq |\lambda_{\max}(P_{J}^{*}) - \lambda_{\min}(\Lambda_{J})| \leq 1$$ by constructing, such that the third condition is met.
+We want to show there exists a sequence of real numbers $K(J)$ such that:
+\begin{align}
+K(J)^{2}\sigma(J)^{2} \max_{1 \leq i \leq J} \sum_{1 \leq j \leq J} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
+\max_{1 \leq i < j \leq J}\sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I\{|W_{ij}| > K(n)\sigma_{ij}\} \\
+\sigma(n)^{-2} \lambda_{\max}(P_{J}^{*}-\Lambda_{J})^{2} \to 0,\ n \to \infty
+\end{align}
 
+Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{J,ii}^{*}\ i = 1,...,J_{n}$. We know that $\sigma_{ij}^{2} = e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{J}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{2} = P_{mm}-P_{mm}^{2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
+
+\begin{align*}
+\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{*2} + \sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{*2} &= P_{ii,m_{i}m_{i}}^{*} - P_{ii,m_{i}m_{i}}^{*2} \\
+\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  &= P_{ii,m_{i}m_{i}} - P_{ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{2} = c_{m_{i}} < \infty
+\end{align*}
+
+This second term reflects the sums over terms not in matrices found along the diagonal. Since we know that the sum of the off diagonal elements is less than one, and that $P_{ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then each $c_{m_{i}}$ is similarly bounded above by 1. Then, for each block $1 \leq i \leq J$ we get that
+
+$$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
+
+Then, for Condition I, we get that
+$$\max_{1 \leq i \leq J}\sum_{1 \leq j \leq J} \sigma_{ij}^{2} = 4q_{n}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{n}^{-1/4}N_{i} <  \infty$$
+
+Thus, Condition I is met for any $K(n) = o(q_{n}^{1/4})$. Condition II follows similarly. 
+$$\max_{1 \leq i < j \leq J} \sigma_{ij}^{-2} \mathrm{E}\left(e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j}I_{\{|e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j}| > K(n)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$ 
+But we know that each component of $e_{i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(n) \to \infty$.
+
+For the third condition, $| \lambda_{\max}(P_{J}^{*}-\Lambda_{J})| \leq |\lambda_{\max}P_{J}^{*} - \lambda_{\min}(\Lambda_{J})| \leq 1$. Thus condition III is automatically satisfied.
 \end{proof}
+
+Through by slight modification, we get that by de Jong (1987), theorem 5.1, that this term converges in distribution to $N(0,1)$. This ultimately relies on the fact that our $W_{ij}$ are just no longer $R^{2} \to R^{1}$, but fit into a more complex space of $R^{N_{i} \times N_{j}} \to R^{1}$, where the diagonal elements are always bounded and less than one by construction.
 
 \begin{lemma}\label{asymnorm}
 Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
@@ -132,7 +159,7 @@ Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \t
 
 with
 
-\begin{align*} &\nu_{n}^{2} = 2(1+c_{n})+q_{n}^{-1}\sum_{t=1}^{n}\kappa_{n,t}D_{n,t} \\
+\begin{align*} &\nu_{n}^{2} = 2(1+c_{n})+q_{n}^{-1/4}\sum_{t=1}^{n}\kappa_{n,t}D_{n,t} \\
 &D_{n,t} = (P_{n,tt}^{*}+c_{n}P_{n,tt}-c_{n})^{2} \\
 &P_{n}^{*} = X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}' \\
 &P_{n} = X_{n}(X_{n}'X_{n})^{-1}X_{n}' \\
@@ -211,18 +238,19 @@ Under (\ref{null}), $P[G_{n} > z_{n,\alpha}] \to \alpha$; each $z_{n,a}$ is the 
 
 To study the size of these tests, we simulate data for the equation,
 
-$$y_{n,i} = X_{n,i}'\beta + X_{n,i}I(\{i \in 1\})\beta_{1}+X_{n,2}I(\{i \in 2\})\beta_{2} + \epsilon_{n}$$
+$$y_{n,i} = X_{n,i}I(\{i \in J_{1}\})\beta_{1}+X_{n,2}I(\{i \in J_{2}\})\beta_{2} +...+x_{n,j_{3}}I_{\{i \in J_{n}\}}\beta_{J_{n}} + \epsilon_{n}$$
 
-where $\beta$ is a shared $p$-vector, and $\beta_{1}, \beta_{2}$ are all $q$-vectors to specific groups, where each $i$ is in either $1$ or $2$. Further, $\beta, \beta_{1}, \beta_{2}$ are all equal to zero. Each element $x_{t}$ is drawn from the same distribution, either Normal or Cauchy, and $\epsilon_{n}$ is drawn from either the Student's t-distribution with 5 or 30 degrees of freedom, or from a centered Exponential distribution. These distributions let us study the effects of heavy tails and asymmetric errors on the test statistics.
+where for each group we draw a constant, and $k-1$ continuous covariates from either a Normal or Cauchy distribution. Each element $x_{t}$ is drawn from the same distribution, either Normal or Cauchy, and $\epsilon_{n}$ is drawn from either the Student's t-distribution with 5 or 30 degrees of freedom, or from a centered Exponential distribution. These distributions let us study the effects of heavy tails and asymmetric errors on the test statistics.
 
-Each simulation constructs four tests of the null hypothesis, where for some $r < q$, we have
+Our primary hypothesis is that for some subset of variables for each group, $r < q$, we have
 
-$$\beta_{1,1}=\beta_{1,2}=...=\beta_{1,r}=\beta_{2,1}=\beta_{2,2}=...=\beta_{2,r} = 0$$
+$$\beta_{1,1}=\beta_{1,2}=...=\beta_{1,r}=\beta_{2,1}=\beta_{2,2}=...=\beta_{2,r} =...=\beta_{J_{n},r}= 0$$
 
-We produce these tests for the F test, the Normal approximation, and the Wald test.
+We produce these tests for the F test, the Normal approximation, and the Wald test. Of this we let $r$ be $1$, haf of each group's total number of regressors ($r = Gk/2$), and every regressor but the constant $r = G(k-1)$.
 
-NOTE: CURRENTLY HAVE THIS PROGRAMMED WRONG
+\section{Empirical Exercise}
 
+Goal: Try to get access to some of the administrative data sets that Chetty has used, particular applications to some of the education policy analysis, where we can have nested fixed effects at different levels. I also wouldn't mind returning to my tax policy paper to apply some of the tests there.
 
 
 \section{Notes}

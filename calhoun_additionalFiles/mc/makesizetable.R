@@ -1,5 +1,5 @@
 set.seed(209)
-nsim <- 10
+nsim <- 50
 require(ftestLargeK)
 require(lmtest)
 require(sandwich)

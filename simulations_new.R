@@ -1,10 +1,16 @@
 set.seed(1989)
-nsim <- 10
+nsim <- 100
+
+#### test notes ###
+# running the mcdesign with nsim = 50 and n = 100 did not throw any errors (x3)
+# running with n = 100,200, threw errors for n = 200, nrst = n*k-1 (x2): still says "50 or more warnings" 
+# 50: In sqrt((2 + 2 * scaleTerm + kEst * DAvg)/nrst) : NaNs produced
+# on a third attempt a few showed up at the n*k/2 level
 
 require(lmtest)
 require(sandwich)
 
-mcdesign <- expand.grid(n = c(100, 200, 500), # number of observations
+mcdesign <- expand.grid(n = c(100,200,500), # number of observations
                         x = c("norm"), # what distribution to pull regressors from
                         e = c("rt", "re2"), # error term structure
                         edf = c(5, 30), #  effective degrees of freedom if using the students t-test
@@ -15,19 +21,17 @@ mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
 row.names(mcdesign) <- seq_along(mcdesign$n)
 
-
-
 rpval <- function(n, rx, px, re, j, k, nrst, het = FALSE) {
   kP <- n*j*n*k # composite regressor share
-  kG <- n*k # regressors per group
-  kK <- n*j # number of groups
+  kK <- n*k # regressors per group
+  G <- n*j # number of groups
 
   # matrix that does group assignment
-  g <- t(do.call("rbind", replicate(kG, diag(kK), simplify = FALSE)))
-  g <- do.call("rbind", replicate(n/kK, g, simplify = FALSE))
+  g <- t(do.call("rbind", replicate(kK, diag(G), simplify = FALSE)))
+  g <- do.call("rbind", replicate(n/G, g, simplify = FALSE))
   
   # matrix of covariates
-  x <- cbind(matrix(1,n,kK), matrix(rx(n*kK*(kG-1)), n, kK*(kG-1)))
+  x <- cbind(matrix(1,n,G), matrix(rx(n*G*(kK-1)), n, G*(kK-1)))
 
   # filters the matrix to be a series of binary variable assignments
   x <- x * g
@@ -38,7 +42,7 @@ rpval <- function(n, rx, px, re, j, k, nrst, het = FALSE) {
   } else re(n)
 
   # calculates the f and normal approximation for now
-  stats <- AllStats(y, X.null = x[,1:(kK*(kG-nrst)), drop = FALSE], X.alt = x)
+  stats <- AllStats(y, X.null = x[,1:(G*(kK-nrst)), drop = FALSE], X.alt = x)
   
   d <- data.frame(y, x)
   mfull <- lm(formula(paste("y ~ ", paste(paste("X", 1:3, sep = ""), collapse = " + "), "-1")), d)
@@ -83,7 +87,7 @@ AllStats <-
     nrst <- k - dim(X.null)[2]
     sdest <- sdf(Y, X.null, X.alt, P.null, P.alt)
     
-    ## Finally, calculate and return the three different tests.
+    ## Finally, calculate and return the different tests.
     fvalue <- fstat(Y, X.null, X.alt, P.null, P.alt)
     nvalue <- (fvalue - 1) / sdest
     
