@@ -1,9 +1,9 @@
 set.seed(1989)
-nsim <- 100
+nsim <- 10
 
 #### test notes ###
 # running the mcdesign with nsim = 50 and n = 100 did not throw any errors (x3)
-# running with n = 100,200, threw errors for n = 200, nrst = n*k-1 (x2): still says "50 or more warnings" 
+# running with n = 100,200, threw errors for n = 200, nrst = n*k-1 (x2): still says "50 or more warnings"
 # 50: In sqrt((2 + 2 * scaleTerm + kEst * DAvg)/nrst) : NaNs produced
 # on a third attempt a few showed up at the n*k/2 level
 
@@ -15,24 +15,20 @@ mcdesign <- expand.grid(n = c(100,200,500), # number of observations
                         e = c("rt", "re2"), # error term structure
                         edf = c(5, 30), #  effective degrees of freedom if using the students t-test
                         k = c(.1, .25, .5),
-                        j = c(.02), # ratio of regressors to n 
-                        nrest = c("1", "n*k/2", "n*k-1"), stringsAsFactors = FALSE) # number of restrictions
+                        j = c(.02), # ratio of regressors to n
+                        nrest = c("1", "j*k/2", "j*(k-1)"), stringsAsFactors = FALSE) # number of restrictions
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
 row.names(mcdesign) <- seq_along(mcdesign$n)
 
 rpval <- function(n, rx, px, re, j, k, nrst, het = FALSE) {
-  kP <- n*j*n*k # composite regressor share
-  kK <- n*k # regressors per group
-  G <- n*j # number of groups
-
   # matrix that does group assignment
-  g <- t(do.call("rbind", replicate(kK, diag(G), simplify = FALSE)))
-  g <- do.call("rbind", replicate(n/G, g, simplify = FALSE))
+  g <- t(do.call("rbind", replicate(k, diag(j), simplify = FALSE)))
+  g <- do.call("rbind", replicate(n/j, g, simplify = FALSE))
   
   # matrix of covariates
-  x <- cbind(matrix(1,n,G), matrix(rx(n*G*(kK-1)), n, G*(kK-1)))
-
+  x <- cbind(matrix(1,n,j), matrix(rx(n*j*(k-1)), n, j*(k-1)))
+  
   # filters the matrix to be a series of binary variable assignments
   x <- x * g
   
@@ -40,9 +36,9 @@ rpval <- function(n, rx, px, re, j, k, nrst, het = FALSE) {
   y <- if(het) {
     re(n) * (1 + px(x[,2]))
   } else re(n)
-
+  
   # calculates the f and normal approximation for now
-  stats <- AllStats(y, X.null = x[,1:(G*(kK-nrst)), drop = FALSE], X.alt = x)
+  stats <- AllStats(y, X.null = x[,1:(j*k-nrst), drop = FALSE], X.alt = x)
   
   d <- data.frame(y, x)
   mfull <- lm(formula(paste("y ~ ", paste(paste("X", 1:3, sep = ""), collapse = " + "), "-1")), d)
@@ -54,10 +50,10 @@ rpval <- function(n, rx, px, re, j, k, nrst, het = FALSE) {
     pchisq(nrst*stats[1], nrst, lower.tail = FALSE)
   }
   
-  c("F"    = pf(stats[1], nrst, n - k, lower.tail = FALSE), 
-    "N"    = pnorm(stats[2], lower.tail = FALSE),          
+  c("F"    = pf(stats[1], nrst, n - k, lower.tail = FALSE),
+    "N"    = pnorm(stats[2], lower.tail = FALSE),        
     "Wald" = wald)
-}              
+}            
 
 
 ### HOMOSKEDASTIC MONTE-CARLO ###
@@ -68,9 +64,9 @@ domc <- function(mcdesign, nsim, het = FALSE, size = 0.05) {
       rx <- eval(parse(text = paste("r", x, sep = ""))) # rnorm or rcauchy gives draws from the distribution
       px <- eval(parse(text = paste("p", x, sep = ""))) # pnorm gives distribution function
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
+      k <- n*k
+      j <- n*j
       nrst <- eval(parse(text = nrest)) # nrest
-      k <- k
-      j <- j
       rpval(n, rx, px, re, j, k, nrst, het) #rpval...
     })) < size)
     data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
@@ -113,7 +109,7 @@ fstat <-
 cterm.proposed <- function(n, k, nrst)
   nrst / (n - k)
 cterm <-function(n, k, nrst)
-  (n - k)^2 / (n - k - 2)^2 * (nrst + n - k - 2) / (n - k - 4) - 1 
+  (n - k)^2 / (n - k - 2)^2 * (nrst + n - k - 2) / (n - k - 4) - 1
 
 # throwing errors!
 sdf <-
@@ -134,7 +130,7 @@ sdf <-
     }
     DAvg <- drop(crossprod((1 + scaleTerm) * diag(P.alt) - diag(P.null) - scaleTerm) / nrst)
     kEst <- max(ekurtosis(Y, X.null, P.null), 0)
-    sqrt((2 + 2*scaleTerm + kEst*DAvg) / nrst) #  In sqrt((2 + 2 * scaleTerm + kEst * DAvg)/nrst) : NaNs produced??
+    tryCatch(sqrt((2 + 2*scaleTerm + kEst*DAvg) / nrst)) #  In sqrt((2 + 2 * scaleTerm + kEst * DAvg)/nrst) : NaNs produced??
   }
 
 sdf.pop <-
@@ -169,8 +165,8 @@ nstat <-
     nreg <- ncol(X.alt)
     nrst <- nreg - ncol(X.null)
     
-{(fstat(Y, X.null, X.alt, P.null, P.alt) - 1) /
-   max(sdf.pop(Y, X.null, X.alt), sdf(Y, X.null, X.alt, P.null, P.alt))}
+    (fstat(Y, X.null, X.alt, P.null, P.alt) - 1) /
+      max(sdf.pop(Y, X.null, X.alt), sdf(Y, X.null, X.alt, P.null, P.alt))
   }
 
 
@@ -197,6 +193,3 @@ mc.hom.Wald <- mc.hom[mc.hom$stat == "Wald",]
 # mc.het <- domc(mcdesign, nsim, TRUE)
 
 save(mc.hom, file = "makesizetable.Rdata")
-
-
-# two cases, first balanced, first unbalanced... so we want to let T be varied based on n

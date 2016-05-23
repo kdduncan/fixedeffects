@@ -23,7 +23,7 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for fixed effects when the number of regressors and or groups is allowed to increase with the number of observatons. Thus, the ratio of the composite number of regressors $k$ and the number of observations, $n$ remain positive in the limit. This test is useful for papers that are starting to utilize large administrative data sets in the microeconometrics literature, such that researchers may want to carry out multiple hypothesis relating to the equality of fixed effects across different groups. Further, this joint asymptotic work reflects the procedure that many applied econometricians tacitly carry out in applied work.
+This paper develops a multiple hypothesis test for group specific variables when the number of regressors and or groups is allowed to increase with the number of observatons. As a result the ratio of regressors and the number of observations remains positive in the limit. We provide monte carlo simulations comparing the efficiency of our test statistic to traditional alternatives, and provide examples for education and tax policy analysis.Further, this joint asymptotic work reflects the procedure that many applied econometricians tacitly carry out in applied work.
 \end{abstract}
 
 \section{Introduction}
@@ -31,20 +31,16 @@ This paper develops a multiple hypothesis test for fixed effects when the number
 Let us have $i = 1,...,N$ individuals. Then, the usual linear model takes the form,
 \begin{equation}\label{naive} y_{n,i} = x_{n,i}'\beta + e_{n,i} \end{equation}
 
-Where $y_{n,i}$ is the $i$th person's dependent variable when we see $n$ observations in total, $x_{n,i}$ a $1 \times k_{n}$ array of independent variables, $\beta$ is a $k_{n} \times 1$ vector of coefficients for all individuals in our sample. It is common for researchers to believe that Equation (\ref{naive}) does not hold across all $i$. As a result, researchers often provide robustness tests where they assume that there is a sorting characteristic that split observations into one of $J_{n}$ different subgroups. Researchers then estimate models of the form,
+Where $y_{n,i}$ is the $i$th person's dependent variable when we see $n$ observations in total, $x_{n,i}$ a $1 \times k_{n}$ array of independent variables, $\beta$ is a $k_{n} \times 1$ vector of coefficients for all individuals in our sample. It is common for researchers to believe that Equation (\ref{naive}) does not hold across all $i$. As a result, researchers often provide robustness tests where they assume that they can split observations into one of $J_{n}$ different subgroups, where the subscript implies that the grouping asignment may rely on the number of observations. Researchers then estimate models of the form,
 \begin{align*}\label{fixedeffect} y_{n,i} &= \sum_{j=1}^{J}\ x_{n,i,j}'\beta_{j} + e_{it} \\   &= X_{n,i}'\beta + e_{n,i}\end{align*}
 
-Where $x_{n,i,j}$ is a vector of $0$'s if an individual is not in that group. Therefore $X_{n,i}$ is a $N \times J_{n}k_{n}$ array, $\beta$ is $J_{n}k_{n} \times 1$ vector. The usual asymptotics fail in Eq. \ref{fixedeffect} when researchers let the number of groups, $J_{n}$, grow as the number of observations does as well, or let the number of regressors grow. These conditions imply $k' = J_{n}k_{n} \to \infty$ as $n \to \infty$.
+Where $x_{n,i,j}$ is a vector of $0$'s if an individual is not in that group. Therefore $X_{n,i}$ is a $N \times J_{n}k_{n}$ array, $\beta$ is $J_{n}k_{n} \times 1$ vector. The usual asymptotics fail in Eq. \ref{fixedeffect} when researchers let the number of groups, $J_{n}$, grow as the number of observations does as well, or let the number of regressors grow. These conditions imply $k' = J_{n}k_{n} \to \infty$ as $n \to \infty$, and $\lim_{n \to \infty} k_{n}^{'}/n > 0$. Particular cases of this might be that the number of observations grows reseachers may attempt to estimate models that allow for finer levels of group specific covariates for different regions in the US, then, as the number of observations per region grows, county level estimation, and again, as the group-wide number of observations grow, down to zipcode level estimation.
 
-Particular cases of this might be that the number of observations grows in such a way to allow for convergence of estimators for a variety of different regions in the US, then, as the number of observations per region grows, county level estimation, and again, as the group-wide number of observations grow, down to zipcode level estimation. Thus, we require $n \to \infty$ to also imply that $\min N_{j} \to \infty$.
-
-This leads to two questions in multiple hypothesis testing. When the number of groups, $J_{n} \to \infty$, we have many pairs of possible tests for multiple hypotheses across different groups. In the later case, the number of available multiple hypothesis tests one can do, $Q_{n} \to \infty$ as well.
-
-This paper provides a test statistic for multiple hypothesis testing of fixed effects when $k_{n} / n > 0$ in the limit. The goal is to provide researchers using larger data sets to be able to test for the equality of fixed effects to test at what level heterogeneous affects actually appear at the individual level.
+This paper provides a test statistic for multiple hypothesis testing of fixed effects when $k_{n}^{'} / n > 0$ in the limit. The goal is to provide researchers using larger data sets to be able to test for the equality of fixed effects to test at what level heterogeneous effects actually appear at the individual level.
 
 \section{Asymptotic Theory}
 
-We index both by $n$ to be the current number of observations we see, and then index observations by $i$.
+We index both by $n$ to be the current number of observations we see, and then index observations by $i$. We alternatively index by $J_{n}$, the current number of groups, with each group denoted $j$.
 
 \begin{assumption}
 Define the random array $\{x_{n,i},e_{n,t}: i = 1,...,n\}$ and
@@ -58,10 +54,11 @@ Each $X_{n,i}$ exists in a group $j_{n} = 1,...,J_{n}$ such that we can rewrite 
 
 
 
-\begin{assumption}
-For each individual, the dependent and independent variables are related through the equation
+\begin{assumption}\label{eq}
+For each individual, the dependent and independent variables are related through either of the equations without loss of generality
 \begin{equation} y_{n,i} = x_{n,i}'\beta_{n} + e_{n,i}\quad i = 1,...,n \end{equation}
-Where $x_{n,i}$ is a $1 \times k_{n}J_{n}$ vector of variables and $\beta_{n}$ is a $k_{n}J_{n} \times 1$ vector, with $|\beta_{n}| = O(1)$ as $n \to \infty$
+\begin{equation} y_{J,j} = x_{J,j}'\beta_{J}+e_{J,j}\quad j = 1,...,J_{n}\end{equation}
+Where $x_{n,i}$ is a $1 \times k_{n}J_{n}$ vector of variables and $\beta_{n}$ is a $k_{n}J_{n} \times 1$ vector, with $|\beta_{n}| = O(1)$ as $n \to \infty$. Comparably, $y_{J,j}$ is a $N_{j} \times 1$ vector, $X_{J,j}$ is a $N_{j} \times k_{n}J_{n}$ matrix, $\beta_{J}$ is $k_{n}J_{n} \times 1$, and $e_{J,j}$ is $N_{j} \times 1$.
 \end{assumption}
 
 The null hypothesis of interest is
@@ -90,17 +87,19 @@ and
 \begin{proof}
 The two proofs are nearly identical, so we only show the asymptotic nomrality of Equation (\ref{hypot}). First, the original problem is with respect to each individual in our sample, and takes the form,
 
-$$\frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(e_{n}'P_{n}^{*}e_{n})}$$
+$$\frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(e_{n}'P_{n}^{*}e_{n})^{1/2}}$$
 
-We first rewrite this summation to be with respect to each of our fixed effect groups, $J_{n}$. Let us have $J_{n}$ different groupings. We have two cases; (1) each $i$ is in only one group, and (2) each $i$ may be in different multiple groups. We prove our results for both cases. Since errors are homoskedastic, without loss of generality we can reorder our data such that the first $N_{1}$ observations are all those corresponding to the first group, the next $N_{2}$ respond to the second group, etc. Let $e_{n} = e_{J} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,J_{n}})'$, where each $e_{n,j},\ j = 1,...,J_{n}$ is a $N_{j} \times 1$ vector, where $N_{j}$ is the number of observations for the group $j$. Equivalently, define $P_{n}^{*} = P_{J}^{*}$ as a $J \times J$ matrix, where each $P_{J,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then,
+Where 
+
+By Assumption \ref{eq}, $e_{n} = e_{J} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,J_{n}})'$. Equivalently, define $P_{n}^{*} = P_{J}^{*} = X_{J}(X_{J}'X_{J})^{-1}R_{n}'(R_{n}(X_{J}'X_{J})^{-1}R_{n}')^{-1}R_{n}(X_{J}'X_{J})^{-1}X_{J}'$ as a $J \times J$ matrix, where each $P_{J,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then,
 
 $$e_{n}'P_{n}^{*}e_{n} = e_{J}'P_{J}^{*}e_{J}$$
 
-Then we get the expanded summation with respect to our fixed effect blocks to be,
+This more conveniently puts our asymptotics with respect to the number of groups, rather than the number of observations. Then we get the expanded summation with respect to our fixed effect blocks to be,
 
 \begin{equation}\label{full} e_{J}'P_{J}^{*}e_{J} - q_{n} \sigma^{2} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}e_{J,l}'P_{J,jk}e_{J,k} \end{equation}
 
-The first part of this equation is the following component,
+We break this summation up into two components, and show that each is asymptotically normal. The first part of this equation is the following component,
 
 \begin{equation*} e_{J}'P_{J}^{*}e_{J}-q_{n}\sigma^{} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{equation*}
 
@@ -111,16 +110,18 @@ Further, we know that we can bound $e_{J,j}'P_{J,jj}e_{j}$ as,
 
 \begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N_{j}}) \leq q_{n}^{-1/2}\sum_{j=1}^{J} (\lambda_{1,j}(P_{J,jj}) e_{j}'e_{j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{align*}
 
-Where $\lambda_{1,j}(P_{J,jj})$ is the largest Eigenvalue of $P_{J,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{J}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $e_{j}$ has finite $4+\delta$ moments. Thus $\lambda_{1,j} \leq 1$. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
+Where $\lambda_{1,j}(P_{J,jj})$ is the largest Eigenvalue of $P_{J,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{J}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $e_{j}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
 
 Now, for the second part, we have the quadratic equation,
 \begin{equation} \label{eq:quad} W(J) = 2 q_{J}^{-1/2}\sum_{1 \leq i \leq J}\sum_{j < i} e_{i}'P_{ij}^{*}e_{j} \end{equation}
 
-We apply a multivariate version of de Jong (1987) Theorem 5.1 to solve for this. The major deviation from his work is that we define the function $W_{ij} = e_{i}'P_{ij}^{*}e_{j} \forall i,j$ to be a multivariate clean random variable from $\mathbb{R}^{N_{i} \times N_{j}} \to \mathbb{R}$. The results of the rest of his paper follow directly. First, define the variance as,
+We apply a multivariate version of de Jong (1987) Theorem 5.1 to solve for this, shown to be valid in our technical appendix. Define the the variance as,
 
 $$\sigma(J)^{2} = \mathrm{Var}\left(2 q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k < j}e_{j}'P_{jk}e_{k} \mid \boldsymbol{X}_{J} \right)$$
 
-$$\sigma_{ij}^{2} = \mathrm{E}(2 q_{n}^{-1/2} e_{j}'P_{jk}e_{k} e_{j}'P_{jk}e_{k}) = 4q_{n}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{jk,m_{1}m_{2}}^{2}$$
+And each block variance is (WLOG normalizing each component error variance to 1)
+
+$$\sigma_{ij}^{2} = \mathrm{E}(2 q_{n}^{-1/2} e_{j}'P_{jk}^{*}e_{k} e_{j}'P_{jk}^{*}e_{k}) = 4q_{n}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{jk,m_{1}m_{2}}^{*2}$$
 
 We want to show there exists a sequence of real numbers $K(J)$ such that:
 \begin{align}
@@ -136,21 +137,20 @@ Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{J
 \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  &= P_{ii,m_{i}m_{i}} - P_{ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{2} = c_{m_{i}} < \infty
 \end{align*}
 
-This second term reflects the sums over terms not in matrices found along the diagonal. Since we know that the sum of the off diagonal elements is less than one, and that $P_{ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then each $c_{m_{i}}$ is similarly bounded above by 1. Then, for each block $1 \leq i \leq J$ we get that
+This second term reflects the sums over terms not in matrices found along the diagonal. Since we know that the sum of the off diagonal elements is less than one, and that $P_{ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq J$ we get that
 
 $$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
 
 Then, for Condition I, we get that
 $$\max_{1 \leq i \leq J}\sum_{1 \leq j \leq J} \sigma_{ij}^{2} = 4q_{n}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{n}^{-1/4}N_{i} <  \infty$$
 
-Thus, Condition I is met for any $K(n) = o(q_{n}^{1/4})$. Condition II follows similarly. 
-$$\max_{1 \leq i < j \leq J} \sigma_{ij}^{-2} \mathrm{E}\left(e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j}I_{\{|e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j}| > K(n)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$ 
-But we know that each component of $e_{i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(n) \to \infty$.
+Thus, Condition I is met for any $K(n) = o(q_{n}^{1/4})$. Condition II follows as we know that each component of $e_{i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(n) \to \infty$. Therefore
+$$\max_{1 \leq i < j \leq J} \sigma_{ij}^{-2} \mathrm{E}\left(e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j}I_{\{|e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j}| > K(n)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
 
 For the third condition, $| \lambda_{\max}(P_{J}^{*}-\Lambda_{J})| \leq |\lambda_{\max}P_{J}^{*} - \lambda_{\min}(\Lambda_{J})| \leq 1$. Thus condition III is automatically satisfied.
 \end{proof}
 
-Through by slight modification, we get that by de Jong (1987), theorem 5.1, that this term converges in distribution to $N(0,1)$. This ultimately relies on the fact that our $W_{ij}$ are just no longer $R^{2} \to R^{1}$, but fit into a more complex space of $R^{N_{i} \times N_{j}} \to R^{1}$, where the diagonal elements are always bounded and less than one by construction.
+Through by slight modification, we get that by de Jong (1987), theorem 5.1, that this term converges in distribution to $N(0,1)$. This ultimately relies on the fact that our $W_{ij}$ are just no longer $R^{2} \to R^{1}$, but fit into a more complex space of $R^{N_{i} \times N_{j}} \to R^{1}$,
 
 \begin{lemma}\label{asymnorm}
 Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
@@ -251,52 +251,5 @@ We produce these tests for the F test, the Normal approximation, and the Wald te
 \section{Empirical Exercise}
 
 Goal: Try to get access to some of the administrative data sets that Chetty has used, particular applications to some of the education policy analysis, where we can have nested fixed effects at different levels. I also wouldn't mind returning to my tax policy paper to apply some of the tests there.
-
-
-\section{Notes}
-
-\noindent Some general dimensions to remember.
-
-\noindent $X_{n}$ is $n \times J_{n}k_{n}$
-
-\noindent $R_{n}$ is $q_{n} \times J_{n}k_{n}$
-
-\noindent Then, $P_{n} = (X_{n}(X_{n}'X_{n})^{-1}X_{n}')$ is $(n \times J_{n}k_{n}) (J_{n}k_{n} \times J_{n}k_{n})( J_{n}k_{n} \times n)$ so $n \times n$
- 
-\noindent $P_{n}^{*} = X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}'$ is broken up into three parts. 
-
-\noindent $X_{n}(X_{n}'X_{n})^{-1}R_{n}' = (n \times J_{n}k_{n})(J_{n}k_{n} \times J_{n}k_{n})(J_{n}k_{n} \times q_{n}$, so is $n \times q_{n}$.
-
-\noindent Thus, $R_{n}(X_{n}'X_{n})^{-1}X_{n}'$ is $q_{n} \times n$, and $(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}$ is $q_{n} \times q_{n}$, so $P_{n}^{*}$ is $n \times n$.
-
-\noindent trace $P_{n} = \text{trace}(X_{n}(X_{n}'X_{n})^{-1}X_{n}')$ as $\text{trace}(AB) = \text{trace} = (BA)$, so let $A = X_{n}$, and $B = (X_{n}'X_{n})^{-1}X_{n}'$.
-
-$$\text{trace}((X_{n}'X_{n})^{-1}X_{n}'X_{n}) = \text{trace}(I_{k_{n}}) = k_{n}$$
-
-\noindent trace($P_{n}^{*}) = \text{trace}(X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}')$. Again, let $A = X_{n}(X_{n}'X_{n})^{-1}R_{n}'$ and $B = (R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}'$
-$$ = \text{trace}((R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}'X_{n}(X_{n}'X_{n})^{-1}R_{n}')$$
-
-$$=\text{trace}(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}I_{n}R_{n}') = \text{trace}(I_{q_{n}}) = q_{n}$$
-
-
-If the design matrix $X_{n}$ is balanced, so that $P_{n,ss} = P_{n,ii}$ and $P_{n,ss}^{*} = P_{n,tt}^{*}$ for all $s$ and $i$, then all of the elements $D_{n,t}$ are equal. In that case, since both $P_{n}^{*}$ and $P_{n}$ are idempotent matrices,
-
-$$P_{n,ii} = n^{-1}\text{trace}(P_{n}) = k_{n}/n$$
-$$P_{n,ii}^{*} = n^{-1}\text{trace}(P_{n}^{*}) = q_{n}/n$$
-
-
-
-
-\section{F-distribution}
-$$f(x,a,b) =\frac{\sqrt{\frac{(ax)^{a}b^{b}}{(ax+b)^{a+b}}}}{x B(a/2,b/2)}$$
-
-mean: $b/(b-2),\ b > 2$
-
-variance: $\frac{2b^{2}(a+b-2)}{a(b-2)^{2}(b-4)}$
-
-Now want to choose $c_{n}$ such that $2(1+c_{n})/q_{n}$ is equal to the variance of a $F_{q_{n},n-k_{n}}$ distribution.
-
-$$2(1+c_{n})/q_{n} = \frac{2(n-k_{n})^{2}}{q_{n}(n-k_{n}-2)^{2}}\frac{(q_{n}+n-k_{n}-2)}{n-k_{n}-4}$$
-
 
 \end{document}

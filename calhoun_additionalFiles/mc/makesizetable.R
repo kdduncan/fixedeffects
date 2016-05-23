@@ -7,12 +7,6 @@ require(sandwich)
 re2 <- function(n) rexp(n) - 1
 
 # design matrix
-# n is number of observations
-# e is...
-# edf is effective degrees of freedom
-# k is numb of regressors to n
-# nrest is...
-# mcdesign edf is...
 mcdesign <- expand.grid(n = c(100, 200, 500),
                         x = c("norm", "cauchy"),
                         e = c("rt", "re2"),
@@ -53,18 +47,6 @@ rpval <- function(n, rx, px, re, k, nrst, het = FALSE) {
 # feed in a design matrix, and number of simulations
 
 domc <- function(mcdesign, nsim, het = FALSE, size = 0.05) {
-  # constructs and executes a function call from a name or a function
-  # and a list of arguments to be passed to it
-  
-  # rbind is the function, lapply(...) is the list of arguments
-  # lapply returns a list of the same length as X, 
-  # each element of which is the result of applying FUN to the corresponding element of X.
-  
-  # the function is...
-  # simavg
-  
-  # rowMeans evaluates the mean of a row in a matrix
-  # rx, px, re,... all just parse out the information from the design matrix
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
     simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
       rx <- eval(parse(text = paste("r", x, sep = "")))
