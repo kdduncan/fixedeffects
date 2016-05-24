@@ -155,71 +155,69 @@ Through by slight modification, we get that by de Jong (1987), theorem 5.1, that
 \begin{lemma}\label{asymnorm}
 Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
 
-\begin{equation} \frac{\sqrt{q_{n}}}{\nu_{n}}(\hat F_{N} - 1) \to^{d} N(0,1) \end{equation}
+\begin{equation} \frac{\sqrt{q_{J_{n}}}}{\nu_{J_{n}}}(\hat F_{J_{n}} - 1) \to^{d} N(0,1) \end{equation}
 
 with
 
-\begin{align*} &\nu_{n}^{2} = 2(1+c_{n})+q_{n}^{-1/4}\sum_{t=1}^{n}\kappa_{n,t}D_{n,t} \\
-&D_{n,t} = (P_{n,tt}^{*}+c_{n}P_{n,tt}-c_{n})^{2} \\
-&P_{n}^{*} = X_{n}(X_{n}'X_{n})^{-1}R_{n}'(R_{n}(X_{n}'X_{n})^{-1}R_{n}')^{-1}R_{n}(X_{n}'X_{n})^{-1}X_{n}' \\
-&P_{n} = X_{n}(X_{n}'X_{n})^{-1}X_{n}' \\
-&c_{n} = (\frac{n-k_{n}}{n-k_{n}-2})^{2}\frac{q_{n}+n-k_{n}-2}{n-k_{n}-4}-1 \end{align*}
+\begin{align*} &\nu_{j}^{2} = 2(1+c_{n})+q_{J_{n}}^{-1/4}\sum_{t=1}^{J_{n}}\kappa_{j_{n},t}D_{j_{n},t} \\
+&D_{j,t} = (P_{J_{n},tt}^{*}+c_{j_{n}}P_{J_{n},tt}-c_{J_{n}})^{2} \\
+&P_{J_{n}}^{*} = X_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}R_{J_{n}}'(R_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}R_{J_{n}}')^{-1}R_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}X_{J_{n}}' \\
+&P_{n} = X_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}X_{J_{n}}' \\
+&c_{J_{n}} = (\frac{n-J_{n}k_{n}}{n-J_{n}k_{n}-2})^{2}\frac{q_{n}+n-J_{n}k_{n}-2}{n-J_{n}k_{n}-4}-1 \end{align*}
 
 and
 
-$$\kappa_{n,t} = E(e_{n,t}^{4}\mid X_{n})/\sigma^{4} - 3$$
+$$\kappa_{j,t} = E(e_{n,t}^{4}\mid X_{J_{n}})/N_{j}\sigma^{4} - 3$$
 \end{lemma}
 
 \begin{proof}
 
 Again, let us rewrite the problem with respect to individual fixed effects.
 
-\begin{align*} \sqrt{q_{n}}(\hat F_{N} - 1) &= \frac{q_{n}^{-1/2}e_{J}'P_{J}e_{J}}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} - q_{n}^{1/2} \\
- &=  \frac{q_{n}^{-1/2}[e_{J}'P_{J}e_{J}-(c_{n}+o(1))e_{J}'(I_{J}-P_{J})e_{J}]}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} \end{align*}
+\begin{align*} \sqrt{q_{J}}(\hat F_{J_{n}} - 1) &= \frac{q_{J}^{-1/2}e_{J}'P_{J}e_{J}}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} - q_{J}^{1/2} \\
+ &=  \frac{q_{J}^{-1/2}[e_{J}'P_{J}e_{J}-(c_{J}+o(1))e_{J}'(I_{J}-P_{J})e_{J}]}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} \end{align*}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(e_{J}P_{J}e_{J}-c_{n}e_{J}(I_{J}-P_{J})e_{J}\mid  X_{n}) &= 0 \text{ a.s.} \\
-\text{as } E(e_{J}(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{n}) &= \sigma^{2}\text{tr}(P_{J}-c_{n}(I_{j}-P_{J})) = \sigma^{2}(q_{n}-c_{n}(n-k_{n}) \\
-\text{but } c_{n} = q_{n}/(n-k_{n})\text{ a.s.} &\implies E(e_{J}(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{n}) = \sigma^{2}(0) = 0\ a.s. \end{align*}
+\begin{align*} E(e_{J}'P_{J}^{*}e_{J}-c_{J}e_{J}'(I_{J}-P_{J})e_{J} \mid  X_{J}) &= 0 \text{ a.s.} \\
+\text{as } E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{n}) &= \sigma^{2}\text{tr}(P_{J}-c_{J}(I_{j}-P_{J})) = \sigma^{2}(q_{J}-c_{J}(n-k_{n}) \\
+\text{but } c_{J} = q_{J}/(n-J_{n}k_{n})\text{ a.s.} &\implies E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{J}) = 0\ a.s. \end{align*}
 
 For variance,
 
-$$\mathrm{Var}(q_{n}^{-1/2}e_{J}P_{J}e_{J}-c_{n}e_{J}(I_{J}-P_{J})e_{J}\mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
+$$\mathrm{Var}(q_{J}^{-1/2}e_{J}'P_{J}^{*}e_{J}-c_{n}e_{J}'(I_{J}-P_{J})e_{J} \mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
 
-So $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{n}}(\hat F_{n}-1)$ and comes from variance of a quadratic form, applied to numerator.\footnote{In the paper you constantly shorthanded this to $\sqrt{q_{n}}\hat F_{n}$, which was confusing in trying to understand where things are coming from.} First note that  $\lim c_{n} = q_{n}/(n-k_{n})$, as 
-$$\lim_{n \to \infty} c_{n} = \frac{q_{n}+n-k_{n}-2 - (n - k_{n} -4)}{n-k_{n}-4} \approx \frac{q_{n}}{n-k_{n}} $$
+So $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{J}}(\hat F_{J}-1)$ and comes from variance of a quadratic form, applied to the numerator. First note that  $\lim c_{J} = q_{J}/(n-J_{n}k_{n})$, as 
+$$\lim_{J \to \infty} c_{J} = \frac{q_{J}+n-J_{n}k_{n}-2 - (n - J_{n}k_{n} -4)}{n-J_{n}k_{n}-4} \approx \frac{q_{J}}{n-J_{n}k_{n}} $$
 
 Then,
 
-\begin{align*} 
-\sqrt{q_{n}}(\hat F_{n}-1) &= \frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}^{1/2}(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n}} \\
- &= \frac{q_{n}^{-1/2}(e_{n}'P_{n}^{*}+(c_{n}+o(1))e_{n}'(I_{n}-P_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} \\
-&= \frac{q_{n}^{-1/2}(e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}}{(n-k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} \end{align*}
 
-Now define $A = P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}$, then the numerator is $q_{n}^{-1/2}e_{n}'Ae_{n}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(e_{n} \mid  X_{n}) = \theta$, common variance $\mathrm{E}(e_{n}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
+$$\sqrt{q_{J}}(\hat F_{J}-1) = \frac{q_{J}^{-1/2}(e_{J}'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})e_{J}}{(n-J_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} $$
+
+Now define $A = P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J}$, then the numerator is $q_{J}^{-1/2}e_{J}'Ae_{J}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(e_{J} \mid  X_{n}) = \theta$, common variance $\mathrm{E}(e_{n}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
 
 $$\mathrm{Var}[q_{n}^{-1/2}e_{n}'Ae_{n}] = q_{n}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2} \text{tr}(A^{2}) + 4\mu_{2}\theta'A^{2}\theta + 4\mu_{3}\theta Aa\right)$$
 
 Since for all $i, \theta_{i} = 0$, we get using Seber and Lee (2003), pg 10 for the variance of quadratic forms,
 
-\begin{align*} \mathrm{Var}[q_{n}^{-1/2}e_{n}'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})e_{n}] &= q_{n}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right) \\
- &= q_{n}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right) \end{align*}
+\begin{align*} \mathrm{Var}[q_{J}^{-1/2}e_{J}'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})e_{J}] &= q_{J}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right) \\
+ &= q_{J}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right) \end{align*}
 
-Now, let $k_{n,i} = \mathrm{E}(e_{n,i}^{4}\mid X_{n})/\sigma^{4}-3$, and $D_{n,i} = (P_{n,ii}^{*}+c_{n}P_{n,ii}-c_{n}I_{n})^{2}$, then,\footnote{isn't this technically dividing the Variance by $\sigma^{4}$?}
+Now, let $k_{J,j} = \mathrm{E}(e_{j}e_{j}'e_{j}e_{j}'\mid X_{n})/\sigma^{4}-3$, and $D_{J,j} = (P_{J,jj}^{*}+c_{J}P_{J,jj}-c_{n}I_{N_{j}})^{2}$, then,
 
-$$q_{n}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{n}^{-1}\sum_{i=1}^{n}k_{n,i}D_{n,i}$$
+$$q_{J}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{J}^{-1}\sum_{i=1}^{n}k_{J,j}D_{J,j}$$
 
-Now, $\text{tr}((P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})^{2}) = \text{tr}((P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n})'(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}))$
+Now, $\text{tr}((P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})^{2}) = \text{tr}((P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J}))$
 
-\begin{align*} (P_{n}^{*}-c_{n}(I_{n}-P_{n}))^{2} &= (P_{n}^{*}P_{n}^{*}+c_{n}2(_{n}^{*}P_{n}(I_{n}-P_{n})+c_{n}^{2}(I_{n}-P_{n})(I_{n}-P_{n}) \\
- &= (P_{n}^{*}+c_{n}2P_{n}^{*}(I_{n}-P_{n})+c_{n}^{2}(I_{n}-P_{n})) \\
- &= P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n} \\
-\implies \text{tr}(P_{n}^{*}-c_{n}^{2}P_{n}+c_{n}^{2}I_{n}) &= q_{n}-c_{n}^{2}k_{n}+c_{n}^{2}n = q_{n}+c_{n}^{2}(n-k_{n}) \\
-& = q_{n}+c_{n}q_{n} + o(1) \\
-\implies q_{n}^{-1}*\text{tr}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{n}) &= (1+c_{n}) \end{align*}
+\begin{align*} (P_{J}^{*}-c_{J}(I_{J}-P_{J}))^{2} &= (P_{J}^{*}P_{J}^{*}+c_{J}2(P_{J}(I_{J}-P_{J})+c_{J}^{2}(I_{J}-P_{J})(I_{J}-P_{J}) \\
+ &= (P_{J}^{*}+c_{J}2P_{J}^{*}(I_{J}-P_{J})+c_{J}^{2}(I_{J}-P_{J})) \\
+ &= P_{J}^{*}-c_{J}^{2}P_{J}+c_{J}^{2}I_{J} \\
+\implies \text{tr}(P_{J}^{*}-c_{J}^{2}P_{J}+c_{J}^{2}I_{J}) &= q_{J}-c_{J}^{2}k_{J}+c_{J}^{2}n = q_{J}+c_{J}^{2}(n-J_{n}k_{n}) \\
+& = q_{J}+c_{J}q_{J} + o(1) \\
+\implies q_{J}^{-1}*\text{tr}(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J}) &= (1+c_{J}) \end{align*}
 
 Finally, we get that 
-$$\mathrm{Var}(q_{n}^{-1/2}e_{J}'(P_{J}^{*}+c_{n}P_{J}-c_{J}I_{J})e_{J})= 2(1+c_{n})+ q_{n}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$$
+$$\mathrm{Var}(q_{J}^{-1/2}e_{J}'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})e_{J})= 2(1+c_{J})+ q_{J}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$$
 
 Lemma 1 implies that the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
 \end{proof}
