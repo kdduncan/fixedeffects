@@ -1,5 +1,5 @@
 set.seed(1989)
-nsim <- 10
+nsim <- 100
 
 #### test notes ###
 # running the mcdesign with nsim = 50 and n = 100 did not throw any errors (x3)
@@ -14,7 +14,7 @@ mcdesign <- expand.grid(n = c(100,200,500), # number of observations
                         x = c("norm"), # what distribution to pull regressors from
                         e = c("rt", "re2"), # error term structure
                         edf = c(5, 30), #  effective degrees of freedom if using the students t-test
-                        k = c(.1, .25, .5),
+                        k = c(.05, .12, .25),
                         j = c(.02), # ratio of regressors to n
                         nrest = c("1", "j*k/2", "j*(k-1)"), stringsAsFactors = FALSE) # number of restrictions
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)

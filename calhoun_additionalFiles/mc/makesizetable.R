@@ -1,7 +1,7 @@
 set.seed(209)
 nsim <- 50
 require(ftestLargeK)
-require(lmtest)
+require(lmtest)war
 require(sandwich)
 
 re2 <- function(n) rexp(n) - 1

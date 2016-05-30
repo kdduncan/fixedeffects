@@ -160,14 +160,14 @@ Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \t
 with
 
 \begin{align*} &\nu_{j}^{2} = 2(1+c_{n})+q_{J_{n}}^{-1/4}\sum_{t=1}^{J_{n}}\kappa_{j_{n},t}D_{j_{n},t} \\
-&D_{j,t} = (P_{J_{n},tt}^{*}+c_{j_{n}}P_{J_{n},tt}-c_{J_{n}})^{2} \\
+&D_{j,t} = (\text{tr}P_{J_{n},tt}^{*}+c_{j_{n}}\text{tr}P_{J_{n},tt}-c_{J_{n}})^{2} \\
 &P_{J_{n}}^{*} = X_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}R_{J_{n}}'(R_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}R_{J_{n}}')^{-1}R_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}X_{J_{n}}' \\
 &P_{n} = X_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}X_{J_{n}}' \\
 &c_{J_{n}} = (\frac{n-J_{n}k_{n}}{n-J_{n}k_{n}-2})^{2}\frac{q_{n}+n-J_{n}k_{n}-2}{n-J_{n}k_{n}-4}-1 \end{align*}
 
 and
 
-$$\kappa_{j,t} = E(e_{n,t}^{4}\mid X_{J_{n}})/N_{j}\sigma^{4} - 3$$
+$$\kappa_{j,t} = E(e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}\mid X_{J_{n}})/N_{j}\sigma^{4} - 3$$
 \end{lemma}
 
 \begin{proof}
@@ -178,32 +178,31 @@ Again, let us rewrite the problem with respect to individual fixed effects.
  &=  \frac{q_{J}^{-1/2}[e_{J}'P_{J}e_{J}-(c_{J}+o(1))e_{J}'(I_{J}-P_{J})e_{J}]}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} \end{align*}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(e_{J}'P_{J}^{*}e_{J}-c_{J}e_{J}'(I_{J}-P_{J})e_{J} \mid  X_{J}) &= 0 \text{ a.s.} \\
-\text{as } E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{n}) &= \sigma^{2}\text{tr}(P_{J}-c_{J}(I_{j}-P_{J})) = \sigma^{2}(q_{J}-c_{J}(n-k_{n}) \\
-\text{but } c_{J} = q_{J}/(n-J_{n}k_{n})\text{ a.s.} &\implies E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{J}) = 0\ a.s. \end{align*}
+\begin{align*} E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{J}) &= \sigma^{2}\text{tr}(P_{J}-c_{J}(I_{j}-P_{J})) = \sigma^{2}(q_{J}-c_{J}(n-J_{n}k_{n})) \\
+\text{but } \lim_{J \to \infty} c_{J} &= \frac{q_{J}+n-J_{n}k_{n}-2 - (n - J_{n}k_{n} -4)}{n-J_{n}k_{n}-4} \approx \frac{q_{J}}{n-J_{n}k_{n}} \\
+\implies E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{J}) &= 0\ a.s. \end{align*}
 
-For variance,
+For the variance,
 
 $$\mathrm{Var}(q_{J}^{-1/2}e_{J}'P_{J}^{*}e_{J}-c_{n}e_{J}'(I_{J}-P_{J})e_{J} \mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
 
-So $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{J}}(\hat F_{J}-1)$ and comes from variance of a quadratic form, applied to the numerator. First note that  $\lim c_{J} = q_{J}/(n-J_{n}k_{n})$, as 
-$$\lim_{J \to \infty} c_{J} = \frac{q_{J}+n-J_{n}k_{n}-2 - (n - J_{n}k_{n} -4)}{n-J_{n}k_{n}-4} \approx \frac{q_{J}}{n-J_{n}k_{n}} $$
+Where $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{J}}(\hat F_{J}-1)$ and comes from variance of a quadratic form, applied to the numerator. First note that  
 
 Then,
 
 
-$$\sqrt{q_{J}}(\hat F_{J}-1) = \frac{q_{J}^{-1/2}(e_{J}'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})e_{J}}{(n-J_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} $$
+$$\sqrt{q_{J}}(\hat F_{J}-1) = \frac{q_{J}^{-1/2}e_{J}'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})e_{J}}{(n-J_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} $$
 
-Now define $A = P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J}$, then the numerator is $q_{J}^{-1/2}e_{J}'Ae_{J}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(e_{J} \mid  X_{n}) = \theta$, common variance $\mathrm{E}(e_{n}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
+Now define $A = P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J}$, then the numerator is $q_{J}^{-1/2}e_{J}'Ae_{J}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(e_{J} \mid  X_{n}) = \theta$, common component-wise variance $\mathrm{E}(e_{J,j,i}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon component wise third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
 
 $$\mathrm{Var}[q_{n}^{-1/2}e_{n}'Ae_{n}] = q_{n}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2} \text{tr}(A^{2}) + 4\mu_{2}\theta'A^{2}\theta + 4\mu_{3}\theta Aa\right)$$
 
-Since for all $i, \theta_{i} = 0$, we get using Seber and Lee (2003), pg 10 for the variance of quadratic forms,
+Since for all $i, \theta_{i} = 0$, we get,
 
 \begin{align*} \mathrm{Var}[q_{J}^{-1/2}e_{J}'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})e_{J}] &= q_{J}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right) \\
  &= q_{J}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right) \end{align*}
 
-Now, let $k_{J,j} = \mathrm{E}(e_{j}e_{j}'e_{j}e_{j}'\mid X_{n})/\sigma^{4}-3$, and $D_{J,j} = (P_{J,jj}^{*}+c_{J}P_{J,jj}-c_{n}I_{N_{j}})^{2}$, then,
+Now, let $k_{J,j} = \mathrm{E}(e_{j}e_{j}'e_{j}e_{j}'\mid X_{n})/\sigma^{4}-3N_{j}$, and $D_{J,j} = (P_{J,jj}^{*}+c_{J}P_{J,jj}-c_{n}I_{N_{j}})^{2}$, then,
 
 $$q_{J}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{J}^{-1}\sum_{i=1}^{n}k_{J,j}D_{J,j}$$
 
@@ -230,6 +229,52 @@ $$G_{n} = \psi_{n} \hat F_{n} + (1-\psi_{n}), \quad \psi_{n} = \frac{\sqrt(2(1+c
 Under (\ref{null}), $P[G_{n} > z_{n,\alpha}] \to \alpha$; each $z_{n,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{n}$ and $n-k_{n}$ degrees of freedom.
 \end{theorem}
 
+\begin{theorem}
+
+\end{theorem}
+
+Outline of variance estimation.
+
+\begin{itemize}
+\item Want to estimate $2(1+c_{J})+ q_{J}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$
+\item Have to estimate $k_{J,j}$, $D_{J,j}$
+\item estimate $k_{J,j} = \mathrm{E}(e_{j}'e_{j}e_{j}'e_{j})/\sigma^{2}-3N_{j}$
+\item Estimate $P_{jj}$, take the trace.
+\item Combine them together
+\end{itemize}
+
+
+\begin{lemma}
+Suppose the conditions of Theorem 2.2 hold and that $\kappa_{n,i} = \kappa_{J}$ for all $i$, and define.
+
+$$\hat \kappa_{J} = J^{-1}\sum_{j=1}^{J} \frac{e'ee'e/\hat \sigma^{4} - w_{J,1}}{w_{J,2}} - 3N_{j}$$
+with
+$$W_{J,1} = J^{-1}\sum_{j=1}^{J}\left(6P_{J,jj}-15P_{J,ii}^{2}+12P_{J,ii}^{3}-3\sum_{k=1}^{J}P_{n,st}^{J}\right)$$
+and
+$$W_{J,2} = J^{-1}\sum_{j=1}^{J}\left(1-4P_{J,ii}-6P_{J,jj}^{2}+4P_{J,ii}^{3}+\sum_{k=1}^{J}P_{J,kj}^{4}\right)$$
+Then,
+$$2(1+c_{n})+(\hat k_{n} / q_{n} )\sum_{j=1}^{J}N_{j}D_{n,t}$$
+\end{lemma}
+
+\begin{proof}
+We want to actively estimate $\mu_{4}$. First, $E(e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}) = \mu_{4}N_{j}$, then
+
+$$\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} = (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})' (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k}) (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})' (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})$$
+
+Then, the expected value is,
+
+$$\mathrm{E}(\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} \mid X_{J}) = \mu_{4}N_{j}-\sum_{s}...$$
+
+(this gets really ugly, really quickly, right? Because you get every permutation of the projection matrix, but it collapses onto nominally the same thing, e.g.)
+
+\begin{align*}\mathrm{E}(\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} \mid X_{J}) &= \mu_{4}(N_{j}-4\text{tr}P_{n,jj}+6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ &-4\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}+\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4})\\ &+ \sigma^{4}(6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}-15\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ & +12\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}-3\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4}) \end{align*}
+
+Then,
+
+
+Relevant limits...
+$$n^{-1}\sum_{j=1}^{J}e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}  = \mu_{4} + o_{p}(1)$$
+\end{proof}
 \newpage
 
 \section{Monte Carlo Simulations}
