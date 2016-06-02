@@ -16,6 +16,10 @@
 
 \newcommand{\Var}{\mathrm{Var}} 
 
+\newcommand{\tr}{\mathrm{tr}}
+\DeclareMathOperator{\vect}{vec}
+
+
 \begin{document}
 
 \title{Multiple Hypothesis Testing of Fixed Effect Equality when k/n is Large}
@@ -134,7 +138,7 @@ Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{J
 
 \begin{align*}
 \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{*2} + \sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{*2} &= P_{ii,m_{i}m_{i}}^{*} - P_{ii,m_{i}m_{i}}^{*2} \\
-\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  &= P_{ii,m_{i}m_{i}} - P_{ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{2} = c_{m_{i}} < \infty
+\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  &= P_{ii,m_{i}m_{i}} - P_{ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
 \end{align*}
 
 This second term reflects the sums over terms not in matrices found along the diagonal. Since we know that the sum of the off diagonal elements is less than one, and that $P_{ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq J$ we get that
@@ -261,19 +265,69 @@ We want to actively estimate $\mu_{4}$. First, $E(e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}
 
 $$\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} = (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})' (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k}) (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})' (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})$$
 
-Then, the expected value is,
+Define $\Sigma = \sum_{k=1}^{J}P_{jk}e_{k}$. Then, the expected value is,
 
-$$\mathrm{E}(\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} \mid X_{J}) = \mu_{4}N_{j}-\sum_{s}...$$
-
-(this gets really ugly, really quickly, right? Because you get every permutation of the projection matrix, but it collapses onto nominally the same thing, e.g.)
-
-\begin{align*}\mathrm{E}(\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} \mid X_{J}) &= \mu_{4}(N_{j}-4\text{tr}P_{n,jj}+6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ &-4\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}+\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4})\\ &+ \sigma^{4}(6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}-15\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ & +12\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}-3\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4}) \end{align*}
-
-Then,
+\begin{align*}\mathrm{E}(\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} \mid X_{J}) &= \mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}-e_{j}'e_{j}e_{j}'\Sigma-e_{j}'e_{j}\Sigma'e_{j}-e_{j}\Sigma e_{j}'e_{j}+e_{j}'e_{j}\Sigma'\Sigma + e_{j}'\Sigma e_{j}'\Sigma \\  &+ e_{j}'\Sigma\Sigma'e_{j}+\Sigma'e_{j}\Sigma'e_{j}+\Sigma'\Sigma e_{j}'e_{j}+\Sigma' e_{j}e_{j}'\Sigma -e_{j}'\Sigma\Sigma'\Sigma \\ &-\Sigma' e_{j}\Sigma'\Sigma - \Sigma'\Sigma e_{j} \Sigma - \Sigma'\Sigma\Sigma'e_{j}+\Sigma'\Sigma\Sigma'\Sigma)\end{align*}
 
 
-Relevant limits...
-$$n^{-1}\sum_{j=1}^{J}e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}  = \mu_{4} + o_{p}(1)$$
+Then, we have,
+\begin{align*}
+\mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}) &= \mu_{4}N_{j}\ a.s.  \\
+\mathrm{E}(e_{j}'e_{j}e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}e_{j}'e_{j}e_{j}'P_{js}e_{s}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(e_{j}'e_{j}\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}e_{j}'e_{j}e_{s}'P_{sj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(e_{j}\Sigma e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}e_{j}'P_{js}e_{s}e_{j}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(\Sigma'e_{j}e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}e_{s}P_{sj}e_{j}e_{j}'e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\ 
+\mathrm{E}(e_{j}'e_{j}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'e_{j}e_{s}'P_{sj}P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(e_{j}'\Sigma e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'P_{js}e_{s}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(e_{j}'\Sigma\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'P_{js}e_{s}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(\Sigma'e_{j}\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}e_{j}e_{s}P_{sj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(\Sigma'\Sigma e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}P_{ju}e_{u}e_{j}'e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(\Sigma' e_{j}e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}e_{j}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(e_{j}'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{j}'P_{js}e_{s}e_{u}'P_{uj}P_{jv}e_{v}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j \\
+&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\mathrm{E}(\Sigma' e_{j}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}e_{j}e_{u}'P_{uj}P_{jv}e_{v}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
+&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\mathrm{E}(\Sigma'\Sigma e_{j} \Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{ju}e_{u}e_{j}P_{jv}e_{v} ) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
+&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\mathrm{E}(\Sigma'\Sigma\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{ju}e_{u}e_{v}'P_{vj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
+&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\mathrm{E}(\Sigma'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}\sum_{w}e_{s}'P_{sj}P_{ju}e_{u}e_{v}'P_{vu}P_{uw}e_{w}) = \mu_{4}\mathrm{tr}P_{jj}^{4}\ a.s.\text{ if } s = u = v = w = j \\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\end{align*}
+
+Then, when applicable, $\mathrm{tr}(X'Y) = \mathrm{tr}(XY') = \mathrm{tr}(Y'X) = \mathrm{tr}(YX')$, we get that,
+
+\begin{align*}
+\mathrm{E}(\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} \mid X_{J}) &= \mu_{4}(N_{j}+4\mathrm{tr}P_{jj}+6\mathrm{tr}P_{jj}^{2}-4\mathrm{tr}P_{jj}^{3}+\sum_{s}\mathrm{tr}(P_{sj}P_{js}P_{sj}P_{js}))\\ &+\sigma^{4}(6\sum_{s \neq t}\mathrm{tr}(P_{js}P_{sj}P_{j}P_{js})-12\sum_{s\neq t}\mathrm{tr}(P_{js}P_{sj}P_{j}P_{js})+3\sum_{s}\sum_{u \neq s}\mathrm{tr}(P_{js}P_{sj}P_{ju}P_{uj}) \\
+&= \mu_{4}(N_{j}-4\text{tr}P_{n,jj}+6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ &-4\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}+\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4})\\ &+ \sigma^{4}(6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}-15\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ & +12\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}-3\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4}) \end{align*}
+
+Where this last equality holds as for each row $m_{i}$
+$$\sum_{n \neq m}P_{n,nm}^{2} = P_{mm}-P_{n,mm}^{2}$$
+such that in our group case, we have,
+$$\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  = P_{ii,m_{i}m_{i}} - P_{ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{2}\ a.s.$$
+
+
+The result then follows from the following limits:
+
+\begin{align}
+&n^{-1}\sum_{j=1}^{J}e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}  = \mu_{4} + o_{p}(1) \\
+&n^{-1}\sum_{j=1}^{J}e_{j}'e_{j}e_{j}'P_{jj}e_{j} = \mu_{4}(k/n)+ o_{p}(1) \\
+&n^{-1}\sum_{j=1}^{J}e_{j}'P_{jj}e_{j}e_{j}'P_{jj}e_{j} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{jj}^{2}+o_{p}(1) \\
+&n^{-1}\sum_{j=1}^{J}e_{j}'P_{jj}e_{j}e_{j}'P_{jj}P_{jj}e_{j} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{jj}^{3}+o_{p}(1) \\
+&n^{-1}\sum_{j=1}^{J}e_{j}'P_{jj}P_{jj}e_{j}e_{j}'P_{jj}P_{jj}e_{j} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{jj}^{4}+o_{p}(1) \\
+&n^{-1}\sum_{j}\sum_{k}e_{j}'P_{jk}e_{k}e_{k}'P_{kj}e_{j} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k \neq j}\mathrm{tr}P_{kj}^{2} \\
+&n^{-1}\sum_{j}\sum_{k \neq j}e_{k}'P_{kj}P_{jk}e_{k}e_{j}'P_{jk}e_{k} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k\neq j}\mathrm{tr}P_{jj}P_{jk}P_{kj}+o_{p}(1) \\
+&n^{-1}\sum_{j}\sum_{k}\sum_{l \neq j}e_{k}'P_{kj}P_{jk}e_{k}e_{j}'P_{jl}P_{lj}e_{j} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k \neq j}\mathrm{tr}P_{jj}^{2}P_{jk}P_{kj}+o_{p}(1)\\
+\end{align}
+
+and
+
 \end{proof}
 \newpage
 
