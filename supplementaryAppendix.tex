@@ -41,30 +41,47 @@ $W_{ij}$ is called multivariate clean if
 
 $$\mathrm{E}(W_{ij}|X_{i}) = 0\quad \forall i,j$$
 \end{definition}
-If $W(J_{n})$ is clean, then $W_{ij}$ has zero expectation, and the diagonal elements $W_{ii}$ vanish almost surely. For ease, assume $W_{ii} = 0$, then, $W(J_{n}) = \sum_{1 \leq i < j \leq J_{n}}W_{ij}$. Note at this point that many of the following Lemma's from de Jong (1987) are left entirely intact, but now are done with respect to the group index. I repeat them without proof.
+If $W(J_{n})$ is clean, then $W_{ij}$ has zero expectation, and the diagonal elements $W_{ii}$ vanish almost surely. For ease, assume $W_{ii} = 0$, then, $W(J_{n}) = \sum_{1 \leq i < j \leq J_{n}}W_{ij}$. Note at this point that many of the following Lemma's from de Jong (1987) are left entirely intact, but now are done with respect to the group index. I repeat them with the required amended block-specific proofs.
 
 \begin{lemma}
-Lemma 2.1
+Let $W(n)$ be multivariate clean. Then, under the assumption that the appropriate moments are finite,
+$$\mathrm{E}W_{i_{1},j_{1}}W_{i_{2},j_{2}}...W_{i_{k},j_{k}} = 0$$
+if at least one index has a value occuring only once among
 \end{lemma}
 
+\begin{proof} Assume $i_{1} \not \in \{j_{1},i_{2},...,j_{k}\}$, then,
+\begin{align*} \mathrm{E}W_{i_{1},j_{1}}W_{i_{2},j_{2}}...W_{i_{k},j_{k}} &= \mathrm{E}(\mathrm{E}( \mid X_{j_{1}},X_{i_{2}},...X_{j_{k}})) \\
+&= \mathrm{E}(W_{i_{2},j_{2}}...W_{i_{k},j_{k}}\mathrm{E}(W_{i_{1},j_{1}} \mid X_{j})) = 0
+\end{align*}
+\end{proof}
+
 \begin{lemma}
-lemma 2.2
+If $\mathrm{E}(Z \mid X_{i}) = 0\ a.s.,\ i = 1,...,n$ then $Z_{ij} = \mathrm{E}(Z \mid X_{i},X_{j})$ for all $i,j \leq n$. In particular $Z^{*} = \sum_{1 \leq i < j \leq n}Z_{ij}$ and $Z-Z^{*}$ are orthogonal and $\mathrm{E}Z^{*2} \leq \mathrm{E}Z^{2}$.
 \end{lemma}
 
 \begin{proposition}
-Proposition 3.1
+Let $W(n)$ be multivariate clean. Then the identities summarized in Table 1 hold.
 \end{proposition}
 
 \begin{proposition}
-Proposition 3.2
+Let $W(n)$ be clean and let $G_{I},\ G_{II},$ and $G_{IV}$ be of lower order than $\sigma(n)^{4}$, then,
+
+$$\sigma(n)^{-1}W(n) \to^{d} N(0,1),\ n \to \infty$$
 \end{proposition}
 
 \begin{lemma}
-lemma 4.1
+For $W(n)$ the following inequality holds:
+$$\mathrm{E}|W_{i_{1},j_{1}}...W_{i_{k},j_{k}}| \leq \sigma_{i_{1},j_{1}}...\sigma_{i_{k},j_{k}}$$
+if each index value occurs exactly twice among $i_{1},j_{1},...,j_{k}$.
 \end{lemma}
 
 \begin{lemma}
-lemma 5.1
+For the symmetric matrix $A$with eigenvalues $\mu_{1},...,\mu_{n}$ and $\sum_{1 \leq i \leq n} \mu_{i}^{2} = 1$, the following two statements are equivalent.
+
+\begin{align*}
+&\max_{1 \leq i \leq n}\mu_{i}^{2} \to 0,\ n \to \infty \\
+&\max_{1\leq i \leq n}\sum_{1\leq j \leq n}a_{ij}^{2} \to 0 \text{ and } G_{IV} \to 0,\ n \to \infty
+\end{align*}
 \end{lemma}
 
 As a result, the results for Theorem 5.1 hold for functions that satisfy the multivariate-clean centering condition.

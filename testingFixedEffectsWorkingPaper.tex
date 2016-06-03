@@ -33,12 +33,13 @@ This paper develops a multiple hypothesis test for group specific variables when
 \section{Introduction}
 
 Let us have $i = 1,...,N$ individuals. Then, the usual linear model takes the form,
-\begin{equation}\label{naive} y_{n,i} = x_{n,i}'\beta + e_{n,i} \end{equation}
+\begin{equation}\label{eq:naive} y_{n,i} = x_{n,i}'\beta + e_{n,i} \end{equation}
 
-Where $y_{n,i}$ is the $i$th person's dependent variable when we see $n$ observations in total, $x_{n,i}$ a $1 \times k_{n}$ array of independent variables, $\beta$ is a $k_{n} \times 1$ vector of coefficients for all individuals in our sample. It is common for researchers to believe that Equation (\ref{naive}) does not hold across all $i$. As a result, researchers often provide robustness tests where they assume that they can split observations into one of $J_{n}$ different subgroups, where the subscript implies that the grouping asignment may rely on the number of observations. Researchers then estimate models of the form,
-\begin{align*}\label{fixedeffect} y_{n,i} &= \sum_{j=1}^{J}\ x_{n,i,j}'\beta_{j} + e_{it} \\   &= X_{n,i}'\beta + e_{n,i}\end{align*}
+Where $y_{n,i}$ is the $i$th person's dependent variable when we see $n$ observations in total, $x_{n,i}$ a $1 \times k_{n}$ array of independent variables, $\beta$ is a $k_{n} \times 1$ vector of coefficients for all individuals in our sample. It is common for researchers to believe that Equation (\ref{eq:naive}) does not hold across all $i$. As a result, researchers often provide robustness tests where they assume that they can split observations into one of $J_{n}$ different subgroups, where the subscript implies that the grouping asignment may rely on the number of observations. Researchers then estimate models of the form,
 
-Where $x_{n,i,j}$ is a vector of $0$'s if an individual is not in that group. Therefore $X_{n,i}$ is a $N \times J_{n}k_{n}$ array, $\beta$ is $J_{n}k_{n} \times 1$ vector. The usual asymptotics fail in Eq. \ref{fixedeffect} when researchers let the number of groups, $J_{n}$, grow as the number of observations does as well, or let the number of regressors grow. These conditions imply $k' = J_{n}k_{n} \to \infty$ as $n \to \infty$, and $\lim_{n \to \infty} k_{n}^{'}/n > 0$. Particular cases of this might be that the number of observations grows reseachers may attempt to estimate models that allow for finer levels of group specific covariates for different regions in the US, then, as the number of observations per region grows, county level estimation, and again, as the group-wide number of observations grow, down to zipcode level estimation.
+\begin{equation}\label{eq:fixedeffect} y_{n,i} = \sum_{j=1}^{J}\ x_{n,i,j}'\beta_{j} + e_{it} = X_{n,i}'\beta + e_{n,i}\end{equation}
+
+Where $x_{n,i,j}$ is a vector of $0$'s if an individual is not in that group. Therefore $X_{n,i}$ is a $N \times J_{n}k_{n}$ array, $\beta$ is $J_{n}k_{n} \times 1$ vector. The usual asymptotics fail in Eq. (\ref{eq:fixedeffect}) when researchers let the number of groups, $J_{n}$, grow as the number of observations does as well, or let the number of regressors grow. These conditions imply $k' = J_{n}k_{n} \to \infty$ as $n \to \infty$, and $\lim_{n \to \infty} k_{n}^{'}/n > 0$. Particular cases of this might be that the number of observations grows reseachers may attempt to estimate models that allow for finer levels of group specific covariates for different regions in the US, then, as the number of observations per region grows, county level estimation, and again, as the group-wide number of observations grow, down to zipcode level estimation.
 
 This paper provides a test statistic for multiple hypothesis testing of fixed effects when $k_{n}^{'} / n > 0$ in the limit. The goal is to provide researchers using larger data sets to be able to test for the equality of fixed effects to test at what level heterogeneous effects actually appear at the individual level.
 
@@ -47,13 +48,13 @@ This paper provides a test statistic for multiple hypothesis testing of fixed ef
 We index both by $n$ to be the current number of observations we see, and then index observations by $i$. We alternatively index by $J_{n}$, the current number of groups, with each group denoted $j$.
 
 \begin{assumption}
-Define the random array $\{x_{n,i},e_{n,t}: i = 1,...,n\}$ and
+Define the random array $\{x_{n,i},e_{n,i}: i = 1,...,n\}$ and
 
 $$X_{n} = (X_{n,1},...,X_{n,n})'$$
 $$e_{n} = (e_{n,1},...,e_{n,n})'$$
 The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $\mathrm{E}(e_{n,i}\mid X_{n}) = 0$ and $\mathrm{E}(e_{n,i}^{2}\mid X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
 
-Each $X_{n,i}$ exists in a group $j_{n} = 1,...,J_{n}$ such that we can rewrite this as a random array $\{X_{J_{n},j_{n}} e_{J_{n},j_{n}}; j_{n} = 1,...,J_{n}\}$, where $\#(X_{J_{n},j_{n}}) = \#(e_{J_{n},j_{n}}) = N_{j_{n}} < \infty$, $\mathrm{E}(e_{J_{n},j_{n}}) = 0$, $\mathrm{E}(e_{J_{n},j_{n}}e_{J_{n},j_{n}}') = \sigma I_{N_{j_{n}}}$, and $\mathrm{E}(e_{J_{n},j_{n}}'e_{J_{n},j_{n}}) = \sigma N_{j_{n}}$.
+Each $X_{n,i}$ exists in a group $j_{n} = 1,...,J_{n}$ such that we can rewrite this as a random array $\{X_{J_{n},j} e_{J_{n},j_{n}}; j_{n} = 1,...,J_{n}\}$, where $\#(X_{J_{n},j}) = \#(e_{J_{n},j_{n}}) = N_{j_{n}} < \infty$, $\mathrm{E}(e_{J_{n},j_{n}}) = 0$, $\mathrm{E}(e_{J_{n},j_{n}}e_{J_{n},j_{n}}') = \sigma I_{N_{j_{n}}}$, and $\mathrm{E}(e_{J_{n},j_{n}}'e_{J_{n},j_{n}}) = \sigma N_{j_{n}}$.
 \end{assumption}
 
 
