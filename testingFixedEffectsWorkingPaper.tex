@@ -27,25 +27,27 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for group specific variables when the number of regressors and or groups is allowed to increase with the number of observatons. As a result the ratio of regressors and the number of observations remains positive in the limit. We provide monte carlo simulations comparing the efficiency of our test statistic to traditional alternatives, and provide examples for education and tax policy analysis.Further, this joint asymptotic work reflects the procedure that many applied econometricians tacitly carry out in applied work.
+This paper develops a multiple hypothesis test for group specific variables when the number of regressors and or groups is allowed to increase with the number of observatons. As a result the ratio of regressors and the number of observations remains positive in the limit. This test is particularly useful when the size of each group is small relative to the total number of observations, or to applied researchers who may want to let model complexity vary with the number of observations in a sample. We provide monte carlo simulations comparing the efficiency of our test statistic to traditional alternatives, and provide examples for education and tax policy analysis.
 \end{abstract}
 
 \section{Introduction}
 
-Let us have $i = 1,...,N$ individuals. Then, the usual linear model takes the form,
-\begin{equation}\label{eq:naive} y_{n,i} = x_{n,i}'\beta + e_{n,i} \end{equation}
+Consider the classical linear regression model,
+\begin{equation}\label{eq:naive} y_{i} = x_{i}'\beta + e_{i} \end{equation}
 
-Where $y_{n,i}$ is the $i$th person's dependent variable when we see $n$ observations in total, $x_{n,i}$ a $1 \times k_{n}$ array of independent variables, $\beta$ is a $k_{n} \times 1$ vector of coefficients for all individuals in our sample. It is common for researchers to believe that Equation (\ref{eq:naive}) does not hold across all $i$. As a result, researchers often provide robustness tests where they assume that they can split observations into one of $J_{n}$ different subgroups, where the subscript implies that the grouping asignment may rely on the number of observations. Researchers then estimate models of the form,
+with $x_{i}$ and $e_{i}$ uncorrelated. Under the regular assumptions, the OLS estimator, $\hat \beta$ is consistent and asymptotically normal as $n$ increases to $infinity$. However, two issues can often arise in applied microeconomic work. First, researchers may not believe that Equation (\ref{eq:naive}) holds across all $i$. Therefore, they may wish to partition their sample into groups, and create generalized fixed effects, including group specific slopes. This leads to models of the form,
 
-\begin{equation}\label{eq:fixedeffect} y_{n,i} = \sum_{j=1}^{J}\ x_{n,i,j}'\beta_{j} + e_{it} = X_{n,i}'\beta + e_{n,i}\end{equation}
+\begin{equation}\label{eq:fixedeffect} y_{i} = \sum_{j=1}^{J}x_{i,j}'\beta_{j} + e_{it} \end{equation}
 
-Where $x_{n,i,j}$ is a vector of $0$'s if an individual is not in that group. Therefore $X_{n,i}$ is a $N \times J_{n}k_{n}$ array, $\beta$ is $J_{n}k_{n} \times 1$ vector. The usual asymptotics fail in Eq. (\ref{eq:fixedeffect}) when researchers let the number of groups, $J_{n}$, grow as the number of observations does as well, or let the number of regressors grow. These conditions imply $k' = J_{n}k_{n} \to \infty$ as $n \to \infty$, and $\lim_{n \to \infty} k_{n}^{'}/n > 0$. Particular cases of this might be that the number of observations grows reseachers may attempt to estimate models that allow for finer levels of group specific covariates for different regions in the US, then, as the number of observations per region grows, county level estimation, and again, as the group-wide number of observations grow, down to zipcode level estimation.
+Where $x_{i,j}$ is a vector of $0$'s if an individual is not in that group, and can take on non-zero values otherwise. Then, as $n \to \infty$, researchers may want to let the number of groups $G$, grow as well, or, if the number of observations per group increases, let the number of per-group regressors grow as well. This is particularly in the case where the true model may not be known, and researchers let complexity grow with the data.
 
-This paper provides a test statistic for multiple hypothesis testing of fixed effects when $k_{n}^{'} / n > 0$ in the limit. The goal is to provide researchers using larger data sets to be able to test for the equality of fixed effects to test at what level heterogeneous effects actually appear at the individual level.
+Particular cases of this might be that the number of observations grows reseachers may attempt to estimate models that allow for finer levels of group specific covariates for different regions in the US, then, as the number of observations per region grows, county level estimation, and again, as the group-wide number of observations grow, down to zipcode level estimation. This allows researchers to back out greater distributional aspects of parameters.
+
+This paper provides a test statistic for multiple hypothesis testing of fixed effects when $G_{n}k_{n} / n > 0$ in the limit. The goal is to provide researchers using larger data sets to be able to test for the equality of fixed effects to test at what level heterogeneous effects actually appear at the individual level.
 
 \section{Asymptotic Theory}
 
-We index both by $n$ to be the current number of observations we see, and then index observations by $i$. We alternatively index by $J_{n}$, the current number of groups, with each group denoted $j$.
+We index both by $n$ to be the current number of observations we see, and then index observations by $i$. We alternatively index by $G_{n}$, the current number of groups, with each group denoted $j$.
 
 \begin{assumption}
 Define the random array $\{x_{n,i},e_{n,i}: i = 1,...,n\}$ and
@@ -54,7 +56,7 @@ $$X_{n} = (X_{n,1},...,X_{n,n})'$$
 $$e_{n} = (e_{n,1},...,e_{n,n})'$$
 The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $\mathrm{E}(e_{n,i}\mid X_{n}) = 0$ and $\mathrm{E}(e_{n,i}^{2}\mid X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
 
-Each $X_{n,i}$ exists in a group $j_{n} = 1,...,J_{n}$ such that we can rewrite this as a random array $\{X_{J_{n},j} e_{J_{n},j_{n}}; j_{n} = 1,...,J_{n}\}$, where $\#(X_{J_{n},j}) = \#(e_{J_{n},j_{n}}) = N_{j_{n}} < \infty$, $\mathrm{E}(e_{J_{n},j_{n}}) = 0$, $\mathrm{E}(e_{J_{n},j_{n}}e_{J_{n},j_{n}}') = \sigma I_{N_{j_{n}}}$, and $\mathrm{E}(e_{J_{n},j_{n}}'e_{J_{n},j_{n}}) = \sigma N_{j_{n}}$.
+Each $X_{n,i}$ exists in a group $j = 1,...,G_{n}$ such that we can rewrite this as a random array $\{Z_{G_{n},j}, \epsilon_{G_{n},j}; j = 1,...,G_{n}\}$, where $\#(Z_{G_{n},j}) = \#(\epsilon_{G_{n},j}) = N_{j} < \infty$, $\mathrm{E}(\epsilon_{G_{n},j}) = 0$, $\mathrm{E}(\epsilon_{G_{n},j}\epsilon_{G_{n},j}') = \sigma I_{N_{j}}$, and $\mathrm{E}(\epsilon_{G_{n},j}'\epsilon_{G_{n},j}) = \sigma N_{j}$.
 \end{assumption}
 
 
@@ -62,8 +64,8 @@ Each $X_{n,i}$ exists in a group $j_{n} = 1,...,J_{n}$ such that we can rewrite 
 \begin{assumption}\label{eq}
 For each individual, the dependent and independent variables are related through either of the equations without loss of generality
 \begin{equation} y_{n,i} = x_{n,i}'\beta_{n} + e_{n,i}\quad i = 1,...,n \end{equation}
-\begin{equation} y_{J,j} = x_{J,j}'\beta_{J}+e_{J,j}\quad j = 1,...,J_{n}\end{equation}
-Where $x_{n,i}$ is a $1 \times k_{n}J_{n}$ vector of variables and $\beta_{n}$ is a $k_{n}J_{n} \times 1$ vector, with $|\beta_{n}| = O(1)$ as $n \to \infty$. Comparably, $y_{J,j}$ is a $N_{j} \times 1$ vector, $X_{J,j}$ is a $N_{j} \times k_{n}J_{n}$ matrix, $\beta_{J}$ is $k_{n}J_{n} \times 1$, and $e_{J,j}$ is $N_{j} \times 1$.
+\begin{equation} y_{J,j} = Z_{J,j}'\beta_{J}+\epsilon_{J,j}\quad j = 1,...,G_{n}\end{equation}
+Where $x_{n,i}$ is a $1 \times k_{n}G_{n}$ vector of variables and $\beta_{n}$ is a $k_{n}G_{n} \times 1$ vector, with $|\beta_{n}| = O(1)$ as $n \to \infty$. Comparably, $y_{J,j}$ is a $N_{j} \times 1$ vector, $X_{J,j}$ is a $N_{j} \times k_{n}G_{n}$ matrix, $\beta_{J}$ is $k_{n}G_{n} \times 1$, and $\epsilon_{G_{n},j}$ is $N_{j} \times 1$.
 \end{assumption}
 
 The null hypothesis of interest is
@@ -96,24 +98,24 @@ $$\frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(e_{n}'P_{
 
 Where 
 
-By Assumption \ref{eq}, $e_{n} = e_{J} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,J_{n}})'$. Equivalently, define $P_{n}^{*} = P_{J}^{*} = X_{J}(X_{J}'X_{J})^{-1}R_{n}'(R_{n}(X_{J}'X_{J})^{-1}R_{n}')^{-1}R_{n}(X_{J}'X_{J})^{-1}X_{J}'$ as a $J \times J$ matrix, where each $P_{J,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then,
+By Assumption \ref{eq}, $e_{n} = e_{J} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,G_{n}})'$. Equivalently, define $P_{n}^{*} = P_{J}^{*} = X_{J}(X_{J}'X_{J})^{-1}R_{n}'(R_{n}(X_{J}'X_{J})^{-1}R_{n}')^{-1}R_{n}(X_{J}'X_{J})^{-1}X_{J}'$ as a $J \times J$ matrix, where each $P_{J,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then,
 
 $$e_{n}'P_{n}^{*}e_{n} = e_{J}'P_{J}^{*}e_{J}$$
 
 This more conveniently puts our asymptotics with respect to the number of groups, rather than the number of observations. Then we get the expanded summation with respect to our fixed effect blocks to be,
 
-\begin{equation}\label{full} e_{J}'P_{J}^{*}e_{J} - q_{n} \sigma^{2} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}e_{J,l}'P_{J,jk}e_{J,k} \end{equation}
+\begin{equation}\label{full} e_{J}'P_{J}^{*}e_{J} - q_{n} \sigma^{2} = q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{J,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}e_{J,l}'P_{J,jk}e_{J,k} \end{equation}
 
 We break this summation up into two components, and show that each is asymptotically normal. The first part of this equation is the following component,
 
-\begin{equation*} e_{J}'P_{J}^{*}e_{J}-q_{n}\sigma^{} = q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{equation*}
+\begin{equation*} e_{J}'P_{J}^{*}e_{J}-q_{n}\sigma^{} = q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{J,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{equation*}
 
 Note that 
 \begin{align*} \mathrm{E}(e_{j}'P_{J,jj}^{*}e_{j}) = \mathrm{tr}(P_{J,jj}\Sigma) &= \sigma^{2}\frac{q_{n}N_{j}}{N} \\
 \implies \mathrm{E}(e_{j}'P_{J,jj}^{*}e_{j}-\sigma^{2}\frac{q_{n}N_{j}}{N}) &= 0\quad \forall j \end{align*}
-Further, we know that we can bound $e_{J,j}'P_{J,jj}e_{j}$ as,
+Further, we know that we can bound $\epsilon_{G_{n},j}'P_{J,jj}e_{j}$ as,
 
-\begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(e_{J,j}'P_{J,jj}e_{J,j} - \sigma^{2}\frac{q_{n}N_{j}}{N_{j}}) \leq q_{n}^{-1/2}\sum_{j=1}^{J} (\lambda_{1,j}(P_{J,jj}) e_{j}'e_{j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{align*}
+\begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{J,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N_{j}}) \leq q_{n}^{-1/2}\sum_{j=1}^{J} (\lambda_{1,j}(P_{J,jj}) e_{j}'e_{j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{align*}
 
 Where $\lambda_{1,j}(P_{J,jj})$ is the largest Eigenvalue of $P_{J,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{J}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $e_{j}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
 
@@ -135,7 +137,7 @@ K(J)^{2}\sigma(J)^{2} \max_{1 \leq i \leq J} \sum_{1 \leq j \leq J} \sigma_{ij}^
 \sigma(n)^{-2} \lambda_{\max}(P_{J}^{*}-\Lambda_{J})^{2} \to 0,\ n \to \infty
 \end{align}
 
-Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{J,ii}^{*}\ i = 1,...,J_{n}$. We know that $\sigma_{ij}^{2} = e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{J}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{2} = P_{mm}-P_{mm}^{2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
+Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{J,ii}^{*}\ i = 1,...,G_{n}$. We know that $\sigma_{ij}^{2} = e_{i}'P_{ij}^{*}e_{j}e_{i}'P_{ij}^{*}e_{j} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{J}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{2} = P_{mm}-P_{mm}^{2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
 
 \begin{align*}
 \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{*2} + \sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{*2} &= P_{ii,m_{i}m_{i}}^{*} - P_{ii,m_{i}m_{i}}^{*2} \\
@@ -160,31 +162,31 @@ Through by slight modification, we get that by de Jong (1987), theorem 5.1, that
 \begin{lemma}\label{asymnorm}
 Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
 
-\begin{equation} \frac{\sqrt{q_{J_{n}}}}{\nu_{J_{n}}}(\hat F_{J_{n}} - 1) \to^{d} N(0,1) \end{equation}
+\begin{equation} \frac{\sqrt{q_{G_{n}}}}{\nu_{G_{n}}}(\hat F_{G_{n}} - 1) \to^{d} N(0,1) \end{equation}
 
 with
 
-\begin{align*} &\nu_{j}^{2} = 2(1+c_{n})+q_{J_{n}}^{-1/4}\sum_{t=1}^{J_{n}}\kappa_{j_{n},t}D_{j_{n},t} \\
-&D_{j,t} = (\text{tr}P_{J_{n},tt}^{*}+c_{j_{n}}\text{tr}P_{J_{n},tt}-c_{J_{n}})^{2} \\
-&P_{J_{n}}^{*} = X_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}R_{J_{n}}'(R_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}R_{J_{n}}')^{-1}R_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}X_{J_{n}}' \\
-&P_{n} = X_{J_{n}}(X_{J_{n}}'X_{J_{n}})^{-1}X_{J_{n}}' \\
-&c_{J_{n}} = (\frac{n-J_{n}k_{n}}{n-J_{n}k_{n}-2})^{2}\frac{q_{n}+n-J_{n}k_{n}-2}{n-J_{n}k_{n}-4}-1 \end{align*}
+\begin{align*} &\nu_{j}^{2} = 2(1+c_{n})+q_{G_{n}}^{-1/4}\sum_{t=1}^{G_{n}}\kappa_{G_{n},t}D_{G_{n},t} \\
+&D_{j,t} = (\text{tr}P_{G_{n},tt}^{*}+c_{G_{n}}\text{tr}P_{G_{n},tt}-c_{G_{n}})^{2} \\
+&P_{G_{n}}^{*} = X_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}R_{G_{n}}'(R_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}R_{G_{n}}')^{-1}R_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}X_{G_{n}}' \\
+&P_{n} = X_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}X_{G_{n}}' \\
+&c_{G_{n}} = (\frac{n-G_{n}k_{n}}{n-G_{n}k_{n}-2})^{2}\frac{q_{n}+n-G_{n}k_{n}-2}{n-G_{n}k_{n}-4}-1 \end{align*}
 
 and
 
-$$\kappa_{j,t} = E(e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}\mid X_{J_{n}})/N_{j}\sigma^{4} - 3$$
+$$\kappa_{j,t} = E(\epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j}\mid X_{G_{n}})/N_{j}\sigma^{4} - 3$$
 \end{lemma}
 
 \begin{proof}
 
 Again, let us rewrite the problem with respect to individual fixed effects.
 
-\begin{align*} \sqrt{q_{J}}(\hat F_{J_{n}} - 1) &= \frac{q_{J}^{-1/2}e_{J}'P_{J}e_{J}}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} - q_{J}^{1/2} \\
+\begin{align*} \sqrt{q_{J}}(\hat F_{G_{n}} - 1) &= \frac{q_{J}^{-1/2}e_{J}'P_{J}e_{J}}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} - q_{J}^{1/2} \\
  &=  \frac{q_{J}^{-1/2}[e_{J}'P_{J}e_{J}-(c_{J}+o(1))e_{J}'(I_{J}-P_{J})e_{J}]}{(n-k_{n})^{-1}e_{J}'(I_{J}-P_{J})e_{J}} \end{align*}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{J}) &= \sigma^{2}\text{tr}(P_{J}-c_{J}(I_{j}-P_{J})) = \sigma^{2}(q_{J}-c_{J}(n-J_{n}k_{n})) \\
-\text{but } \lim_{J \to \infty} c_{J} &= \frac{q_{J}+n-J_{n}k_{n}-2 - (n - J_{n}k_{n} -4)}{n-J_{n}k_{n}-4} \approx \frac{q_{J}}{n-J_{n}k_{n}} \\
+\begin{align*} E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{J}) &= \sigma^{2}\text{tr}(P_{J}-c_{J}(I_{j}-P_{J})) = \sigma^{2}(q_{J}-c_{J}(n-G_{n}k_{n})) \\
+\text{but } \lim_{J \to \infty} c_{J} &= \frac{q_{J}+n-G_{n}k_{n}-2 - (n - G_{n}k_{n} -4)}{n-G_{n}k_{n}-4} \approx \frac{q_{J}}{n-G_{n}k_{n}} \\
 \implies E(e_{J}'(P_{J}-c_{n}(I_{j}-P_{J}))e_{J} \mid  X_{J}) &= 0\ a.s. \end{align*}
 
 For the variance,
@@ -196,7 +198,7 @@ Where $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{J}}(\hat F_{J}-1)$ a
 Then,
 
 
-$$\sqrt{q_{J}}(\hat F_{J}-1) = \frac{q_{J}^{-1/2}e_{J}'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})e_{J}}{(n-J_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} $$
+$$\sqrt{q_{J}}(\hat F_{J}-1) = \frac{q_{J}^{-1/2}e_{J}'(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})e_{J}}{(n-G_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} $$
 
 Now define $A = P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J}$, then the numerator is $q_{J}^{-1/2}e_{J}'Ae_{J}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(e_{J} \mid  X_{n}) = \theta$, common component-wise variance $\mathrm{E}(e_{J,j,i}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon component wise third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
 
@@ -216,7 +218,7 @@ Now, $\text{tr}((P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J})^{2}) = \text{tr}((P_{J}^{*}+c_
 \begin{align*} (P_{J}^{*}-c_{J}(I_{J}-P_{J}))^{2} &= (P_{J}^{*}P_{J}^{*}+c_{J}2(P_{J}(I_{J}-P_{J})+c_{J}^{2}(I_{J}-P_{J})(I_{J}-P_{J}) \\
  &= (P_{J}^{*}+c_{J}2P_{J}^{*}(I_{J}-P_{J})+c_{J}^{2}(I_{J}-P_{J})) \\
  &= P_{J}^{*}-c_{J}^{2}P_{J}+c_{J}^{2}I_{J} \\
-\implies \text{tr}(P_{J}^{*}-c_{J}^{2}P_{J}+c_{J}^{2}I_{J}) &= q_{J}-c_{J}^{2}k_{J}+c_{J}^{2}n = q_{J}+c_{J}^{2}(n-J_{n}k_{n}) \\
+\implies \text{tr}(P_{J}^{*}-c_{J}^{2}P_{J}+c_{J}^{2}I_{J}) &= q_{J}-c_{J}^{2}k_{J}+c_{J}^{2}n = q_{J}+c_{J}^{2}(n-G_{n}k_{n}) \\
 & = q_{J}+c_{J}q_{J} + o(1) \\
 \implies q_{J}^{-1}*\text{tr}(P_{J}^{*}+c_{J}P_{J}-c_{J}I_{J}) &= (1+c_{J}) \end{align*}
 
@@ -262,13 +264,13 @@ $$2(1+c_{n})+(\hat k_{n} / q_{n} )\sum_{j=1}^{J}N_{j}D_{n,t}$$
 \end{lemma}
 
 \begin{proof}
-We want to actively estimate $\mu_{4}$. First, $E(e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}) = \mu_{4}N_{j}$, then
+We want to actively estimate $\mu_{4}$. First, $E(\epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j}) = \mu_{4}N_{j}$, then
 
-$$\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} = (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})' (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k}) (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})' (e_{J,j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})$$
+$$\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} = (\epsilon_{G_{n},j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})' (\epsilon_{G_{n},j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k}) (\epsilon_{G_{n},j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})' (\epsilon_{G_{n},j} -\sum_{k=1}^{J}P_{J,jk}e_{J,k})$$
 
 Define $\Sigma = \sum_{k=1}^{J}P_{jk}e_{k}$. Then, the expected value is,
 
-\begin{align*}\mathrm{E}(\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} \mid X_{J}) &= \mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}-e_{j}'e_{j}e_{j}'\Sigma-e_{j}'e_{j}\Sigma'e_{j}-e_{j}\Sigma e_{j}'e_{j}+e_{j}'e_{j}\Sigma'\Sigma + e_{j}'\Sigma e_{j}'\Sigma \\  &+ e_{j}'\Sigma\Sigma'e_{j}+\Sigma'e_{j}\Sigma'e_{j}+\Sigma'\Sigma e_{j}'e_{j}+\Sigma' e_{j}e_{j}'\Sigma -e_{j}'\Sigma\Sigma'\Sigma \\ &-\Sigma' e_{j}\Sigma'\Sigma - \Sigma'\Sigma e_{j} \Sigma - \Sigma'\Sigma\Sigma'e_{j}+\Sigma'\Sigma\Sigma'\Sigma)\end{align*}
+\begin{align*}\mathrm{E}(\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} \mid X_{J}) &= \mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}-e_{j}'e_{j}e_{j}'\Sigma-e_{j}'e_{j}\Sigma'e_{j}-e_{j}\Sigma e_{j}'e_{j}+e_{j}'e_{j}\Sigma'\Sigma + e_{j}'\Sigma e_{j}'\Sigma \\  &+ e_{j}'\Sigma\Sigma'e_{j}+\Sigma'e_{j}\Sigma'e_{j}+\Sigma'\Sigma e_{j}'e_{j}+\Sigma' e_{j}e_{j}'\Sigma -e_{j}'\Sigma\Sigma'\Sigma \\ &-\Sigma' e_{j}\Sigma'\Sigma - \Sigma'\Sigma e_{j} \Sigma - \Sigma'\Sigma\Sigma'e_{j}+\Sigma'\Sigma\Sigma'\Sigma)\end{align*}
 
 
 Then, we have,
@@ -305,7 +307,7 @@ Then, we have,
 Then, when applicable, $\mathrm{tr}(X'Y) = \mathrm{tr}(XY') = \mathrm{tr}(Y'X) = \mathrm{tr}(YX')$, we get that,
 
 \begin{align*}
-\mathrm{E}(\hat e_{J,j}'e_{J,j}e_{J,j}'e_{J,j} \mid X_{J}) &= \mu_{4}(N_{j}+4\mathrm{tr}P_{jj}+6\mathrm{tr}P_{jj}^{2}-4\mathrm{tr}P_{jj}^{3}+\sum_{s}\mathrm{tr}(P_{sj}P_{js}P_{sj}P_{js}))\\ &+\sigma^{4}(6\sum_{s \neq t}\mathrm{tr}(P_{js}P_{sj}P_{j}P_{js})-12\sum_{s\neq t}\mathrm{tr}(P_{js}P_{sj}P_{j}P_{js})+3\sum_{s}\sum_{u \neq s}\mathrm{tr}(P_{js}P_{sj}P_{ju}P_{uj}) \\
+\mathrm{E}(\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} \mid X_{J}) &= \mu_{4}(N_{j}+4\mathrm{tr}P_{jj}+6\mathrm{tr}P_{jj}^{2}-4\mathrm{tr}P_{jj}^{3}+\sum_{s}\mathrm{tr}(P_{sj}P_{js}P_{sj}P_{js}))\\ &+\sigma^{4}(6\sum_{s \neq t}\mathrm{tr}(P_{js}P_{sj}P_{j}P_{js})-12\sum_{s\neq t}\mathrm{tr}(P_{js}P_{sj}P_{j}P_{js})+3\sum_{s}\sum_{u \neq s}\mathrm{tr}(P_{js}P_{sj}P_{ju}P_{uj}) \\
 &= \mu_{4}(N_{j}-4\text{tr}P_{n,jj}+6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ &-4\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}+\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4})\\ &+ \sigma^{4}(6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}-15\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ & +12\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}-3\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4}) \end{align*}
 
 Where this last equality holds as for each row $m_{i}$
@@ -317,7 +319,7 @@ $$\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  = P_{i
 The result then follows from the following limits:
 
 \begin{align}
-&n^{-1}\sum_{j=1}^{J}e_{J,j}'e_{J,j}e_{J,j}'e_{J,j}  = \mu_{4} + o_{p}(1) \\
+&n^{-1}\sum_{j=1}^{J}\epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j}  = \mu_{4} + o_{p}(1) \\
 &n^{-1}\sum_{j=1}^{J}e_{j}'e_{j}e_{j}'P_{jj}e_{j} = \mu_{4}(k/n)+ o_{p}(1) \\
 &n^{-1}\sum_{j=1}^{J}e_{j}'P_{jj}e_{j}e_{j}'P_{jj}e_{j} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{jj}^{2}+o_{p}(1) \\
 &n^{-1}\sum_{j=1}^{J}e_{j}'P_{jj}e_{j}e_{j}'P_{jj}P_{jj}e_{j} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{jj}^{3}+o_{p}(1) \\
@@ -336,13 +338,13 @@ and
 
 To study the size of these tests, we simulate data for the equation,
 
-$$y_{n,i} = X_{n,i}I(\{i \in J_{1}\})\beta_{1}+X_{n,2}I(\{i \in J_{2}\})\beta_{2} +...+x_{n,j_{3}}I_{\{i \in J_{n}\}}\beta_{J_{n}} + \epsilon_{n}$$
+$$y_{n,i} = X_{n,i}I(\{i \in J_{1}\})\beta_{1}+X_{n,2}I(\{i \in J_{2}\})\beta_{2} +...+x_{n,j_{3}}I_{\{i \in G_{n}\}}\beta_{G_{n}} + \epsilon_{n}$$
 
 where for each group we draw a constant, and $k-1$ continuous covariates from either a Normal or Cauchy distribution. Each element $x_{t}$ is drawn from the same distribution, either Normal or Cauchy, and $\epsilon_{n}$ is drawn from either the Student's t-distribution with 5 or 30 degrees of freedom, or from a centered Exponential distribution. These distributions let us study the effects of heavy tails and asymmetric errors on the test statistics.
 
 Our primary hypothesis is that for some subset of variables for each group, $r < q$, we have
 
-$$\beta_{1,1}=\beta_{1,2}=...=\beta_{1,r}=\beta_{2,1}=\beta_{2,2}=...=\beta_{2,r} =...=\beta_{J_{n},r}= 0$$
+$$\beta_{1,1}=\beta_{1,2}=...=\beta_{1,r}=\beta_{2,1}=\beta_{2,2}=...=\beta_{2,r} =...=\beta_{G_{n},r}= 0$$
 
 We produce these tests for the F test, the Normal approximation, and the Wald test. Of this we let $r$ be $1$, haf of each group's total number of regressors ($r = Gk/2$), and every regressor but the constant $r = G(k-1)$.
 
