@@ -10,12 +10,12 @@ nsim <- 100
 require(lmtest)
 require(sandwich)
 
-mcdesign <- expand.grid(n = c(100,200,500), # number of observations
+mcdesign <- expand.grid(n = c(100,200,600), # number of observations
                         x = c("norm"), # what distribution to pull regressors from
                         e = c("rt", "re2"), # error term structure
                         edf = c(5, 30), #  effective degrees of freedom if using the students t-test
-                        k = c(.05, .12, .25),
-                        j = c(.02), # ratio of regressors to n
+                        k = c(10),
+                        j = c(.02,.04), # ratio of regressors to n
                         nrest = c("1", "j*k/2", "j*(k-1)"), stringsAsFactors = FALSE) # number of restrictions
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
@@ -64,7 +64,7 @@ domc <- function(mcdesign, nsim, het = FALSE, size = 0.05) {
       rx <- eval(parse(text = paste("r", x, sep = ""))) # rnorm or rcauchy gives draws from the distribution
       px <- eval(parse(text = paste("p", x, sep = ""))) # pnorm gives distribution function
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-      k <- n*k
+      k <- k
       j <- n*j
       nrst <- eval(parse(text = nrest)) # nrest
       rpval(n, rx, px, re, j, k, nrst, het) #rpval...
