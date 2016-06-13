@@ -240,15 +240,56 @@ Under (\ref{null}), $P[G_{n} > z_{n,\alpha}] \to \alpha$; each $z_{n,a}$ is the 
 
 \end{theorem}
 
-Outline of variance estimation.
+\begin{lemma}
+$$\mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}) = \mu_{4}N_{j}\ a.s. $$
+\end{lemma}
 
-\begin{itemize}
-\item Want to estimate $2(1+c_{J})+ q_{J}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$
-\item Have to estimate $k_{J,j}$, $D_{J,j}$
-\item estimate $k_{J,j} = \mathrm{E}(e_{j}'e_{j}e_{j}'e_{j})/\sigma^{2}-3N_{j}$
-\item Estimate $P_{jj}$, take the trace.
-\item Combine them together
-\end{itemize}
+\begin{lemma}
+\begin{align*}
+\mathrm{E}(e_{j}'e_{j}e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}e_{j}'e_{j}e_{j}'P_{js}e_{s}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(e_{j}'e_{j}\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}e_{j}'e_{j}e_{s}'P_{sj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(e_{j}\Sigma e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}e_{j}'P_{js}e_{s}e_{j}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(\Sigma'e_{j}e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}e_{s}P_{sj}e_{j}e_{j}'e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\ 
+\end{align*}
+\end{lemma}
+
+\begin{lemma}
+\begin{align*}
+\mathrm{E}(e_{j}'e_{j}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'e_{j}e_{s}'P_{sj}P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(e_{j}'\Sigma e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'P_{js}e_{s}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(e_{j}'\Sigma\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'P_{js}e_{s}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(\Sigma'e_{j}\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}e_{j}e_{s}P_{sj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(\Sigma'\Sigma e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}P_{ju}e_{u}e_{j}'e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\mathrm{E}(\Sigma' e_{j}e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}e_{j}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
+\end{align*}
+\end{lemma}
+
+\begin{lemma}
+\begin{align*}
+\mathrm{E}(e_{j}'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{j}'P_{js}e_{s}e_{u}'P_{uj}P_{jv}e_{v}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j \\
+&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\mathrm{E}(\Sigma' e_{j}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}e_{j}e_{u}'P_{uj}P_{jv}e_{v}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
+&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\mathrm{E}(\Sigma'\Sigma e_{j} \Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{ju}e_{u}e_{j}P_{jv}e_{v} ) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
+&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\mathrm{E}(\Sigma'\Sigma\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{ju}e_{u}e_{v}'P_{vj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
+&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\end{align*}
+\end{lemma}
+
+\begin{lemma}
+\begin{align*}
+\mathrm{E}(\Sigma'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}\sum_{w}e_{s}'P_{sj}P_{ju}e_{u}e_{v}'P_{vu}P_{uw}e_{w}) = \mu_{4}\mathrm{tr}P_{jj}^{4}\ a.s.\text{ if } s = u = v = w = j \\
+&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
+\end{align*}
+\end{lemma}
+
 
 
 \begin{lemma}
@@ -273,38 +314,7 @@ Define $\Sigma = \sum_{k=1}^{J}P_{jk}e_{k}$. Then, the expected value is,
 \begin{align*}\mathrm{E}(\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} \mid X_{J}) &= \mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}-e_{j}'e_{j}e_{j}'\Sigma-e_{j}'e_{j}\Sigma'e_{j}-e_{j}\Sigma e_{j}'e_{j}+e_{j}'e_{j}\Sigma'\Sigma + e_{j}'\Sigma e_{j}'\Sigma \\  &+ e_{j}'\Sigma\Sigma'e_{j}+\Sigma'e_{j}\Sigma'e_{j}+\Sigma'\Sigma e_{j}'e_{j}+\Sigma' e_{j}e_{j}'\Sigma -e_{j}'\Sigma\Sigma'\Sigma \\ &-\Sigma' e_{j}\Sigma'\Sigma - \Sigma'\Sigma e_{j} \Sigma - \Sigma'\Sigma\Sigma'e_{j}+\Sigma'\Sigma\Sigma'\Sigma)\end{align*}
 
 
-Then, we have,
-\begin{align*}
-\mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}) &= \mu_{4}N_{j}\ a.s.  \\
-\mathrm{E}(e_{j}'e_{j}e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}e_{j}'e_{j}e_{j}'P_{js}e_{s}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(e_{j}'e_{j}\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}e_{j}'e_{j}e_{s}'P_{sj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(e_{j}\Sigma e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}e_{j}'P_{js}e_{s}e_{j}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(\Sigma'e_{j}e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}e_{s}P_{sj}e_{j}e_{j}'e_{j}) = \mu_{4}\mathrm{tr}P_{jj}\ a.s.\ \text{ if } s = j \\ 
-\mathrm{E}(e_{j}'e_{j}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'e_{j}e_{s}'P_{sj}P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
-\mathrm{E}(e_{j}'\Sigma e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'P_{js}e_{s}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
-\mathrm{E}(e_{j}'\Sigma\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{j}'P_{js}e_{s}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma'e_{j}\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}e_{j}e_{s}P_{sj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma'\Sigma e_{j}'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}P_{ju}e_{u}e_{j}'e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma' e_{j}e_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}e_{j}e_{j}'P_{ju}e_{u}) = \mu_{4}\mathrm{tr}P_{jj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}\ a.s. \text{ if } u = s\\
-\mathrm{E}(e_{j}'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{j}'P_{js}e_{s}e_{u}'P_{uj}P_{jv}e_{v}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j \\
-&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma' e_{j}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}e_{j}e_{u}'P_{uj}P_{jv}e_{v}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
-&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma'\Sigma e_{j} \Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{ju}e_{u}e_{j}P_{jv}e_{v} ) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
-&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma'\Sigma\Sigma'e_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{ju}e_{u}e_{v}'P_{vj}e_{j}) = \mu_{4}\mathrm{tr}P_{jj}^{3}\ a.s. \text{ if } s = u = v = j\\
-&= \sigma^{4}\mathrm{tr}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}\sum_{w}e_{s}'P_{sj}P_{ju}e_{u}e_{v}'P_{vu}P_{uw}e_{w}) = \mu_{4}\mathrm{tr}P_{jj}^{4}\ a.s.\text{ if } s = u = v = w = j \\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{js}P_{sj}P_{js}\ a.s. \text{ if } u = v =s\\
-\end{align*}
-
-Then, when applicable, $\mathrm{tr}(X'Y) = \mathrm{tr}(XY') = \mathrm{tr}(Y'X) = \mathrm{tr}(YX')$, we get that,
+As a result of Lemma's....
 
 \begin{align*}
 \mathrm{E}(\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} \mid X_{J}) &= \mu_{4}(N_{j}+4\mathrm{tr}P_{jj}+6\mathrm{tr}P_{jj}^{2}-4\mathrm{tr}P_{jj}^{3}+\sum_{s}\mathrm{tr}(P_{sj}P_{js}P_{sj}P_{js}))\\ &+\sigma^{4}(6\sum_{s \neq t}\mathrm{tr}(P_{js}P_{sj}P_{j}P_{js})-12\sum_{s\neq t}\mathrm{tr}(P_{js}P_{sj}P_{j}P_{js})+3\sum_{s}\sum_{u \neq s}\mathrm{tr}(P_{js}P_{sj}P_{ju}P_{uj}) \\
@@ -338,7 +348,7 @@ and
 
 To study the size of these tests, we simulate data for the equation,
 
-$$y_{n,i} = X_{n,i}I(\{i \in J_{1}\})\beta_{1}+X_{n,2}I(\{i \in J_{2}\})\beta_{2} +...+x_{n,j_{3}}I_{\{i \in G_{n}\}}\beta_{G_{n}} + \epsilon_{n}$$
+$$Y_{J_{n},j} = X_{n,i}I(\{i \in J_{1}\})\beta_{1}+X_{n,2}I(\{i \in J_{2}\})\beta_{2} +...+x_{n,j_{3}}I_{\{i \in G_{n}\}}\beta_{G_{n}} + \epsilon_{n}$$
 
 where for each group we draw a constant, and $k-1$ continuous covariates from either a Normal or Cauchy distribution. Each element $x_{t}$ is drawn from the same distribution, either Normal or Cauchy, and $\epsilon_{n}$ is drawn from either the Student's t-distribution with 5 or 30 degrees of freedom, or from a centered Exponential distribution. These distributions let us study the effects of heavy tails and asymmetric errors on the test statistics.
 
@@ -351,5 +361,86 @@ We produce these tests for the F test, the Normal approximation, and the Wald te
 \section{Empirical Exercise}
 
 Goal: Try to get access to some of the administrative data sets that Chetty has used, particular applications to some of the education policy analysis, where we can have nested fixed effects at different levels. I also wouldn't mind returning to my tax policy paper to apply some of the tests there.
+
+\section{Appendix}
+
+Our extension fits into a mixed spot between de Jong (1987) and de Jong (1990). The later relies on $4$th moments, and requires that each subset over the sample be of the same length. Comparably, our case partitions the sample space up into a single set of strictly independent vectors. As a result, we attempt to do a straight forward extension of de Jong (1987).
+
+
+Let $X_{1},...,X_{n}$ be a triangular array, such that for each $n$, there exists a partition $J_{n}$ that creates an alternative triangular array $\{X_{j}\ :\ 1 \leq j \leq J_{n}\}$ such that each $X_{j}$ is a random vector that consists of $N_{j} > 0$ number of observations in it, and that $\mathrm{E}(X_{j}X_{k}') = 0\ \forall j,k$, and let $w_{ijJ_{n}}(\cdot,\cdot)$ be Borel functions $\mathbb{R}^{N_{i} \times N_{J}}$ to $\mathbb{R}$ such that $\mathrm{Var}(w_{ijJ_{n}}(\cdot,\cdot) < \infty$. Put
+
+$$W(J_{n}) = \sum_{1 \leq i \leq J_{n}}\sum_{1 \leq j \leq J_{n}} w_{ijJ_{n}}(X_{i},X_{j})$$
+and
+$$W_{ij} = w_{ijJ_{n}}(X_{i},X_{j})+w_{jiJ_{n}}(X_{i},X_{J})$$
+Where we supress the indices $J_{n}$ and $n$ for ease.
+
+\begin{definition}
+$W_{ij}$ is called multivariate clean if
+
+$$\mathrm{E}(W_{ij}|X_{i}) = 0\quad \forall i,j$$
+\end{definition}
+If $W(J_{n})$ is clean, then $W_{ij}$ has zero expectation, and the diagonal elements $W_{ii}$ vanish almost surely. For ease, assume $W_{ii} = 0$, then, $W(J_{n}) = \sum_{1 \leq i < j \leq J_{n}}W_{ij}$. Note at this point that many of the following Lemma's from de Jong (1987) are left entirely intact, but now are done with respect to the group index. I repeat them with the required amended block-specific proofs.
+
+\begin{lemma}
+Let $W(n)$ be multivariate clean. Then, under the assumption that the appropriate moments are finite,
+$$\mathrm{E}W_{i_{1},j_{1}}W_{i_{2},j_{2}}...W_{i_{k},j_{k}} = 0$$
+if at least one index has a value occuring only once among
+\end{lemma}
+
+\begin{proof} Assume $i_{1} \not \in \{j_{1},i_{2},...,j_{k}\}$, then,
+\begin{align*} \mathrm{E}W_{i_{1},j_{1}}W_{i_{2},j_{2}}...W_{i_{k},j_{k}} &= \mathrm{E}(\mathrm{E}( \mid X_{j_{1}},X_{i_{2}},...X_{j_{k}})) \\
+&= \mathrm{E}(W_{i_{2},j_{2}}...W_{i_{k},j_{k}}\mathrm{E}(W_{i_{1},j_{1}} \mid X_{j})) = 0
+\end{align*}
+\end{proof}
+
+\begin{lemma}
+If $\mathrm{E}(Z \mid X_{i}) = 0\ a.s.,\ i = 1,...,n$ then $Z_{ij} = \mathrm{E}(Z \mid X_{i},X_{j})$ for all $i,j \leq n$. In particular $Z^{*} = \sum_{1 \leq i < j \leq n}Z_{ij}$ and $Z-Z^{*}$ are orthogonal and $\mathrm{E}Z^{*2} \leq \mathrm{E}Z^{2}$.
+\end{lemma}
+
+\begin{proposition}
+Let $W(n)$ be multivariate clean. Then the identities summarized in Table 1 hold.
+\end{proposition}
+
+\begin{proposition}
+Let $W(n)$ be clean and let $G_{I},\ G_{II},$ and $G_{IV}$ be of lower order than $\sigma(n)^{4}$, then,
+
+$$\sigma(n)^{-1}W(n) \to^{d} N(0,1),\ n \to \infty$$
+\end{proposition}
+
+\begin{lemma}
+For $W(n)$ the following inequality holds:
+$$\mathrm{E}|W_{i_{1},j_{1}}...W_{i_{k},j_{k}}| \leq \sigma_{i_{1},j_{1}}...\sigma_{i_{k},j_{k}}$$
+if each index value occurs exactly twice among $i_{1},j_{1},...,j_{k}$.
+\end{lemma}
+
+\begin{lemma}
+For the symmetric matrix $A$ with eigenvalues $\mu_{1},...,\mu_{n}$ and $\sum_{1 \leq i \leq n} \mu_{i}^{2} = 1$, the following two statements are equivalent.
+
+\begin{align*}
+&\max_{1 \leq i \leq n}\mu_{i}^{2} \to 0,\ n \to \infty \\
+&\max_{1\leq i \leq n}\sum_{1\leq j \leq n}a_{ij}^{2} \to 0 \text{ and } G_{IV} \to 0,\ n \to \infty
+\end{align*}
+\end{lemma}
+
+\begin{theorem}
+Let $W(G)$ be multivariate clean with $\sum_{1 \leq j \leq G}N_{j} = n$, and let there exist a sequence of real numbers $K(G)$ such that.
+
+\begin{align*}
+&K(J)^{2}\sigma(J)^{-2}\max_{1 \leq i \leq J}\sigma_{ij}^{2} \to 0,\ J \to \infty \\
+&\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I_{\{|W_{ij}| > K(J)\sigma_{ij}\}} \to 0, J \to \infty \\
+&\sigma(J)^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0, J \to \infty
+\end{align*}
+Then,
+
+$$\sigma(J)^{-1}W(J) \to^{d} N(0,1)$$
+\end{theorem}
+
+\begin{proof}
+
+
+As a result, the results for Theorem 5.1 hold for functions that satisfy the multivariate-clean centering condition.
+\end{proof}
+
+Note, a lot more machinery is involved in de Jong (1990), but this CLT allows for a more flexible  functional form. We can see this as de Jong (1987) and de Jong (1990) rely on a "free index" criteria, but in our multivariate extension rely on a "free set" criteria.   
 
 \end{document}

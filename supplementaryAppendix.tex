@@ -24,11 +24,7 @@
 
 Our extension fits into a mixed spot between de Jong (1987) and de Jong (1990). The later relies on $4$th moments, and requires that each subset over the sample be of the same length. Comparably, our case partitions the sample space up into a single set of strictly independent vectors. As a result, we attempt to do a straight forward extension of de Jong (1987).
 
-\begin{theorem}
-de Jong (1987) Theorem 5.1 can be extended to fully multivariate random vectors.
-\end{theorem}
 
-\begin{proof}
 Let $X_{1},...,X_{n}$ be a triangular array, such that for each $n$, there exists a partition $J_{n}$ that creates an alternative triangular array $\{X_{j}\ :\ 1 \leq j \leq J_{n}\}$ such that each $X_{j}$ is a random vector that consists of $N_{j} > 0$ number of observations in it, and that $\mathrm{E}(X_{j}X_{k}') = 0\ \forall j,k$, and let $w_{ijJ_{n}}(\cdot,\cdot)$ be Borel functions $\mathbb{R}^{N_{i} \times N_{J}}$ to $\mathbb{R}$ such that $\mathrm{Var}(w_{ijJ_{n}}(\cdot,\cdot) < \infty$. Put
 
 $$W(J_{n}) = \sum_{1 \leq i \leq J_{n}}\sum_{1 \leq j \leq J_{n}} w_{ijJ_{n}}(X_{i},X_{j})$$
@@ -76,13 +72,29 @@ if each index value occurs exactly twice among $i_{1},j_{1},...,j_{k}$.
 \end{lemma}
 
 \begin{lemma}
-For the symmetric matrix $A$with eigenvalues $\mu_{1},...,\mu_{n}$ and $\sum_{1 \leq i \leq n} \mu_{i}^{2} = 1$, the following two statements are equivalent.
+For the symmetric matrix $A$ with eigenvalues $\mu_{1},...,\mu_{n}$ and $\sum_{1 \leq i \leq n} \mu_{i}^{2} = 1$, the following two statements are equivalent.
 
 \begin{align*}
 &\max_{1 \leq i \leq n}\mu_{i}^{2} \to 0,\ n \to \infty \\
 &\max_{1\leq i \leq n}\sum_{1\leq j \leq n}a_{ij}^{2} \to 0 \text{ and } G_{IV} \to 0,\ n \to \infty
 \end{align*}
 \end{lemma}
+
+\begin{theorem}
+Let $W(G)$ be multivariate clean with $\sum_{1 \leq j \leq G}N_{j} = n$, and let there exist a sequence of real numbers $K(G)$ such that.
+
+\begin{align*}
+&K(J)^{2}\sigma(J)^{-2}\max_{1 \leq i \leq J}\sigma_{ij}^{2} \to 0,\ J \to \infty \\
+&\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I_{\{|W_{ij}| > K(J)\sigma_{ij}\}} \to 0, J \to \infty \\
+&\sigma(J)^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0, J \to \infty
+\end{align*}
+Then,
+
+$$\sigma(J)^{-1}W(J) \to^{d} N(0,1)$$
+\end{theorem}
+
+\begin{proof}
+
 
 As a result, the results for Theorem 5.1 hold for functions that satisfy the multivariate-clean centering condition.
 \end{proof}
