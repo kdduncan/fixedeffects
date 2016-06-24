@@ -85,52 +85,45 @@ $$\hat F_{n} = \frac{\sum_{i=1}^{n}(\hat e_{n,i,0}^{2}-\hat e_{n,i}^{2})/q_{n}}{
 
 \begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then,
 
-\begin{equation}\label{hypot} \frac{\epsilon_{J}'P_{G}^{*}\epsilon_{J}-q_{n}\sigma^{2}}{\mathrm{Var}(\epsilon_{J}'P_{G}^{*}\epsilon_{J}\mid X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
+\begin{equation}\label{hypot} \frac{\epsilon_{G}'P_{G}^{*}\epsilon_{G}-q_{n}\sigma^{2}}{\mathrm{Var}(\epsilon_{G}'P_{G}^{*}\epsilon_{G}\mid X_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
 
 and
 
-\begin{equation} \frac{\epsilon_{J}'(I_{n}-P_{G})\epsilon_{J}-(n-k_{n})\sigma^{2}}{\mathrm{Var}(\epsilon_{J}'(I_{n}-P_{G})\epsilon_{J}\mid X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
+\begin{equation} \frac{\epsilon_{G}'(I_{n}-P_{G})\epsilon_{G}-(n-k_{n})\sigma^{2}}{\mathrm{Var}(\epsilon_{G}'(I_{n}-P_{G})\epsilon_{G}\mid X_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
 \end{lemma}
 
 
 \begin{proof}
-The two proofs are nearly identical, so we only show the asymptotic nomrality of Equation (\ref{hypot}). First, the original problem is with respect to each individual in our sample, and takes the form,
+The two proofs are nearly identical, so we only show the asymptotic nomrality of Equation (\ref{hypot}). This more conveniently puts our asymptotics with respect to the number of groups, rather than the number of observations.
 
-$$\frac{q_{n}^{-1/2}e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(e_{n}'P_{n}^{*}e_{n})^{1/2}}$$
+By Assumption \ref{eq}, $e_{n} = \epsilon_{G} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,G_{n}})'$. Equivalently, define $P_{n}^{*} = P_{G}^{*} = Z_{G_{n}}(Z_{G_{n}}'Z_{G_{n}})^{-1}R_{n}'(R_{n}(Z_{G_{n}}'Z_{G_{n}})^{-1}R_{n}')^{-1}R_{n}(Z_{G_{n}}'Z_{G_{n}})^{-1}Z_{G_{n}}'$ as a $J \times J$ matrix, where each $P_{G,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then we get the expanded summation with respect to our fixed effect blocks to be,
+ 
+\begin{align*}\label{full}e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2} &= \epsilon_{G}'P_{G}^{*}\epsilon_{G} - q_{n} \sigma^{2} \\
+&= q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}\epsilon_{J,l}'P_{G,jk}\epsilon_{J,k} \end{align*}
 
-Where 
+We break this summation up into two components, and show that each is asymptotically normal. First, we want to show that,
 
-By Assumption \ref{eq}, $e_{n} = \epsilon_{J} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,G_{n}})'$. Equivalently, define $P_{n}^{*} = P_{G}^{*} = X_{J}(X_{J}'X_{J})^{-1}R_{n}'(R_{n}(X_{J}'X_{J})^{-1}R_{n}')^{-1}R_{n}(X_{J}'X_{J})^{-1}X_{J}'$ as a $J \times J$ matrix, where each $P_{G,jj'}$ is $N_{j} \times N_{j'}$ matrix. Then,
-
-$$e_{n}'P_{n}^{*}e_{n} = \epsilon_{J}'P_{G}^{*}\epsilon_{J}$$
-
-This more conveniently puts our asymptotics with respect to the number of groups, rather than the number of observations. Then we get the expanded summation with respect to our fixed effect blocks to be,
-
-\begin{equation}\label{full} \epsilon_{J}'P_{G}^{*}\epsilon_{J} - q_{n} \sigma^{2} = q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}\epsilon_{J,l}'P_{G,jk}\epsilon_{J,k} \end{equation}
-
-We break this summation up into two components, and show that each is asymptotically normal. The first part of this equation is the following component,
-
-\begin{equation*} \epsilon_{J}'P_{G}^{*}\epsilon_{J}-q_{n}\sigma^{} = q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{equation*}
+\begin{equation*} \frac{\epsilon_{G}'P_{G}^{*}\epsilon_{G}-q_{n}\sigma^{2}}{\mathrm{Var}(...)^{1/2}} = \frac{q_{n}^{-1/2}}{\mathrm{Var}(...)^{1/2}}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \to^{d} N(0,1) \end{equation*}
 
 Note that 
-\begin{align*} \mathrm{E}(\epsilon_{J}'P_{G,jj}^{*}\epsilon_{J}) = \mathrm{tr}(P_{G,jj}\Sigma) &= \sigma^{2}\frac{q_{n}N_{j}}{N} \\
-\implies \mathrm{E}(\epsilon_{J}'P_{G,jj}^{*}\epsilon_{J}-\sigma^{2}\frac{q_{n}N_{j}}{N}) &= 0\quad \forall j \end{align*}
-Further, we know that we can bound $\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{J}$ as,
+\begin{align*} \mathrm{E}(\epsilon_{G}'P_{G,jj}^{*}\epsilon_{G}) = \mathrm{tr}(P_{G,jj}\Sigma) &= \sigma^{2}\frac{q_{n}N_{j}}{N} \\
+\implies \mathrm{E}(\epsilon_{G}'P_{G,jj}^{*}\epsilon_{G}-\sigma^{2}\frac{q_{n}N_{j}}{N}) &= 0\quad \forall j \end{align*}
+Further, we know that we can bound $\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G}$ as,
 
-\begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N_{j}}) \leq q_{n}^{-1/2}\sum_{j=1}^{J} (\lambda_{1,j}(P_{G,jj}) \epsilon_{J}'\epsilon_{J} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{align*}
+\begin{align*} q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N_{j}}) \leq q_{n}^{-1/2}\sum_{j=1}^{J} (\lambda_{1,j}(P_{G,jj}) \epsilon_{G}'\epsilon_{G} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \end{align*}
 
-Where $\lambda_{1,j}(P_{G,jj})$ is the largest Eigenvalue of $P_{G,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{G}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $\epsilon_{J}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
+Where $\lambda_{1,j}(P_{G,jj})$ is the largest Eigenvalue of $P_{G,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{G}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $\epsilon_{G}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
 
 Now, for the second part, we have the quadratic equation,
-\begin{equation} \label{eq:quad} W(J) = 2 q_{J}^{-1/2}\sum_{1 \leq i \leq J}\sum_{j < i} e_{i}'P_{ij}^{*}\epsilon_{J} \end{equation}
+\begin{equation} \label{eq:quad} W(J) = 2 q_{J}^{-1/2}\sum_{1 \leq i \leq J}\sum_{j < i} e_{i}'P_{ij}^{*}\epsilon_{G} \end{equation}
 
 We apply a multivariate version of de Jong (1987) Theorem 5.1 to solve for this, shown to be valid in our technical appendix. Define the the variance as,
 
-$$\sigma(J)^{2} = \mathrm{Var}\left(2 q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k < j}\epsilon_{J}'P_{Gk}e_{k} \mid \boldsymbol{X}_{J} \right)$$
+$$\sigma(J)^{2} = \mathrm{Var}\left(2 q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k < j}\epsilon_{G}'P_{Gk}e_{k} \mid \boldsymbol{X}_{J} \right)$$
 
 And each block variance is (WLOG normalizing each component error variance to 1)
 
-$$\sigma_{ij}^{2} = \mathrm{E}(2 q_{n}^{-1/2} \epsilon_{J}'P_{Gk}^{*}e_{k} \epsilon_{J}'P_{Gk}^{*}e_{k}) = 4q_{n}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{Gk,m_{1}m_{2}}^{*2}$$
+$$\sigma_{ij}^{2} = \mathrm{E}(2 q_{n}^{-1/2} \epsilon_{G}'P_{Gk}^{*}e_{k} \epsilon_{G}'P_{Gk}^{*}e_{k}) = 4q_{n}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{Gk,m_{1}m_{2}}^{*2}$$
 
 We want to show there exists a sequence of real numbers $K(J)$ such that:
 \begin{align}
@@ -139,7 +132,7 @@ K(J)^{2}\sigma(J)^{2} \max_{1 \leq i \leq J} \sum_{1 \leq j \leq J} \sigma_{ij}^
 \sigma(n)^{-2} \lambda_{\max}(P_{G}^{*}-\Lambda_{J})^{2} \to 0,\ n \to \infty
 \end{align}
 
-Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,G_{n}$. We know that $\sigma_{ij}^{2} = e_{i}'P_{ij}^{*}\epsilon_{J}e_{i}'P_{ij}^{*}\epsilon_{J} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{2} = P_{mm}-P_{mm}^{2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
+Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,G_{n}$. We know that $\sigma_{ij}^{2} = e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{2} = P_{mm}-P_{mm}^{2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
 
 \begin{align*}
 \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{*2} + \sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{*2} &= P_{ii,m_{i}m_{i}}^{*} - P_{ii,m_{i}m_{i}}^{*2} \\
@@ -154,7 +147,7 @@ Then, for Condition I, we get that
 $$\max_{1 \leq i \leq J}\sum_{1 \leq j \leq J} \sigma_{ij}^{2} = 4q_{n}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{n}^{-1/4}N_{i} <  \infty$$
 
 Thus, Condition I is met for any $K(n) = o(q_{n}^{1/4})$. Condition II follows as we know that each component of $e_{i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(n) \to \infty$. Therefore
-$$\max_{1 \leq i < j \leq J} \sigma_{ij}^{-2} \mathrm{E}\left(e_{i}'P_{ij}^{*}\epsilon_{J}e_{i}'P_{ij}^{*}\epsilon_{J}I_{\{|e_{i}'P_{ij}^{*}\epsilon_{J}e_{i}'P_{ij}^{*}\epsilon_{J}| > K(n)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
+$$\max_{1 \leq i < j \leq J} \sigma_{ij}^{-2} \mathrm{E}\left(e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G}I_{\{|e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G}| > K(n)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
 
 For the third condition, $| \lambda_{\max}(P_{G}^{*}-\Lambda_{J})| \leq |\lambda_{\max}P_{G}^{*} - \lambda_{\min}(\Lambda_{J})| \leq 1$. Thus condition III is automatically satisfied.
 \end{proof}
@@ -200,35 +193,35 @@ $$\kappa_{j,t} = E(\epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsi
 
 Again, let us rewrite the problem with respect to individual fixed effects.
 
-\begin{align*} \sqrt{q_{J}}(\hat F_{G_{n}} - 1) &= \frac{q_{J}^{-1/2}\epsilon_{J}'P_{G}\epsilon_{J}}{(n-k_{n})^{-1}\epsilon_{J}'(I_{J}-P_{G})\epsilon_{J}} - q_{J}^{1/2} \\
- &=  \frac{q_{J}^{-1/2}[\epsilon_{J}'P_{G}\epsilon_{J}-(c_{J}+o(1))\epsilon_{J}'(I_{J}-P_{G})\epsilon_{J}]}{(n-k_{n})^{-1}\epsilon_{J}'(I_{J}-P_{G})\epsilon_{J}} \end{align*}
+\begin{align*} \sqrt{q_{J}}(\hat F_{G_{n}} - 1) &= \frac{q_{J}^{-1/2}\epsilon_{G}'P_{G}\epsilon_{G}}{(n-k_{n})^{-1}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}} - q_{J}^{1/2} \\
+ &=  \frac{q_{J}^{-1/2}[\epsilon_{G}'P_{G}\epsilon_{G}-(c_{J}+o(1))\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}]}{(n-k_{n})^{-1}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}} \end{align*}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(\epsilon_{J}'(P_{G}-c_{n}(I_{j}-P_{G}))\epsilon_{J} \mid  X_{J}) &= \sigma^{2}\text{tr}(P_{G}-c_{J}(I_{j}-P_{G})) = \sigma^{2}(q_{J}-c_{J}(n-G_{n}k_{n})) \\
+\begin{align*} E(\epsilon_{G}'(P_{G}-c_{n}(I_{j}-P_{G}))\epsilon_{G} \mid  Z_{G_{n}}) &= \sigma^{2}\text{tr}(P_{G}-c_{J}(I_{j}-P_{G})) = \sigma^{2}(q_{J}-c_{J}(n-G_{n}k_{n})) \\
 \text{but } \lim_{J \to \infty} c_{J} &= \frac{q_{J}+n-G_{n}k_{n}-2 - (n - G_{n}k_{n} -4)}{n-G_{n}k_{n}-4} \approx \frac{q_{J}}{n-G_{n}k_{n}} \\
-\implies E(\epsilon_{J}'(P_{G}-c_{n}(I_{j}-P_{G}))\epsilon_{J} \mid  X_{J}) &= 0\ a.s. \end{align*}
+\implies E(\epsilon_{G}'(P_{G}-c_{n}(I_{j}-P_{G}))\epsilon_{G} \mid  Z_{G_{n}}) &= 0\ a.s. \end{align*}
 
 For the variance,
 
-$$\mathrm{Var}(q_{J}^{-1/2}\epsilon_{J}'P_{G}^{*}\epsilon_{J}-c_{n}\epsilon_{J}'(I_{J}-P_{G})\epsilon_{J} \mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
+$$\mathrm{Var}(q_{J}^{-1/2}\epsilon_{G}'P_{G}^{*}\epsilon_{G}-c_{n}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G} \mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
 
 Where $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{J}}(\hat F_{J}-1)$ and comes from variance of a quadratic form, applied to the numerator. First note that  
 
 Then,
 
 
-$$\sqrt{q_{J}}(\hat F_{J}-1) = \frac{q_{J}^{-1/2}\epsilon_{J}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{J}}{(n-G_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} $$
+$$\sqrt{q_{J}}(\hat F_{J}-1) = \frac{q_{J}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G}}{(n-G_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} $$
 
-Now define $A = P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}$, then the numerator is $q_{J}^{-1/2}\epsilon_{J}'A\epsilon_{J}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(\epsilon_{J} \mid  X_{n}) = \theta$, common component-wise variance $\mathrm{E}(\epsilon_{J,j,i}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon component wise third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
+Now define $A = P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}$, then the numerator is $q_{J}^{-1/2}\epsilon_{G}'A\epsilon_{G}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(\epsilon_{G} \mid  X_{n}) = \theta$, common component-wise variance $\mathrm{E}(\epsilon_{J,j,i}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon component wise third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
 
 $$\mathrm{Var}[q_{n}^{-1/2}e_{n}'Ae_{n}] = q_{n}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2} \text{tr}(A^{2}) + 4\mu_{2}\theta'A^{2}\theta + 4\mu_{3}\theta Aa\right)$$
 
 Since for all $i, \theta_{i} = 0$, we get,
 
-\begin{align*} \mathrm{Var}[q_{J}^{-1/2}\epsilon_{J}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{J}] &= q_{J}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right) \\
+\begin{align*} \mathrm{Var}[q_{J}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G}] &= q_{J}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right) \\
  &= q_{J}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right) \end{align*}
 
-Now, let $k_{J,j} = \mathrm{E}(\epsilon_{J}\epsilon_{J}'\epsilon_{J}\epsilon_{J}'\mid X_{n})/\sigma^{4}-3N_{j}$, and $D_{J,j} = (P_{G,jj}^{*}+c_{J}P_{G,jj}-c_{n}I_{N_{j}})^{2}$, then,
+Now, let $k_{J,j} = \mathrm{E}(\epsilon_{G}\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\mid X_{n})/\sigma^{4}-3N_{j}$, and $D_{J,j} = (P_{G,jj}^{*}+c_{J}P_{G,jj}-c_{n}I_{N_{j}})^{2}$, then,
 
 $$q_{J}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{J}^{-1}\sum_{i=1}^{n}k_{J,j}D_{J,j}$$
 
@@ -242,7 +235,7 @@ Now, $\text{tr}((P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})^{2}) = \text{tr}((P_{G}^{*}+c_
 \implies q_{J}^{-1}*\text{tr}(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}) &= (1+c_{J}) \end{align*}
 
 Finally, we get that 
-$$\mathrm{Var}(q_{J}^{-1/2}\epsilon_{J}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{J})= 2(1+c_{J})+ q_{J}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$$
+$$\mathrm{Var}(q_{J}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G})= 2(1+c_{J})+ q_{J}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$$
 
 Lemma 1 implies that the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
 \end{proof}
@@ -260,44 +253,44 @@ Under (\ref{null}), $P[G_{n} > z_{n,\alpha}] \to \alpha$; each $z_{n,a}$ is the 
 \end{theorem}
 
 \begin{lemma}
-$$\mathrm{E}(\epsilon_{J}'\epsilon_{J}\epsilon_{J}'\epsilon_{J}) = \mu_{4}N_{j}\ a.s. $$
+$$\mathrm{E}(\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\epsilon_{G}) = \mu_{4}N_{j}\ a.s. $$
 \end{lemma}
 
 \begin{lemma}
 \begin{align*}
-\mathrm{E}(\epsilon_{J}'\epsilon_{J}\epsilon_{J}'\Sigma) &= \mathrm{E}(\sum_{s}\epsilon_{J}'\epsilon_{J}\epsilon_{J}'P_{Gs}e_{s}) = \mu_{4}\mathrm{tr}P_{Gj}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(\epsilon_{J}'\epsilon_{J}\Sigma'\epsilon_{J}) &= \mathrm{E}(\sum_{s}\epsilon_{J}'\epsilon_{J}e_{s}'P_{sj}\epsilon_{J}) = \mu_{4}\mathrm{tr}P_{Gj}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(\epsilon_{J}\Sigma \epsilon_{J}'\epsilon_{J}) &= \mathrm{E}(\sum_{s}\epsilon_{J}'P_{Gs}e_{s}\epsilon_{J}\epsilon_{J}) = \mu_{4}\mathrm{tr}P_{Gj}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(\Sigma'\epsilon_{J}\epsilon_{J}'\epsilon_{J}) &= \mathrm{E}(\sum_{s}e_{s}P_{sj}\epsilon_{J}\epsilon_{J}'\epsilon_{J}) = \mu_{4}\mathrm{tr}P_{Gj}\ a.s.\ \text{ if } s = j \\ 
+\mathrm{E}(\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\Sigma) &= \mathrm{E}(\sum_{s}\epsilon_{G}'\epsilon_{G}\epsilon_{G}'P_{Gs}e_{s}) = \mu_{4}\mathrm{tr}P_{Gj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(\epsilon_{G}'\epsilon_{G}\Sigma'\epsilon_{G}) &= \mathrm{E}(\sum_{s}\epsilon_{G}'\epsilon_{G}e_{s}'P_{sj}\epsilon_{G}) = \mu_{4}\mathrm{tr}P_{Gj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(\epsilon_{G}\Sigma \epsilon_{G}'\epsilon_{G}) &= \mathrm{E}(\sum_{s}\epsilon_{G}'P_{Gs}e_{s}\epsilon_{G}\epsilon_{G}) = \mu_{4}\mathrm{tr}P_{Gj}\ a.s.\ \text{ if } s = j \\
+\mathrm{E}(\Sigma'\epsilon_{G}\epsilon_{G}'\epsilon_{G}) &= \mathrm{E}(\sum_{s}e_{s}P_{sj}\epsilon_{G}\epsilon_{G}'\epsilon_{G}) = \mu_{4}\mathrm{tr}P_{Gj}\ a.s.\ \text{ if } s = j \\ 
 \end{align*}
 \end{lemma}
 
 \begin{lemma}
 \begin{align*}
-\mathrm{E}(\epsilon_{J}'\epsilon_{J}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{J}'\epsilon_{J}e_{s}'P_{sj}P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
+\mathrm{E}(\epsilon_{G}'\epsilon_{G}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{G}'\epsilon_{G}e_{s}'P_{sj}P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
 &= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\epsilon_{J}'\Sigma \epsilon_{J}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{J}'P_{Gs}e_{s}\epsilon_{J}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
+\mathrm{E}(\epsilon_{G}'\Sigma \epsilon_{G}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{G}'P_{Gs}e_{s}\epsilon_{G}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
 &= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\epsilon_{J}'\Sigma\Sigma'\epsilon_{J}) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{J}'P_{Gs}e_{s}\epsilon_{J}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
+\mathrm{E}(\epsilon_{G}'\Sigma\Sigma'\epsilon_{G}) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{G}'P_{Gs}e_{s}\epsilon_{G}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
 &= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma'\epsilon_{J}\Sigma'\epsilon_{J}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}\epsilon_{J}e_{s}P_{sj}\epsilon_{J}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
+\mathrm{E}(\Sigma'\epsilon_{G}\Sigma'\epsilon_{G}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}\epsilon_{G}e_{s}P_{sj}\epsilon_{G}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
 &= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma'\Sigma \epsilon_{J}'\epsilon_{J}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}P_{Gu}e_{u}\epsilon_{J}'\epsilon_{J}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
+\mathrm{E}(\Sigma'\Sigma \epsilon_{G}'\epsilon_{G}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}P_{Gu}e_{u}\epsilon_{G}'\epsilon_{G}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
 &= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma' \epsilon_{J}\epsilon_{J}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}\epsilon_{J}\epsilon_{J}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
+\mathrm{E}(\Sigma' \epsilon_{G}\epsilon_{G}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}\epsilon_{G}\epsilon_{G}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
 &= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
 \end{align*}
 \end{lemma}
 
 \begin{lemma}
 \begin{align*}
-\mathrm{E}(\epsilon_{J}'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}\epsilon_{J}'P_{Gs}e_{s}e_{u}'P_{uj}P_{Gv}e_{v}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j \\
+\mathrm{E}(\epsilon_{G}'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}\epsilon_{G}'P_{Gs}e_{s}e_{u}'P_{uj}P_{Gv}e_{v}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j \\
 &= \sigma^{4}\mathrm{tr}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma' \epsilon_{J}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}\epsilon_{J}e_{u}'P_{uj}P_{Gv}e_{v}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
+\mathrm{E}(\Sigma' \epsilon_{G}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}\epsilon_{G}e_{u}'P_{uj}P_{Gv}e_{v}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
 &= \sigma^{4}\mathrm{tr}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma'\Sigma \epsilon_{J} \Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{Gu}e_{u}\epsilon_{J}P_{Gv}e_{v} ) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
+\mathrm{E}(\Sigma'\Sigma \epsilon_{G} \Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{Gu}e_{u}\epsilon_{G}P_{Gv}e_{v} ) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
 &= \sigma^{4}\mathrm{tr}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma'\Sigma\Sigma'\epsilon_{J}) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{Gu}e_{u}e_{v}'P_{vj}\epsilon_{J}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
+\mathrm{E}(\Sigma'\Sigma\Sigma'\epsilon_{G}) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{Gu}e_{u}e_{v}'P_{vj}\epsilon_{G}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
 &= \sigma^{4}\mathrm{tr}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
 \end{align*}
 \end{lemma}
@@ -330,13 +323,13 @@ $$\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j
 
 Define $\Sigma = \sum_{k=1}^{J}P_{Gk}e_{k}$. Then, the expected value is,
 
-\begin{align*}\mathrm{E}(\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} \mid X_{J}) &= \mathrm{E}(\epsilon_{J}'\epsilon_{J}\epsilon_{J}'\epsilon_{J}-\epsilon_{J}'\epsilon_{J}\epsilon_{J}'\Sigma-\epsilon_{J}'\epsilon_{J}\Sigma'\epsilon_{J}-\epsilon_{J}\Sigma \epsilon_{J}'\epsilon_{J}+\epsilon_{J}'\epsilon_{J}\Sigma'\Sigma + \epsilon_{J}'\Sigma \epsilon_{J}'\Sigma \\  &+ \epsilon_{J}'\Sigma\Sigma'\epsilon_{J}+\Sigma'\epsilon_{J}\Sigma'\epsilon_{J}+\Sigma'\Sigma \epsilon_{J}'\epsilon_{J}+\Sigma' \epsilon_{J}\epsilon_{J}'\Sigma -\epsilon_{J}'\Sigma\Sigma'\Sigma \\ &-\Sigma' \epsilon_{J}\Sigma'\Sigma - \Sigma'\Sigma \epsilon_{J} \Sigma - \Sigma'\Sigma\Sigma'\epsilon_{J}+\Sigma'\Sigma\Sigma'\Sigma)\end{align*}
+\begin{align*}\mathrm{E}(\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} \mid Z_{G_{n}}) &= \mathrm{E}(\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\epsilon_{G}-\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\Sigma-\epsilon_{G}'\epsilon_{G}\Sigma'\epsilon_{G}-\epsilon_{G}\Sigma \epsilon_{G}'\epsilon_{G}+\epsilon_{G}'\epsilon_{G}\Sigma'\Sigma + \epsilon_{G}'\Sigma \epsilon_{G}'\Sigma \\  &+ \epsilon_{G}'\Sigma\Sigma'\epsilon_{G}+\Sigma'\epsilon_{G}\Sigma'\epsilon_{G}+\Sigma'\Sigma \epsilon_{G}'\epsilon_{G}+\Sigma' \epsilon_{G}\epsilon_{G}'\Sigma -\epsilon_{G}'\Sigma\Sigma'\Sigma \\ &-\Sigma' \epsilon_{G}\Sigma'\Sigma - \Sigma'\Sigma \epsilon_{G} \Sigma - \Sigma'\Sigma\Sigma'\epsilon_{G}+\Sigma'\Sigma\Sigma'\Sigma)\end{align*}
 
 
 As a result of Lemma's....
 
 \begin{align*}
-\mathrm{E}(\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} \mid X_{J}) &= \mu_{4}(N_{j}+4\mathrm{tr}P_{Gj}+6\mathrm{tr}P_{Gj}^{2}-4\mathrm{tr}P_{Gj}^{3}+\sum_{s}\mathrm{tr}(P_{sj}P_{Gs}P_{sj}P_{Gs}))\\ &+\sigma^{4}(6\sum_{s \neq t}\mathrm{tr}(P_{Gs}P_{sj}P_{G}P_{Gs})-12\sum_{s\neq t}\mathrm{tr}(P_{Gs}P_{sj}P_{G}P_{Gs})+3\sum_{s}\sum_{u \neq s}\mathrm{tr}(P_{Gs}P_{sj}P_{Gu}P_{uj}) \\
+\mathrm{E}(\hat \epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j} \mid Z_{G_{n}}) &= \mu_{4}(N_{j}+4\mathrm{tr}P_{Gj}+6\mathrm{tr}P_{Gj}^{2}-4\mathrm{tr}P_{Gj}^{3}+\sum_{s}\mathrm{tr}(P_{sj}P_{Gs}P_{sj}P_{Gs}))\\ &+\sigma^{4}(6\sum_{s \neq t}\mathrm{tr}(P_{Gs}P_{sj}P_{G}P_{Gs})-12\sum_{s\neq t}\mathrm{tr}(P_{Gs}P_{sj}P_{G}P_{Gs})+3\sum_{s}\sum_{u \neq s}\mathrm{tr}(P_{Gs}P_{sj}P_{Gu}P_{uj}) \\
 &= \mu_{4}(N_{j}-4\text{tr}P_{n,jj}+6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ &-4\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}+\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4})\\ &+ \sigma^{4}(6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}-15\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ & +12\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}-3\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4}) \end{align*}
 
 Where this last equality holds as for each row $m_{i}$
@@ -349,13 +342,13 @@ The result then follows from the following limits:
 
 \begin{align}
 &n^{-1}\sum_{j=1}^{J}\epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j}  = \mu_{4} + o_{p}(1) \\
-&n^{-1}\sum_{j=1}^{J}\epsilon_{J}'\epsilon_{J}\epsilon_{J}'P_{Gj}\epsilon_{J} = \mu_{4}(k/n)+ o_{p}(1) \\
-&n^{-1}\sum_{j=1}^{J}\epsilon_{J}'P_{Gj}\epsilon_{J}\epsilon_{J}'P_{Gj}\epsilon_{J} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{2}+o_{p}(1) \\
-&n^{-1}\sum_{j=1}^{J}\epsilon_{J}'P_{Gj}\epsilon_{J}\epsilon_{J}'P_{Gj}P_{Gj}\epsilon_{J} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{3}+o_{p}(1) \\
-&n^{-1}\sum_{j=1}^{J}\epsilon_{J}'P_{Gj}P_{Gj}\epsilon_{J}\epsilon_{J}'P_{Gj}P_{Gj}\epsilon_{J} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{4}+o_{p}(1) \\
-&n^{-1}\sum_{j}\sum_{k}\epsilon_{J}'P_{Gk}e_{k}e_{k}'P_{kj}\epsilon_{J} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k \neq j}\mathrm{tr}P_{kj}^{2} \\
-&n^{-1}\sum_{j}\sum_{k \neq j}e_{k}'P_{kj}P_{Gk}e_{k}\epsilon_{J}'P_{Gk}e_{k} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k\neq j}\mathrm{tr}P_{Gj}P_{Gk}P_{kj}+o_{p}(1) \\
-&n^{-1}\sum_{j}\sum_{k}\sum_{l \neq j}e_{k}'P_{kj}P_{Gk}e_{k}\epsilon_{J}'P_{Gl}P_{lj}\epsilon_{J} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k \neq j}\mathrm{tr}P_{Gj}^{2}P_{Gk}P_{kj}+o_{p}(1)\\
+&n^{-1}\sum_{j=1}^{J}\epsilon_{G}'\epsilon_{G}\epsilon_{G}'P_{Gj}\epsilon_{G} = \mu_{4}(k/n)+ o_{p}(1) \\
+&n^{-1}\sum_{j=1}^{J}\epsilon_{G}'P_{Gj}\epsilon_{G}\epsilon_{G}'P_{Gj}\epsilon_{G} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{2}+o_{p}(1) \\
+&n^{-1}\sum_{j=1}^{J}\epsilon_{G}'P_{Gj}\epsilon_{G}\epsilon_{G}'P_{Gj}P_{Gj}\epsilon_{G} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{3}+o_{p}(1) \\
+&n^{-1}\sum_{j=1}^{J}\epsilon_{G}'P_{Gj}P_{Gj}\epsilon_{G}\epsilon_{G}'P_{Gj}P_{Gj}\epsilon_{G} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{4}+o_{p}(1) \\
+&n^{-1}\sum_{j}\sum_{k}\epsilon_{G}'P_{Gk}e_{k}e_{k}'P_{kj}\epsilon_{G} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k \neq j}\mathrm{tr}P_{kj}^{2} \\
+&n^{-1}\sum_{j}\sum_{k \neq j}e_{k}'P_{kj}P_{Gk}e_{k}\epsilon_{G}'P_{Gk}e_{k} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k\neq j}\mathrm{tr}P_{Gj}P_{Gk}P_{kj}+o_{p}(1) \\
+&n^{-1}\sum_{j}\sum_{k}\sum_{l \neq j}e_{k}'P_{kj}P_{Gk}e_{k}\epsilon_{G}'P_{Gl}P_{lj}\epsilon_{G} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k \neq j}\mathrm{tr}P_{Gj}^{2}P_{Gk}P_{kj}+o_{p}(1)\\
 \end{align}
 
 and
@@ -386,11 +379,11 @@ Goal: Try to get access to some of the administrative data sets that Chetty has 
 Our extension fits into a mixed spot between de Jong (1987) and de Jong (1990). The later relies on $4$th moments, and requires that each subset over the sample be of the same length. Comparably, our case partitions the sample space up into a single set of strictly independent vectors. As a result, we attempt to do a straight forward extension of de Jong (1987).
 
 
-Let $X_{1},...,X_{n}$ be a triangular array, such that for each $n$, there exists a partition $J_{n}$ that creates an alternative triangular array $\{X_{j}\ :\ 1 \leq j \leq J_{n}\}$ such that each $X_{j}$ is a random vector that consists of $N_{j} > 0$ number of observations in it, and that $\mathrm{E}(X_{j}X_{k}') = 0\ \forall j,k$, and let $w_{ijJ_{n}}(\cdot,\cdot)$ be Borel functions $\mathbb{R}^{N_{i} \times N_{J}}$ to $\mathbb{R}$ such that $\mathrm{Var}(w_{ijJ_{n}}(\cdot,\cdot) < \infty$. Put
+Let $X_{1},...,X_{n}$ be a triangular array, such that for each $n$, there exists a partition $J_{n}$ that creates an alternative triangular array $\{Z_{G_{n}}\ :\ 1 \leq j \leq J_{n}\}$ such that each $Z_{G_{n}}$ is a random vector that consists of $N_{j} > 0$ number of observations in it, and that $\mathrm{E}(Z_{G_{n}}X_{k}') = 0\ \forall j,k$, and let $w_{ijJ_{n}}(\cdot,\cdot)$ be Borel functions $\mathbb{R}^{N_{i} \times N_{J}}$ to $\mathbb{R}$ such that $\mathrm{Var}(w_{ijJ_{n}}(\cdot,\cdot) < \infty$. Put
 
-$$W(J_{n}) = \sum_{1 \leq i \leq J_{n}}\sum_{1 \leq j \leq J_{n}} w_{ijJ_{n}}(X_{i},X_{j})$$
+$$W(J_{n}) = \sum_{1 \leq i \leq J_{n}}\sum_{1 \leq j \leq J_{n}} w_{ijJ_{n}}(X_{i},Z_{G_{n}})$$
 and
-$$W_{ij} = w_{ijJ_{n}}(X_{i},X_{j})+w_{jiJ_{n}}(X_{i},X_{J})$$
+$$W_{ij} = w_{ijJ_{n}}(X_{i},Z_{G_{n}})+w_{jiJ_{n}}(X_{i},Z_{G_{n}})$$
 Where we supress the indices $J_{n}$ and $n$ for ease.
 
 \begin{definition}
@@ -408,12 +401,12 @@ if at least one index has a value occuring only once among
 
 \begin{proof} Assume $i_{1} \not \in \{j_{1},i_{2},...,j_{k}\}$, then,
 \begin{align*} \mathrm{E}W_{i_{1},j_{1}}W_{i_{2},j_{2}}...W_{i_{k},j_{k}} &= \mathrm{E}(\mathrm{E}( \mid X_{j_{1}},X_{i_{2}},...X_{j_{k}})) \\
-&= \mathrm{E}(W_{i_{2},j_{2}}...W_{i_{k},j_{k}}\mathrm{E}(W_{i_{1},j_{1}} \mid X_{j})) = 0
+&= \mathrm{E}(W_{i_{2},j_{2}}...W_{i_{k},j_{k}}\mathrm{E}(W_{i_{1},j_{1}} \mid Z_{G_{n}})) = 0
 \end{align*}
 \end{proof}
 
 \begin{lemma}
-If $\mathrm{E}(Z \mid X_{i}) = 0\ a.s.,\ i = 1,...,n$ then $Z_{ij} = \mathrm{E}(Z \mid X_{i},X_{j})$ for all $i,j \leq n$. In particular $Z^{*} = \sum_{1 \leq i < j \leq n}Z_{ij}$ and $Z-Z^{*}$ are orthogonal and $\mathrm{E}Z^{*2} \leq \mathrm{E}Z^{2}$.
+If $\mathrm{E}(Z \mid X_{i}) = 0\ a.s.,\ i = 1,...,n$ then $Z_{ij} = \mathrm{E}(Z \mid X_{i},Z_{G_{n}})$ for all $i,j \leq n$. In particular $Z^{*} = \sum_{1 \leq i < j \leq n}Z_{ij}$ and $Z-Z^{*}$ are orthogonal and $\mathrm{E}Z^{*2} \leq \mathrm{E}Z^{2}$.
 \end{lemma}
 
 \begin{proposition}
