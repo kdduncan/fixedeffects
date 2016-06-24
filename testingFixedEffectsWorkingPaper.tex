@@ -49,7 +49,7 @@ This paper provides a test statistic for multiple hypothesis testing of fixed ef
 
 \section{Asymptotic Theory}
 
-We index both by $n$ to be the current number of observations we see, and then index observations by $i$. We alternatively index by $G_{n}$, the current number of groups, with each group denoted $j$.
+Denote $n$ to be the current number of observations in a sample, and each observation indexed by $i$.
 
 \begin{assumption}
 Define the random array $\{x_{n,i},e_{n,i}: i = 1,...,n\}$ and
@@ -58,7 +58,7 @@ $$X_{n} = (X_{n,1},...,X_{n,n})'$$
 $$e_{n} = (e_{n,1},...,e_{n,n})'$$
 The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $\mathrm{E}(e_{n,i}\mid X_{n}) = 0$ and $\mathrm{E}(e_{n,i}^{2}\mid X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
 
-Each $X_{n,i}$ exists in a group $j = 1,...,G_{n}$ such that we can rewrite this as a random array $\{Z_{G_{n},j}, \epsilon_{G_{n},j}; j = 1,...,G_{n}\}$, where $\#(Z_{G_{n},j}) = \#(\epsilon_{G_{n},j}) = N_{j} < \infty$, $\mathrm{E}(\epsilon_{G_{n},j}) = 0$, $\mathrm{E}(\epsilon_{G_{n},j}\epsilon_{G_{n},j}') = \sigma I_{N_{j}}$, and $\mathrm{E}(\epsilon_{G_{n},j}'\epsilon_{G_{n},j}) = \sigma N_{j}$.
+For each $n$, we can sort each $X_{n,i}$ into a group $j = 1,...,G_{n}$ such that we can rewrite this as a random array $\{Z_{G_{n},j}, \epsilon_{G_{n},j}; j = 1,...,G_{n}\}$. We denote the number of observations by, $\#(Z_{G_{n},j}) = \#(\epsilon_{G_{n},j}) = N_{j} < \infty$, such that $Z_{G_{n},j}$ is a $N_{j} \times G_{n}k_{n}$. Further, $\mathrm{E}(\epsilon_{G_{n},j}) = 0$, $\mathrm{E}(\epsilon_{G_{n},j}\epsilon_{G_{n},j}') = \sigma I_{N_{j}}$.
 \end{assumption}
 
 
