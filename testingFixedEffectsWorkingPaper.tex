@@ -35,13 +35,15 @@ This paper develops a multiple hypothesis test to compare group specific variabl
 Consider the classical linear regression model,
 \begin{equation}\label{eq:naive} y_{i} = x_{i}'\beta + e_{i} \end{equation}
 
-with $x_{i}$ and $e_{i}$ uncorrelated. Under the regular assumptions, the OLS estimator, $\hat \beta$ is consistent and asymptotically normal as $n$ increases to $infinity$. However, two issues can often arise in applied microeconomic work. First, researchers may not believe that Equation (\ref{eq:naive}) holds across all $i$. Therefore, they may wish to partition their sample into $G$ different groups, and create generalized fixed effects, including group specific slopes. This leads to models of the form,
+with $x_{i}$ and $e_{i}$ uncorrelated. Under the regular assumptions, the OLS estimator, $\hat \beta$ is consistent and asymptotically normal as $n$ increases researchers may not believe that Equation (\ref{eq:naive}) holds across all individuals. Instead they may allow coefficients to vary with each group. This leads to models of the form,
 
 \begin{equation}\label{eq:fixedeffect} y_{i} = \sum_{j=1}^{G}x_{i,j}'\beta_{j} + e_{it} \end{equation}
 
-Where $x_{i,j}$ is a vector of $0$'s if an individual is not in group $j$, and can take on non-zero values otherwise. Then, as $n \to \infty$, researchers may want to let the number of groups $G$, grow as well, or, if the number of observations per group increases, let the number of per-group regressors grow as well. This is particularly in the case where the true model may not be known, and researchers let complexity grow with the data.
+Where $x_{i,j}$ is a vector of $0$'s if an individual is not in group $j$, and can take on non-zero values otherwise. 
 
-Particular cases of this might be that the number of observations grows reseachers may attempt to estimate models that allow for finer levels of group specific covariates for different regions in the US, then, as the number of observations per region grows, county level estimation, and again, as the group-wide number of observations grow, down to zipcode level estimation. This allows researchers to back out greater distributional aspects of parameters.
+Then, as the number of observations grow, researchers may want to let the number of groups grow, or, if the number of observations per group increases, let the number of per-group regressors grow. This is particularly in the case where the true model may not be known, and researchers let complexity grow with the data. As a result, the ratio of composite regressors $k_{n}' = G_{n}k_{n}$ to observations $n$ remains strictly positive in the limit.
+
+Useful cases for this estimator might be that as the number of observations grows reseachers want to estimate models that with finer levels of group specific covariates for different regions in the US. Such that as the number of observations per region grows, first state-specific coefficients are estimated, followed by county level estimation, and finally, as the group-wide number of observations grow, down to zipcode level estimation. This allows researchers to back out greater distributional aspects of parameters.
 
 This paper provides a test statistic for multiple hypothesis testing of fixed effects when $G_{n}k_{n} / n > 0$ in the limit. The goal is to provide researchers using larger data sets to be able to test for the equality of fixed effects to test at what level heterogeneous effects actually appear at the individual level.
 
