@@ -64,10 +64,10 @@ For each $n$, we can sort each $X_{n,i}$ into a group $j = 1,...,G_{n}$ such tha
 
 
 \begin{assumption}\label{eq}
-For each individual, the dependent and independent variables are related through either of the equations without loss of generality
+For each individual, the dependent and independent variables are related through either of the equations,
 \begin{equation} y_{n,i} = x_{n,i}'\beta_{n} + e_{n,i}\quad i = 1,...,n \end{equation}
-\begin{equation} Y_{J,j} = Z_{J,j}'\beta_{J}+\epsilon_{J,j}\quad j = 1,...,G_{n}\end{equation}
-Where $x_{n,i}$ is a $1 \times k_{n}G_{n}$ vector of variables and $\beta_{n}$ is a $k_{n}G_{n} \times 1$ vector, with $|\beta_{n}| = O(1)$ as $n \to \infty$. Comparably, $Y_{J,j}$ is a $N_{j} \times 1$ vector, $X_{J,j}$ is a $N_{j} \times k_{n}G_{n}$ matrix, $\beta_{J}$ is $k_{n}G_{n} \times 1$, and $\epsilon_{G_{n},j}$ is $N_{j} \times 1$.
+\begin{equation} Y_{G_{n},j} = Z_{G_{n},j}'\beta_{G_{n}}+\epsilon_{G_{n},j}\quad j = 1,...,G_{n}\end{equation}
+Where $x_{n,i}$ is a $1 \times G_{n}k_{n}$ vector of variables and $\beta_{n}$ is a $G_{n}k_{n} \times 1$ vector, with $|\beta_{n}| = O(1)$ as $n \to \infty$. Comparably, $Y_{G_{n},j}$ is a $N_{j} \times 1$ vector, $Z_{G_{n},j}$ is a $N_{j} \times G_{n}k_{n}$ matrix, $\beta_{G_{n}}$ is $G_{n}k_{n} \times 1$, and $\epsilon_{G_{n},j}$ is $N_{j} \times 1$.
 \end{assumption}
 
 The null hypothesis of interest is
