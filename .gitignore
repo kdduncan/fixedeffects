@@ -81,7 +81,6 @@ acs-*.bib
 *-gnuplottex-*
 
 # hyperref
-*.brf
 
 # knitr
 *-concordance.tex
@@ -111,7 +110,6 @@ _minted*
 *.mw
 
 # mylatexformat
-*.fmt
 
 # nomencl
 *.nlo
@@ -161,3 +159,5 @@ pythontex-files-*/
 
 # Latexian
 TSWLatexianTemp*
+/empiricalEstimation2.R
+/isEverythingWrongCheck.tex

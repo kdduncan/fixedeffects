@@ -27,7 +27,7 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for group specific variables when the number of regressors and or groups is allowed to increase with the number of observatons. As a result the ratio of regressors and the number of observations remains positive in the limit. This test is particularly useful when the size of each group is small relative to the total number of observations, or to applied researchers who may want to let model complexity vary with the number of observations in a sample. We provide monte carlo simulations comparing the efficiency of our test statistic to traditional alternatives, and provide examples for education and tax policy analysis.
+This paper develops a multiple hypothesis test to compare group specific variables when the number of groups, and possibly the number of regressors per group, are allowed to increase with the number of observatons. As a result the ratio of composite regressors to the number of observations remains positive in the limit. This test is useful when the size of each group is small relative to the total number of observations, or when model complexity varies with the number of observations in a sample. We provide monte carlo simulations comparing the efficiency of our test statistic to traditional alternatives, and provide empirical examples.
 \end{abstract}
 
 \section{Introduction}
@@ -158,6 +158,23 @@ For the third condition, $| \lambda_{\max}(P_{G}^{*}-\Lambda_{J})| \leq |\lambda
 \end{proof}
 
 Through by slight modification, we get that by de Jong (1987), theorem 5.1, that this term converges in distribution to $N(0,1)$. This ultimately relies on the fact that our $W_{ij}$ are just no longer $R^{2} \to R^{1}$, but fit into a more complex space of $R^{N_{i} \times N_{j}} \to R^{1}$,
+
+\begin{lemma}\label{forth}
+$$\mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}) = N_{j}\mu_{4}+N_{j}(N_{j}-1)\sigma^{4}$$
+\end{lemma}
+
+\begin{proof}
+\begin{align*}
+e_{j}'e_{j}e_{j}'e_{j} &= (e_{1}+....e_{N_{j}})(e_{1}+...+e_{N_{J}})'(e_{1}+....e_{N_{j}})(e_{1}+...+e_{N_{J}})' \\
+&= (e_{1}^{2}+...+e_{N_{J}}^{2})(e_{1}^{2}+...+e_{N_{J}}^{2}) \\
+&= e_{1}^{4}+...e_{N_{j}}^{4}+\sum_{i=1}^{N_{J}}\sum_{k\neq i}e_{i}^{2}e_{k}^{2}
+\end{align*}
+
+Then, by linearity of expectations
+
+$$\mathrm{E}e_{j}'e_{j}e_{j}'e_{j} = N_{j}\mu_{4}+N_{j}(N_{j}-1)\sigma^{4}$$
+\end{proof}
+
 
 \begin{lemma}\label{asymnorm}
 Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,

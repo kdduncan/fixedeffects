@@ -1,7 +1,57 @@
+# functions for y
+re2 <- function(n) rexp(n) - 1
 
-n <- 5000
-e <- rnorm(n)
-G <- n*.2
+P <- function(x,...) {
+  QR <- qr(x,...)
+  tcrossprod(qr.Q(QR)[, QR$pivot[seq_len(QR$rank)], drop = FALSE])
+}
+
+mcdesign <- expand.grid(n = c(100, 200, 500),
+                        x = c("norm", "cauchy"),
+                        e = c("rt", "re2"),
+                        edf = c(5, 30),
+                        G = c(.1, .25, .5),
+                        k = c(10),
+                        nrest = c("t(e)%*%px%*%e", "t(e)%*%px%*%e%*%t(e)%*%px%*%e"), stringsAsFactors = FALSE)
+mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
+mcdesign <- unique(mcdesign)
+row.names(mcdesign) <- seq_along(mcdesign$n)
+
+domc <- function(mcdesign, nsim) {
+  do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
+    simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
+      rx <- eval(parse(text = paste("r", x, sep = ""))) # rnorm or rcauchy gives draws from the distribution
+      px <- eval(parse(text = paste("p", x, sep = ""))) # pnorm gives distribution function
+      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
+      k <- k
+      G <- n*G
+      nrst <- eval(parse(text = nrest)) # nrest
+      rpval(n, rx, px, re, G, k, nrst) #rpval...
+    })) < size)
+    data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
+  }))}
+
+rpval <- function(n, rx, px, re, G, k, nrst, het){
+  e  <- if(het) {
+    re(n) * (1 + px(x[,2]))
+  } else re(n)
+  
+  G <- n*.2
+  x <- matrix(10*n*G, nrow = n, ncol = G*10)
+  px <- P(x)
+}
+
+
+# t(e)%*%e = 95.71592 // .1*.95.71
+t(e)%*%px%*%e
+
+t(e)%*%px%*%e%*%t(e)%*%px%*%e
+
+t(e)%*%px%*%e / t(e)%*%px%*%e%*%t(e)%*%px%*%e
+
+
+
+
 
 mean <- 1/n*sum(e)
 var <- 1/n*sum(e*e) # Hadarmard products!!!!
