@@ -101,9 +101,13 @@ By Assumption \ref{eq}, $e_{n} = \epsilon_{G} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,
 \begin{align*}\label{full}e_{n}'P_{n}^{*}e_{n}-q_{n}\sigma^{2} &= \epsilon_{G}'P_{G}^{*}\epsilon_{G} - q_{n} \sigma^{2} \\
 &= q_{n}^{-1/2}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) + q_{n}^{-1/2}2\sum_{l=1}^{J}\sum_{k < l}\epsilon_{J,l}'P_{G,jk}\epsilon_{J,k} \end{align*}
 
-We break this summation up into two components, and show that each is asymptotically normal. First, we want to show that,
+We break this summation up into two components, and show that each is asymptotically normal. Define the the variance as,
 
-\begin{equation*} \frac{\epsilon_{G}'P_{G}^{*}\epsilon_{G}-q_{n}\sigma^{2}}{\mathrm{Var}(...)^{1/2}} = \frac{q_{n}^{-1/2}}{\mathrm{Var}(...)^{1/2}}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \to^{d} N(0,1) \end{equation*}
+$$\sigma(G)^{2} = \mathrm{Var}\left(2 q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k < j}\epsilon_{G}'P_{Gk}e_{k} \mid Z_{G_{n}} \right)$$
+
+First, we want to show that,
+
+\begin{equation*} \frac{\epsilon_{G}'P_{G}^{*}\epsilon_{G}-q_{n}\sigma^{2}}{\sigma(G)} = \frac{q_{n}^{-1/2}}{\sigma(G)}\sum_{j=1}^{J}(\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G_{n},j} - \sigma^{2}\frac{q_{n}N_{j}}{N}) \to^{d} N(0,1) \end{equation*}
 
 Note that 
 \begin{align*} \mathrm{E}(\epsilon_{G}'P_{G,jj}^{*}\epsilon_{G}) = \mathrm{tr}(P_{G,jj}\Sigma) &= \sigma^{2}\frac{q_{n}N_{j}}{N} \\
@@ -114,32 +118,28 @@ Further, we know that we can bound $\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G}$ as,
 
 Where $\lambda_{1,j}(P_{G,jj})$ is the largest Eigenvalue of $P_{G,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{G}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $\epsilon_{G}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
 
-Now, for the second part, we have the quadratic equation,
-\begin{equation} \label{eq:quad} W(J) = 2 q_{G}^{-1/2}\sum_{1 \leq i \leq G}\sum_{j < i} e_{i}'P_{ij}^{*}\epsilon_{G} \end{equation}
+Now, for the second part, we want to show
+\begin{equation} \label{eq:quad} \sigma^{-1}W(G) = \frac{2 q_{G}^{-1/2}}{\sigma}\sum_{1 \leq i \leq G}\sum_{j < i} e_{i}'P_{ij}^{*}\epsilon_{G} \to^{d} N(0,1)\end{equation}
 
-We apply a multivariate version of de Jong (1987) Theorem 5.1 to solve for this, shown to be valid in our technical appendix. Define the the variance as,
-
-$$\sigma(J)^{2} = \mathrm{Var}\left(2 q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k < j}\epsilon_{G}'P_{Gk}e_{k} \mid X_{G_{n}} \right)$$
-
-And each block variance is (WLOG normalizing each component error variance to 1)
+We apply Theorem A.1 from our technical appendix. By normalizing each block variance to 1, we get that
 
 $$\sigma_{ij}^{2} = \mathrm{E}(2 q_{n}^{-1/2} \epsilon_{G}'P_{Gk}^{*}e_{k} \epsilon_{G}'P_{Gk}^{*}e_{k}) = 4q_{n}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{Gk,m_{1}m_{2}}^{*2}$$
 
-We want to show there exists a sequence of real numbers $K(J)$ such that:
+Then Theorem A.1 requires the exists a sequence of real numbers $K(G)$ such that:
 \begin{align}
-K(J)^{2}\sigma(J)^{2} \max_{1 \leq i \leq G} \sum_{1 \leq G \leq G} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
+K(G)^{2}\sigma(G)^{2} \max_{1 \leq i \leq G} \sum_{1 \leq G \leq G} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
 \max_{1 \leq i < j \leq G}\sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I\{|W_{ij}| > K(n)\sigma_{ij}\} \\
 \sigma(n)^{-2} \lambda_{\max}(P_{G}^{*}-\Lambda_{J})^{2} \to 0,\ n \to \infty
 \end{align}
 
-Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,G_{n}$. We know that $\sigma_{ij}^{2} = e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{2} = P_{mm}-P_{mm}^{2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
+Where $\Lambda_{G}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,G_{n}$ along the diagonal. We know that $\sigma_{ij}^{2} = e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{2} = P_{mm}-P_{mm}^{2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
 
 \begin{align*}
 \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{*2} + \sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{*2} &= P_{ii,m_{i}m_{i}}^{*} - P_{ii,m_{i}m_{i}}^{*2} \\
 \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  &= P_{ii,m_{i}m_{i}} - P_{ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
 \end{align*}
 
-This second term reflects the sums over terms not in matrices found along the diagonal. Since we know that the sum of the off diagonal elements is less than one, and that $P_{ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq G$ we get that
+This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq G$ we get that
 
 $$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
 
@@ -161,13 +161,13 @@ with
 
 \begin{align*} &\nu_{j}^{2} = 2(1+c_{n})+q_{G_{n}}^{-1/4}\sum_{t=1}^{G_{n}}\kappa_{G_{n},t}D_{G_{n},t} \\
 &D_{G_{n},j} = \sum_{m=1}^{N_{j}}(P_{G_{n},j,mm}^{*}+c_{G_{n}}P_{G_{n},j,mm}-c_{G_{n}})^{2} \\
-&P_{G_{n}}^{*} = X_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}R_{G_{n}}'(R_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}R_{G_{n}}')^{-1}R_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}X_{G_{n}}' \\
-&P_{n} = X_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}X_{G_{n}}' \\
+&P_{G_{n}}^{*} = Z_{G_{n}}(Z_{G_{n}}'Z_{G_{n}})^{-1}R_{G_{n}}'(R_{G_{n}}(Z_{G_{n}}'Z_{G_{n}})^{-1}R_{G_{n}}')^{-1}R_{G_{n}}(Z_{G_{n}}'Z_{G_{n}})^{-1}Z_{G_{n}}' \\
+&P_{n} = Z_{G_{n}}(Z_{G_{n}}'Z_{G_{n}})^{-1}Z_{G_{n}}' \\
 &c_{G_{n}} = (\frac{n-G_{n}k_{n}}{n-G_{n}k_{n}-2})^{2}\frac{q_{n}+n-G_{n}k_{n}-2}{n-G_{n}k_{n}-4}-1 \end{align*}
 
 and
 
-$$\kappa_{j,t} = E(\epsilon_{G_{n},j,1}^{4}\mid X_{G_{n}})/\sigma^{4} - 3$$
+$$\kappa_{j,t} = E(\epsilon_{G_{n},j,1}^{4}\mid Z_{G_{n}})/\sigma^{4} - 3$$
 \end{lemma}
 
 \begin{proof}
@@ -353,7 +353,7 @@ Our extension fits into a mixed spot between de Jong (1987) and de Jong (1990). 
 
 Let $X_{1},...,X_{n}$ be a triangular array, such that for each $n$, there exists a partition $J_{n}$ that creates an alternative triangular array $\{Z_{G_{n}}\ :\ 1 \leq G \leq G_{n}\}$ such that each $Z_{G_{n}}$ is a random vector that consists of $N_{j} > 0$ number of observations in it, and that $\mathrm{E}(Z_{G_{n}}X_{k}') = 0\ \forall j,k$, and let $w_{ijJ_{n}}(\cdot,\cdot)$ be Borel functions $\mathbb{R}^{N_{i} \times N_{J}}$ to $\mathbb{R}$ such that $\mathrm{Var}(w_{ijJ_{n}}(\cdot,\cdot) < \infty$. Put
 
-$$W(J_{n}) = \sum_{1 \leq i \leq G_{n}}\sum_{1 \leq G \leq G_{n}} w_{ijJ_{n}}(X_{i},Z_{G_{n}})$$
+$$W(G_{n}) = \sum_{1 \leq i \leq G_{n}}\sum_{1 \leq G \leq G_{n}} w_{ijJ_{n}}(X_{i},Z_{G_{n}})$$
 and
 $$W_{ij} = w_{ijJ_{n}}(X_{i},Z_{G_{n}})+w_{jiJ_{n}}(X_{i},Z_{G_{n}})$$
 Where we supress the indices $J_{n}$ and $n$ for ease.
@@ -363,7 +363,7 @@ $W_{ij}$ is called multivariate clean if
 
 $$\mathrm{E}(W_{ij}|X_{i}) = 0\quad \forall i,j$$
 \end{definition}
-If $W(J_{n})$ is clean, then $W_{ij}$ has zero expectation, and the diagonal elements $W_{ii}$ vanish almost surely. For ease, assume $W_{ii} = 0$, then, $W(J_{n}) = \sum_{1 \leq i < j \leq G_{n}}W_{ij}$. Note at this point that many of the following Lemma's from de Jong (1987) are left entirely intact, but now are done with respect to the group index. I repeat them with the required amended block-specific proofs.
+If $W(G_{n})$ is clean, then $W_{ij}$ has zero expectation, and the diagonal elements $W_{ii}$ vanish almost surely. For ease, assume $W_{ii} = 0$, then, $W(G_{n}) = \sum_{1 \leq i < j \leq G_{n}}W_{ij}$. Note at this point that many of the following Lemma's from de Jong (1987) are left entirely intact, but now are done with respect to the group index. I repeat them with the required amended block-specific proofs.
 
 \begin{lemma}
 Let $W(n)$ be multivariate clean. Then, under the assumption that the appropriate moments are finite,
@@ -410,13 +410,13 @@ For the symmetric matrix $A$ with eigenvalues $\mu_{1},...,\mu_{n}$ and $\sum_{1
 Let $W(G)$ be multivariate clean with $\sum_{1 \leq G \leq G}N_{j} = n$, and let there exist a sequence of real numbers $K(G)$ such that.
 
 \begin{align*}
-&K(J)^{2}\sigma(J)^{-2}\max_{1 \leq i \leq G}\sigma_{ij}^{2} \to 0,\ J \to \infty \\
-&\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I_{\{|W_{ij}| > K(J)\sigma_{ij}\}} \to 0, J \to \infty \\
-&\sigma(J)^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0, J \to \infty
+&K(G)^{2}\sigma(G)^{-2}\max_{1 \leq i \leq G}\sigma_{ij}^{2} \to 0,\ J \to \infty \\
+&\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I_{\{|W_{ij}| > K(G)\sigma_{ij}\}} \to 0, J \to \infty \\
+&\sigma(G)^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0, J \to \infty
 \end{align*}
 Then,
 
-$$\sigma(J)^{-1}W(J) \to^{d} N(0,1)$$
+$$\sigma(G)^{-1}W(G) \to^{d} N(0,1)$$
 \end{theorem}
 
 \begin{proof}
