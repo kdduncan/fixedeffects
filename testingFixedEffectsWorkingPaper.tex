@@ -115,11 +115,11 @@ Further, we know that we can bound $\epsilon_{G_{n},j}'P_{G,jj}\epsilon_{G}$ as,
 Where $\lambda_{1,j}(P_{G,jj})$ is the largest Eigenvalue of $P_{G,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{G}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $\epsilon_{G}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
 
 Now, for the second part, we have the quadratic equation,
-\begin{equation} \label{eq:quad} W(J) = 2 q_{J}^{-1/2}\sum_{1 \leq i \leq J}\sum_{j < i} e_{i}'P_{ij}^{*}\epsilon_{G} \end{equation}
+\begin{equation} \label{eq:quad} W(J) = 2 q_{G}^{-1/2}\sum_{1 \leq i \leq G}\sum_{j < i} e_{i}'P_{ij}^{*}\epsilon_{G} \end{equation}
 
 We apply a multivariate version of de Jong (1987) Theorem 5.1 to solve for this, shown to be valid in our technical appendix. Define the the variance as,
 
-$$\sigma(J)^{2} = \mathrm{Var}\left(2 q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k < j}\epsilon_{G}'P_{Gk}e_{k} \mid \boldsymbol{X}_{J} \right)$$
+$$\sigma(J)^{2} = \mathrm{Var}\left(2 q_{n}^{-1/2}\sum_{j=1}^{J}\sum_{k < j}\epsilon_{G}'P_{Gk}e_{k} \mid X_{G_{n}} \right)$$
 
 And each block variance is (WLOG normalizing each component error variance to 1)
 
@@ -127,8 +127,8 @@ $$\sigma_{ij}^{2} = \mathrm{E}(2 q_{n}^{-1/2} \epsilon_{G}'P_{Gk}^{*}e_{k} \epsi
 
 We want to show there exists a sequence of real numbers $K(J)$ such that:
 \begin{align}
-K(J)^{2}\sigma(J)^{2} \max_{1 \leq i \leq J} \sum_{1 \leq j \leq J} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
-\max_{1 \leq i < j \leq J}\sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I\{|W_{ij}| > K(n)\sigma_{ij}\} \\
+K(J)^{2}\sigma(J)^{2} \max_{1 \leq i \leq G} \sum_{1 \leq G \leq G} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
+\max_{1 \leq i < j \leq G}\sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I\{|W_{ij}| > K(n)\sigma_{ij}\} \\
 \sigma(n)^{-2} \lambda_{\max}(P_{G}^{*}-\Lambda_{J})^{2} \to 0,\ n \to \infty
 \end{align}
 
@@ -139,37 +139,18 @@ Where $\Lambda_{J}$ is an $n \times n$ block diagonal matrix with elements $P_{G
 \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  &= P_{ii,m_{i}m_{i}} - P_{ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
 \end{align*}
 
-This second term reflects the sums over terms not in matrices found along the diagonal. Since we know that the sum of the off diagonal elements is less than one, and that $P_{ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq J$ we get that
+This second term reflects the sums over terms not in matrices found along the diagonal. Since we know that the sum of the off diagonal elements is less than one, and that $P_{ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq G$ we get that
 
 $$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
 
 Then, for Condition I, we get that
-$$\max_{1 \leq i \leq J}\sum_{1 \leq j \leq J} \sigma_{ij}^{2} = 4q_{n}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{n}^{-1/4}N_{i} <  \infty$$
+$$\max_{1 \leq i \leq G}\sum_{1 \leq G \leq G} \sigma_{ij}^{2} = 4q_{n}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{n}^{-1/4}N_{i} <  \infty$$
 
 Thus, Condition I is met for any $K(n) = o(q_{n}^{1/4})$. Condition II follows as we know that each component of $e_{i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(n) \to \infty$. Therefore
-$$\max_{1 \leq i < j \leq J} \sigma_{ij}^{-2} \mathrm{E}\left(e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G}I_{\{|e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G}| > K(n)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
+$$\max_{1 \leq i < j \leq G} \sigma_{ij}^{-2} \mathrm{E}\left(e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G}I_{\{|e_{i}'P_{ij}^{*}\epsilon_{G}e_{i}'P_{ij}^{*}\epsilon_{G}| > K(n)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
 
 For the third condition, $| \lambda_{\max}(P_{G}^{*}-\Lambda_{J})| \leq |\lambda_{\max}P_{G}^{*} - \lambda_{\min}(\Lambda_{J})| \leq 1$. Thus condition III is automatically satisfied.
 \end{proof}
-
-Through by slight modification, we get that by de Jong (1987), theorem 5.1, that this term converges in distribution to $N(0,1)$. This ultimately relies on the fact that our $W_{ij}$ are just no longer $R^{2} \to R^{1}$, but fit into a more complex space of $R^{N_{i} \times N_{j}} \to R^{1}$,
-
-\begin{lemma}\label{forth}
-$$\mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}) = N_{j}\mu_{4}+N_{j}(N_{j}-1)\sigma^{4}$$
-\end{lemma}
-
-\begin{proof}
-\begin{align*}
-e_{j}'e_{j}e_{j}'e_{j} &= (e_{1}+....e_{N_{j}})(e_{1}+...+e_{N_{J}})'(e_{1}+....e_{N_{j}})(e_{1}+...+e_{N_{J}})' \\
-&= (e_{1}^{2}+...+e_{N_{J}}^{2})(e_{1}^{2}+...+e_{N_{J}}^{2}) \\
-&= e_{1}^{4}+...e_{N_{j}}^{4}+\sum_{i=1}^{N_{J}}\sum_{k\neq i}e_{i}^{2}e_{k}^{2}
-\end{align*}
-
-Then, by linearity of expectations
-
-$$\mathrm{E}e_{j}'e_{j}e_{j}'e_{j} = N_{j}\mu_{4}+N_{j}(N_{j}-1)\sigma^{4}$$
-\end{proof}
-
 
 \begin{lemma}\label{asymnorm}
 Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
@@ -179,63 +160,54 @@ Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \t
 with
 
 \begin{align*} &\nu_{j}^{2} = 2(1+c_{n})+q_{G_{n}}^{-1/4}\sum_{t=1}^{G_{n}}\kappa_{G_{n},t}D_{G_{n},t} \\
-&D_{j,t} = (\text{tr}P_{G_{n},tt}^{*}+c_{G_{n}}\text{tr}P_{G_{n},tt}-c_{G_{n}})^{2} \\
+&D_{G_{n},j} = \sum_{m=1}^{N_{j}}(P_{G_{n},j,mm}^{*}+c_{G_{n}}P_{G_{n},j,mm}-c_{G_{n}})^{2} \\
 &P_{G_{n}}^{*} = X_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}R_{G_{n}}'(R_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}R_{G_{n}}')^{-1}R_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}X_{G_{n}}' \\
 &P_{n} = X_{G_{n}}(X_{G_{n}}'X_{G_{n}})^{-1}X_{G_{n}}' \\
 &c_{G_{n}} = (\frac{n-G_{n}k_{n}}{n-G_{n}k_{n}-2})^{2}\frac{q_{n}+n-G_{n}k_{n}-2}{n-G_{n}k_{n}-4}-1 \end{align*}
 
 and
 
-$$\kappa_{j,t} = E(\epsilon_{G_{n},j}'\epsilon_{G_{n},j}\epsilon_{G_{n},j}'\epsilon_{G_{n},j}\mid X_{G_{n}})/N_{j}\sigma^{4} - 3$$
+$$\kappa_{j,t} = E(\epsilon_{G_{n},j,1}^{4}\mid X_{G_{n}})/\sigma^{4} - 3$$
 \end{lemma}
 
 \begin{proof}
 
-Again, let us rewrite the problem with respect to individual fixed effects.
+We have,
 
-\begin{align*} \sqrt{q_{J}}(\hat F_{G_{n}} - 1) &= \frac{q_{J}^{-1/2}\epsilon_{G}'P_{G}\epsilon_{G}}{(n-k_{n})^{-1}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}} - q_{J}^{1/2} \\
- &=  \frac{q_{J}^{-1/2}[\epsilon_{G}'P_{G}\epsilon_{G}-(c_{J}+o(1))\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}]}{(n-k_{n})^{-1}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}} \end{align*}
+\begin{align*} \sqrt{q_{G}}(\hat F_{G_{n}} - 1) &= \frac{q_{G}^{-1/2}\epsilon_{G}'P_{G}\epsilon_{G}}{(n-k_{n})^{-1}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}} - q_{G}^{1/2} \\
+ &=  \frac{q_{G}^{-1/2}[\epsilon_{G}'P_{G}\epsilon_{G}-(c_{J}+o(1))\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}]}{(n-k_{n})^{-1}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}} \\
+ &= \frac{q_{G}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G}}{(n-G_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})}\end{align*}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(\epsilon_{G}'(P_{G}-c_{n}(I_{j}-P_{G}))\epsilon_{G} \mid  Z_{G_{n}}) &= \sigma^{2}\text{tr}(P_{G}-c_{J}(I_{j}-P_{G})) = \sigma^{2}(q_{J}-c_{J}(n-G_{n}k_{n})) \\
-\text{but } \lim_{J \to \infty} c_{J} &= \frac{q_{J}+n-G_{n}k_{n}-2 - (n - G_{n}k_{n} -4)}{n-G_{n}k_{n}-4} \approx \frac{q_{J}}{n-G_{n}k_{n}} \\
-\implies E(\epsilon_{G}'(P_{G}-c_{n}(I_{j}-P_{G}))\epsilon_{G} \mid  Z_{G_{n}}) &= 0\ a.s. \end{align*}
+\begin{align*} E(\epsilon_{G}'(P_{G}-c_{n}(I_{j}-P_{G}))\epsilon_{G} \mid  Z_{G_{n}}) &= \sigma^{2}\text{tr}(P_{G}-c_{J}(I_{j}-P_{G})) = \sigma^{2}(q_{G}-c_{J}(n-G_{n}k_{n})) \\&= 0\ a.s. \\
+\end{align*}
 
-For the variance,
+As, $\lim_{J \to \infty} c_{J} = \frac{q_{G}+n-G_{n}k_{n}-2 - (n - G_{n}k_{n} -4)}{n-G_{n}k_{n}-4} \approx \frac{q_{G}}{n-G_{n}k_{n}}$. Then for the variance,
 
-$$\mathrm{Var}(q_{J}^{-1/2}\epsilon_{G}'P_{G}^{*}\epsilon_{G}-c_{n}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G} \mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
+$$\mathrm{Var}(q_{G}^{-1/2}\epsilon_{G}'P_{G}^{*}\epsilon_{G}-c_{n}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G} \mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
 
-Where $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{J}}(\hat F_{J}-1)$ and comes from variance of a quadratic form, applied to the numerator. First note that  
+Where $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{G}}(\hat F_{J}-1)$ and comes from variance of a quadratic form, applied to the numerator.
 
-Then,
+Define $a$ to be a column vector of the diagonal elements of $P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}$, the $\mathrm{E}(\epsilon_{G} \mid  X_{n}) = 0$, common component-wise variance $\mathrm{E}(\epsilon_{J,j,i}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon component wise third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
 
-
-$$\sqrt{q_{J}}(\hat F_{J}-1) = \frac{q_{J}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G}}{(n-G_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})} $$
-
-Now define $A = P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}$, then the numerator is $q_{J}^{-1/2}\epsilon_{G}'A\epsilon_{G}$. Define $a$ to be a column vector of the diagonal elements of $A$, , the $\mathrm{E}(\epsilon_{G} \mid  X_{n}) = \theta$, common component-wise variance $\mathrm{E}(\epsilon_{J,j,i}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon component wise third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
-
-$$\mathrm{Var}[q_{n}^{-1/2}e_{n}'Ae_{n}] = q_{n}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2} \text{tr}(A^{2}) + 4\mu_{2}\theta'A^{2}\theta + 4\mu_{3}\theta Aa\right)$$
-
-Since for all $i, \theta_{i} = 0$, we get,
-
-\begin{align*} \mathrm{Var}[q_{J}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G}] &= q_{J}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(A)\right) \\
- &= q_{J}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right) \end{align*}
+\begin{align*} \mathrm{Var}[q_{G}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G}] &= q_{G}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\right) \\
+ &= q_{G}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right) \end{align*}
 
 Now, let $k_{J,j} = \mathrm{E}(\epsilon_{G}\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\mid X_{n})/\sigma^{4}-3N_{j}$, and $D_{J,j} = (P_{G,jj}^{*}+c_{J}P_{G,jj}-c_{n}I_{N_{j}})^{2}$, then,
 
-$$q_{J}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{J}^{-1}\sum_{i=1}^{n}k_{J,j}D_{J,j}$$
+$$q_{G}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{G}^{-1}\sum_{i=1}^{n}k_{J,j}D_{J,j}$$
 
-Now, $\text{tr}((P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})^{2}) = \text{tr}((P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}))$
-
-\begin{align*} (P_{G}^{*}-c_{J}(I_{J}-P_{G}))^{2} &= (P_{G}^{*}P_{G}^{*}+c_{J}2(P_{G}(I_{J}-P_{G})+c_{J}^{2}(I_{J}-P_{G})(I_{J}-P_{G}) \\
- &= (P_{G}^{*}+c_{J}2P_{G}^{*}(I_{J}-P_{G})+c_{J}^{2}(I_{J}-P_{G})) \\
- &= P_{G}^{*}-c_{J}^{2}P_{G}+c_{J}^{2}I_{J} \\
-\implies \text{tr}(P_{G}^{*}-c_{J}^{2}P_{G}+c_{J}^{2}I_{J}) &= q_{J}-c_{J}^{2}k_{J}+c_{J}^{2}n = q_{J}+c_{J}^{2}(n-G_{n}k_{n}) \\
-& = q_{J}+c_{J}q_{J} + o(1) \\
-\implies q_{J}^{-1}*\text{tr}(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}) &= (1+c_{J}) \end{align*}
+Now, 
+\begin{align*}
+\text{tr}((P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})^{2}) &= \mathrm{tr}((P_{G}^{*}P_{G}^{*}+c_{J}2(P_{G}(I_{J}-P_{G})+c_{J}^{2}(I_{J}-P_{G})(I_{J}-P_{G}))) \\
+ &= \mathrm{tr}((P_{G}^{*}+c_{J}2P_{G}^{*}(I_{J}-P_{G})+c_{J}^{2}(I_{J}-P_{G}))) \\
+ &= \mathrm{tr}(P_{G}^{*}-c_{J}^{2}P_{G}+c_{J}^{2}I_{J}) \\
+ &= q_{G}-c_{J}^{2}k_{J}+c_{J}^{2}n = q_{G}+c_{J}^{2}(n-G_{n}k_{n}) \\
+& = q_{G}+c_{J}q_{G} + o(1) \\
+\implies q_{G}^{-1}*\text{tr}(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}) &= (1+c_{J}) \end{align*}
 
 Finally, we get that 
-$$\mathrm{Var}(q_{J}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G})= 2(1+c_{J})+ q_{J}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$$
+$$\mathrm{Var}(q_{G}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G})= 2(1+c_{J})+ q_{G}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$$
 
 Lemma 1 implies that the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
 \end{proof}
@@ -379,9 +351,9 @@ Goal: Try to get access to some of the administrative data sets that Chetty has 
 Our extension fits into a mixed spot between de Jong (1987) and de Jong (1990). The later relies on $4$th moments, and requires that each subset over the sample be of the same length. Comparably, our case partitions the sample space up into a single set of strictly independent vectors. As a result, we attempt to do a straight forward extension of de Jong (1987).
 
 
-Let $X_{1},...,X_{n}$ be a triangular array, such that for each $n$, there exists a partition $J_{n}$ that creates an alternative triangular array $\{Z_{G_{n}}\ :\ 1 \leq j \leq J_{n}\}$ such that each $Z_{G_{n}}$ is a random vector that consists of $N_{j} > 0$ number of observations in it, and that $\mathrm{E}(Z_{G_{n}}X_{k}') = 0\ \forall j,k$, and let $w_{ijJ_{n}}(\cdot,\cdot)$ be Borel functions $\mathbb{R}^{N_{i} \times N_{J}}$ to $\mathbb{R}$ such that $\mathrm{Var}(w_{ijJ_{n}}(\cdot,\cdot) < \infty$. Put
+Let $X_{1},...,X_{n}$ be a triangular array, such that for each $n$, there exists a partition $J_{n}$ that creates an alternative triangular array $\{Z_{G_{n}}\ :\ 1 \leq G \leq G_{n}\}$ such that each $Z_{G_{n}}$ is a random vector that consists of $N_{j} > 0$ number of observations in it, and that $\mathrm{E}(Z_{G_{n}}X_{k}') = 0\ \forall j,k$, and let $w_{ijJ_{n}}(\cdot,\cdot)$ be Borel functions $\mathbb{R}^{N_{i} \times N_{J}}$ to $\mathbb{R}$ such that $\mathrm{Var}(w_{ijJ_{n}}(\cdot,\cdot) < \infty$. Put
 
-$$W(J_{n}) = \sum_{1 \leq i \leq J_{n}}\sum_{1 \leq j \leq J_{n}} w_{ijJ_{n}}(X_{i},Z_{G_{n}})$$
+$$W(J_{n}) = \sum_{1 \leq i \leq G_{n}}\sum_{1 \leq G \leq G_{n}} w_{ijJ_{n}}(X_{i},Z_{G_{n}})$$
 and
 $$W_{ij} = w_{ijJ_{n}}(X_{i},Z_{G_{n}})+w_{jiJ_{n}}(X_{i},Z_{G_{n}})$$
 Where we supress the indices $J_{n}$ and $n$ for ease.
@@ -391,7 +363,7 @@ $W_{ij}$ is called multivariate clean if
 
 $$\mathrm{E}(W_{ij}|X_{i}) = 0\quad \forall i,j$$
 \end{definition}
-If $W(J_{n})$ is clean, then $W_{ij}$ has zero expectation, and the diagonal elements $W_{ii}$ vanish almost surely. For ease, assume $W_{ii} = 0$, then, $W(J_{n}) = \sum_{1 \leq i < j \leq J_{n}}W_{ij}$. Note at this point that many of the following Lemma's from de Jong (1987) are left entirely intact, but now are done with respect to the group index. I repeat them with the required amended block-specific proofs.
+If $W(J_{n})$ is clean, then $W_{ij}$ has zero expectation, and the diagonal elements $W_{ii}$ vanish almost surely. For ease, assume $W_{ii} = 0$, then, $W(J_{n}) = \sum_{1 \leq i < j \leq G_{n}}W_{ij}$. Note at this point that many of the following Lemma's from de Jong (1987) are left entirely intact, but now are done with respect to the group index. I repeat them with the required amended block-specific proofs.
 
 \begin{lemma}
 Let $W(n)$ be multivariate clean. Then, under the assumption that the appropriate moments are finite,
@@ -430,15 +402,15 @@ For the symmetric matrix $A$ with eigenvalues $\mu_{1},...,\mu_{n}$ and $\sum_{1
 
 \begin{align*}
 &\max_{1 \leq i \leq n}\mu_{i}^{2} \to 0,\ n \to \infty \\
-&\max_{1\leq i \leq n}\sum_{1\leq j \leq n}a_{ij}^{2} \to 0 \text{ and } G_{IV} \to 0,\ n \to \infty
+&\max_{1\leq i \leq n}\sum_{1\leq G \leq n}a_{ij}^{2} \to 0 \text{ and } G_{IV} \to 0,\ n \to \infty
 \end{align*}
 \end{lemma}
 
 \begin{theorem}
-Let $W(G)$ be multivariate clean with $\sum_{1 \leq j \leq G}N_{j} = n$, and let there exist a sequence of real numbers $K(G)$ such that.
+Let $W(G)$ be multivariate clean with $\sum_{1 \leq G \leq G}N_{j} = n$, and let there exist a sequence of real numbers $K(G)$ such that.
 
 \begin{align*}
-&K(J)^{2}\sigma(J)^{-2}\max_{1 \leq i \leq J}\sigma_{ij}^{2} \to 0,\ J \to \infty \\
+&K(J)^{2}\sigma(J)^{-2}\max_{1 \leq i \leq G}\sigma_{ij}^{2} \to 0,\ J \to \infty \\
 &\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I_{\{|W_{ij}| > K(J)\sigma_{ij}\}} \to 0, J \to \infty \\
 &\sigma(J)^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0, J \to \infty
 \end{align*}
@@ -454,5 +426,21 @@ As a result, the results for Theorem 5.1 hold for functions that satisfy the mul
 \end{proof}
 
 Note, a lot more machinery is involved in de Jong (1990), but this CLT allows for a more flexible  functional form. We can see this as de Jong (1987) and de Jong (1990) rely on a "free index" criteria, but in our multivariate extension rely on a "free set" criteria.   
+
+\begin{lemma}\label{forth}
+$$\mathrm{E}(e_{j}'e_{j}e_{j}'e_{j}) = N_{j}\mu_{4}+N_{j}(N_{j}-1)\sigma^{4}$$
+\end{lemma}
+
+\begin{proof}
+\begin{align*}
+e_{j}'e_{j}e_{j}'e_{j} &= (e_{1}+....e_{N_{j}})(e_{1}+...+e_{N_{J}})'(e_{1}+....e_{N_{j}})(e_{1}+...+e_{N_{J}})' \\
+&= (e_{1}^{2}+...+e_{N_{J}}^{2})(e_{1}^{2}+...+e_{N_{J}}^{2}) \\
+&= e_{1}^{4}+...e_{N_{j}}^{4}+\sum_{i=1}^{N_{J}}\sum_{k\neq i}e_{i}^{2}e_{k}^{2}
+\end{align*}
+
+Then, by linearity of expectations
+
+$$\mathrm{E}e_{j}'e_{j}e_{j}'e_{j} = N_{j}\mu_{4}+N_{j}(N_{j}-1)\sigma^{4}$$
+\end{proof}
 
 \end{document}
