@@ -1,5 +1,5 @@
 set.seed(1989)
-nsim <- 100
+nsim <- 500
 
 #### test notes ###
 # running the mcdesign with nsim = 50 and n = 100 did not throw any errors (x3)
@@ -14,8 +14,8 @@ mcdesign <- expand.grid(n = c(100,200,600), # number of observations
                         x = c("norm"), # what distribution to pull regressors from
                         e = c("rt", "re2"), # error term structure
                         edf = c(5, 30), #  effective degrees of freedom if using the students t-test
-                        k = c(10),
-                        j = c(.02,.04), # ratio of regressors to n
+                        k = c(.1,.2,.4),
+                        j = c(.02,.04,.1), # ratio of regressors to n
                         nrest = c("1", "j*k/2", "j*(k-1)"), stringsAsFactors = FALSE) # number of restrictions
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
@@ -51,9 +51,9 @@ rpval <- function(n, rx, px, re, j, k, nrst, het = FALSE) {
   }
   
   c("F"    = pf(stats[1], nrst, n - k, lower.tail = FALSE),
-    "N"    = pnorm(stats[2], lower.tail = FALSE),        
+    "N"    = pnorm(stats[2], lower.tail = FALSE),       
     "Wald" = wald)
-}            
+}           
 
 
 ### HOMOSKEDASTIC MONTE-CARLO ###
@@ -64,7 +64,7 @@ domc <- function(mcdesign, nsim, het = FALSE, size = 0.05) {
       rx <- eval(parse(text = paste("r", x, sep = ""))) # rnorm or rcauchy gives draws from the distribution
       px <- eval(parse(text = paste("p", x, sep = ""))) # pnorm gives distribution function
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-      k <- k
+      k <- floor(1/j*k)
       j <- n*j
       nrst <- eval(parse(text = nrest)) # nrest
       rpval(n, rx, px, re, j, k, nrst, het) #rpval...
