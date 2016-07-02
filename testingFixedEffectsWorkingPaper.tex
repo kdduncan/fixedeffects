@@ -148,79 +148,77 @@ K(g)^{2}\sigma(g)^{2} \max_{1 \leq i \leq g} \sum_{1 \leq j \leq g} \sigma_{ij}^
 Where $\Lambda_{g}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,g_{n}$ along the diagonal. We know that $\sigma_{ij}^{2} = \mathrm{E}(e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{*2} = P_{mm}-P_{mm}^{*2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
 
 \begin{align*}
-\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{*2} &+ \sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{*2} = P_{g,ii,m_{i}m_{i}}^{*} - P_{g,ii,m_{i}m_{i}}^{*2} \\
-\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2}  &= P_{g,ii,m_{i}m_{i}} - P_{g,ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
+\sum_{j \neq i}^{g}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{*2} &+ \sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{*2} = P_{g,ii,m_{i}m_{i}}^{*} - P_{g,ii,m_{i}m_{i}}^{*2} \\
+\sum_{j \neq i}^{g}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2}  &= P_{g,ii,m_{i}m_{i}} - P_{g,ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
 \end{align*}
 
 This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{g,ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq g_{n}$ we get that
 
-$$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
+$$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{g}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
 
 Then, for Condition I, we get that
-$$\max_{1 \leq i \leq G}\sum_{1 \leq G \leq G} \sigma_{ij}^{2} = 4q_{g}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{g}^{-1/4}N_{i} <  \infty$$
+$$\max_{1 \leq i \leq g}\sum_{1 \leq j \leq g} \sigma_{ij}^{2} = 4q_{g}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{g}^{-1/4}N_{i} <  \infty$$
 
 Thus, Condition I is met for any $K(g) = o(q_{g}^{1/4})$. Condition II follows as we know that each component of $\epsilon_{g,i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(g) \to \infty$. Therefore
-$$\max_{1 \leq i < j \leq G} \sigma_{ij}^{-2} \mathrm{E}\left((e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2}I_{\{|e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j}| > K(g)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
+$$\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2} \mathrm{E}\left((e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2}I_{\{|e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j}| > K(g)\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
 
 For the third condition, $| \lambda_{\max}(P_{g}^{*}-\Lambda_{g})| \leq |\lambda_{\max}P_{g}^{*} - \lambda_{\min}(\Lambda_{g})| \leq 1$. Thus condition III is automatically satisfied.
 \end{proof}
 
 \begin{lemma}\label{asymnorm}
-Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $k_{n} \to \infty$ with $\lim k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
+Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $g_{n}k_{n} \to \infty$ with $\lim g_{n}k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
 
-\begin{equation} \frac{\sqrt{q_{g_{n}}}}{\nu_{g_{n}}}(\hat F_{g_{n}} - 1) \to^{d} N(0,1) \end{equation}
+\begin{equation} \frac{\sqrt{q_{g}}}{\nu_{g}}(\hat F_{g} - 1) \to^{d} N(0,1) \end{equation}
 
 with
 
-\begin{align*} &\nu_{j}^{2} = 2(1+c_{n})+q_{g_{n}}^{-1/4}\sum_{t=1}^{g_{n}}\kappa_{g_{n},t}D_{g_{n},t} \\
-&D_{g_{n},j} = \sum_{m=1}^{N_{j}}(P_{g_{n},j,mm}^{*}+c_{g_{n}}P_{g_{n},j,mm}-c_{g_{n}})^{2} \\
-&P_{g_{n}}^{*} = Z_{g_{n}}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{g_{n}}'(R_{g_{n}}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{g_{n}}')^{-1}R_{g_{n}}(Z_{g_{n}}'Z_{g_{n}})^{-1}Z_{g_{n}}' \\
-&P_{n} = Z_{g_{n}}(Z_{g_{n}}'Z_{g_{n}})^{-1}Z_{g_{n}}' \\
-&c_{g_{n}} = (\frac{n-g_{n}k_{n}}{n-g_{n}k_{n}-2})^{2}\frac{q_{n}+n-g_{n}k_{n}-2}{n-g_{n}k_{n}-4}-1 \end{align*}
+\begin{align*} &\nu_{g}^{2} = 2(1+c_{g})+q_{g}^{-1/4}\sum_{i=1}^{g}\kappa_{g,i}D_{g,i} \\
+&D_{g,j} = \sum_{m=1}^{N_{j}}(P_{g,jj,mm}^{*}+c_{g}P_{g,jj,mm}-c_{g})^{2} \\
+&P_{g}^{*} = Z_{g}(Z_{g}'Z_{g})^{-1}R_{g}'(R_{g}(Z_{g}'Z_{g})^{-1}R_{g}')^{-1}R_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
+&P_{g} = Z_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
+&c_{g} = (\frac{n-g_{n}k_{n}}{n-g_{n}k_{n}-2})^{2}\frac{q_{n}+n-g_{n}k_{n}-2}{n-g_{n}k_{n}-4}-1 \end{align*}
 
 and
 
-$$\kappa_{j,t} = E(\epsilon_{g_{n},j,1}^{4}\mid Z_{g_{n}})/\sigma^{4} - 3$$
+$$\kappa_{g,i} = E(\epsilon_{g,j,1}^{4}\mid Z_{g})/\sigma^{4} - 3$$
 \end{lemma}
 
 \begin{proof}
 
 We have,
 
-\begin{align*} \sqrt{q_{G}}(\hat F_{g_{n}} - 1) &= \frac{q_{G}^{-1/2}\epsilon_{G}'P_{G}\epsilon_{G}}{(n-k_{n})^{-1}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}} - q_{G}^{1/2} \\
- &=  \frac{q_{G}^{-1/2}[\epsilon_{G}'P_{G}\epsilon_{G}-(c_{J}+o(1))\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}]}{(n-k_{n})^{-1}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G}} \\
- &= \frac{q_{G}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G}}{(n-g_{n}k_{n})^{-1}e_{n}'(I_{n}-P_{n})e_{n})}\end{align*}
+\begin{align*} \sqrt{q_{g}}(\hat F_{g} - 1) &= \frac{q_{g}^{-1/2}\epsilon_{g}'P_{g}^{*}\epsilon_{g}}{(n-k_{n})^{-1}\epsilon_{g}'(I_{J}-P_{g})\epsilon_{g}} - q_{g}^{1/2} \\
+ &=  \frac{q_{g}^{-1/2}[\epsilon_{g}'P_{g}^{*}\epsilon_{g}-(c_{g}+o(1))\epsilon_{g}'(I_{g}-P_{g})\epsilon_{g}]}{(n-k_{n})^{-1}\epsilon_{g}'(I_{g}-P_{g})\epsilon_{g}} \\
+ &= \frac{q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g}}{(n-g_{n}k_{n})^{-1}\epsilon_{g}'(I_{n}-P_{g})\epsilon_{g}}\end{align*}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(\epsilon_{G}'(P_{G}-c_{n}(I_{j}-P_{G}))\epsilon_{G} \mid  Z_{g_{n}}) &= \sigma^{2}\text{tr}(P_{G}-c_{J}(I_{j}-P_{G})) = \sigma^{2}(q_{G}-c_{J}(n-g_{n}k_{n})) \\&= 0\ a.s. \\
+\begin{align*} E(\epsilon_{g}'(P_{g}^{*}-c_{g}(I_{g}-P_{g}))\epsilon_{g} \mid  Z_{g}) &= \sigma^{2}\text{tr}(P_{g}^{*}-c_{g}(I_{g}-P_{g})) = \sigma^{2}(q_{g}-c_{g}(n-g_{n}k_{n})) \\&= 0\ a.s. \\
 \end{align*}
 
-As, $\lim_{J \to \infty} c_{J} = \frac{q_{G}+n-g_{n}k_{n}-2 - (n - g_{n}k_{n} -4)}{n-g_{n}k_{n}-4} \approx \frac{q_{G}}{n-g_{n}k_{n}}$. Then for the variance,
+As, $\lim_{J \to \infty} c_{g} = \frac{q_{g}+n-g_{n}k_{n}-2 - (n - g_{n}k_{n} -4)}{n-g_{n}k_{n}-4} \approx \frac{q_{g}}{n-g_{n}k_{n}}$. Then for the variance,
 
-$$\mathrm{Var}(q_{G}^{-1/2}\epsilon_{G}'P_{G}^{*}\epsilon_{G}-c_{n}\epsilon_{G}'(I_{J}-P_{G})\epsilon_{G} \mid  X_{n}) = \nu_{n}^{2}\ a.s. $$
+$$\mathrm{Var}(q_{g}^{-1/2}(\epsilon_{g}'P_{g}^{*}\epsilon_{g}-c_{g}\epsilon_{g}'(I_{g}-P_{g})\epsilon_{g}) \mid  Z_{g}) = \nu_{g}^{2}\ a.s. $$
 
-Where $\nu_{n}^{2}$ is the asymptotic variance of $\sqrt{q_{G}}(\hat F_{J}-1)$ and comes from variance of a quadratic form, applied to the numerator.
+Where $\nu_{g}^{2}$ is the asymptotic variance of $\sqrt{q_{g}}(\hat F_{g}-1)$ and comes from variance of a quadratic form, applied to the numerator. Define $a$ to be a column vector of the diagonal elements of $P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g}$, the $\mathrm{E}(\epsilon_{g} \mid  Z_{g}) = 0$, common component-wise variance $\mathrm{E}(\epsilon_{g,j,i}^{2} \mid  Z_{g}) = \mu_{2}$, and commmon component wise third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
 
-Define $a$ to be a column vector of the diagonal elements of $P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}$, the $\mathrm{E}(\epsilon_{G} \mid  X_{n}) = 0$, common component-wise variance $\mathrm{E}(\epsilon_{J,j,i}^{2} \mid  X_{n} ) = \mu_{2}$, and commmon component wise third and forth moments about their means $\mu_{3}, \mu_{4}$. Then, 
+\begin{align*} \mathrm{Var}[q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g}] &= q_{g}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\right) \\
+ &= q_{g}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\right) \end{align*}
 
-\begin{align*} \mathrm{Var}[q_{G}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G}] &= q_{G}^{-1}\left((\mu_{4}-3\mu_{2}^{2})a'a + 2 \mu_{2}^{2}\text{tr}(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\right) \\
- &= q_{G}^{-1}\left((\mu_{4}/\sigma^{4}-3)a'a + 2 \text{tr}(A)\right) \end{align*}
+Now, let $k_{g,j} = \mathrm{E}(\epsilon_{g,j,1}^{4} \mid Z_{g})/\sigma^{4}-3$, and $D_{g,j} = \sum_{m}^{N_{j}}(P_{g,jj,mm}^{*}+c_{J}P_{g,jj,mm}-c_{g})^{2}$, then,
 
-Now, let $k_{J,j} = \mathrm{E}(\epsilon_{G}\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\mid X_{n})/\sigma^{4}-3N_{j}$, and $D_{J,j} = (P_{G,jj}^{*}+c_{J}P_{G,jj}-c_{n}I_{N_{j}})^{2}$, then,
-
-$$q_{G}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{G}^{-1}\sum_{i=1}^{n}k_{J,j}D_{J,j}$$
+$$q_{g}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{g}^{-1}\sum_{j=1}^{g}k_{g,j}D_{g,j}$$
 
 Now, 
 \begin{align*}
-\text{tr}((P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})^{2}) &= \mathrm{tr}((P_{G}^{*}P_{G}^{*}+c_{J}2(P_{G}(I_{J}-P_{G})+c_{J}^{2}(I_{J}-P_{G})(I_{J}-P_{G}))) \\
- &= \mathrm{tr}((P_{G}^{*}+c_{J}2P_{G}^{*}(I_{J}-P_{G})+c_{J}^{2}(I_{J}-P_{G}))) \\
- &= \mathrm{tr}(P_{G}^{*}-c_{J}^{2}P_{G}+c_{J}^{2}I_{J}) \\
- &= q_{G}-c_{J}^{2}k_{J}+c_{J}^{2}n = q_{G}+c_{J}^{2}(n-g_{n}k_{n}) \\
-& = q_{G}+c_{J}q_{G} + o(1) \\
-\implies q_{G}^{-1}*\text{tr}(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J}) &= (1+c_{J}) \end{align*}
+\text{tr}((P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})^{2}) &= \mathrm{tr}((P_{g}^{*}P_{g}^{*}+c_{g}2(P_{g}^{*}(I_{g}-P_{g})+c_{g}^{2}(I_{g}-P_{g})(I_{g}-P_{g}))) \\
+ &= \mathrm{tr}((P_{g}^{*}+c_{g}2P_{g}^{*}(I_{g}-P_{g})+c_{g}^{2}(I_{g}-P_{g}))) \\
+ &= \mathrm{tr}(P_{g}^{*}-c_{g}^{2}P_{g}+c_{g}^{2}I_{g}) \\
+ &= q_{g}-c_{g}^{2}k_{g}+c_{g}^{2}n = q_{g}+c_{g}^{2}(n-g_{n}k_{n}) \\
+& = q_{g}+c_{g}q_{g} + o(1) \\
+\implies q_{g}^{-1}*\text{tr}(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g}) &= (1+c_{g}) \end{align*}
 
 Finally, we get that 
-$$\mathrm{Var}(q_{G}^{-1/2}\epsilon_{G}'(P_{G}^{*}+c_{J}P_{G}-c_{J}I_{J})\epsilon_{G})= 2(1+c_{J})+ q_{G}^{-1}\sum_{i=1}^{N}k_{n,i}D_{n,i}$$
+$$\mathrm{Var}(q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g})= 2(1+c_{g})+ q_{g}^{-1}\sum_{j=1}^{g}k_{g,j}D_{g,j}$$
 
 Lemma 1 implies that the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
 \end{proof}
@@ -228,9 +226,9 @@ Lemma 1 implies that the numerator is asymptotically normal and the denominator 
 
 \begin{theorem}
 Suppose that the conditions of Lemma 2.1 hold, but $q_{n}$ and $k_{n}$ may be bounded. Define the random variable,
-$$g_{n} = \psi_{n} \hat F_{n} + (1-\psi_{n}), \quad \psi_{n} = \frac{\sqrt(2(1+c_{n})}{\nu_{n}}$$
+$$G_{n} = \psi_{g} \hat F_{g} + (1-\psi_{g}), \quad \psi_{g} = \frac{\sqrt(2(1+c_{g})}{\nu_{g}}$$
 
-Under (\ref{null}), $P[g_{n} > z_{n,\alpha}] \to \alpha$; each $z_{n,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{n}$ and $n-k_{n}$ degrees of freedom.
+Under (\ref{null}), $P[G_{n} > z_{g,\alpha}] \to \alpha$; each $z_{g,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{g}$ and $n-g_{n}k_{n}$ degrees of freedom.
 \end{theorem}
 
 \begin{lemma}
