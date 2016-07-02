@@ -1,23 +1,18 @@
-\documentclass{article}
+\documentclass[12pt]{article}
 
-\usepackage{amsmath}
-\usepackage{amssymb}
-\usepackage{amsthm}
-\usepackage[ampersand]{easylist}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
 
-\newtheorem{theorem}{Theorem}
-\newtheorem{assumption}{Assumption}
-\newtheorem{lemma}{Lemma}
-\newtheorem{claim}{Claim}
-\newtheorem{definition}{Definition}
-\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
 
 \newcommand{\E}{\mathrm{E}}
-
 \newcommand{\Var}{\mathrm{Var}} 
-
 \newcommand{\tr}{\mathrm{tr}}
-\DeclareMathOperator{\vect}{vec}
 
 
 \begin{document}
@@ -48,20 +43,6 @@ Useful cases for this estimator might be that as the number of observations grow
 This paper provides a test statistic for multiple hypothesis testing of fixed effects when $g_{n}k_{n} / n > 0$ in the limit. The goal is to provide researchers using larger data sets to be able to test for the equality of fixed effects to test at what level heterogeneous effects actually appear at the individual level.
 
 \section{Asymptotic Theory}
-
-\begin{table}
-
-\begin{tabular}{ccl}
-Individuals & Groups & Purpose \\
-$n$ & $g_{n}$ & number of observations/groups \\
-$i$ & $j$ & indexing variable \\
-$y_{i}$ & $w_{j}$ & dependent variable \\
-$x_{n,i}$ & $z_{g,j}$ & independent variables \\
-$e_{n,i}$ & $\epsilon_{g,j}$ & error term \\
-$Q_{n}$ & $P_{g_{n}}$ & projection matrix \\
-$Q_{n}^{*}$ & $P_{g_{n}}^{*}$ & projection matrix of restricted model
-\end{tabular}
-\end{table}
 
 Denote $n$ to be the current number of observations in a sample, and each observation indexed by $i$.
 
@@ -224,144 +205,53 @@ Lemma 1 implies that the numerator is asymptotically normal and the denominator 
 \end{proof}
 
 
-\begin{theorem}
-Suppose that the conditions of Lemma 2.1 hold, but $q_{n}$ and $k_{n}$ may be bounded. Define the random variable,
-$$G_{n} = \psi_{g} \hat F_{g} + (1-\psi_{g}), \quad \psi_{g} = \frac{\sqrt(2(1+c_{g})}{\nu_{g}}$$
+\begin{theorem} \label{gstat}
+Suppose that the conditions of Lemma 2.1 hold, but $q_{g}$ and $g_{n}k_{n}$ may be bounded. Define the random variable,
+$$G_{n} = \psi_{g} \hat F_{g} + (1-\psi_{g}), \quad \psi_{g} = \frac{\sqrt{2(1+c_{g})}}{\nu_{g}}$$
 
 Under (\ref{null}), $P[G_{n} > z_{g,\alpha}] \to \alpha$; each $z_{g,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{g}$ and $n-g_{n}k_{n}$ degrees of freedom.
 \end{theorem}
 
-\begin{lemma}
-$$\mathrm{E}(\epsilon_{j}'\epsilon_{j}\epsilon_{j}'\epsilon_{j}) = \mu_{4}N_{j}+\sigma^{4}N_{j}(N_{j}-1)\ a.s. $$
-\end{lemma}
+\begin{proof} Define a sequence of random variables $\{F_{q}^{*}\}$ such that $F_{q}^{*} \sim F(q_{g},n-g_{n}k_{n})$. Lemma 2.1 implies that
 
-\begin{proof}
-\begin{align*}
-\epsilon_{j}'\epsilon_{j}\epsilon_{j}'\epsilon_{j} &= (e_{1}+....e_{N_{j}})(e_{1}+...+e_{N_{J}})'(e_{1}+....e_{N_{j}})(e_{1}+...+e_{N_{J}})' \\
-&= (e_{1}^{2}+...+e_{N_{J}}^{2})(e_{1}^{2}+...+e_{N_{J}}^{2}) \\
-&= e_{1}^{4}+...e_{N_{j}}^{4}+\sum_{i=1}^{N_{J}}\sum_{k\neq i}e_{i}^{2}e_{k}^{2}
-\end{align*}
+$$\sqrt{\frac{q_{g}}{2(1+c_{g})}}(F_{g}-1) \to^{d} N(0,1)$$
 
-Then, by linearity of expectations
+and
 
-$$\mathrm{E}\epsilon_{j}'\epsilon_{j}\epsilon_{j}'\epsilon_{j} = N_{j}\mu_{4}+N_{j}(N_{j}-1)\sigma^{4}$$
-\end{proof}
+$$\frac{\sqrt{q_{g}}}{\nu_{g}}(\hat{F_{g}}-1) \to^{d} N(0,1)$$
 
-\begin{lemma}
-\begin{align*}
-\mathrm{E}(\epsilon_{j}'\epsilon_{j}\epsilon_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\epsilon_{j}'\epsilon_{j}\epsilon_{j}'P_{Gs}e_{s}) = \mu_{4}\sum_{m=1}^{N_{j}}P_{G,jj,mm}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(\epsilon_{j}'\epsilon_{j}\Sigma'\epsilon_{j}) &= \mathrm{E}(\sum_{s}\epsilon_{j}'\epsilon_{j}e_{s}'P_{sj}\epsilon_{j}) = \mu_{4}\sum_{m=1}^{N_{j}}P_{G,jj,mm}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(\epsilon_{j}\Sigma \epsilon_{j}'\epsilon_{j}) &= \mathrm{E}(\sum_{s}\epsilon_{j}'P_{Gs}e_{s}\epsilon_{j}\epsilon_{j}) = \mu_{4}\sum_{m=1}^{N_{j}}P_{G,jj,mm}\ a.s.\ \text{ if } s = j \\
-\mathrm{E}(\Sigma'\epsilon_{j}\epsilon_{j}'\epsilon_{j}) &= \mathrm{E}(\sum_{s}e_{s}P_{sj}\epsilon_{j}\epsilon_{j}'\epsilon_{j}) = \mu_{4}\sum_{m=1}^{N_{j}}P_{G,jj,mm}\ a.s.\ \text{ if } s = j \\ 
-\end{align*}
-\end{lemma}
+as $q_{g} \to \infty$. As a result,
 
-\begin{proof}
-The proofs are nearly identical, so we only show it for the first one.
-\begin{align*}
-\epsilon_{j}'\epsilon_{j}\epsilon_{j}'P_{G,js}\epsilon_{s} &= \sum_{s=1}^{g_{n}}(e_{1}^{2}+...+e_{N_{j}}^{2})(e_{j,1}e_{s,1}P_{G,js,11}+...+e_{j,N_{j}}e_{s,N_{s}}P_{G,js,N_{j}N_{s}}+\sum_{m=1}^{N_{j}}\sum_{n\neq m}e_{j,m}e_{s,n}P_{G,js,mn}) \\
-&= (e_{1}^{4}P_{11}+...+e_{N_{j}}^{4}P_{G,jj,N_{j}N_{j}}+\sum_{m}\sum_{n\neq m}e_{j,m}^{2}e_{s,n}^{2}P_{G,js,mm}^{2}P_{G,js,nn}^{2} \\
-&+\sum_{m}\sum_{n}\sum_{o\neq n}e_{j,m}^{2}e_{j,n}e_{s,o}P_{G,js,no})
-\end{align*}
+$$\frac{\sqrt{2(1+c_{g})q_{g}}}{\nu_{g}}(\hat{F_{g}}-1) =^{d} \sqrt{q_{g}}(F_{g}^{*}-1)+o_{p}(1)$$
 
-Applying expectations gives,
+and convergence in distribution follows.
 
-$$\mathrm{E}(\epsilon_{j}'\epsilon_{j}\epsilon_{j}'P_{js}\epsilon_{s}) = \mu_{4}\sum_{i}^{N_{j}}P_{ii}+\sigma^{4}\sum_{i}\sum_{j \neq i}P_{ij}^{2}$$
+Now suppose that $q_{g}$ is bounded. The numerator of the $F$-statistic under the null is equal to,
 
-if and only if $s = j$ and $0$ otherwise.
+$$\epsilon_{g}'P_{g}^{*}\epsilon_{g}/q_{g} = \hat{\alpha_{g}}'R_{g}(Z_{g}'Z_{g})^{-1}R_{g}'\hat{\alpha_{g}}/q_{g}$$
 
-\end{proof}
-
-\begin{lemma}
-\begin{align*}
-\mathrm{E}(\epsilon_{j}'\epsilon_{j}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{j}'\epsilon_{j}e_{s}'P_{sj}P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\epsilon_{j}'\Sigma \epsilon_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{j}'P_{Gs}e_{s}\epsilon_{j}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\epsilon_{j}'\Sigma\Sigma'\epsilon_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}\epsilon_{j}'P_{Gs}e_{s}\epsilon_{j}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma'\epsilon_{j}\Sigma'\epsilon_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}\epsilon_{j}e_{s}P_{sj}\epsilon_{j}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma'\Sigma \epsilon_{j}'\epsilon_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}P_{Gu}e_{u}\epsilon_{j}'\epsilon_{j}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\mathrm{E}(\Sigma' \epsilon_{j}\epsilon_{j}'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}e_{s}'P_{sj}\epsilon_{j}\epsilon_{j}'P_{Gu}e_{u}) = \mu_{4}\mathrm{tr}P_{Gj}^{2}\ a.s. \text{ if } s = u = j\\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}\ a.s. \text{ if } u = s\\
-\end{align*}
-\end{lemma}
-
-\begin{lemma}
-\begin{align*}
-\mathrm{E}(\epsilon_{j}'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}\epsilon_{j}'P_{Gs}e_{s}e_{u}'P_{uj}P_{Gv}e_{v}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j \\
-&= \sigma^{4}\mathrm{tr}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma' \epsilon_{j}\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}\epsilon_{j}e_{u}'P_{uj}P_{Gv}e_{v}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
-&= \sigma^{4}\mathrm{tr}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma'\Sigma \epsilon_{j} \Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{Gu}e_{u}\epsilon_{j}P_{Gv}e_{v} ) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
-&= \sigma^{4}\mathrm{tr}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
-\mathrm{E}(\Sigma'\Sigma\Sigma'\epsilon_{j}) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}e_{s}'P_{sj}P_{Gu}e_{u}e_{v}'P_{vj}\epsilon_{j}) = \mu_{4}\mathrm{tr}P_{Gj}^{3}\ a.s. \text{ if } s = u = v = j\\
-&= \sigma^{4}\mathrm{tr}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
-\end{align*}
-\end{lemma}
-
-\begin{lemma}
-\begin{align*}
-\mathrm{E}(\Sigma'\Sigma\Sigma'\Sigma) &= \mathrm{E}(\sum_{s}\sum_{u}\sum_{v}\sum_{w}e_{s}'P_{sj}P_{Gu}e_{u}e_{v}'P_{vu}P_{uw}e_{w}) = \mu_{4}\mathrm{tr}P_{Gj}^{4}\ a.s.\text{ if } s = u = v = w = j \\
-&= \sigma^{4}\mathrm{tr}P_{sj}P_{Gs}P_{sj}P_{Gs}\ a.s. \text{ if } u = v =s\\
-\end{align*}
-\end{lemma}
-
-
-
-\begin{lemma}
-Suppose the conditions of Theorem 2.2 hold and that $\kappa_{n,i} = \kappa_{J}$ for all $i$, and define.
-
-$$\hat \kappa_{J} = J^{-1}\sum_{j=1}^{J} \frac{e'ee'e/\hat \sigma^{4} - w_{J,1}}{w_{J,2}} - 3N_{j}$$
 with
-$$W_{J,1} = J^{-1}\sum_{j=1}^{J}\left(6P_{G,jj}-15P_{G,ii}^{2}+12P_{G,ii}^{3}-3\sum_{k=1}^{J}P_{n,st}^{J}\right)$$
+
+$$\hat{\alpha_{g}} = [R_{g}(Z_{g}'Z_{g})^{-1}R_{g}^{\prime}]^{-1}R_{g}(Z_{g}^{\prime}Z_{g})^{-1}Z_{g}^{\prime}\epsilon_{g}$$
+
+the coefficient estimates from the regression of $\epsilon_{g}$ on $Z_{g}(Z_{g}^{\prime}Z_{g})^{-1}R_{g}$. Then, we can show that $\hat{\alpha_{g}}$ is asymptotically normal, so $q_{g}\hat{F_{g}} =^{d} \chi_{q_{g}}^{2}+o_{p}(1)$ and, since $(q_{g}\hat{F_{g}})^{2}$ is uniformly integrable, $\mathrm{Var}(q_{n}\hat{F_{g}} \mid Z_{g})-2q_{g} \to 0$ as $g \to \infty$. Since $c_{g} \to 0$ as well, $\nu_{g} \to 1$, completing the proof.
+\end{proof}
+
+\begin{lemma}
+Suppose the conditions of Theorem \ref{gstat} hold and that $\kappa_{g,i} = \kappa_{g}$ for all $i$, and define.
+
+$$\hat \kappa_{g} = n^{-1}\sum_{j=1}^{g} \frac{e_{g,j,1}^{4}/\hat \sigma^{4} - W_{g,1}}{W_{g,2}} - 3$$
+with
+$$W_{g,1} = n^{-1}\sum_{j=1}^{g}\left(6P_{g,jj}-15P_{g,ii}^{2}+12P_{g,ii}^{3}-3\sum_{k=1}^{g}P_{g,st}^{4}\right)$$
 and
-$$W_{J,2} = J^{-1}\sum_{j=1}^{J}\left(1-4P_{G,ii}-6P_{G,jj}^{2}+4P_{G,ii}^{3}+\sum_{k=1}^{J}P_{G,kj}^{4}\right)$$
+$$W_{g,2} = n^{-1}\sum_{j=1}^{g}\left(1-4P_{g,ii}-6P_{g,jj}^{2}+4P_{g,ii}^{3}+\sum_{k=1}^{g}P_{g,kj}^{4}\right)$$
 Then,
-$$2(1+c_{n})+(\hat k_{n} / q_{n} )\sum_{j=1}^{J}N_{j}D_{n,t}$$
+$$2(1+c_{g})+(\hat k_{g} / q_{g} )\sum_{j=1}^{g}D_{g,j}$$
 \end{lemma}
 
 \begin{proof}
-We want to actively estimate $\mu_{4}$...
-
-$$\hat \epsilon_{g_{n},j}'\epsilon_{g_{n},j}\epsilon_{g_{n},j}'\epsilon_{g_{n},j} = (\epsilon_{g_{n},j} -\sum_{k=1}^{J}P_{G,jk}\epsilon_{J,k})' (\epsilon_{g_{n},j} -\sum_{k=1}^{J}P_{G,jk}\epsilon_{J,k}) (\epsilon_{g_{n},j} -\sum_{k=1}^{J}P_{G,jk}\epsilon_{J,k})' (\epsilon_{g_{n},j} -\sum_{k=1}^{J}P_{G,jk}\epsilon_{J,k})$$
-
-Define $\Sigma = \sum_{k=1}^{J}P_{Gk}e_{k}$. Then, the expected value is,
-
-\begin{align*}\mathrm{E}(\hat \epsilon_{g_{n},j}'\epsilon_{g_{n},j}\epsilon_{g_{n},j}'\epsilon_{g_{n},j} \mid Z_{g_{n}}) &= \mathrm{E}(\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\epsilon_{G}-\epsilon_{G}'\epsilon_{G}\epsilon_{G}'\Sigma-\epsilon_{G}'\epsilon_{G}\Sigma'\epsilon_{G}-\epsilon_{G}\Sigma \epsilon_{G}'\epsilon_{G}+\epsilon_{G}'\epsilon_{G}\Sigma'\Sigma + \epsilon_{G}'\Sigma \epsilon_{G}'\Sigma \\  &+ \epsilon_{G}'\Sigma\Sigma'\epsilon_{G}+\Sigma'\epsilon_{G}\Sigma'\epsilon_{G}+\Sigma'\Sigma \epsilon_{G}'\epsilon_{G}+\Sigma' \epsilon_{G}\epsilon_{G}'\Sigma -\epsilon_{G}'\Sigma\Sigma'\Sigma \\ &-\Sigma' \epsilon_{G}\Sigma'\Sigma - \Sigma'\Sigma \epsilon_{G} \Sigma - \Sigma'\Sigma\Sigma'\epsilon_{G}+\Sigma'\Sigma\Sigma'\Sigma)\end{align*}
-
-
-As a result of Lemma's....
-
-\begin{align*}
-\mathrm{E}(\hat \epsilon_{g_{n},j}'\epsilon_{g_{n},j}\epsilon_{g_{n},j}'\epsilon_{g_{n},j} \mid Z_{g_{n}}) &= \mu_{4}(N_{j}+4\mathrm{tr}P_{Gj}+6\mathrm{tr}P_{Gj}^{2}-4\mathrm{tr}P_{Gj}^{3}+\sum_{s}\mathrm{tr}(P_{sj}P_{Gs}P_{sj}P_{Gs}))\\ &+\sigma^{4}(6\sum_{s \neq t}\mathrm{tr}(P_{Gs}P_{sj}P_{G}P_{Gs})-12\sum_{s\neq t}\mathrm{tr}(P_{Gs}P_{sj}P_{G}P_{Gs})+3\sum_{s}\sum_{u \neq s}\mathrm{tr}(P_{Gs}P_{sj}P_{Gu}P_{uj}) \\
-&= \mu_{4}(N_{j}-4\text{tr}P_{n,jj}+6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ &-4\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}+\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4})\\ &+ \sigma^{4}(6\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}-15\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{2} \\ & +12\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{3}-3\sum_{k}\sum_{m_{1}=1}^{N_{j}}P_{n,jj,m_{1}m_{1}}^{4}) \end{align*}
-
-Where this last equality holds as for each row $m_{i}$
-$$\sum_{n \neq m}P_{n,nm}^{2} = P_{mm}-P_{n,mm}^{2}$$
-such that in our group case, we have,
-$$\sum_{j \neq i}^{J}\sum_{1 \leq m_{j} \leq N_{j}}P_{ij,m_{i}m_{j}}^{2}  = P_{ii,m_{i}m_{i}} - P_{ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{ii,m_{i}m_{k}}^{2}\ a.s.$$
-
-
-The result then follows from the following limits:
-
-\begin{align}
-&n^{-1}\sum_{j=1}^{J}\epsilon_{g_{n},j}'\epsilon_{g_{n},j}\epsilon_{g_{n},j}'\epsilon_{g_{n},j}  = \mu_{4} + o_{p}(1) \\
-&n^{-1}\sum_{j=1}^{J}\epsilon_{G}'\epsilon_{G}\epsilon_{G}'P_{Gj}\epsilon_{G} = \mu_{4}(k/n)+ o_{p}(1) \\
-&n^{-1}\sum_{j=1}^{J}\epsilon_{G}'P_{Gj}\epsilon_{G}\epsilon_{G}'P_{Gj}\epsilon_{G} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{2}+o_{p}(1) \\
-&n^{-1}\sum_{j=1}^{J}\epsilon_{G}'P_{Gj}\epsilon_{G}\epsilon_{G}'P_{Gj}P_{Gj}\epsilon_{G} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{3}+o_{p}(1) \\
-&n^{-1}\sum_{j=1}^{J}\epsilon_{G}'P_{Gj}P_{Gj}\epsilon_{G}\epsilon_{G}'P_{Gj}P_{Gj}\epsilon_{G} = \frac{\mu_{4}}{n}\sum_{j}\mathrm{tr}P_{Gj}^{4}+o_{p}(1) \\
-&n^{-1}\sum_{j}\sum_{k}\epsilon_{G}'P_{Gk}e_{k}e_{k}'P_{kj}\epsilon_{G} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k \neq j}\mathrm{tr}P_{kj}^{2} \\
-&n^{-1}\sum_{j}\sum_{k \neq j}e_{k}'P_{kj}P_{Gk}e_{k}\epsilon_{G}'P_{Gk}e_{k} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k\neq j}\mathrm{tr}P_{Gj}P_{Gk}P_{kj}+o_{p}(1) \\
-&n^{-1}\sum_{j}\sum_{k}\sum_{l \neq j}e_{k}'P_{kj}P_{Gk}e_{k}\epsilon_{G}'P_{Gl}P_{lj}\epsilon_{G} = \frac{\sigma^{4}}{n}\sum_{j}\sum_{k \neq j}\mathrm{tr}P_{Gj}^{2}P_{Gk}P_{kj}+o_{p}(1)\\
-\end{align}
-
-and
 
 \end{proof}
-\newpage
 
 \section{Monte Carlo Simulations}
 
