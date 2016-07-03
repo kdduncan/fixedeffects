@@ -32,7 +32,7 @@ Consider the classical linear regression model,
 
 with $x_{i}$ and $e_{i}$ uncorrelated. Under the regular assumptions, the OLS estimator, $\hat \beta$ is consistent and asymptotically normal as $n$ increases researchers may not believe that Equation (\ref{eq:naive}) holds across all individuals. Instead they may allow coefficients to vary with each group. This leads to models of the form,
 
-\begin{equation}\label{eq:fixedeffect} y_{i} = \sum_{j=1}^{G}x_{i,j}'\beta_{j} + e_{it} \end{equation}
+\begin{equation}\label{eq:fixedeffect} y_{i} = \sum_{j=1}^{g_{n}}x_{i,j}'\beta_{j} + e_{it} \end{equation}
 
 Where $x_{i,j}$ is a vector of $0$'s if an individual is not in group $j$, and can take on non-zero values otherwise. 
 
@@ -93,27 +93,27 @@ The two proofs are nearly identical, so we only show the asymptotic nomrality of
 
 By Assumption \ref{eq}, we have $\epsilon_{g} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,g_{n}})'$. Now define $= P_{G}^{*} = Z_{g_{n}}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{n}'(R_{n}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{n}')^{-1}R_{n}(Z_{g_{n}}'Z_{g_{n}})^{-1}Z_{g_{n}}'$ as a $g_{n} \times g_{n}$ matrix, where both $P_{g,jj'}$ and $P_{g,jj'}^{*}$ are $N_{j} \times N_{j'}$ matrix. Then we get the expanded summation with respect to our fixed effect blocks to be,
  
-\begin{align*}\label{full}\epsilon_{g}'P_{g}^{*}\epsilon_{g} - q_{g} \sigma^{2} = q_{g}^{-1/2}\sum_{j=1}^{g}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) + q_{g}^{-1/2}2\sum_{l=1}^{g}\sum_{k < l}\epsilon_{g,l}'P_{g,jk}^{*}\epsilon_{g,k} \end{align*}
+\begin{align*}\label{full}\epsilon_{g}'P_{g}^{*}\epsilon_{g} - q_{g} \sigma^{2} = q_{g}^{-1/2}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) + q_{g}^{-1/2}2\sum_{l=1}^{g_{n}}\sum_{k < l}\epsilon_{g,l}'P_{g,jk}^{*}\epsilon_{g,k} \end{align*}
 
 We break this summation up into two components, and show that each is asymptotically normal. Define the the variance as,
 
-$$\sigma(g_{n})^{2} = \mathrm{Var}\left(2 q_{g}^{-1/2}\sum_{j=1}^{g}\sum_{k < j}\epsilon_{g,j}'P_{g,jk}e_{g,k} \mid Z_{g_{n}} \right)$$
+$$\sigma(g_{n})^{2} = \mathrm{Var}\left(2 q_{g}^{-1/2}\sum_{j=1}^{g_{n}}\sum_{k < j}\epsilon_{g,j}'P_{g,jk}e_{g,k} \mid Z_{g_{n}} \right)$$
 
 First, we want to show that,
 
-\begin{equation*} \frac{\epsilon_{g}'P_{g}^{*}\epsilon_{g}-q_{g}\sigma^{2}}{\sigma(g_{n})} = \frac{q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{j=1}^{g}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \to^{d} N(0,1) \end{equation*}
+\begin{equation*} \frac{\epsilon_{g}'P_{g}^{*}\epsilon_{g}-q_{g}\sigma^{2}}{\sigma(g_{n})} = \frac{q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \to^{d} N(0,1) \end{equation*}
 
 Note that 
 \begin{align*} \mathrm{E}(\epsilon_{g}'P_{g,jj}^{*}\epsilon_{g}) = \mathrm{tr}(P_{g,jj}^{*}\Sigma) &= \sigma^{2}\frac{q_{g}N_{j}}{n} \\
 \implies \mathrm{E}(\epsilon_{g}'P_{g,jj}^{*}\epsilon_{g}-\sigma^{2}\frac{q_{g}N_{j}}{n}) &= 0\quad \forall j \end{align*}
 Further, we know that we can bound $\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g}$ as,
 
-$$q_{g}^{-1/2}\sum_{j=1}^{g}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \leq q_{g}^{-1/2}\sum_{j=1}^{g} (\lambda_{1,j}(P_{g,jj}^{*}) \epsilon_{g}'\epsilon_{g} - \sigma^{2}\frac{q_{g}N_{j}}{n}) $$
+$$q_{g}^{-1/2}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \leq q_{g}^{-1/2}\sum_{j=1}^{g_{n}} (\lambda_{1,j}(P_{g,jj}^{*}) \epsilon_{g}'\epsilon_{g} - \sigma^{2}\frac{q_{g}N_{j}}{n}) $$
 
 Where $\lambda_{1,j}(P_{G,jj}^{*})$ is the largest Eigenvalue of $P_{G,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{g}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $\epsilon_{g}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
 
 Now, for the second part, we want to show
-\begin{equation} \label{eq:quad} \sigma(g_{n})^{-1}W(g_{n}) = \frac{2 q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{1 \leq i \leq g}\sum_{j < i} e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j} \to^{d} N(0,1) \end{equation}
+\begin{equation} \label{eq:quad} \sigma(g_{n})^{-1}W(g_{n}) = \frac{2 q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{1 \leq i \leq g_{n}}\sum_{j < i} e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j} \to^{d} N(0,1) \end{equation}
 
 We apply Theorem \ref{theorem5-1} from our technical appendix. By normalizing each block variance to 1, we get that
 
@@ -121,24 +121,24 @@ $$\sigma_{ij}^{2} = \mathrm{E}(2 q_{g}^{-1/2} \epsilon_{g,i}'P_{g,ij}^{*}e_{g,j}
 
 Then Theorem \ref{theorem5-1} requires the exists a sequence of real numbers $K(g_{n})$ such that:
 \begin{align}
-K(g_{n})^{2}\sigma(g_{n})^{2} \max_{1 \leq i \leq g} \sum_{1 \leq j \leq g} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
-\max_{1 \leq i < j \leq G}\sigma_{ij}^{-2}\mathrm{E}\left((e_{g,i}P_{g,ij}e_{g,j})^{2}I\{|e_{g,i}P_{g,ij}e_{g,j}| > K(n)\sigma_{ij}\}\right) \\
+K(g_{n})^{2}\sigma(g_{n})^{2} \max_{1 \leq i \leq g_{n}} \sum_{1 \leq j \leq g_{n}} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
+\max_{1 \leq i < j \leq g_{n}}\sigma_{ij}^{-2}\mathrm{E}\left((e_{g,i}P_{g,ij}e_{g,j})^{2}I\{|e_{g,i}P_{g,ij}e_{g,j}| > K(n)\sigma_{ij}\}\right) \\
 \sigma(g_{n})^{-2} \lambda_{\max}(P_{g}^{*}-\Lambda_{g})^{2} \to 0,\ n \to \infty
 \end{align}
 
 Where $\Lambda_{g}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,g_{n}$ along the diagonal. We know that $\sigma_{ij}^{2} = \mathrm{E}(e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{*2} = P_{mm}-P_{mm}^{*2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
 
 \begin{align*}
-\sum_{j \neq i}^{g}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{*2} &+ \sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{*2} = P_{g,ii,m_{i}m_{i}}^{*} - P_{g,ii,m_{i}m_{i}}^{*2} \\
-\sum_{j \neq i}^{g}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2}  &= P_{g,ii,m_{i}m_{i}} - P_{g,ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
+\sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{*2} &+ \sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{*2} = P_{g,ii,m_{i}m_{i}}^{*} - P_{g,ii,m_{i}m_{i}}^{*2} \\
+\sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2}  &= P_{g,ii,m_{i}m_{i}} - P_{g,ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
 \end{align*}
 
 This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{g,ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq g_{n}$ we get that
 
-$$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{g}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
+$$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
 
 Then, for Condition I, we get that
-$$\max_{1 \leq i \leq g}\sum_{1 \leq j \leq g} \sigma_{ij}^{2} = 4q_{g}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{g}^{-1/4}N_{i} <  \infty$$
+$$\max_{1 \leq i \leq g_{n}}\sum_{1 \leq j \leq g_{n}} \sigma_{ij}^{2} = 4q_{g}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{g}^{-1/4}N_{i} <  \infty$$
 
 Thus, Condition I is met for any $K(g_{n}) = o(q_{g}^{1/4})$. Condition II follows as we know that each component of $\epsilon_{g,i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(g_{n}) \to \infty$. Therefore
 $$\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2} \mathrm{E}\left((e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2}I_{\{|e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j}| > K(g_{n})\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
@@ -153,7 +153,7 @@ Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $g_{n}k_{
 
 with
 
-\begin{align*} &\nu_{g}^{2} = 2(1+c_{g})+q_{g}^{-1/4}\sum_{i=1}^{g}\kappa_{g,i}D_{g,i} \\
+\begin{align*} &\nu_{g}^{2} = 2(1+c_{g})+q_{g}^{-1/4}\sum_{i=1}^{g_{n}}\kappa_{g,i}D_{g,i} \\
 &D_{g,j} = \sum_{m=1}^{N_{j}}(P_{g,jj,mm}^{*}+c_{g}P_{g,jj,mm}-c_{g})^{2} \\
 &P_{g}^{*} = Z_{g}(Z_{g}'Z_{g})^{-1}R_{g}'(R_{g}(Z_{g}'Z_{g})^{-1}R_{g}')^{-1}R_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
 &P_{g} = Z_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
@@ -187,7 +187,7 @@ Where $\nu_{g}^{2}$ is the asymptotic variance of $\sqrt{q_{g}}(\hat F_{g}-1)$ a
 
 Now, let $k_{g,j} = \mathrm{E}(\epsilon_{g,j,1}^{4} \mid Z_{g})/\sigma^{4}-3$, and $D_{g,j} = \sum_{m}^{N_{j}}(P_{g,jj,mm}^{*}+c_{J}P_{g,jj,mm}-c_{g})^{2}$, then,
 
-$$q_{g}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{g}^{-1}\sum_{j=1}^{g}k_{g,j}D_{g,j}$$
+$$q_{g}^{-1}(\mu_{4}/\sigma^{4}-3)a'a = q_{g}^{-1}\sum_{j=1}^{g_{n}}k_{g,j}D_{g,j}$$
 
 Now, 
 \begin{align*}
@@ -199,7 +199,7 @@ Now,
 \implies q_{g}^{-1}*\text{tr}(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g}) &= (1+c_{g}) \end{align*}
 
 Finally, we get that 
-$$\mathrm{Var}(q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g})= 2(1+c_{g})+ q_{g}^{-1}\sum_{j=1}^{g}k_{g,j}D_{g,j}$$
+$$\mathrm{Var}(q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g})= 2(1+c_{g})+ q_{g}^{-1}\sum_{j=1}^{g_{n}}k_{g,j}D_{g,j}$$
 
 Lemma 1 implies that the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
 \end{proof}
@@ -240,13 +240,13 @@ the coefficient estimates from the regression of $\epsilon_{g}$ on $Z_{g}(Z_{g}^
 \begin{lemma}
 Suppose the conditions of Theorem \ref{gstat} hold and that $\kappa_{g,i} = \kappa_{g}$ for all $i$, and define.
 
-$$\hat \kappa_{g} = n^{-1}\sum_{j=1}^{g} \frac{e_{g,j,1}^{4}/\hat \sigma^{4} - W_{g,1}}{W_{g,2}} - 3$$
+$$\hat \kappa_{g} = n^{-1}\sum_{j=1}^{g_{n}} \frac{e_{g,j,1}^{4}/\hat \sigma^{4} - W_{g,1}}{W_{g,2}} - 3$$
 with
-$$W_{g,1} = n^{-1}\sum_{j=1}^{g}\left(6P_{g,jj}-15P_{g,ii}^{2}+12P_{g,ii}^{3}-3\sum_{k=1}^{g}P_{g,st}^{4}\right)$$
+$$W_{g,1} = n^{-1}\sum_{j=1}^{g_{n}}\left(6P_{g,jj}-15P_{g,ii}^{2}+12P_{g,ii}^{3}-3\sum_{k=1}^{g_{n}}P_{g,st}^{4}\right)$$
 and
-$$W_{g,2} = n^{-1}\sum_{j=1}^{g}\left(1-4P_{g,ii}-6P_{g,jj}^{2}+4P_{g,ii}^{3}+\sum_{k=1}^{g}P_{g,kj}^{4}\right)$$
+$$W_{g,2} = n^{-1}\sum_{j=1}^{g_{n}}\left(1-4P_{g,jj}-6P_{g,jj}^{2}+4P_{g,ii}^{3}+\sum_{k=1}^{g_{n}}P_{g,kj}^{4}\right)$$
 Then,
-$$2(1+c_{g})+(\hat k_{g} / q_{g} )\sum_{j=1}^{g}D_{g,j}$$
+$$2(1+c_{g})+(\hat k_{g} / q_{g} )\sum_{j=1}^{g_{n}}D_{g,j} = \nu_{g}^{2}+o_{p}(1)$$
 \end{lemma}
 
 \begin{proof}
@@ -346,11 +346,11 @@ $$\mathrm{E}W(g_{n})^{4} = \mathrm{E}(\alpha^{2}+4\beta^{2}+4\gamma^{2}+4\alpha\
 e.g. $\mathrm{E}(\alpha^{2}) = G_{I}+2G_{II}+2G_{V}$, where
 
 \begin{align*}
-G_{I} &= \sum_{1 \leq i < j \leq G}\mathrm{E}W_{ij}^{2} \\
-G_{II} &= \sum_{1 \leq i < j < k \leq G}\left(\mathrm{E}(W_{ij}^{2}W_{ik}^{2})+\mathrm{E}(W_{ji}^{2}W_{jk}^{2})+\mathrm{E}(W_{ki}^{2}W_{kj}^{2})\right) \\
-G_{III} &= \sum_{1 \leq i < j < k \leq G}\left(\mathrm{E}(W_{ij}^{2}W_{ki}W_{kj})+\mathrm{E}(W_{ik}^{2}W_{ji}W_{jk})+\mathrm{E}(W_{kj}^{2}W_{ij}W_{ik})\right) \\
-G_{IV} &= \sum_{1 \leq i < j < k < l \leq G}\left(\mathrm{E}(W_{ij}W_{ik}W_{lj}W_{lk})+\mathrm{E}(W_{ij}W_{il}W_{kj}W_{kl})+\mathrm{E}(W_{ik}W_{il}W_{jk}W_{jl})\right) \\
-G_{V} &= \sum_{1 \leq i < j < k < l \leq G}\left(\mathrm{E}(W_{ij}^{2}W_{kl}^{2})+\mathrm{E}(W_{ik}^{2}W_{jl}^{2})+\mathrm{E}(W_{il}^{2}W_{jk}^{2})\right)
+G_{I} &= \sum_{1 \leq i < j \leq g_{n}}\mathrm{E}W_{ij}^{2} \\
+G_{II} &= \sum_{1 \leq i < j < k \leq g_{n}}\left(\mathrm{E}(W_{ij}^{2}W_{ik}^{2})+\mathrm{E}(W_{ji}^{2}W_{jk}^{2})+\mathrm{E}(W_{ki}^{2}W_{kj}^{2})\right) \\
+G_{III} &= \sum_{1 \leq i < j < k \leq g_{n}}\left(\mathrm{E}(W_{ij}^{2}W_{ki}W_{kj})+\mathrm{E}(W_{ik}^{2}W_{ji}W_{jk})+\mathrm{E}(W_{kj}^{2}W_{ij}W_{ik})\right) \\
+G_{IV} &= \sum_{1 \leq i < j < k < l \leq g_{n}}\left(\mathrm{E}(W_{ij}W_{ik}W_{lj}W_{lk})+\mathrm{E}(W_{ij}W_{il}W_{kj}W_{kl})+\mathrm{E}(W_{ik}W_{il}W_{jk}W_{jl})\right) \\
+G_{V} &= \sum_{1 \leq i < j < k < l \leq g_{n}}\left(\mathrm{E}(W_{ij}^{2}W_{kl}^{2})+\mathrm{E}(W_{ik}^{2}W_{jl}^{2})+\mathrm{E}(W_{il}^{2}W_{jk}^{2})\right)
 \end{align*}
 
 We shall consider the terms in this sum one by one.
@@ -426,7 +426,7 @@ $$\mathrm{Var}(\beta - \beta_{1}) = o(\sigma(g_{n})^{4})$$
 Straightforward calcuatlions give,
 
 
-$$\mathrm{Var}(\beta_{1}) = \sum_{1 \leq i < j < k \leq G}\mathrm{E}(W_{ij}^{2}W_{ik}^{2}+W_{ji}^{2}W_{jk}^{2}+2W_{ij}^{2}W_{ki}W_{kj})+2G_{IV}$$
+$$\mathrm{Var}(\beta_{1}) = \sum_{1 \leq i < j < k \leq g_{n}}\mathrm{E}(W_{ij}^{2}W_{ik}^{2}+W_{ji}^{2}W_{jk}^{2}+2W_{ij}^{2}W_{ki}W_{kj})+2G_{IV}$$
 
 The first sum is of lower order than $\sigma(g_{n})^{4}$, since $G_{II}$ is of lower order than $\sigma(g_{n})^{4}$. Hence $\mathrm{Var}(\beta_{1}) = o(\sigma(g_{n})^{-4})$ by the assumptions of the proposition. And Table 1 gives,
 
@@ -501,7 +501,7 @@ Notice that $W_{ij} - W_{ij}^{'}$ is the clean version of $W_{ij}-W_{ij}^{*}$, a
 
 \begin{align*}
 \mathrm{Var}(W(g_{n})-W'(g_{n})) &= \sum_{1 \leq i < j \leq g_{n}}\mathrm{E}((W_{ij}'-W_{ij})^{2}) \\
-&\leq \sum_{1 \leq i < j \leq G}\sigma_{ij}^{2}(\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}1_{\{|W_{ij}| > K(g_{n})\sigma_{ij}} \\
+&\leq \sum_{1 \leq i < j \leq g_{n}}\sigma_{ij}^{2}(\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}1_{\{|W_{ij}| > K(g_{n})\sigma_{ij}} \\
 &= o(\sigma(g_{n})^{2})
 \end{align*}
 
