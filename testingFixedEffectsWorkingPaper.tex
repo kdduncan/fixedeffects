@@ -74,7 +74,7 @@ $\{R_{g_{n}}\}$ is a sequence of $q_{g_{n}} \times g_{n}k_{n}$ matrixes of deter
 
 To minimize confusion between the F statistic, the F distribution, and the F-test, we denote the conventional F statistic for the hypothesis \label{null} as $\hat F_{n}$.
 
-$$\hat F_{n} = \frac{\sum_{i=1}^{n}(\hat e_{\null,n,i}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_{i=1}^{n}\hat e_{n,i}^{2}/(n-k_{n})} = \frac{\sum_{j}^{g_{n}}(\hat \epsilon_{\null,g_{n},j}'\hat \epsilon_{\null,g_{n},j}-\hat\epsilon_{g_{n},j}'\hat \epsilon_{g_{n},j})/N_{j}q_{g_{n}}}{\sum_{j}^{g_{n}}\epsilon_{g_{n},j}'\epsilon_{g_{n},j}/(N_{j}(n-g_{n}k_{n}))}$$
+$$\hat F_{n} = \frac{\sum_{i=1}^{n}(\hat e_{\null,n,i}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_{i=1}^{n}\hat e_{n,i}^{2}/(n-k_{n})} = \frac{\sum_{j}^{g_{n}}(\hat \epsilon_{\null,g_{n},j}'\hat \epsilon_{\null,g_{n},j}-\hat\epsilon_{g_{n},j}'\hat \epsilon_{g_{n},j})/N_{j}q_{g_{n}}}{\sum_{j}^{g_{n}}\hat \epsilon_{g_{n},j}'\hat \epsilon_{g_{n},j}/(N_{j}(n-g_{n}k_{n}))}$$
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
@@ -207,9 +207,9 @@ Lemma 1 implies that the numerator is asymptotically normal and the denominator 
 
 \begin{theorem} \label{gstat}
 Suppose that the conditions of Lemma 2.1 hold, but $q_{g}$ and $g_{n}k_{n}$ may be bounded. Define the random variable,
-$$G_{n} = \psi_{g} \hat F_{g} + (1-\psi_{g}), \quad \psi_{g} = \frac{\sqrt{2(1+c_{g})}}{\nu_{g}}$$
+$$G_{g} = \psi_{g} \hat F_{g} + (1-\psi_{g}), \quad \psi_{g} = \frac{\sqrt{2(1+c_{g})}}{\nu_{g}}$$
 
-Under (\ref{null}), $P[G_{n} > z_{g,\alpha}] \to \alpha$; each $z_{g,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{g}$ and $n-g_{n}k_{n}$ degrees of freedom.
+Under (\ref{null}), $P[G_{g} > z_{g,\alpha}] \to \alpha$; each $z_{g,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{g}$ and $n-g_{n}k_{n}$ degrees of freedom.
 \end{theorem}
 
 \begin{proof} Define a sequence of random variables $\{F_{q}^{*}\}$ such that $F_{q}^{*} \sim F(q_{g},n-g_{n}k_{n})$. Lemma 2.1 implies that
