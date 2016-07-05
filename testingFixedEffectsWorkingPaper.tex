@@ -17,6 +17,10 @@
 
 \begin{document}
 
+At this point the estimator I was developing becomes the same as Calhoun (2011). The reasons for this are two fold. First, changing the notation with respect to groups doesn't impact the variance of the suggested alternative F-statistic due to assuming homoskedasticity across the entire sample, and within each group. This is covered explicitly in Proposition 2.1 and Lemma 2.2. Secondly, the asymptotics collapse onto the same estimator as well. I cover that briefly below.
+
+In my paper I allow both the number of groups $g_{n}$ and the number of regressors per group $k_{g,n_{j}}$ to vary. Note that if in the limit we have $g_{n}k_{g,n_{j}}/n \in (0,1)$, the required criteria, then we have that $k_{g,n_{j}}/n_{j} \in (0,1)$ as well. But we can then see from the previous condition that there are two conditions. Firstif $k_{n_{j}}$ is fixed, i.e. we believe we have the true model but want to only explore heterogeneity in groups, then $g_{n}k/n$ is the same asymptotics as Calhoun (2011) as long as $g_{n}k/n \in (0,1)$. Alternatively, if we have $k_{n_{j}}$ increasing in $n_{j}$ and $g_{n}/n > 0$, then $\lim_{g \to \infty} n_{g,j} = n_{j}$, i.e. we do not get increasing asymptotics with respect to the number of observations per group in the limit, and it collapses down onto the fixed $k$ estimator, which again, has already been covered by an earlier paper.
+\newpage
 \title{Multiple Hypothesis Testing of Fixed Effect Equality when k/n is Large}
 \author{Kevin D. Duncan}
 \maketitle
@@ -144,6 +148,52 @@ Thus, Condition I is met for any $K(g_{n}) = o(q_{g}^{1/4})$. Condition II follo
 $$\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2} \mathrm{E}\left((e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2}I_{\{|e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j}| > K(g_{n})\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
 
 For the third condition, $| \lambda_{\max}(P_{g}^{*}-\Lambda_{g})| \leq |\lambda_{\max}P_{g}^{*} - \lambda_{\min}(\Lambda_{g})| \leq 1$. Thus condition III is automatically satisfied.
+\end{proof}
+
+\begin{proposition}\label{variancebloxmatrix}
+Let us have $g$ $N_{j} \times 1$ vectors $Z_{g,j}$, with mean zero and componentwise four finite moments. Then denote $Z_{g} = [Z_{g,1}\ Z_{g,2}\ ...\ Z_{g,g}]$ as a $\sum_{j}N_{j} \times 1$ vector. Further, let $C$ be a $\sum_{j}N_{j} \times \sum_{j}N_{j}$ block symmetric matrix. Then,
+
+$$\mathrm{Var}(Z_{g}'CZ_{g}) = (\mu_{4}-3\mu_{2}^{2})\sum_{i=1}^{n}C{ii}^{2}+(\mu_{2}^{2}-1)(\mathrm{tr}(C))^{2}+2\mu_{2}^{2}\mathrm{tr}(C^{2})$$
+\end{proposition}
+
+\begin{proof}
+Let $A_{ij}$ denote a $N_{i} \times N_{j}$ block within C. Then,
+$$(Z_{g}'CZ_{g})^{2} = \sum_{1 \leq i,j,k,l \leq g}Z_{i}^{\prime}A_{ij}Z_{j}Z_{k}^{\prime}A_{kl}Z_{l}$$
+
+Where we have five cases. First, all the groups are the same $(i = j = k = l)$, and then three cases where two of each index matches up, $(i = j \neq k = l),\ (i = k \neq j = l),\ (i = l \neq j = l)$, and then cases that have zero expectation, where there is a free index that has no matching pair. Then, for each of these cases, we get the same criteria within each quadratic form.
+
+$$\mathrm{E}(Z_{i}^{\prime}A_{ij}Z_{j}Z_{k}^{\prime}A_{kl}Z_{l}) = \begin{array}{ll} \mu_{4}\sum_{m}^{N_{j}}A_{ii,mm}^{2}+\mu_{2}^{2}(\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mm}A_{ii,nn}+\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mn}^{2}) & \text{if } i = j = k = l \\
+\mu_{2}^{2}(\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mm}A_{kk,nn}+\sum_{1 \leq m \neq n \leq N_{j}}A_{ik,mn}^{2}) & \text{if } i = j \neq k = l \\
+\mu_{2}^{2}(\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mm}A_{jj,nn}+\sum_{1 \leq m \neq n \leq N_{j}}A_{ij,mn}^{2}) & \text{if } i = k \neq j = l \\
+\mu_{2}^{2}(\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mm}A_{kk,nn}+\sum_{1 \leq m \neq n \leq N_{j}}A_{ik,mn}^{2}) & \text{if } i = l \neq k = j \\
+0 & \text{ otherwise}
+\end{array}$$
+
+Then,
+\begin{align*}\mathrm{E}((Z_{g}'CZ_{g})^{2}) = \mu_{4}\sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2}+ \mu_{2}^{2}\left(\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mm}A_{jk,nn}+2\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}^{2}\right)
+\end{align*}
+
+Next we identify the quad sums in turn;
+
+\begin{align*}\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n, (k,n) \neq (g,m)}^{N_{j}}A_{jk,mm}A_{jk,nn}&=\sum_{j=1}^{g}\sum_{m}^{N_{J}}A_{jk,mm}\sum_{k}^{g}\sum_{n}A_{jk,nn}-\sum_{j}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2} \\
+&= (\mathrm{tr}(A))^{2}-\sum_{j}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2}) \\
+\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n, (k,n) \neq (g,m)}^{N_{j}}A_{jk,mn}^{2} &= \sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}^{2} - \sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2} \\
+&= \sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}A_{jk,nm} - \sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2} \\
+&= \sum_{j}^{g}\sum_{m}(A^{2})_{jk,mn}-\sum_{j}^{g}\sum_{m}A_{jj,mm}^{2} = \mathrm{tr}(A^{2}) - \sum_{j}^{g}\sum_{m}A_{jj,mm}^{2}
+\end{align*}
+
+Consequently,
+\begin{align*}
+\mathrm{E}(Z_{g}'CZ_{g}) &= \mu_{4}\sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2}+\mu_{2}^{2}(\mathrm{tr}(C^{2})-\sum_{j=1}^{g}\sum_{m}A_{jj,mm}^{2}+2\mathrm{tr}(C^{2})-2\sum_{j}^{g}\sum_{m}A_{jj,mm}^{2}) \\
+&= (\mu_{4}-3\mu_{2}^{2})\sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2}+\mu_{2}^{2}(\mathrm{tr}(C^{2})+2\mathrm{tr}(C^{2}))-
+\end{align*}
+
+These summations and the proposition follow as,
+
+\begin{align*}
+\sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2} &= \sum_{i=1}^{n}C_{ii}^{2} \\
+\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}^{2} &= \sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}A_{jk,mn} = \sum_{i=1}^{n}\sum_{j=1}^{n}C_{ij}C_{ij} \\
+\end{align*}
 \end{proof}
 
 \begin{lemma}\label{asymnorm}
@@ -495,9 +545,9 @@ $$\sigma(g_{n})^{-1}W(g_{n}) \to^{d} N(0,1)$$
 
 \begin{proof}
 Define the truncated variables $W_{ij}^{*} = W_{ij}1_{\{|W_{ij} \leq K(g_{n})\sigma_{ij}\}}$ and the clean version of $W_{ij}$;
-$$W_{ij}^{'} = W_{ij}^{*}-\mathrm{E}(W_{ij}^{*}\mid Z_{i})-\mathrm{E}(W_{ij}^{*} \mid Z_{j})+\mathrm{E}W_{ij}^{*}$$
+$$W_{ij}^{\prime} = W_{ij}^{*}-\mathrm{E}(W_{ij}^{*}\mid Z_{i})-\mathrm{E}(W_{ij}^{*} \mid Z_{j})+\mathrm{E}W_{ij}^{*}$$
 $$W^{\prime}(g_{n}) = \sum_{1 \leq i < j \leq g_{n}}W_{ij}'$$
-Notice that $W_{ij} - W_{ij}^{'}$ is the clean version of $W_{ij}-W_{ij}^{*}$, and by Lemma \ref{lemma2-2}, we have
+Notice that $W_{ij} - W_{ij}^{\prime}$ is the clean version of $W_{ij}-W_{ij}^{*}$, and by Lemma \ref{lemma2-2}, we have
 
 \begin{align*}
 \mathrm{Var}(W(g_{n})-W'(g_{n})) &= \sum_{1 \leq i < j \leq g_{n}}\mathrm{E}((W_{ij}'-W_{ij})^{2}) \\
