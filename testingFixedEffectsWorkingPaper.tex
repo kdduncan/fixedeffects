@@ -17,10 +17,6 @@
 
 \begin{document}
 
-At this point the estimator I was developing becomes the same as Calhoun (2011). The reasons for this are two fold. First, changing the notation with respect to groups doesn't impact the variance of the suggested alternative F-statistic due to assuming homoskedasticity across the entire sample, and within each group. This is covered explicitly in Proposition 2.1 and Lemma 2.2. Secondly, the asymptotics collapse onto the same estimator as well. I cover that briefly below.
-
-In my paper I allow both the number of groups $g_{n}$ and the number of regressors per group $k_{g,n_{j}}$ to vary. Note that if in the limit we have $g_{n}k_{g,n_{j}}/n \in (0,1)$, the required criteria, then we have that $k_{g,n_{j}}/n_{j} \in (0,1)$ as well. But we can then see from the previous condition that there are two conditions. Firstif $k_{n_{j}}$ is fixed, i.e. we believe we have the true model but want to only explore heterogeneity in groups, then $g_{n}k/n$ is the same asymptotics as Calhoun (2011) as long as $g_{n}k/n \in (0,1)$. Alternatively, if we have $k_{n_{j}}$ increasing in $n_{j}$ and $g_{n}/n > 0$, then $\lim_{g \to \infty} n_{g,j} = n_{j}$, i.e. we do not get increasing asymptotics with respect to the number of observations per group in the limit, and it collapses down onto the fixed $k$ estimator, which again, has already been covered by an earlier paper.
-\newpage
 \title{Multiple Hypothesis Testing of Fixed Effect Equality when k/n is Large}
 \author{Kevin D. Duncan}
 \maketitle
@@ -31,10 +27,20 @@ This paper develops a multiple hypothesis test to compare group specific variabl
 
 \section{Introduction}
 
-Consider the classical linear regression model,
+Consider the simplest linear regression model,
 \begin{equation}\label{eq:naive} y_{i} = x_{i}'\beta + e_{i} \end{equation}
 
-with $x_{i}$ and $e_{i}$ uncorrelated. Under the regular assumptions, the OLS estimator, $\hat \beta$ is consistent and asymptotically normal as $n$ increases researchers may not believe that Equation (\ref{eq:naive}) holds across all individuals. Instead they may allow coefficients to vary with each group. This leads to models of the form,
+with $x_{i}$ and $e_{i}$ uncorrelated. Under the regular assumptions, the OLS estimator, $\hat \beta$ is consistent and asymptotically normal as $n$ increases. However, researchers may not believe that Equation (\ref{eq:naive}) holds across all individuals. Rather, they may group individuals together, and allow coefficients to vary across each group. In the most basic case, each group is assumed to have a group specific constant, $c_{g}$, and Equation (\ref{eq:naive}) instead becomes,
+
+\begin{align*} y_{gi} &= x_{i}'\beta+\e_{gi} \\
+\e_{gi} = c_{g} + e_{i}\end{equation}
+
+In the usual cases, we treat $g$ as fixed, or let $g \to \infty$, or, instead, estimate via the usual "fixed effect" estimator, by differencing off the mean of each variable. But many researchers do not, and instead estimate a model that includes increasingly many coefficients as $g$ increases. This leads to models of the form,
+
+\begin{equation}\label{eq:examplept2} y_{gi} = x_{i}\beta+\sum_{j=1}^{g}I\{i \in j}c_{g} + e_{i} \end{equation}
+
+But as $n \to \infty$, we get that $g \to \infty$, and as a result, $\lim k/n > 0$. But this breaks the traditional asymptotics required for statistical analysis.
+
 
 \begin{equation}\label{eq:fixedeffect} y_{i} = \sum_{j=1}^{g_{n}}x_{i,j}'\beta_{j} + e_{it} \end{equation}
 
