@@ -86,26 +86,22 @@ This research shows that the standard F-test behaves poorly in finite samples un
 
 \section{Limit Theory}
 
-Let us be given a sample of $n$ individuals. For each individual we assume that the data follows a data generating process,
+This section derives the asymptotic distribution of the F-test of the null hypothesis $R\theta = r$ for $\theta = [\beta \bg]$, as $q \to \infty$, $n \to \infty$, and $q/nT$ remains uniformly positive. $q$ is the number of restrictions imposed by the null hypothesis. This limiting distribution implies that the F-test is not valid, and we present a new statistic, $\hat G$, that should be used instead of the F-statistic. We show that $\hat G$ is an asymptotically valid test. Section 2.1 discusses the paper's notation and assumption, Section 2.2 presents asymptotic theory and the new test statistic, and Section 2.3 studies the differences between the uncorrected and corrected statistics in more detail.
 
-\begin{equation}\label{eq:individual}  y_{i} =X_{i}\beta +Z_{i}\gamma_{i}+u_{i} \end{equation}
+\section{Notation and Assumptions}
 
-Where $y_{i} =  (y_{i1},...,y_{iT})'$, $u_{i} = (u_{i1},...,u_{iT})'$, $Z_{i}$ is a $T \times L$ vector of covariates, $\gamma_{i}$ is a $L \times 1$ vector of individual specific coefficients. $X_{i} = (x_{i1},...,x_{iT})'$ is a $T \times K$ matrix, and $\beta_{1}$ is a $K\times 1$ vector of coefficients shared across all individuals. The error terms, $u_{it}$, have zero mean and finite constant variance, $\sigma \in (0,\infty)$, for all $i$ and $t$. By stacking the $n$ equations of (\ref{eq:individual}), the model for all individuals becomes,
+Let us be given a sample of $n$ individuals which we observe $T$ times. For each individual we assume that the data follows a data generating process,
+
+\begin{equation}\label{eq:individual}  \by_{i} =\bX_{i}\beta +\bZ_{i}\gamma_{i}+\be_{i} \end{equation}
+
+Where $y_{i} =  (y_{i1},...,y_{iT})'$, $be_{i} = (\e_{i1},...,\e_{iT})'$, $Z_{i}$ is a $T \times L$ vector of covariates, $\gamma_{i}$ is a $L \times 1$ vector of individual specific coefficients. $\bX_{i} = (x_{i1},...,x_{iT})'$ is a $T \times K$ matrix, and $\beta_{1}$ is a $K\times 1$ vector of coefficients shared across all individuals. The error terms, $u_{it}$, have zero mean and finite constant variance, $\sigma \in (0,\infty)$, for all $i$ and $t$. By stacking the $n$ equations of (\ref{eq:individual}), the model for all individuals becomes,
 
 \begin{equation}\label{eq:all}y = X\beta_{1}+Z\gamma+u \end{equation}
-where $y = (y_{1}',...,y_{n}')'$, $u = (u_{1}',...,u_{n}')'$ are both $(NT \times 1)$ vectors, $Z = (Z_{1}',...,Z_{n}')'$ is $NT \times L$, $\gamma = (\gamma_{1},...,\gamma_{n}')$ is $NL \times 1$, $X = (X_{1}',...,X_{n}')'$ is $NT \times K$. $[Z,X]$ has full column rank. As a result, and for the purpose for the current exposition, $[Z,X]$ contains at most 1 time invariant regressors. This allows estimation of the unknown regression parameters $(\gamma', \beta_{1}')$ as follows.
+where $y = (y_{1}',...,y_{n}')'$, $u = (u_{1}',...,u_{n}')'$ are both $(NT \times 1)$ vectors, $Z = (Z_{1}',...,Z_{n}')'$ is $NT \times L$, $\gamma = (\gamma_{1},...,\gamma_{n}')$ is $NL \times 1$, $X = (X_{1}',...,X_{n}')'$ is $NT \times K$. $[Z,X]$ has full column rank. As a result, and for the purpose for the current exposition, $[Z,X]$ contains at most 1 time invariant regressors. However, extensions of our paper into group notation allows us to relieve this problem.
 
-In general, define the projection matrices $P_{B} = B(B'B)^{-1}B^{\prime}$, and $M_{B} = I_{NT}-P_{B}$, for any $(NT \times)$ matrix $B$ of full column rank, with $\tilde{B} = M_{Z}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $Z$ which is, of course, the within transformation. For example, in the case where $Z$ is just an intercept, this collapses on the usual fixed effect estimator (Orme and Yamagata (2006)). Then, the estimator of $\beta_{1}$ is given by
+Since the number of restrictions imposed by the null hypothesis and the total number of predictors both increase with $n$, some assumptions take an unfamiliar form. However, they are generally analogous to the usual fixed-$k$ asymptotic theory, just extended to be over infinite sequences. The observations are required to be independent, the errors are required to be uncorrelated but allowed to mild dependence or heteroskedasticity across groups, and the matrix across all regressors is required to be uniformly positive definite.
 
-\begin{equation}\hat \beta_{1} = (X'M_{Z}X)^{-1}X'M_{Z}y \end{equation}
-
-The corresponding estimator of $\gamma$ is,
-
-\begin{equation} \gamma = (Z'M_{X}Z)^{-1}Z'M_{x}y \end{equation}
-
-For the purpose of our paper we omit concerns about the consistency of these estimators, but take them as given.
-
-The first set of assumptions defines the behavior of the regressors and errors.
+The first assumption defines the behavior of the regressors and errors.
 
 \begin{assumption}\label{randomArray}
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and
@@ -119,35 +115,23 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
-The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left((\bX_{n} \bZ_{n})\p(\bX_{n} \bZ_{n})\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n} \bZ_{n}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$.
-\end{assumption}
+The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left((\bX_{n} \bZ_{n})\p(\bX_{n} \bZ_{n})\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$.
 
-Other assumptions that are borrowed from Orme and Yamagata (2014)
-\begin{assumption}
-\begin{itemize}
+We further impose the following set of additional assumptions
+\begin{enumerate}
 \item $\E[|z_{isk}\e_{it}|^{2+\nu}] \leq \Delta  < \infty$ for some $\nu > 0$, all $s,t = 1,..., T$, $k = 1,..., K+1$ and all $i = 1,...,n$
 \item $\E(\bZ_{n}'\bZ_{n}/n)$ is uniformly positive definite.
 \item $E(\tilde{\bX_{n}}^{\prime}\tilde{\bX_{n}}/n)$ is uniformly positive definite
 \item $V_{n} = n^{-1}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2}z_{it}z_{it}^{\prime})$ is uniformly positive definite
 \item $\tilde{V}_{n} = n^{-1}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2}\tilde{x_{it}}\tilde{x}_{it}^{\prime}$ is uniformly positive definite
-\end{itemize}
-\end{assumption}
 
-\begin{assumption}
 Define, $\iota_{T}$ as a $T \times 1$ vector of ones. Then,
 $$A = \iota_{T}\iota_{T} - I_{t}$$
-\begin{itemize}
-\item $\Var(n^{-1/2}\sum_{i=1}^{n}\E(\e_{i}A\e_{i})^{2}$ is uniformly positive.
-\end{itemize}
+\item $\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E(\e_{i}A\e_{i})^{2}$ is uniformly positive.
+\end{enumerate}
 \end{assumption}
 
-\begin{assumption}
-\begin{itemize}
-\item for all $i = 1,...,N$, $l = 1,...,L$, $\gamma_{il} = \gamma_{l} + \delta / N^{1/4}$
-\item the $\delta_{i}$ are independent such that $\E[e_{it}\delta_{i}] = 0$ and $\E|\delta_{i}|^{4+\nu} \leq \Delta < \infty$ for all $i = 1,...,n$
-\item $\E(\delta'\delta/N)$ is uniformly positive, where $\delta^{\prime} = (\delta_{1},...,\delta_{N})$
-\end{itemize}
-\end{assumption}
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, but still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. In particular, this acts like a martingale difference assumption, but accomdoates most models of heteroskedasticity, including time series conditional heteroskedasticity. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators, and consistency of the corresponding heteroskedasticity-robust covariance matrix estimators.
 
 The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
@@ -160,7 +144,9 @@ With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$. Moreove
 $$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\bg+\e_{n}$$
 \end{assumption}
 
-The null hypothesis of interest is
+The assumption that $|\theta_{n}|_{2} = O(1)$ ensures that the model does not asymptotically crowd out the error. If instead this diverged to $\infty$, the variance would also increase to infinity, and in the limit our equation would act as if there were no error. This situation would provide little practical value, as there is always substantial errors in real applications.
+
+Also, define the following notation. The OLS coefficient estimators are denoted $\hat \beta_{n}$ and the fixed effect estimators are $\tilde{\beta}_{n}$, and the residuals are $\hat \e_{n,t}$ and $\tilde{\e}_{n,t}$, respectively. The null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{O}: R_{n}\gamma = r_{n} \end{equation}
 
 But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses.
