@@ -1,0 +1,269 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsfonts}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[small]{caption}
+\usepackage{setspace}
+
+\newtheorem{example}{Example}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\onehalfspacing
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\tr}{tr}
+
+\DeclareMathOperator{\e}{\epsilon}
+\DeclareMathOperator{\X}{\mathbf{X}}
+\DeclareMathOperator{\Z}{\mathbf{Z}}
+\DeclareMathOperator{\W}{\mathbf{W}}
+\DeclareMathOperator{\kP}{k^{\prime}}
+\DeclareMathOperator{\bu}{\mathbf{u}}
+\DeclareMathOperator{\by}{\mathbf{y}}
+\DeclareMathOperator{\bz}{\mathbf{z}}
+\DeclareMathOperator{\bx}{\mathbf{x}}
+\DeclareMathOperator{\bZ}{\mathbf{Z}}
+\DeclareMathOperator{\bX}{\mathbf{X}}
+\DeclareMathOperator{\bD}{\mathbf{D}}
+\DeclareMathOperator{\bc}{\mathbf{c}}
+\DeclareMathOperator{\bg}{\boldsymbol{\gamma}}
+\DeclareMathOperator{\be}{\mathbf{\epsilon}}
+\DeclareMathOperator{\p}{^{\prime}}
+\DeclareMathOperator{\M}{M_{g}}
+
+\begin{document}
+
+
+\title{Multiple hypothesis testing of fixed effects when k/n is positive in the limit}
+\author{Kevin D. Duncan}
+\maketitle
+
+\section{Introduction}
+
+In many panel data applications researchers have a data sample of $n$ individuals, where they observe each of unit a fixed number of $T$ times. Researchers may believe that a subset of regression coefficients vary across individuals. If researchers want to make multiple hypothesis tests on these fixed efffects, as $n$ grows so does the number of possible hypotheses. A growing body of literature has shown that traditional $F-tests$ overreject in these settings. This paper first derives the asymptotic distribution of the pandel data $F-test$ for arbitrary linear hypothesis about these coefficients when $k/nT$ remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit. Then, it derives a modified F-test for these linear hypotheses for fixed effects as $k/nT$ remains positive in the limit. particularly enabling research designs that have specific forms of heteroskedasticity.
+
+
+The most basic case, is the common fixed intercept for a particular individual left as a dummy variable. However, we can generalize this to include individual specific slopes as well (citation). This leads to linear regression models of the form,
+
+\begin{equation}y_{it} = x_{it}^{\prime}\beta+z_{it}\gamma_{i}+e_{it} \end{equation}
+
+Which, when stacked across $i$ and $t$ lead to the form,
+
+\begin{equation}\by =\bX^{\prime}\beta+\bZ\bg+\be \end{equation}
+
+Where $\bZ$ is a $nT \times nL$ matrix and $\bg$ is $nL \times 1$. But then the ratio of regressors to observations $(k+nL)/(nT) \to L/T > 0$. Comparably, researchers may want to test the null.
+
+\begin{equation}\by = \bX^{*\prime}\beta^{*}+\be \end{equation}
+
+Where now $\bX^{*\prime}$ is $NT \times (K+L)$ and $\beta^{*}$ is $(K + L) \times 1$, implying that all the fixed effects are in fact the same. We can generalize this to any case such that
+
+$$H_{0}: R_{n}\bg = q_{n}$$
+
+The easiest case has been explored in Orme and Yamagata (2006, 2014), which tests the case where researches believe that $z_{it} = 1$, implying the common constant intercept for each individual in the same, and testing the null where they all share the same regular POLS intercept. In this case, the data is explained by the linear model for each individual as,
+
+\begin{equation}\label{eq:example}\by_{i} = \bX_{i}^{\prime}\beta +c_{i}\iota_{t}+\be_{i} \end{equation}
+
+Where $\iota_{t}$ is a $T \times 1$ vector of ones. But the pooled OLS estimator has asymptotics as $n \to \infty$. The fixed effect estimator is often used to remove $c_{i}$ by subtracting the means, but in applied work many practioners add in dummy variables for each of the groups as an alternative approac (Wooldridge (2010) pg 307). This implies that by stacking the equation gives rise to linear equation,
+
+\begin{equation}\label{eq:examplept2} \by = \bX^{\prime}\beta+\bD\bc + e_{i} \end{equation}
+
+Where $\bD = [ I_{n} \otimes \iota_{t} ]$ is a $nT \times n$ matrix, and $\bc = (c_{1},...,c_{n})$. In this case, the number of regressors grows at the same rate as $n$ grows, and the number of regressors is $\lim_{n \to \infty}\frac{k+n}{nT} = 1/T$.
+
+Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper siz and power in these sitautions with a modified F-test, even in cases where we can relax the homoskedasticity assumption. However, these cases do not generalize to either a greater number of random slopes, nor to generalized hypotheses, which this paper provides. Finally, they are not robust to designs where researchers work in a fixed-$k$ asymptotics, such as if researchers believe there is a finite number of groups individuals are assigned into. This paper addresses these problems.
+
+As noted above, this paper is not the first to explore asymptotics as $k/n > 0$ in the limit. Huber (1973) showed that the regular OLS regressors are consistent and asymptoticaly normal if $k = o(n)$, and argued that this condition is likely needed by any tractable asymptotic  theory and proves normality of the M-estimator of the coefficients of the linear regression model under $k^{3}/n \to 0$. This rate has been improved, including Yohai and Maronna (1979), Portnoy (1984, 1985), to $k \log k/n \to 0$ for consistency, and $(k \log k)^{1.5}/ n \to 0$ for asymptotic normality. 
+
+A large existing literature exists within the many instruments literature...
+
+Finally, a growing literature has examined the behavior of increasing $kP$ asymptotics for the $F-test$, particularly with respect to the ANOVA. Boos and Brownie (1995), Akritas and Papadatos (....), Calhoun (2011), Anatolyev (2012), Orme and Yamagata (2006, 2014).
+
+This research shows that the standard $F-test$ behaves poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs (Donald and Lang (2007)). Despite this, the standard $F-test$ has been shown to behave quite well, but that improvements exist, but that just as often the proposed replacements overreject (Akritas and Papadatos (2004), Orme and Yamagata (2006)). In particular, these corrections do not hold under conventional, fixed-$k$ asymptotics, forcing researchers to choose between two incompatible asymptotic approximations. Within the panel data settings, the methods do not extend to generalized hypotheses, something explicitly addressed in this paper.
+
+
+\section{Limit Theory}
+
+Let us be given a sample of $n$ individuals. For each individual we assume that the data follows a data generating process,
+
+\begin{equation}\label{eq:individual}  y_{i} =X_{i}\beta +Z_{i}\gamma_{i}+u_{i} \end{equation}
+
+Where $y_{i} =  (y_{i1},...,y_{iT})'$, $u_{i} = (u_{i1},...,u_{iT})'$, $Z_{i}$ is a $T \times L$ vector of covariates, $\gamma_{i}$ is a $L \times 1$ vector of individual specific coefficients. $X_{i} = (x_{i1},...,x_{iT})'$ is a $T \times K$ matrix, and $\beta_{1}$ is a $K\times 1$ vector of coefficients shared across all individuals. The error terms, $u_{it}$, have zero mean and finite constant variance, $\sigma \in (0,\infty)$, for all $i$ and $t$. By stacking the $n$ equations of (\ref{eq:individual}), the model for all individuals becomes,
+
+\begin{equation}\label{eq:all}y = X\beta_{1}+Z\gamma+u \end{equation}
+where $y = (y_{1}',...,y_{n}')'$, $u = (u_{1}',...,u_{n}')'$ are both $(NT \times 1)$ vectors, $Z = (Z_{1}',...,Z_{n}')'$ is $NT \times L$, $\gamma = (\gamma_{1},...,\gamma_{n}')$ is $NL \times 1$, $X = (X_{1}',...,X_{n}')'$ is $NT \times K$. $[Z,X]$ has full column rank. As a result, and for the purpose for the current exposition, $[Z,X]$ contains at most 1 time invariant regressors. This allows estimation of the unknown regression parameters $(\gamma', \beta_{1}')$ as follows.
+
+In general, define the projection matrices $P_{B} = B(B'B)^{-1}B^{\prime}$, and $M_{B} = I_{NT}-P_{B}$, for any $(NT \times)$ matrix $B$ of full column rank, with $\tilde{B} = M_{Z}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $Z$ which is, of course, the within transformation. For example, in the case where $Z$ is just an intercept, this collapses on the usual fixed effect estimator (Orme and Yamagata (2006)). Then, the estimator of $\beta_{1}$ is given by
+
+\begin{equation}\hat \beta_{1} = (X'M_{Z}X)^{-1}X'M_{Z}y \end{equation}
+
+The corresponding estimator of $\gamma$ is,
+
+\begin{equation} \gamma = (Z'M_{X}Z)^{-1}Z'M_{x}y \end{equation}
+
+For the purpose of our paper we omit concerns about the consistency of these estimators, but take them as given.
+
+The first set of assumptions defines the behavior of the regressors and errors.
+
+\begin{assumption}\label{randomArray}
+Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and
+
+\begin{align*}
+\bX_{n,i} &= (x_{n,i1},...,x_{n,iT})\p \\
+\bX_{n} &= (\bX_{n,1},...,\bX_{n,n})\p \\
+\bZ_{n,i} &= (z_{n,i1},...,z_{n,iT})\p \\
+\bZ_{n} &= I_{n} \otimes (\bZ_{n,1},...,\bZ_{n,n})\p \\
+\be_{n,i} &= (\e_{n,i1},...,\e_{n,iT})\p \\
+\be_{n} &= (\be_{n,1},...,\be_{n,n})\p
+\end{align*}
+
+The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left((\bX_{n} \bZ_{n})\p(\bX_{n} \bZ_{n})\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n} \bZ_{n}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$.
+\end{assumption}
+
+Other assumptions that are borrowed from Orme and Yamagata (2014)
+\begin{assumption}
+\begin{itemize}
+\item $\E[|z_{isk}\e_{it}|^{2+\nu}] \leq \Delta  < \infty$ for some $\nu > 0$, all $s,t = 1,..., T$, $k = 1,..., K+1$ and all $i = 1,...,n$
+\item $\E(\bZ_{n}'\bZ_{n}/n)$ is uniformly positive definite.
+\item $E(\tilde{\bX_{n}}^{\prime}\tilde{\bX_{n}}/n)$ is uniformly positive definite
+\item $V_{n} = n^{-1}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2}z_{it}z_{it}^{\prime})$ is uniformly positive definite
+\item $\tilde{V}_{n} = n^{-1}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2}\tilde{x_{it}}\tilde{x}_{it}^{\prime}$ is uniformly positive definite
+\end{itemize}
+\end{assumption}
+
+\begin{assumption}
+Define, $\iota_{T}$ as a $T \times 1$ vector of ones. Then,
+$$A = \iota_{T}\iota_{T} - I_{t}$$
+\begin{itemize}
+\item $\Var(n^{-1/2}\sum_{i=1}^{n}\E(\e_{i}A\e_{i})^{2}$ is uniformly positive.
+\end{itemize}
+\end{assumption}
+
+\begin{assumption}
+\begin{itemize}
+\item for all $i = 1,...,N$, $l = 1,...,L$, $\gamma_{il} = \gamma_{l} + \delta / N^{1/4}$
+\item the $\delta_{i}$ are independent such that $\E[e_{it}\delta_{i}] = 0$ and $\E|\delta_{i}|^{4+\nu} \leq \Delta < \infty$ for all $i = 1,...,n$
+\item $\E(\delta'\delta/N)$ is uniformly positive, where $\delta^{\prime} = (\delta_{1},...,\delta_{N})$
+\end{itemize}
+\end{assumption}
+
+The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
+
+\begin{assumption}\label{eq}
+For each individual, the dependent and independent variables are related through the equations
+$$y_{n,it} = x_{n,it}^{\prime}\beta+z_{n,it}^{\prime}\gamma_{i}+e_{n,it}$$
+
+With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$. Moreover, we can stack these equations as the estimable equation,
+
+$$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\bg+\e_{n}$$
+\end{assumption}
+
+The null hypothesis of interest is
+\begin{equation}\label{eq:null} H_{O}: R_{n}\gamma = r_{n} \end{equation}
+
+But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses.
+
+\begin{assumption}\label{Rn}
+$\{R_{n}\}$ is a sequence of $q_{n} \times nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
+\end{assumption}
+
+Then, in our notation, the standard $F-test$ is based on the statistic
+
+\begin{equation}\hat F_{n} = \frac{\sum_{i=1}^{n}\sum_{t =1}^{T}(\e_{n,it}^{2}-\e_{n,it,\null}^{2})/q_{n}}{(\sum_{i=1}^{n}\sum_{t=1}^{T}\e_{n,it}^{2}/(n(T-l)-k)} \end{equation}
+
+With $\e_{it,\null}$ denoting the residuals from the restricted model.
+
+\subsection{Distribution of $\hat F$ and Asymptotic Correction}
+
+\begin{lemma}\label{asymnorm}
+Suppose that Assumptions \ref{randomArray}, \ref{eq}, and \ref{Rn} hold, that $q_{n} \to \infty$ and $g_{n}k_{n} \to \infty$ with $\lim g_{n}k_{n}/n < 1$ and that the null hypothesis (\ref{eq:null}) holds. Then,
+
+\begin{equation} \frac{\sqrt{q_{g}}}{\nu_{g}}(\hat F_{g} - 1) \to^{d} N(0,1) \end{equation}
+
+with
+
+\begin{align*} &\nu_{g}^{2} = 2(1+c_{g})+q_{g}^{-1/4}\sum_{i=1}^{g_{n}}\kappa_{g,i}D_{g,i} \\
+&D_{g,j} = \sum_{m=1}^{N_{j}}(P_{g,jj,mm}^{*}+c_{g}P_{g,jj,mm}-c_{g})^{2} \\
+&P_{g}^{*} = Z_{g}(Z_{g}'Z_{g})^{-1}R_{g}'(R_{g}(Z_{g}'Z_{g})^{-1}R_{g}')^{-1}R_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
+&P_{g} = Z_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
+&c_{g} = (\frac{n-g_{n}k_{n}}{n-g_{n}k_{n}-2})^{2}\frac{q_{n}+n-g_{n}k_{n}-2}{n-g_{n}k_{n}-4}-1 \end{align*}
+
+and
+
+$$\kappa_{g,i} = E(\epsilon_{g,j,1}^{4}\mid Z_{g})/\sigma^{4} - 3$$
+\end{lemma}
+
+\begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then, supressing the $n$ notation,
+
+\begin{equation}\label{hypot} \frac{\epsilon_{n}'P_{n}^{*}\epsilon_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(\epsilon_{n}'P_{n}^{*}\epsilon_{n}\mid Z_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
+
+and
+
+\begin{equation} \frac{\epsilon_{n}'(I_{n}-P_{n})\epsilon_{n}-(n(T-l)-k)\sigma^{2}}{\mathrm{Var}(\epsilon_{n}'(I_{n}-P_{n})\epsilon_{n}\mid Z_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
+\end{lemma}
+
+
+\begin{proof}
+The two proofs are nearly identical, so we only show the asymptotic nomrality of Equation (\ref{hypot}). This more conveniently puts our asymptotics with respect to the number of groups, rather than the number of observations.
+
+By Assumption \ref{eq}, we have $\epsilon_{g} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,g_{n}})'$. Now define $= P_{G}^{*} = Z_{g_{n}}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{n}'(R_{n}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{n}')^{-1}R_{n}(Z_{g_{n}}'Z_{g_{n}})^{-1}Z_{g_{n}}'$ as a $g_{n} \times g_{n}$ matrix, where both $P_{g,jj'}$ and $P_{g,jj'}^{*}$ are $N_{j} \times N_{j'}$ matrix. Then we get the expanded summation with respect to our fixed effect blocks to be,
+ 
+\begin{align*}\label{full}\epsilon_{g}'P_{g}^{*}\epsilon_{g} - q_{g} \sigma^{2} = q_{g}^{-1/2}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) + q_{g}^{-1/2}2\sum_{l=1}^{g_{n}}\sum_{k < l}\epsilon_{g,l}'P_{g,jk}^{*}\epsilon_{g,k} \end{align*}
+
+We break this summation up into two components, and show that each is asymptotically normal. Define the the variance as,
+
+$$\sigma(g_{n})^{2} = \mathrm{Var}\left(2 q_{g}^{-1/2}\sum_{j=1}^{g_{n}}\sum_{k < j}\epsilon_{g,j}'P_{g,jk}e_{g,k} \mid Z_{g_{n}} \right)$$
+
+First, we want to show that,
+
+\begin{equation*} \frac{\epsilon_{g}'P_{g}^{*}\epsilon_{g}-q_{g}\sigma^{2}}{\sigma(g_{n})} = \frac{q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \to^{d} N(0,1) \end{equation*}
+
+Note that 
+\begin{align*} \mathrm{E}(\epsilon_{g}'P_{g,jj}^{*}\epsilon_{g}) = \mathrm{tr}(P_{g,jj}^{*}\Sigma) &= \sigma^{2}\frac{q_{g}N_{j}}{n} \\
+\implies \mathrm{E}(\epsilon_{g}'P_{g,jj}^{*}\epsilon_{g}-\sigma^{2}\frac{q_{g}N_{j}}{n}) &= 0\quad \forall j \end{align*}
+Further, we know that we can bound $\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g}$ as,
+
+$$q_{g}^{-1/2}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \leq q_{g}^{-1/2}\sum_{j=1}^{g_{n}} (\lambda_{1,j}(P_{g,jj}^{*}) \epsilon_{g}'\epsilon_{g} - \sigma^{2}\frac{q_{g}N_{j}}{n}) $$
+
+Where $\lambda_{1,j}(P_{G,jj}^{*})$ is the largest Eigenvalue of $P_{G,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{g}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $\epsilon_{g}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
+
+Now, for the second part, we want to show
+\begin{equation} \label{eq:quad} \sigma(g_{n})^{-1}W(g_{n}) = \frac{2 q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{1 \leq i \leq g_{n}}\sum_{j < i} e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j} \to^{d} N(0,1) \end{equation}
+
+We apply Theorem ... from our technical appendix. By normalizing each block variance to 1, we get that
+
+$$\sigma_{ij}^{2} = \mathrm{E}(2 q_{g}^{-1/2} \epsilon_{g,i}'P_{g,ij}^{*}e_{g,j}\epsilon_{g,i}'P_{g,ij}^{*}e_{g,j}) = 4q_{g}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{g,ij,m_{1}m_{2}}^{*2}$$
+
+Then Theorem ... requires the exists a sequence of real numbers $K(g_{n})$ such that:
+\begin{align}
+K(g_{n})^{2}\sigma(g_{n})^{2} \max_{1 \leq i \leq g_{n}} \sum_{1 \leq j \leq g_{n}} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
+\max_{1 \leq i < j \leq g_{n}}\sigma_{ij}^{-2}\mathrm{E}\left((e_{g,i}P_{g,ij}e_{g,j})^{2}I\{|e_{g,i}P_{g,ij}e_{g,j}| > K(n)\sigma_{ij}\}\right) \\
+\sigma(g_{n})^{-2} \lambda_{\max}(P_{g}^{*}-\Lambda_{g})^{2} \to 0,\ n \to \infty
+\end{align}
+
+Where $\Lambda_{g}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,g_{n}$ along the diagonal. We know that $\sigma_{ij}^{2} = \mathrm{E}(e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{*2} = P_{mm}-P_{mm}^{*2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
+
+\begin{align*}
+\sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{*2} &+ \sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{*2} = P_{g,ii,m_{i}m_{i}}^{*} - P_{g,ii,m_{i}m_{i}}^{*2} \\
+\sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2}  &= P_{g,ii,m_{i}m_{i}} - P_{g,ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
+\end{align*}
+
+This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{g,ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq g_{n}$ we get that
+
+$$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
+
+Then, for Condition I, we get that
+$$\max_{1 \leq i \leq g_{n}}\sum_{1 \leq j \leq g_{n}} \sigma_{ij}^{2} = 4q_{g}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{g}^{-1/4}N_{i} <  \infty$$
+
+Thus, Condition I is met for any $K(g_{n}) = o(q_{g}^{1/4})$. Condition II follows as we know that each component of $\epsilon_{g,i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(g_{n}) \to \infty$. Therefore
+$$\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2} \mathrm{E}\left((e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2}I_{\{|e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j}| > K(g_{n})\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
+
+For the third condition, $| \lambda_{\max}(P_{g}^{*}-\Lambda_{g})| \leq |\lambda_{\max}P_{g}^{*} - \lambda_{\min}(\Lambda_{g})| \leq 1$. Thus condition III is automatically satisfied.
+\end{proof}
+
+\end{document}
