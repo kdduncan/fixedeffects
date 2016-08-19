@@ -41,50 +41,47 @@
 \begin{document}
 
 
-\title{Multiple hypothesis testing of fixed effects when k/n is positive in the limit}
+\title{Multiple hypothesis testing of fixed effects when k/nT is positive in the limit}
 \author{Kevin D. Duncan}
 \maketitle
 
 \section{Introduction}
 
-In many panel data applications researchers have a data sample of $n$ individuals, where they observe each of unit a fixed number of $T$ times. Researchers may believe that a subset of regression coefficients vary across individuals. If researchers want to make multiple hypothesis tests on these fixed efffects, as $n$ grows so does the number of possible hypotheses. A growing body of literature has shown that traditional $F-tests$ overreject in these settings. This paper first derives the asymptotic distribution of the pandel data $F-test$ for arbitrary linear hypothesis about these coefficients when $k/nT$ remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit. Then, it derives a modified F-test for these linear hypotheses for fixed effects as $k/nT$ remains positive in the limit. particularly enabling research designs that have specific forms of heteroskedasticity.
+Consider the basic linear panel data model
 
+$$y_{it} = x_{it}\p\beta+\e_{it},\quad i = 1,..,n; t = 1,...,T$$
+ 
+In many applications researchers may believe that a subset of regression coefficients vary across individuals. As a result, we can rewrite the above for each individual as,
 
-The most basic case, is the common fixed intercept for a particular individual left as a dummy variable. However, we can generalize this to include individual specific slopes as well (citation). This leads to linear regression models of the form,
+$$y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T$$
 
-\begin{equation}y_{it} = x_{it}^{\prime}\beta+z_{it}\gamma_{i}+e_{it} \end{equation}
+If researchers want to make multiple hypothesis tests on these fixed efffects, then the number of possible hypotheses grows with the sample size. A growing body of literature has shown that traditional $F-tests$ overreject in these settings. This paper derives the asymptotic distribution of the pandel data $F-test$ for arbitrary linear hypothesis about these coefficients when $k/nT$ remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit. As a result, we derive a modified F-test for linear hypotheses for fixed effects as $k/nT$ remains positive in the limit or fixed $k$ asymptotics. This enables researchers to work on a spectrum of possible hypothesis and mental asymptotic frameworks while utilizing the same test.
 
-Which, when stacked across $i$ and $t$ lead to the form,
+A motivating example is the linar model with a fixed intercept for each individual left as a dummy variable (Wooldridge (2010) pg. 304). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
 
-\begin{equation}\by =\bX^{\prime}\beta+\bZ\bg+\be \end{equation}
+\begin{equation}\label{eq:example}\by_{i} = \bX_{i}^{\prime}\beta +c_{i}\iota_{T}+\be_{i} \end{equation}
 
-Where $\bZ$ is a $nT \times nL$ matrix and $\bg$ is $nL \times 1$. But then the ratio of regressors to observations $(k+nL)/(nT) \to L/T > 0$. Comparably, researchers may want to test the null.
-
-\begin{equation}\by = \bX^{*\prime}\beta^{*}+\be \end{equation}
-
-Where now $\bX^{*\prime}$ is $NT \times (K+L)$ and $\beta^{*}$ is $(K + L) \times 1$, implying that all the fixed effects are in fact the same. We can generalize this to any case such that
-
-$$H_{0}: R_{n}\bg = q_{n}$$
-
-The easiest case has been explored in Orme and Yamagata (2006, 2014), which tests the case where researches believe that $z_{it} = 1$, implying the common constant intercept for each individual in the same, and testing the null where they all share the same regular POLS intercept. In this case, the data is explained by the linear model for each individual as,
-
-\begin{equation}\label{eq:example}\by_{i} = \bX_{i}^{\prime}\beta +c_{i}\iota_{t}+\be_{i} \end{equation}
-
-Where $\iota_{t}$ is a $T \times 1$ vector of ones. But the pooled OLS estimator has asymptotics as $n \to \infty$. The fixed effect estimator is often used to remove $c_{i}$ by subtracting the means, but in applied work many practioners add in dummy variables for each of the groups as an alternative approac (Wooldridge (2010) pg 307). This implies that by stacking the equation gives rise to linear equation,
+Where $\iota_{T}$ is a $T \times 1$ vector of ones. By stacking the equation gives rise to linear equation,
 
 \begin{equation}\label{eq:examplept2} \by = \bX^{\prime}\beta+\bD\bc + e_{i} \end{equation}
 
-Where $\bD = [ I_{n} \otimes \iota_{t} ]$ is a $nT \times n$ matrix, and $\bc = (c_{1},...,c_{n})$. In this case, the number of regressors grows at the same rate as $n$ grows, and the number of regressors is $\lim_{n \to \infty}\frac{k+n}{nT} = 1/T$.
+Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
-Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper siz and power in these sitautions with a modified F-test, even in cases where we can relax the homoskedasticity assumption. However, these cases do not generalize to either a greater number of random slopes, nor to generalized hypotheses, which this paper provides. Finally, they are not robust to designs where researchers work in a fixed-$k$ asymptotics, such as if researchers believe there is a finite number of groups individuals are assigned into. This paper addresses these problems.
+\begin{equation} \by = \beta_{0}+\bX\p\beta+\be \end{equation}
 
-As noted above, this paper is not the first to explore asymptotics as $k/n > 0$ in the limit. Huber (1973) showed that the regular OLS regressors are consistent and asymptoticaly normal if $k = o(n)$, and argued that this condition is likely needed by any tractable asymptotic  theory and proves normality of the M-estimator of the coefficients of the linear regression model under $k^{3}/n \to 0$. This rate has been improved, including Yohai and Maronna (1979), Portnoy (1984, 1985), to $k \log k/n \to 0$ for consistency, and $(k \log k)^{1.5}/ n \to 0$ for asymptotic normality. 
+Which implies the null hypothesis
 
-A large existing literature exists within the many instruments literature...
+\begin{equation} H_{0}: c_{i} = \beta_{0}:\quad \forall i \end{equation}
 
-Finally, a growing literature has examined the behavior of increasing $kP$ asymptotics for the $F-test$, particularly with respect to the ANOVA. Boos and Brownie (1995), Akritas and Papadatos (....), Calhoun (2011), Anatolyev (2012), Orme and Yamagata (2006, 2014).
+As $n \to \infty$ the dimensionality of the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper size and power in these sitautions with a modified F-test, even in cases where we can relax homoskedasticity. Our paper extends this work into both generalized fixed effects, including both fixed intercepts and slopes, and generalized hypothesis, such that researchers are not stuck under the null testing that all coefficients are the same.
 
-This research shows that the standard $F-test$ behaves poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs (Donald and Lang (2007)). Despite this, the standard $F-test$ has been shown to behave quite well, but that improvements exist, but that just as often the proposed replacements overreject (Akritas and Papadatos (2004), Orme and Yamagata (2006)). In particular, these corrections do not hold under conventional, fixed-$k$ asymptotics, forcing researchers to choose between two incompatible asymptotic approximations. Within the panel data settings, the methods do not extend to generalized hypotheses, something explicitly addressed in this paper.
+Clearly this paper is not the first to explore asymptotics as $k/n > 0$ in the limit. Huber (1973) showed that the regular OLS regressors are consistent and asymptoticaly normal if $k = o(n)$, and argued that this condition is likely needed by any tractable asymptotic  theory and proves normality of the M-estimator of the coefficients of the linear regression model under $k^{3}/n \to 0$. This rate has been improved, including Yohai and Maronna (1979), Portnoy (1984, 1985), to $k \log k/n \to 0$ for consistency, and $(k \log k)^{1.5}/ n \to 0$ for asymptotic normality. 
+
+Within economics, the main literature that explores these asymptotics is with respect to the many instrument problem. These are IV estimators with a fixed number of coefficients, but an increasing number of instruments, $l$. Bekker (1994) studies the asymptotic behavior of the 2SLS and variations of the Limited Information Maximum Likelihood in models with normal errors as the number of instruments to the number of observations converges to a positive constant. Hansen et al (2008), Chao et al. (2008), and others have extended this to non-Gaussian errors. Similar results between Huber (1973) have been proven by Koenker and Machado (1999) with respect to GMM as long as, $l^{3}/n \to 0$. By combining the weak and many instrument literatures, Chao and Swanson (2005), Andrews and Stock (2007), argue that the relationship between the concentration parameter and $l$ is more important than that between the number of observations and $l$.
+
+Finally, a growing literature has examined the behavior of increasing $kP$ asymptotics for the F-test, particularly with respect to the ANOVA. Boos and Brownie (1995) find that the usual F-test is asymptotically invalid unless the design matrix is perfectly balanced, and propose a new Gaussian approximation for the statistic that gives an asymptotically valid test. This test is extended to two-way fixed-effects and mixed models (Akritas and Arnold, 2000), to allow for heteroskedasticity (Akritas and Papadatos, 2004; Bathke, 2004; Wang and Akritas, 2005). Within economics, several papers have also explored the $F-test$ under these dynamics. Calhoun (2011) derived a modified F-test that behaved well both under $k/n$ and fixed-$k$ asymptotics for homoskedastic data.  Anatolyev (2012) studied the behavior of the F, LM, and LR tests, showing that each requires a different correction, but that the F-test does not. Orme and Yamagata (2006, 2014) relate most closely to our own paper, both allowing for additional covariates, and creating tests for fixed effects under both homoskedastic and mildly heteroskedastic data structures. However, they only work out results for a single intercept fixed effect with a particular null in mind. At a high level, we combine Orme and Yamagata (2014) with the work of Calhoun (2011).
+
+This research shows that the standard F-test behaves poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs (Donald and Lang, 2007). Despite this, the standard F-test has been shown to behave quite well, but that improvements exist, but that just as often the proposed replacements overreject (Akritas and Papadatos, 2004; Orme and Yamagata, 2006). In particular, these corrections do not hold under conventional, fixed-$k$ asymptotics, forcing researchers to choose between two incompatible asymptotic approximations. Within the panel data settings, the methods do not extend to generalized hypotheses, something explicitly addressed in this paper.
 
 
 \section{Limit Theory}
