@@ -10,9 +10,42 @@
 \newtheorem{definition}{Definition}[section]
 \newtheorem{proposition}{Proposition}[section]
 
-\newcommand{\E}{\mathrm{E}}
-\newcommand{\Var}{\mathrm{Var}} 
-\newcommand{\tr}{\mathrm{tr}}
+\usepackage{amsfonts}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[small]{caption}
+\usepackage{setspace}
+
+\newtheorem{example}{Example}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\onehalfspacing
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\tr}{tr}
+
+\DeclareMathOperator{\bs}{\bar{\sigma}_{n}^{2}}
+\DeclareMathOperator{\e}{\epsilon}
+\DeclareMathOperator{\bW}{\mathbf{W}}
+\DeclareMathOperator{\kP}{k^{\prime}}
+\DeclareMathOperator{\bu}{\mathbf{u}}
+\DeclareMathOperator{\by}{\mathbf{y}}
+\DeclareMathOperator{\bz}{\mathbf{z}}
+\DeclareMathOperator{\bx}{\mathbf{x}}
+\DeclareMathOperator{\bZ}{\mathbf{Z}}
+\DeclareMathOperator{\bX}{\mathbf{X}}
+\DeclareMathOperator{\bD}{\mathbf{D}}
+\DeclareMathOperator{\bc}{\mathbf{c}}
+\DeclareMathOperator{\bg}{\boldsymbol{\gamma}}
+\DeclareMathOperator{\be}{\mathbf{\epsilon}}
+\DeclareMathOperator{\p}{^{\prime}}
+\DeclareMathOperator{\M}{M_{g}}
 
 
 \begin{document}
@@ -32,12 +65,12 @@ Consider the simplest linear regression model,
 
 with $x_{i}$ and $e_{i}$ uncorrelated. Under the regular assumptions, the OLS estimator, $\hat \beta$ is consistent and asymptotically normal as $n$ increases. However, researchers may not believe that Equation (\ref{eq:naive}) holds across all individuals. Rather, they may group individuals together, and allow coefficients to vary across each group. In the most basic case, each group is assumed to have a group specific constant, $c_{g}$, and Equation (\ref{eq:naive}) instead becomes,
 
-\begin{align*} y_{gi} &= x_{i}'\beta+\e_{gi} \\
-\e_{gi} = c_{g} + e_{i}\end{equation}
+\begin{align*} y_{gi} &= x_{i}'\beta+e_{gi} \\
+e_{gi} = c_{g} + e_{i}\end{align*}
 
 In the usual cases, we treat $g$ as fixed, or let $g \to \infty$, or, instead, estimate via the usual "fixed effect" estimator, by differencing off the mean of each variable. But many researchers do not, and instead estimate a model that includes increasingly many coefficients as $g$ increases. This leads to models of the form,
 
-\begin{equation}\label{eq:examplept2} y_{gi} = x_{i}\beta+\sum_{j=1}^{g}I\{i \in j}c_{g} + e_{i} \end{equation}
+\begin{equation}\label{eq:examplept2} y_{gi} = x_{i}\beta+\sum_{j=1}^{g}I\{i \in j\}c_{g} + e_{i} \end{equation}
 
 But as $n \to \infty$, we get that $g \to \infty$, and as a result, $\lim k/n > 0$. But this breaks the traditional asymptotics required for statistical analysis.
 
@@ -54,37 +87,79 @@ This paper provides a test statistic for multiple hypothesis testing of fixed ef
 
 \section{Asymptotic Theory}
 
-Denote $n$ to be the current number of observations in a sample, and each observation indexed by $i$.
+Let us be given a sample of $n$ individuals which we observe $T$ times. For each individual we assume that the data follows a data generating process,
 
-\begin{assumption}
-Define the random array $\{x_{n,i},e_{n,i}: i = 1,...,n\}$ and
+\begin{equation}\label{eq:individual}  \by_{i} =\bX_{i}\beta +\bZ_{i}\gamma_{i}+\be_{i} \end{equation}
 
-$$X_{n} = (X_{n,1},...,X_{n,n})'$$
-$$e_{n} = (e_{n,1},...,e_{n,n})'$$
-The elements $x_{n,i}$ are random $k_{n}$-vectors of regressors with bounded second moments, and there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}E X_{n}'X_{n}$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,i},e_{n,i}):\ i = 1,,,.n\}$ are independent and there are constants $r > 4$ and $B' > 0$ such that $E|e_{n,i}|^{r} < B'$ for all $i$ and $n$. Moreover, $\mathrm{E}(e_{n,i}\mid X_{n}) = 0$ and $\mathrm{E}(e_{n,i}^{2}\mid X_{n}) = \sigma^{2} > 0$ for all $i$ and $n$.
+Where $y_{i} =  (y_{i1},...,y_{iT})'$, $be_{i} = (\e_{i1},...,\e_{iT})'$, $Z_{i}$ is a $T \times L$ vector of covariates, $\gamma_{i}$ is a $L \times 1$ vector of individual specific coefficients. $\bX_{i} = (x_{i1},...,x_{iT})'$ is a $T \times K$ matrix, and $\beta_{1}$ is a $K\times 1$ vector of coefficients shared across all individuals. The error terms, $u_{it}$, have zero mean and finite constant variance, $\sigma \in (0,\infty)$, for all $i$ and $t$. By stacking the $n$ equations of (\ref{eq:individual}), the model for all individuals becomes,
 
-For every $n$, we can sort each $X_{n,i}$ into a group $j = 1,...,g_{n}$ such that we can rewrite this as a random array $\{Z_{g_{n},j}, \epsilon_{g_{n},j}; j = 1,...,g_{n}\}$, such that $Z_{g_{n},j}$ is a $N_{j} \times g_{n}k_{n}$ matrix. Further, $\mathrm{E}(\epsilon_{g_{n},j}) = 0$, $\mathrm{E}(\epsilon_{g_{n},j}\epsilon_{g_{n},j}') = \sigma I_{N_{j}}$.
+\begin{equation}\label{eq:all}y = X\beta_{1}+Z\gamma+u \end{equation}
+where $y = (y_{1}',...,y_{n}')'$, $u = (u_{1}',...,u_{n}')'$ are both $(NT \times 1)$ vectors, $Z = (Z_{1}',...,Z_{n}')'$ is $NT \times L$, $\gamma = (\gamma_{1},...,\gamma_{n}')$ is $NL \times 1$, $X = (X_{1}',...,X_{n}')'$ is $NT \times K$. $[Z,X]$ has full column rank. As a result, and for the purpose for the current exposition, $[Z,X]$ contains at most 1 time invariant regressors. However, extensions of our paper into group notation allows us to relieve this problem.
+
+Since the number of restrictions imposed by the null hypothesis and the total number of predictors both increase with $n$, some assumptions take an unfamiliar form. However, they are generally analogous to the usual fixed-$k$ asymptotic theory, just extended to be over infinite sequences. The observations are required to be independent, the errors are required to be uncorrelated but allowed to mild dependence or heteroskedasticity across groups, and the matrix across all regressors is required to be uniformly positive definite.
+
+The first assumption defines the behavior of the regressors and errors.
+
+\begin{assumption}\label{randomArray}
+Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and
+
+\begin{align*}
+\bX_{n,i} &= (x_{n,i1},...,x_{n,iT})\p \\
+\bX_{n} &= (\bX_{n,1},...,\bX_{n,n})\p \\
+\bZ_{n,i} &= (z_{n,i1},...,z_{n,iT})\p \\
+\bZ_{n} &= I_{n} \otimes (\bZ_{n,1},...,\bZ_{n,n})\p \\
+\bW_{n} &= [X_{n}\ Z_{n}] \\
+\be_{n,i} &= (\e_{n,i1},...,\e_{n,iT})\p \\
+\be_{n} &= (\be_{n,1},...,\be_{n,n})\p
+\end{align*}
+
+The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$.
+
+Finally, define, $\iota_{T}$ as a $T \times 1$ vector of ones. Then,
+$$A = \iota_{T}\iota_{T} - I_{t}$$
+Then, we require,
+$$\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E(\e_{i}A\e_{i})^{2}$$
+ is uniformly positive.
 \end{assumption}
 
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, but rules out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. In particular, this acts like a martingale difference assumption, but accomdoates most models of heteroskedasticity, including time series conditional heteroskedasticity. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators, and consistency of the corresponding heteroskedasticity-robust covariance matrix estimators.
 
+The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
 \begin{assumption}\label{eq}
-For each individual, the dependent and independent variables are related through either of the equations,
-\begin{equation} y_{n,i} = x_{n,i}'\beta_{n} + e_{n,i}\quad i = 1,...,n \end{equation}
-\begin{equation} Y_{g_{n},j} = Z_{g_{n},j}'\beta_{g_{n}}+\epsilon_{g_{n},j}\quad j = 1,...,g_{n}\end{equation}
-Where $x_{n,i}$ is a $1 \times g_{n}k_{n}$ vector of variables and $\beta_{n}$ is a $g_{n}k_{n} \times 1$ vector, with $|\beta_{n}| = O(1)$ as $n \to \infty$. Comparably, $Y_{g_{n},j}$ is a $N_{j} \times 1$ vector, $Z_{g_{n},j}$ is a $N_{j} \times g_{n}k_{n}$ matrix, $\beta_{g_{n}}$ is $g_{n}k_{n} \times 1$, and $\epsilon_{g_{n},j}$ is $N_{j} \times 1$.
+For each individual, the dependent and independent variables are related through the equations
+$$y_{n,it} = x_{n,it}^{\prime}\beta+z_{n,it}^{\prime}\gamma_{i}+e_{n,it}$$
+
+With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$. Moreover, we can stack these equations as the estimable equation,
+
+$$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\bg+\e_{n}$$
 \end{assumption}
 
-The null hypothesis of interest is
-\begin{equation}\label{null} H_{0}:\ R_{g_{n}}\beta_{n} = r_{g_{n}} \end{equation}
+The assumption that $|\theta_{n}|_{2} = O(1)$ ensures that the model does not asymptotically crowd out the error. If instead this diverged to $\infty$, the variance would also increase to infinity, and in the limit our equation would act as if there were no error. This situation would provide little practical value, as there is always substantial errors in real applications.
 
-\begin{assumption}
-$\{R_{g_{n}}\}$ is a sequence of $q_{g_{n}} \times g_{n}k_{n}$ matrixes of deterministic restrictions, each with full rank, and $r_{g_{n}}$ is a sequence of $q_{g_{n}} \times 1$ deterministic vectors.
+Also, define the following notation. The OLS coefficient estimators are denoted $\hat \beta_{n}$ and the fixed effect estimators are $\tilde{\beta}_{n}$, and the residuals are $\hat \e_{n,t}$ and $\tilde{\e}_{n,t}$, respectively. The null hypothesis of interest is
+\begin{equation}\label{eq:null} H_{O}: R_{n}\gamma = r_{n} \end{equation}
+
+But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses.
+
+\begin{assumption}\label{Rn}
+$\{R_{n}\}$ is a sequence of $q_{n} \times nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
 \end{assumption}
 
-To minimize confusion between the F statistic, the F distribution, and the F-test, we denote the conventional F statistic for the hypothesis \label{null} as $\hat F_{n}$.
+Under this asymptotic framework, our null hypothesis can be rewritten as,
 
-$$\hat F_{n} = \frac{\sum_{i=1}^{n}(\hat e_{\null,n,i}^{2}-\hat e_{n,i}^{2})/q_{n}}{\sum_{i=1}^{n}\hat e_{n,i}^{2}/(n-k_{n})} = \frac{\sum_{j}^{g_{n}}(\hat \epsilon_{\null,g_{n},j}'\hat \epsilon_{\null,g_{n},j}-\hat\epsilon_{g_{n},j}'\hat \epsilon_{g_{n},j})/N_{j}q_{g_{n}}}{\sum_{j}^{g_{n}}\hat \epsilon_{g_{n},j}'\hat \epsilon_{g_{n},j}/(N_{j}(n-g_{n}k_{n}))}$$
+\begin{equation} \by = \bX\p\beta+\bZ\p(R_{n}\p R_{n})^{-1}R_{n}\p r_{n}+\be \end{equation}
+
+Then, in our notation, the standard $F-test$ is based on the statistic
+
+\begin{equation}\hat F_{n} = \frac{\sum_{i=1}^{n}\sum_{t =1}^{T}(\e_{n,it}^{2}-\e_{n,it,\null}^{2})/q_{n}}{(\sum_{i=1}^{n}\sum_{t=1}^{T}\e_{n,it}^{2}/(n(T-l)-k)} \end{equation}
+
+With $\e_{it,\null}$ denoting the residuals from the restricted model. We will also present an alternative version of the F-test, based around Residual Sums, in particular,
+
+\begin{equation} \hat F_{n} = \frac{(RSS_{r}-RSS_{u})/(N-1)}{RSS_{u}/(N(T-l)-k)}
+\end{equation}
+
+Where $RSS_{R} = \hat{\be}\p\hat{\be}$ is the restricted sum of squares, and $RSS_{u} = \tilde{\be}\p\tilde{\be}$ is the unrestricted sum of squares from the fixed effects regression, with $\tilde{\be} = M_{\hat{\bX}}\hat{\by}$.
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
