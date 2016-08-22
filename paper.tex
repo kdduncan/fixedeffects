@@ -20,10 +20,9 @@
 \DeclareMathOperator{\Var}{Var} 
 \DeclareMathOperator{\tr}{tr}
 
+\DeclareMathOperator{\bs}{\bar{\sigma}_{n}^{2}}
 \DeclareMathOperator{\e}{\epsilon}
-\DeclareMathOperator{\X}{\mathbf{X}}
-\DeclareMathOperator{\Z}{\mathbf{Z}}
-\DeclareMathOperator{\W}{\mathbf{W}}
+\DeclareMathOperator{\bW}{\mathbf{W}}
 \DeclareMathOperator{\kP}{k^{\prime}}
 \DeclareMathOperator{\bu}{\mathbf{u}}
 \DeclareMathOperator{\by}{\mathbf{y}}
@@ -111,24 +110,18 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \bX_{n} &= (\bX_{n,1},...,\bX_{n,n})\p \\
 \bZ_{n,i} &= (z_{n,i1},...,z_{n,iT})\p \\
 \bZ_{n} &= I_{n} \otimes (\bZ_{n,1},...,\bZ_{n,n})\p \\
+\bW_{n} &= [X_{n}\ Z_{n}] \\
 \be_{n,i} &= (\e_{n,i1},...,\e_{n,iT})\p \\
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
-The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left((\bX_{n} \bZ_{n})\p(\bX_{n} \bZ_{n})\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$.
+The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$.
 
-We further impose the following set of additional assumptions
-\begin{enumerate}
-\item $\E[|z_{isk}\e_{it}|^{2+\nu}] \leq \Delta  < \infty$ for some $\nu > 0$, all $s,t = 1,..., T$, $k = 1,..., K+1$ and all $i = 1,...,n$
-\item $\E(\bZ_{n}'\bZ_{n}/n)$ is uniformly positive definite.
-\item $E(\tilde{\bX_{n}}^{\prime}\tilde{\bX_{n}}/n)$ is uniformly positive definite
-\item $V_{n} = n^{-1}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2}z_{it}z_{it}^{\prime})$ is uniformly positive definite
-\item $\tilde{V}_{n} = n^{-1}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2}\tilde{x_{it}}\tilde{x}_{it}^{\prime}$ is uniformly positive definite
-
-Define, $\iota_{T}$ as a $T \times 1$ vector of ones. Then,
+Finally, define, $\iota_{T}$ as a $T \times 1$ vector of ones. Then,
 $$A = \iota_{T}\iota_{T} - I_{t}$$
-\item $\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E(\e_{i}A\e_{i})^{2}$ is uniformly positive.
-\end{enumerate}
+Then, we require,
+$$\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E(\e_{i}A\e_{i})^{2}$$
+ is uniformly positive.
 \end{assumption}
 
 Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, but still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. In particular, this acts like a martingale difference assumption, but accomdoates most models of heteroskedasticity, including time series conditional heteroskedasticity. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators, and consistency of the corresponding heteroskedasticity-robust covariance matrix estimators.
@@ -155,98 +148,140 @@ But we can generalize and nest this within a sequence of asymptotically well beh
 $\{R_{n}\}$ is a sequence of $q_{n} \times nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
 \end{assumption}
 
+Under this asymptotic framework, our null hypothesis can be rewritten as,
+
+\begin{equation} \by = \bX\p\beta+\bZ\p(R_{n}\p R_{n})^{-1}R_{n}\p r_{n}+\be \end{equation}
+
 Then, in our notation, the standard $F-test$ is based on the statistic
 
 \begin{equation}\hat F_{n} = \frac{\sum_{i=1}^{n}\sum_{t =1}^{T}(\e_{n,it}^{2}-\e_{n,it,\null}^{2})/q_{n}}{(\sum_{i=1}^{n}\sum_{t=1}^{T}\e_{n,it}^{2}/(n(T-l)-k)} \end{equation}
 
-With $\e_{it,\null}$ denoting the residuals from the restricted model.
+With $\e_{it,\null}$ denoting the residuals from the restricted model. We will also present an alternative version of the F-test, based around Residual Sums, in particular,
+
+\begin{equation} \hat F_{n} = \frac{(RSS_{r}-RSS_{u})/(N-1)}{RSS_{u}/(N(T-l)-k)}
+\end{equation}
+
+Where $RSS_{R} = \hat{\be}\p\hat{\be}$ is the restricted sum of squares, and $RSS_{u} = \tilde{\be}\p\tilde{\be}$ is the unrestricted sum of squares from the fixed effects regression, with $\tilde{\be} = M_{\hat{\bX}}\hat{\by}$.
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
-\begin{lemma}\label{asymnorm}
-Suppose that Assumptions \ref{randomArray}, \ref{eq}, and \ref{Rn} hold, that $q_{n} \to \infty$ and $g_{n}k_{n} \to \infty$ with $\lim g_{n}k_{n}/n < 1$ and that the null hypothesis (\ref{eq:null}) holds. Then,
 
-\begin{equation} \frac{\sqrt{q_{g}}}{\nu_{g}}(\hat F_{g} - 1) \to^{d} N(0,1) \end{equation}
+\begin{lemma}
+Let assumption \ref{randomArray}, \ref{eq}, and ref{Rn} hold. Next, define $\bs = \frac{1}{NT}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2})$, and $\omega_{n} = \frac{\bs}{\sqrt{\kappa_{n}/2}}$, with
+
+$$\kappa_{n} = $$
+
+ Then,
+
+\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\bs}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\end{equation}
+
+and
+
+\begin{equation}
+\frac{\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n}-(n(T-l)-k)\bs}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
+
+\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\bs) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\bs \end{equation}
+
+Now, let us break up $q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\bs$.
+
+\begin{align*} &=  q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}
+\end{align*}
+
+But since the errors form an independent sequence with mean zero, these two sums are uncorrelated and it suffices to prove that each term is individually asumptotically normal. The proof that $q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}$ is asymptotically normal is immediate. Each summand is independent and each $P_{n,ii,tt}^{*}$ is bounded between zero and one, as $P_{n,ii,tt}^{*}$ is a projection matrix. Since $\e_{n,it}$ has bounded $r$th moments and $q_{n} \to \infty$, the summation satisfies the Lindeberg-Feller central limit theory.
+
+The proof for
+
+$$q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}$$
+
+is only slightly more difficult and follows follows from a central limit theorem for quadratic forms developed by de Jong (1987). We know from Assumption \ref{randomArray} that there is no serial correlation between the error terms, and so it is a mean zero process. Define
+
+$$\xi_{n}^{2} = \Var(q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,ts}^{*} \mid \bX_{n},\bZ_{n})$$
+
+We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation... vanishes and the proof is complete. To apply de Jong's central limit theorem (Theorem 5.2 of de Jong, 1987), we must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,\footnote{The original de Jong theorem is indexing with respect to $i = 1...,n$. In our case we index with respect to $i = 1....,n; t = 1...,T$. As a result, his conditions just need to be reformulated with respect to our indexing when choosing what max value to use}
+
+\begin{enumerate}
+\item $\xi_{n}^{-2}M_{n} \max_{j = 1,..,n, s = 1,...,T}\sum_{i,t; (i,t) \neq (j,s)}(q_{n}^{-1/2}P_{n,ji,ts}^{*})^{2} \to 0$ in probability
+\item $\max_{i=1,...,n; t= 1,...,T} \E(\e_{n,it}^{2}1\{\mid \e_{n,it} \mid > M_{n}\}) \to 0$
+\item $\xi_{n}^{-2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability, with $\Lambda_{n}$ being the diagonal matrix with elements $P_{n,ii}^{*}$.
+\end{enumerate}
+
+But we know $P_{n}^{*}$ is idempotent such that  for each $(i,t)$ pair, we have
+
+$$\sum_{j = 1,...,n; s = 1,...,T; (j,s) \neq (i,t)}P_{n,ij,ts}^{*2} = P_{n,ii,tt}-P_{n,ii,tt}^{*2}$$
+which is less than one almost surely. We can expand this around the individual groupings to show
+
+\begin{align*}
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&+\sum_{s\neq t}P_{n,ii,st}^{2} = P_{n,ii,tt}-P_{n,ii,tt}^{2} \\
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&= P_{n,ii,tt}-P_{n,ii,tt}^{2}-\sum_{s\neq t}P_{n,ii,st}^{2} = c_{it} < 1 \text{ a.s.}
+\end{align*}
+
+This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{n,ij,st}^{2} > 0,\ \forall i,j,s,t$, then $c_{it}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq n$ we get that
+
+$$\sum_{1 \leq t \leq T} \sum_{j \neq i}^{n}\sum_{1 \leq s \leq T}P_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < N_{i} < \infty$$
+
+Thus the first condition is satisfied for any $M_{n} = o(q_{n}^{1/4})$. The second condition is satisfied automatically because $\e_{n,it}$ has bounded $r$th moments, and $M_{n} \to \infty$, finally,
+
+$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n}| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
+
+by construction, ensuring that the third condition is met. Now we repeat this process on the equation,
+
+$$\sum_{i=1}^{n}\sum_{j\neq i} \e_{n,i}\p P_{n}^{*}\e_{n,j} = \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{j\neq i}^{n}\sum_{s=1}^{T}\e_{n,it}\e_{n,js}P_{n,ij,ts}$$
+
+Again, we can rewrite the above criteria and show an equivalent form of de Jong holds for this last equation. Again, define
+
+$$\xi_{n}^{2} = \Var(\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{j\neq i}\sum_{s=1}^{T}\e_{n,it}\e_{n,js}P_{n,ij,st}^{*}\mid \bX_{n}, \bZ_{n})$$
+
+Then, need to show there exists an $M_{n}$, such that,
+\begin{enumerate}
+\item $\xi_{n}^{-2}M_{n} \max_{j=1,...,n;s=1...,T}\sum_{i,t}P_{n,ij,ts} \to 0$ in probability.
+\item $\max_{i=1,...,n;t=1,...,T} \E(e_{n,it}^{2}1\{\mid \e_{n,it} \mid > M_{n}\}) \to $.
+\item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
+\end{enumerate}
+
+But, the same arguments as above hold.
+
+\end{proof}
+
+
+\begin{lemma}\label{asymnorm}
+
+Suppose the null hypothesis (\ref{eq:null}) holds. Then,
+
+\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,1) \end{equation}
 
 with
 
-\begin{align*} &\nu_{g}^{2} = 2(1+c_{g})+q_{g}^{-1/4}\sum_{i=1}^{g_{n}}\kappa_{g,i}D_{g,i} \\
-&D_{g,j} = \sum_{m=1}^{N_{j}}(P_{g,jj,mm}^{*}+c_{g}P_{g,jj,mm}-c_{g})^{2} \\
-&P_{g}^{*} = Z_{g}(Z_{g}'Z_{g})^{-1}R_{g}'(R_{g}(Z_{g}'Z_{g})^{-1}R_{g}')^{-1}R_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
-&P_{g} = Z_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
-&c_{g} = (\frac{n-g_{n}k_{n}}{n-g_{n}k_{n}-2})^{2}\frac{q_{n}+n-g_{n}k_{n}-2}{n-g_{n}k_{n}-4}-1 \end{align*}
+\begin{align*} &\nu_{n}^{2} = 2(1+c_{n})+q_{n}^{-1/4}\sum_{i=1}^{n}\kappa_{n,i}D_{n,i}\footnote{this is going to change under my alternative approximation} \\
+&D_{n,j} = \sum_{t=1}^{T}(P_{n,jj,tt}^{*}+c_{n}P_{n,jj,tt}-c_{n})^{2} \\
+&P_{n}^{*} = \bX_{n}(\bX_{n}'\bX_{n})^{-1}R_{n}'(R_{n}(\bX_{n}'\bX_{n})^{-1}R_{n}')^{-1}R_{n}(\bX_{n}'\bX_{n})^{-1}\bX_{n}' \\
+&P_{n} = \bX_{n}(\bX_{n}'\bX_{n})^{-1}\bX_{n}' \\
+&c_{n} = (\frac{n(T-l)-k}{n(T-l)-k-2})^{2}\frac{q_{n}+n(T-l)-k-2}{n(T-l)-k-4}-1 \end{align*}
 
 and
 
-$$\kappa_{g,i} = E(\epsilon_{g,j,1}^{4}\mid Z_{g})/\sigma^{4} - 3$$
+$$\kappa_{n,i} = E(\epsilon_{g,j,1}^{4}\mid Z_{g})/\bs^{2} - 3$$
 \end{lemma}
-
-\begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then, supressing the $n$ notation,
-
-\begin{equation}\label{hypot} \frac{\epsilon_{n}'P_{n}^{*}\epsilon_{n}-q_{n}\sigma^{2}}{\mathrm{Var}(\epsilon_{n}'P_{n}^{*}\epsilon_{n}\mid Z_{n})^{1/2}} \to^{d} N(0,1) \end{equation}
-
-and
-
-\begin{equation} \frac{\epsilon_{n}'(I_{n}-P_{n})\epsilon_{n}-(n(T-l)-k)\sigma^{2}}{\mathrm{Var}(\epsilon_{n}'(I_{n}-P_{n})\epsilon_{n}\mid Z_{n})^{1/2}} \to^{d} N(0,1)\end{equation}
-\end{lemma}
-
 
 \begin{proof}
-The two proofs are nearly identical, so we only show the asymptotic nomrality of Equation (\ref{hypot}). This more conveniently puts our asymptotics with respect to the number of groups, rather than the number of observations.
 
-By Assumption \ref{eq}, we have $\epsilon_{g} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,g_{n}})'$. Now define $= P_{G}^{*} = Z_{g_{n}}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{n}'(R_{n}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{n}')^{-1}R_{n}(Z_{g_{n}}'Z_{g_{n}})^{-1}Z_{g_{n}}'$ as a $g_{n} \times g_{n}$ matrix, where both $P_{g,jj'}$ and $P_{g,jj'}^{*}$ are $N_{j} \times N_{j'}$ matrix. Then we get the expanded summation with respect to our fixed effect blocks to be,
- 
-\begin{align*}\label{full}\epsilon_{g}'P_{g}^{*}\epsilon_{g} - q_{g} \sigma^{2} = q_{g}^{-1/2}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) + q_{g}^{-1/2}2\sum_{l=1}^{g_{n}}\sum_{k < l}\epsilon_{g,l}'P_{g,jk}^{*}\epsilon_{g,k} \end{align*}
-
-We break this summation up into two components, and show that each is asymptotically normal. Define the the variance as,
-
-$$\sigma(g_{n})^{2} = \mathrm{Var}\left(2 q_{g}^{-1/2}\sum_{j=1}^{g_{n}}\sum_{k < j}\epsilon_{g,j}'P_{g,jk}e_{g,k} \mid Z_{g_{n}} \right)$$
-
-First, we want to show that,
-
-\begin{equation*} \frac{\epsilon_{g}'P_{g}^{*}\epsilon_{g}-q_{g}\sigma^{2}}{\sigma(g_{n})} = \frac{q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \to^{d} N(0,1) \end{equation*}
-
-Note that 
-\begin{align*} \mathrm{E}(\epsilon_{g}'P_{g,jj}^{*}\epsilon_{g}) = \mathrm{tr}(P_{g,jj}^{*}\Sigma) &= \sigma^{2}\frac{q_{g}N_{j}}{n} \\
-\implies \mathrm{E}(\epsilon_{g}'P_{g,jj}^{*}\epsilon_{g}-\sigma^{2}\frac{q_{g}N_{j}}{n}) &= 0\quad \forall j \end{align*}
-Further, we know that we can bound $\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g}$ as,
-
-$$q_{g}^{-1/2}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \leq q_{g}^{-1/2}\sum_{j=1}^{g_{n}} (\lambda_{1,j}(P_{g,jj}^{*}) \epsilon_{g}'\epsilon_{g} - \sigma^{2}\frac{q_{g}N_{j}}{n}) $$
-
-Where $\lambda_{1,j}(P_{G,jj}^{*})$ is the largest Eigenvalue of $P_{G,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{g}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $\epsilon_{g}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
-
-Now, for the second part, we want to show
-\begin{equation} \label{eq:quad} \sigma(g_{n})^{-1}W(g_{n}) = \frac{2 q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{1 \leq i \leq g_{n}}\sum_{j < i} e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j} \to^{d} N(0,1) \end{equation}
-
-We apply Theorem ... from our technical appendix. By normalizing each block variance to 1, we get that
-
-$$\sigma_{ij}^{2} = \mathrm{E}(2 q_{g}^{-1/2} \epsilon_{g,i}'P_{g,ij}^{*}e_{g,j}\epsilon_{g,i}'P_{g,ij}^{*}e_{g,j}) = 4q_{g}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{g,ij,m_{1}m_{2}}^{*2}$$
-
-Then Theorem ... requires the exists a sequence of real numbers $K(g_{n})$ such that:
-\begin{align}
-K(g_{n})^{2}\sigma(g_{n})^{2} \max_{1 \leq i \leq g_{n}} \sum_{1 \leq j \leq g_{n}} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
-\max_{1 \leq i < j \leq g_{n}}\sigma_{ij}^{-2}\mathrm{E}\left((e_{g,i}P_{g,ij}e_{g,j})^{2}I\{|e_{g,i}P_{g,ij}e_{g,j}| > K(n)\sigma_{ij}\}\right) \\
-\sigma(g_{n})^{-2} \lambda_{\max}(P_{g}^{*}-\Lambda_{g})^{2} \to 0,\ n \to \infty
-\end{align}
-
-Where $\Lambda_{g}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,g_{n}$ along the diagonal. We know that $\sigma_{ij}^{2} = \mathrm{E}(e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{*2} = P_{mm}-P_{mm}^{*2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
-
-\begin{align*}
-\sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{*2} &+ \sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{*2} = P_{g,ii,m_{i}m_{i}}^{*} - P_{g,ii,m_{i}m_{i}}^{*2} \\
-\sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2}  &= P_{g,ii,m_{i}m_{i}} - P_{g,ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
+Then, straightforward calculation shows that,
+\begin{align*} E(\be_{n}'(P_{n}^{*}-c_{n}(I_{nT}-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sigma_{i}^{2}\text{tr}(P_{g}^{*}-c_{g}(I_{g}-P_{g})) = \sigma^{2}(q_{g}-c_{g}(n-g_{n}k_{n})) \\&= 0\ a.s. \\
+\text{As, }\lim_{g_{n} \to \infty} c_{g} &= \frac{q_{g}+n-g_{n}k_{n}-2 - (n - g_{n}k_{n} -4)}{n-g_{n}k_{n}-4} \approx \frac{q_{g}}{n-g_{n}k_{n}}
 \end{align*}
 
-This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{g,ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq g_{n}$ we get that
+Then define the variance,
 
-$$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
+$$\mathrm{Var}(q_{g}^{-1/2}(\epsilon_{g}'P_{g}^{*}\epsilon_{g}-c_{g}\epsilon_{g}'(I_{g}-P_{g})\epsilon_{g}) \mid  Z_{g}) = \nu_{g}^{2}\ a.s. $$
 
-Then, for Condition I, we get that
-$$\max_{1 \leq i \leq g_{n}}\sum_{1 \leq j \leq g_{n}} \sigma_{ij}^{2} = 4q_{g}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{g}^{-1/4}N_{i} <  \infty$$
 
-Thus, Condition I is met for any $K(g_{n}) = o(q_{g}^{1/4})$. Condition II follows as we know that each component of $\epsilon_{g,i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(g_{n}) \to \infty$. Therefore
-$$\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2} \mathrm{E}\left((e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2}I_{\{|e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j}| > K(g_{n})\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
-
-For the third condition, $| \lambda_{\max}(P_{g}^{*}-\Lambda_{g})| \leq |\lambda_{\max}P_{g}^{*} - \lambda_{\min}(\Lambda_{g})| \leq 1$. Thus condition III is automatically satisfied.
 \end{proof}
+
+
 
 \end{document}
