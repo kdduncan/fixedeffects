@@ -20,6 +20,7 @@
 \DeclareMathOperator{\Var}{Var} 
 \DeclareMathOperator{\tr}{tr}
 
+\DeclareMathOperator{\Ps}{P^{*}}
 \DeclareMathOperator{\bs}{\bar{\sigma}_{n}^{2}}
 \DeclareMathOperator{\e}{\epsilon}
 \DeclareMathOperator{\bW}{\mathbf{W}}
@@ -169,72 +170,86 @@ Where $RSS_{R} = \hat{\be}\p\hat{\be}$ is the restricted sum of squares, and $RS
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
-\begin{lemma} Suppose the conditions of Lemma \ref{asymnorm} hold. Then, supressing the $n$ notation,
+\begin{lemma}
+Let assumption \ref{randomArray}, \ref{eq}, and ref{Rn} hold. Next, define $\bs = \frac{1}{NT}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2})$, and $\omega_{n} = \frac{\bs}{\sqrt{\kappa_{n}/2}}$, with
 
-\begin{equation}\label{hypot} \frac{\epsilon_{g}'P_{g}^{*}\epsilon_{g}-q_{g}\sigma^{2}}{\mathrm{Var}(\epsilon_{g}'P_{g}^{*}\epsilon_{g}\mid Z_{g})^{1/2}} \to^{d} N(0,1) \end{equation}
+$$\kappa_{n} = $$
+
+ Then,
+
+\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\bs}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\end{equation}
 
 and
 
-\begin{equation} \frac{\epsilon_{g}'(I_{n}-P_{g})\epsilon_{g}-(n-k_{g})\sigma^{2}}{\mathrm{Var}(\epsilon_{g}'(I_{n}-P_{g})\epsilon_{g}\mid Z_{g})^{1/2}} \to^{d} N(0,1)\end{equation}
+\begin{equation}
+\frac{\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n}-(n(T-l)-k)\bs}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\end{equation}
 \end{lemma}
 
-
 \begin{proof}
-The two proofs are nearly identical, so we only show the asymptotic nomrality of Equation (\ref{hypot}). This more conveniently puts our asymptotics with respect to the number of groups, rather than the number of observations.
+The two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
 
-By Assumption \ref{eq}, we have $\epsilon_{g} = (e_{n,1},\ e_{n,2},\ ...,\ e_{n,g_{n}})'$. Now define $= P_{G}^{*} = Z_{g_{n}}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{n}'(R_{n}(Z_{g_{n}}'Z_{g_{n}})^{-1}R_{n}')^{-1}R_{n}(Z_{g_{n}}'Z_{g_{n}})^{-1}Z_{g_{n}}'$ as a $g_{n} \times g_{n}$ matrix, where both $P_{g,jj'}$ and $P_{g,jj'}^{*}$ are $N_{j} \times N_{j'}$ matrix. Then we get the expanded summation with respect to our fixed effect blocks to be,
- 
-\begin{align*}\label{full}\epsilon_{g}'P_{g}^{*}\epsilon_{g} - q_{g} \sigma^{2} = q_{g}^{-1/2}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) + q_{g}^{-1/2}2\sum_{l=1}^{g_{n}}\sum_{k < l}\epsilon_{g,l}'P_{g,jk}^{*}\epsilon_{g,k} \end{align*}
+\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\bs) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\bs \end{equation}
 
-We break this summation up into two components, and show that each is asymptotically normal. Define the the variance as,
+Now, let us break up $q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\bs$.
 
-$$\sigma(g_{n})^{2} = \mathrm{Var}\left(2 q_{g}^{-1/2}\sum_{j=1}^{g_{n}}\sum_{k < j}\epsilon_{g,j}'P_{g,jk}e_{g,k} \mid Z_{g_{n}} \right)$$
-
-First, we want to show that,
-
-\begin{equation*} \frac{\epsilon_{g}'P_{g}^{*}\epsilon_{g}-q_{g}\sigma^{2}}{\sigma(g_{n})} = \frac{q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \to^{d} N(0,1) \end{equation*}
-
-Note that 
-\begin{align*} \mathrm{E}(\epsilon_{g}'P_{g,jj}^{*}\epsilon_{g}) = \mathrm{tr}(P_{g,jj}^{*}\Sigma) &= \sigma^{2}\frac{q_{g}N_{j}}{n} \\
-\implies \mathrm{E}(\epsilon_{g}'P_{g,jj}^{*}\epsilon_{g}-\sigma^{2}\frac{q_{g}N_{j}}{n}) &= 0\quad \forall j \end{align*}
-Further, we know that we can bound $\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g}$ as,
-
-$$q_{g}^{-1/2}\sum_{j=1}^{g_{n}}(\epsilon_{g,j}'P_{g,jj}^{*}\epsilon_{g,j} - \sigma^{2}\frac{q_{g}N_{j}}{n}) \leq q_{g}^{-1/2}\sum_{j=1}^{g_{n}} (\lambda_{1,j}(P_{g,jj}^{*}) \epsilon_{g}'\epsilon_{g} - \sigma^{2}\frac{q_{g}N_{j}}{n}) $$
-
-Where $\lambda_{1,j}(P_{G,jj}^{*})$ is the largest Eigenvalue of $P_{G,jj}^{*}$. But the eigenvalues of blocks along the diagonal are equal to the eigenvalues of the whole matrix, and $P_{g}^{*}$ is a projection matrix, so has eigenvalues that are either $1$ or $0$. Further, we know that $\epsilon_{g}$ has finite $4+\delta$ moments. Therefore the summation satisfies the Lindeberg-Feller central limit theorem.
-
-Now, for the second part, we want to show
-\begin{equation} \label{eq:quad} \sigma(g_{n})^{-1}W(g_{n}) = \frac{2 q_{g}^{-1/2}}{\sigma(g_{n})}\sum_{1 \leq i \leq g_{n}}\sum_{j < i} e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j} \to^{d} N(0,1) \end{equation}
-
-We apply Theorem \ref{theorem5-1} from our technical appendix. By normalizing each block variance to 1, we get that
-
-$$\sigma_{ij}^{2} = \mathrm{E}(2 q_{g}^{-1/2} \epsilon_{g,i}'P_{g,ij}^{*}e_{g,j}\epsilon_{g,i}'P_{g,ij}^{*}e_{g,j}) = 4q_{g}^{-1/4}\sum_{m_{1}}^{N_{j}}\sum_{m_{2}}^{N_{k}}P_{g,ij,m_{1}m_{2}}^{*2}$$
-
-Then Theorem \ref{theorem5-1} requires the exists a sequence of real numbers $K(g_{n})$ such that:
-\begin{align}
-K(g_{n})^{2}\sigma(g_{n})^{2} \max_{1 \leq i \leq g_{n}} \sum_{1 \leq j \leq g_{n}} \sigma_{ij}^{2} \to 0,\ n \to \infty \\
-\max_{1 \leq i < j \leq g_{n}}\sigma_{ij}^{-2}\mathrm{E}\left((e_{g,i}P_{g,ij}e_{g,j})^{2}I\{|e_{g,i}P_{g,ij}e_{g,j}| > K(n)\sigma_{ij}\}\right) \\
-\sigma(g_{n})^{-2} \lambda_{\max}(P_{g}^{*}-\Lambda_{g})^{2} \to 0,\ n \to \infty
-\end{align}
-
-Where $\Lambda_{g}$ is an $n \times n$ block diagonal matrix with elements $P_{G,ii}^{*}\ i = 1,...,g_{n}$ along the diagonal. We know that $\sigma_{ij}^{2} = \mathrm{E}(e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2} = \sum_{m_{1}}\sum_{m_{2}}P_{ij,m_{1}m_{2}}^{2}$, and that as $P_{G}^{*}$ is a projection matrix, that  for each row $m = 1,...,n$, $\sum_{l \neq m} P_{ml}^{*2} = P_{mm}-P_{mm}^{*2}$, which is less than one almost surely. Therefore, we get in our case, that for each row, $m_{i}$ in block $ij$ that,
-
-\begin{align*}
-\sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{*2} &+ \sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{*2} = P_{g,ii,m_{i}m_{i}}^{*} - P_{g,ii,m_{i}m_{i}}^{*2} \\
-\sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2}  &= P_{g,ii,m_{i}m_{i}} - P_{g,ii,m_{i}m_{i}}^{2}-\sum_{m_{k} \neq m_{i}}P_{g,ii,m_{i}m_{k}}^{2} = c_{m_{i}} \leq 1\ a.s.
+\begin{align*} &=  q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}
 \end{align*}
 
-This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{g,ij,m_{i}m_{j}}^{2} > 0,\ \forall i,j,m_{i},m_{j}$, then $c_{m_{i}}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq g_{n}$ we get that
+But since the errors form an independent sequence with mean zero, these two sums are uncorrelated and it suffices to prove that each term is individually asumptotically normal. The proof that $q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}$ is asymptotically normal is immediate. Each summand is independent and each $P_{n,ii,tt}^{*}$ is bounded between zero and one, as $P_{n,ii,tt}^{*}$ is a projection matrix. Since $\e_{n,it}$ has bounded $r$th moments and $q_{n} \to \infty$, the summation satisfies the Lindeberg-Feller central limit theory.
 
-$$\sum_{1 \leq m_{i} \leq N_{i}} \sum_{j \neq i}^{g_{n}}\sum_{1 \leq m_{j} \leq N_{j}}P_{g,ij,m_{i}m_{j}}^{2} = \sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < N_{i} < \infty$$
+The proof for
 
-Then, for Condition I, we get that
-$$\max_{1 \leq i \leq g_{n}}\sum_{1 \leq j \leq g_{n}} \sigma_{ij}^{2} = 4q_{g}^{-1/4}\sum_{1 \leq m_{i} \leq N_{i}}c_{m_{i}} < 4q_{g}^{-1/4}N_{i} <  \infty$$
+$$q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}$$
 
-Thus, Condition I is met for any $K(g_{n}) = o(q_{g}^{1/4})$. Condition II follows as we know that each component of $\epsilon_{g,i}$ has bounded $r$th moments, the variance of each block is finitely less than the number of rows after normalization, and that $K(g_{n}) \to \infty$. Therefore
-$$\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2} \mathrm{E}\left((e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j})^{2}I_{\{|e_{g,i}'P_{g,ij}^{*}\epsilon_{g,j}| > K(g_{n})\sigma_{ij}\}}\right) \to 0,\ n \to \infty$$
+is only slightly more difficult and follows follows from a central limit theorem for quadratic forms developed by de Jong (1987). We know from Assumption \ref{randomArray} that there is no serial correlation between the error terms, and so it is a mean zero process. Define
 
-For the third condition, $| \lambda_{\max}(P_{g}^{*}-\Lambda_{g})| \leq |\lambda_{\max}P_{g}^{*} - \lambda_{\min}(\Lambda_{g})| \leq 1$. Thus condition III is automatically satisfied.
+$$\xi_{n}^{2} = \Var(q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,ts}^{*} \mid \bX_{n},\bZ_{n})$$
+
+We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation... vanishes and the proof is complete. To apply de Jong's central limit theorem (Theorem 5.2 of de Jong, 1987), we must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,\footnote{The original de Jong theorem is indexing with respect to $i = 1...,n$. In our case we index with respect to $i = 1....,n; t = 1...,T$. As a result, his conditions just need to be reformulated with respect to our indexing when choosing what max value to use}
+
+\begin{enumerate}
+\item $\xi_{n}^{-2}M_{n} \max_{j = 1,..,n, s = 1,...,T}\sum_{i,t; (i,t) \neq (j,s)}(q_{n}^{-1/2}P_{n,ji,ts}^{*})^{2} \to 0$ in probability
+\item $\max_{i=1,...,n; t= 1,...,T} \E(\e_{n,it}^{2}1\{\mid \e_{n,it} \mid > M_{n}\}) \to 0$
+\item $\xi_{n}^{-2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability, with $\Lambda_{n}$ being the diagonal matrix with elements $P_{n,ii}^{*}$.
+\end{enumerate}
+
+But we know $P_{n}^{*}$ is idempotent such that  for each $(i,t)$ pair, we have
+
+$$\sum_{j = 1,...,n; s = 1,...,T; (j,s) \neq (i,t)}P_{n,ij,ts}^{*2} = P_{n,ii,tt}-P_{n,ii,tt}^{*2}$$
+which is less than one almost surely. We can expand this around the individual groupings to show
+
+\begin{align*}
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&+\sum_{s\neq t}P_{n,ii,st}^{2} = P_{n,ii,tt}-P_{n,ii,tt}^{2} \\
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&= P_{n,ii,tt}-P_{n,ii,tt}^{2}-\sum_{s\neq t}P_{n,ii,st}^{2} = c_{it} < 1 \text{ a.s.}
+\end{align*}
+
+This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{n,ij,st}^{2} > 0,\ \forall i,j,s,t$, then $c_{it}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq n$ we get that
+
+$$\sum_{1 \leq t \leq T} \sum_{j \neq i}^{n}\sum_{1 \leq s \leq T}P_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < N_{i} < \infty$$
+
+Thus the first condition is satisfied for any $M_{n} = o(q_{n}^{1/4})$. The second condition is satisfied automatically because $\e_{n,it}$ has bounded $r$th moments, and $M_{n} \to \infty$, finally,
+
+$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n}| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
+
+by construction, ensuring that the third condition is met. Now we repeat this process on the equation,
+
+$$\sum_{i=1}^{n}\sum_{j\neq i} \e_{n,i}\p P_{n}^{*}\e_{n,j} = \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{j\neq i}^{n}\sum_{s=1}^{T}\e_{n,it}\e_{n,js}P_{n,ij,ts}$$
+
+Again, we can rewrite the above criteria and show an equivalent form of de Jong holds for this last equation. Again, define
+
+$$\xi_{n}^{2} = \Var(\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{j\neq i}\sum_{s=1}^{T}\e_{n,it}\e_{n,js}P_{n,ij,st}^{*}\mid \bX_{n}, \bZ_{n})$$
+
+Then, need to show there exists an $M_{n}$, such that,
+\begin{enumerate}
+\item $\xi_{n}^{-2}M_{n} \max_{j=1,...,n;s=1...,T}\sum_{i,t}P_{n,ij,ts} \to 0$ in probability.
+\item $\max_{i=1,...,n;t=1,...,T} \E(e_{n,it}^{2}1\{\mid \e_{n,it} \mid > M_{n}\}) \to $.
+\item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
+\end{enumerate}
+
+But, the same arguments as above hold.
+
 \end{proof}
 
 \begin{proposition}\label{variancebloxmatrix}
@@ -408,252 +423,5 @@ We produce these tests for the F test, the Normal approximation, and the Wald te
 \section{Empirical Exercise}
 
 Goal: Try to get access to some of the administrative data sets that Chetty has used, particular applications to some of the education policy analysis, where we can have nested fixed effects at different levels. I also wouldn't mind returning to my tax policy paper to apply some of the tests there.
-
-\section{Appendix}
-
-Our extension fits into a mixed spot between de Jong (1987) and de Jong (1990). The later relies on $4$th moments, and requires that each subset over the sample be of the same length. Comparably, our case partitions the sample space up into a single set of strictly independent vectors. As a result, we attempt to do a straight forward extension of de Jong (1987).
-
-
-Let $\{X_{i}: 1 \leq i \leq n\}$ be a triangular array, such that for each $n$, we can fit each observation into an alternative triangular array $\{Z_{g_{n},j}\ :\ 1 \leq j \leq g_{n}\}$ such that each $Z_{g_{n},j}$ is a random vector that consists of $N_{j} > 0$ number of observations in it, and that $\mathrm{E}(Z_{j}Z_{k}^{\prime}) = 0\ \forall j,k$, and let $w_{g_{n},ij}(\cdot,\cdot)$ be Borel functions from $\mathbb{R}^{N_{i} \times N_{j}}$ to $\mathbb{R}$ such that $\mathrm{Var}(w_{g_{n},ij}(\cdot,\cdot) < \infty$. Let
-
-$$W(g_{n}) = \sum_{1 \leq i \leq g_{n}}\sum_{1 \leq j \leq g_{n}} w_{g_{n},ij}(Z_{g_{n},i},Z_{g_{n},j}) = \sum_{1 \leq i < j \leq g_{n}} W_{ij}$$
-where
-$$W_{ij} = w_{g_{n},ij}(Z_{g_{n},i},Z_{g_{n},j})+w_{g_{n},ji}(Z_{g_{n},i},Z_{g_{n},j})$$
-Going forward, we supress the indix $g_{n}$ for ease.
-
-\begin{definition}
-$W_{ij}$ is called multivariate clean if
-
-$$\mathrm{E}(W_{ij}|Z_{i}) = 0\quad \forall i,j$$
-\end{definition}
-If $W(g_{n})$ is clean, then $W_{ij}$ has zero expectation, and the diagonal elements $W_{ii}$ vanish almost surely. For ease, assume $W_{ii} = 0$, then, $W(g_{n}) = \sum_{1 \leq i < j \leq g_{n}}W_{ij}$. Note at this point that many of the following Lemma's from de Jong (1987) are left entirely intact, but now are done with respect to the group index. I repeat them with the required amended block-specific proofs.
-
-\begin{lemma} \label{lemma2-1}
-Let $W(g_{n})$ be multivariate clean. Then, under the assumption that the appropriate moments are finite,
-$$\mathrm{E}W_{i_{1},j_{1}}W_{i_{2},j_{2}}...W_{i_{k},j_{k}} = 0$$
-if at least one index has a value occuring only once among
-\end{lemma}
-
-\begin{proof} Assume $i_{1} \not \in \{j_{1},i_{2},...,j_{k}\}$, then,
-\begin{align*} \mathrm{E}W_{i_{1},j_{1}}W_{i_{2},j_{2}}...W_{i_{k},j_{k}} &= \mathrm{E}(\mathrm{E}( \mid Z_{j_{1}},Z_{i_{2}},...Z_{j_{k}})) \\
-&= \mathrm{E}(W_{i_{2},j_{2}}...W_{i_{k},j_{k}}\mathrm{E}(W_{i_{1},j_{1}} \mid Z_{j_{1}})) = 0
-\end{align*}
-\end{proof}
-
-\begin{lemma} \label{lemma2-2}
-If $\mathrm{E}(\phi \mid Z_{i}) = 0\ a.s.,\ i = 1,...,g_{n}$ then $\phi_{ij} = \mathrm{E}(\phi \mid Z_{i},Z_{j})$ for all $i,j \leq g_{n}$. In particular $\phi^{*} = \sum_{1 \leq i < j \leq g_{n}}\phi_{ij}$ and $\phi-\phi^{*}$ are orthogonal and $\mathrm{E}\phi^{*2} \leq \mathrm{E}\phi^{2}$.
-\end{lemma}
-
-\begin{proof}
-
-\end{proof}
-
-\begin{proposition} \label{proposition3-1}
-Let $W(g_{n})$ be multivariate clean. Then the identities summarized in Table \ref{sumequalities} hold.
-\end{proposition}
-
-\begin{proof} We first introduce the notation,
-
-\begin{align*}
-\alpha &= \sum_{1 < i < j < G}W_{ij}^{2} \\
-\beta &= \sum_{1 < i < j < G}\sum_{1 < k < G}W_{ki}W_{kj} \\
-&= \sum_{1 < i < j <k < G}(W_{ij}W_{ik}+W_{ji}W_{ju}+W_{ki}W_{kj}) \\
-\gamma &= \sum_{1 < i < j < k < l < G}(W_{ij}W_{kl}+W_{ik}W_{kl}+W_{il}W_{jk})
-\end{align*}
-
-Now note that $W(g_{n})^{2} = \alpha + 2\beta + 2\gamma$, and since $W_{ij}$'s are uncorrelated we have, $\mathrm{E}W(g_{n})^{2} = \mathrm{E}(\alpha)$. Further, we get that,
-
-$$\mathrm{E}W(g_{n})^{4} = \mathrm{E}(\alpha^{2}+4\beta^{2}+4\gamma^{2}+4\alpha\beta+4\alpha\gamma+8\beta\gamma)$$
-
-
-\begin{table}[h!]
-\label{sumequalities}
-\centering
- \begin{tabular}{||cccccc||} 
- \hline
-  & $G_{I}$ & $G_{II}$ & $G_{III}$ & $G_{IV}$ & $G_{V}$ \\ [0.5ex] 
- \hline\hline
- $\mathrm{E}(\alpha)$ & 1 & 2 & & & 2 \\ 
- $\mathrm{E}(\alpha\beta)$ & &&1&& \\
- $\mathrm{E}(\beta^{2})$ & &1&2&4& \\
- $\mathrm{E}(\gamma^{2})$ & &&&2&1 \\
- $\mathrm{E}(W(g_{n})^{4})$ &1&6&12&24&6 \\ [1ex] 
- \hline
- \end{tabular}
-\end{table}
-e.g. $\mathrm{E}(\alpha^{2}) = G_{I}+2G_{II}+2G_{V}$, where
-
-\begin{align*}
-G_{I} &= \sum_{1 \leq i < j \leq g_{n}}\mathrm{E}W_{ij}^{2} \\
-G_{II} &= \sum_{1 \leq i < j < k \leq g_{n}}\left(\mathrm{E}(W_{ij}^{2}W_{ik}^{2})+\mathrm{E}(W_{ji}^{2}W_{jk}^{2})+\mathrm{E}(W_{ki}^{2}W_{kj}^{2})\right) \\
-G_{III} &= \sum_{1 \leq i < j < k \leq g_{n}}\left(\mathrm{E}(W_{ij}^{2}W_{ki}W_{kj})+\mathrm{E}(W_{ik}^{2}W_{ji}W_{jk})+\mathrm{E}(W_{kj}^{2}W_{ij}W_{ik})\right) \\
-G_{IV} &= \sum_{1 \leq i < j < k < l \leq g_{n}}\left(\mathrm{E}(W_{ij}W_{ik}W_{lj}W_{lk})+\mathrm{E}(W_{ij}W_{il}W_{kj}W_{kl})+\mathrm{E}(W_{ik}W_{il}W_{jk}W_{jl})\right) \\
-G_{V} &= \sum_{1 \leq i < j < k < l \leq g_{n}}\left(\mathrm{E}(W_{ij}^{2}W_{kl}^{2})+\mathrm{E}(W_{ik}^{2}W_{jl}^{2})+\mathrm{E}(W_{il}^{2}W_{jk}^{2})\right)
-\end{align*}
-
-We shall consider the terms in this sum one by one.
-
-$$ \mathrm{E}(\beta\gamma) = 0= \mathrm{E}(\alpha \gamma)$$
-
-This is a result of Lemma \ref{lemma2-1}; each term in $\gamma$ contains four free indices, and each term in $\beta$ has three indices, consequently each product contains at least one free index and has zero expectation. The same reasonining applies to $\mathrm{E}(\alpha\gamma)$.
-
-Lemma \ref{lemma2-1} implies that the general term in $\alpha\beta,\ W_{gh}^{2}W_{ki}W_{kj}$ has expectation if $\{g,h\} \neq \{i,j\}$, so,
-
-$$\mathrm{E}(\alpha\beta) = \sum_{1 \leq i < j < G}\sum_{1 \leq k \leq n}\mathrm{E}(W_{ij}^{2}W_{ki}W_{kj}) = G_{III}$$
-
-The calculation of $\mathrm{E}(\alpha^{2})$ is analogous to that of $W(g_{n})^{2}$, with $W_{ij}$ replaced by $W_{ij}^{2}$; none of the terms contain a free index. Hence,
-
-$$\mathrm(\alpha^{2}) = G_{I}+2G_{II}+2G_{V}$$
-
-All terms in $W(g_{n})^{4}$ containing five or more different indices have at least one free indx and hence have zero expectation. This implies,
-
-$$\mathrm{E}(\gamma^{2}) = \sum_{1 \leq i < j < k < l \leq g_{n}}\mathrm{E}(W_{ij}W_{kl}+W_{ik}W_{jl}+W_{il}W_{jk})^{2} = G_{V}+2G_{IV}$$
-
-$\mathrm{E}(\beta^{2})$ contains terms with three and four different indices. All terms with three different indices are contained in,
-
-$$\sum_{1 \leq i < j < k < g_{n}}\mathrm{E}(W_{ij}W_{ik}+W_{ji}W_{jk}+W_{ki}W_{kj})^{2} = G_{II}+2G_{III}$$
-
-All terms with four indices that have no free index are contained in,
-
-\begin{align*}\sum_{1 \leq i < j < G} &\mathrm{E}( \sum_{1 \leq k \leq g_{n}} W_{ki}W_{kj})^{2} \\
-&= G_{II}+2\sum_{1 \leq i < j < g_{n}}\sum_{1 \leq k < l \leq g_{n}}\mathrm{E}(W_{ki}W_{kj}W_{li}W_{lj}) \\
-&= G_{II}+4G_{IV}
-\end{align*}
-
-This completes the proof.
-
-\end{proof}
-
-\begin{proposition} \label{proposition3-2}
-Let $W(g_{n})$ be clean and let $G_{I},\ G_{II},$ and $G_{IV}$ be of lower order than $\sigma(n)^{4}$, then,
-
-$$\sigma(g_{n})^{-1}W(g_{n}) \to^{d} N(0,1),\ n \to \infty$$
-\end{proposition}
-
-\begin{proof}
-
-We shall show Conditions I and II hold. Condition I follows from
-
-\begin{align*} \sum_{1 \leq k \leq g_{n}}\mathrm{E}U_{kn}^{4} &= \sigma(g_{n})^{-4}\sum_{1 \leq k \leq g_{n}}\mathrm{E}(\sum_{1 \leq j < k}W_{kj})^{4} \\
-&= \sigma(g_{n})^{4}\sum_{1 \leq k \leq g_{n}}\mathrm{E}(\sum_{1 \leq j < k}W_{kj}^{2}+2\sum_{1 \leq i < j < k}W_{ki}W_{kj})^{2} \\
-&= \sigma(g_{n})^{-4}\sum_{1 \leq k \leq g_{n}}(\sum_{1 \leq j < k}\mathrm{E}(W_{kj}^{4}+6W_{ki}^{2}W_{kj}^{2}) \\
-\leq \sigma(g_{n})^{-4}(G_{I}+6G_{II}) = o(1) \end{align*}
-
-Now we shall prove Condition II. By straightforward calculation we obtain,
-
-\begin{align*}
-\mathrm{Var}(&\sum_{1 \leq k \leq g_{n}}\mathrm{E}(U_{kn}^{2}\mid Z_{1},...,Z_{k-1}) \\
-&= \sigma(g_{n})^{-4}\mathrm{Var}(\sum_{1 \leq j < k \leq g_{n}}\mathrm{E}(W_{kj}^{2}\mid Z_{j}) + 2 \sum_{1 \leq i < j < k \leq g_{n}}\mathrm{E}(W_{ki}W_{kj}\mid Z_{i},Z_{j})) \\
-&= \sigma(g_{n})^{-4}(\mathrm{Var}(\sum_{1 \leq j < k \leq g_{n}}\mathrm{E}(W_{kj}^{2}\mid Z_{j}))+4\mathrm{Var}(\sum_{1 \leq i < j < k \leq g_{n}}\mathrm{E}(W_{ki}W_{kj}\mid Z_{i},Z_{j}))) \\
-&= \sigma(g_{n})^{-4}(G_{I}+2G_{II}+4\mathrm{Var}(\sum_{1 \leq i < j < k \leq g_{n}}\mathrm{E}(W_{ki}W_{kj}\mid Z_{i},Z_{j}) \\
-&= o(1)
-\end{align*}
-
-This second equality uses orthogonality, which follows from,
-
-\begin{equation}\label{eq:eq4} \mathrm{E}(W_{ki}W_{kj} \mid Z_{g}) = 0\ a.s. \text{ if } i \neq j \text{ for all } g,i,j,k \end{equation}
-
-since the produce of $W_{ki}W_{kj}$ has a free index unequal g. Equation (\ref{eq:eq4}) implies by Lemma  \ref{lemma2-2}.
-
-$$\mathrm{Var}(\sum_{1 \leq i < j < k \leq g_{n}}\mathrm{E}(W_{ki}W_{kj} \mid Z_{i},Z_{j})) \leq \mathrm{Var}(\sum_{1 \leq i < j < k \leq g_{n}}W_{ki}W_{kj})$$
-
-With $\beta_{1} = \sum_{1 \leq i < j < k \leq g_{n}}(W_{ij}W_{ik}+W_{ji}W_{jk})$, it reamins to show
-
-$$\mathrm{Var}(\beta - \beta_{1}) = o(\sigma(g_{n})^{4})$$
-
-Straightforward calcuatlions give,
-
-
-$$\mathrm{Var}(\beta_{1}) = \sum_{1 \leq i < j < k \leq g_{n}}\mathrm{E}(W_{ij}^{2}W_{ik}^{2}+W_{ji}^{2}W_{jk}^{2}+2W_{ij}^{2}W_{ki}W_{kj})+2G_{IV}$$
-
-The first sum is of lower order than $\sigma(g_{n})^{4}$, since $G_{II}$ is of lower order than $\sigma(g_{n})^{4}$. Hence $\mathrm{Var}(\beta_{1}) = o(\sigma(g_{n})^{-4})$ by the assumptions of the proposition. And Table 1 gives,
-
-$$\mathrm{Var}(\beta) = (G_{II}+2G_{III}+4G_{IV}) = o(\sigma(g_{n})^(4))$$
-
-This proves the proposition.
-\end{proof}
-
-\begin{lemma}\label{lemma4-1}
-For $W(g_{n})$ the following inequality holds:
-$$\mathrm{E}|W_{i_{1},j_{1}}...W_{i_{k},j_{k}}| \leq \sigma_{i_{1},j_{1}}...\sigma_{i_{k},j_{k}}$$
-if each index value occurs exactly twice among $i_{1},j_{1},...,j_{k}$.
-\end{lemma}
-
-\begin{proof}
-If each index value occurs exactly twice among the indices the product $W_{i_{1},j_{1}}...W_{i_{k},j_{k}}$ can be split into independent cyclic products.
-
-$$W_{g_{1},g_{2}}W_{g_{2},g_{3}}...W_{g_{h}g_{1}},\ 2 \leq h \leq k,\ (g_{1},...,g_{h})\neq$$
-Where $(g_{1},...,g_{h}) \neq$ denotes $g_{1},...,g_{h}$ all mutaully unequal. If $h$ is even, the cyclic product can be split into two products each containing $h/2$ mutually independent factors $W_{ij}$ and by Cauchy Schwarz;
-
-\begin{align*} \mathrm{E}(|W_{g_{1}g_{2}}W_{g_{2}g_{3}}...W_{g_{h}g_{1}}|) &\leq \mathrm{E}^{1/2}(W_{g_{1}g_{2}}W_{g_{3}g_{4}}...)^{2}\mathrm{E}^{1/2}(W_{g_{2}g_{3}}...W_{g_{h}g_{1}})^{2}
-&= \sigma_{g_{1}g_{2}}...\sigma_{g_{h}g_{1}} \end{align*}
-
-If $h$ is odd we have
-\begin{align*} 
-\mathrm{E}(|W_{g_{1}g_{2}}W_{g_{2}g_{3}}...W_{g_{h}g_{1}}|) &= \mathrm{E}(|W_{g_{1}g_{2}}|)\mathrm{E}(|W_{g_{2}g_{3}}...W_{g_{h}g_{1}}|\mid Z_{g_{1}},Z_{g_{2}}) \\
-&\leq \mathrm{E}(|W_{g_{1}g_{2}}|)\mathrm{E}^{1/2}(|W_{g_{2}g_{3}}^{2}\mid Z_{g_{2}})\mathrm{E}^{1/2}(W_{g_{h}g_{1}} \mid X_{g_{1}})\sigma_{g_{3}g_{4}}...\sigma_{g_{h-1}g_{h}} \\
-&\leq \sigma_{g_{1}g_{2}}\sigma_{g_{2}g_{3}}...\sigma_{g_{h}g_{1}} 
-\end{align*}
-
-where the conditional version of the Cauchy-Schwarz inequality is applied to $h-1$ factors $W_{ij}$ which gives, combined with the independence of the random variables $Z_{i}$, the first inequality. The second follows from the Cauchy-Schwarz inequality. This concludes the proof.
-\end{proof}
-
-\begin{lemma} \label{lemma5-1}
-For the symmetric matrix $A$ with eigenvalues $\mu_{1},...,\mu_{n}$ and $\sum_{1 \leq i \leq n} \mu_{i}^{2} = 1$, the following two statements are equivalent.
-
-\begin{align*}
-&\max_{1 \leq i \leq n}\mu_{i}^{2} \to 0,\ n \to \infty \\
-&\max_{1\leq i \leq n}\sum_{1\leq G \leq n}a_{ij}^{2} \to 0 \text{ and } G_{IV} \to 0,\ n \to \infty
-\end{align*}
-\end{lemma}
-
-\begin{proof}
-Since $\max_{1 \leq i \leq n}\mu_{i}^{4} \leq \sum_{1 \leq i \leq n}\mu_{i}^{4} \leq \max_{1 \leq i \leq n}\mu_{i}^{2}$, then the first limit is equavalent to $\sum_{1 \leq i \leq n} \mu_{i}^{4} \to 0$. Straightforward calculations yield,
-
-\begin{align*} \sum_{1 \leq i \leq n} \mu_{i}^{4} &= \mathrm{tr}(A)^{4} = \sum_{1 \leq i \leq n}a_{ii}^{4} \\
-&= \sum_{1 \leq i \leq n}(a_{ii}^{2})^{2}+\sum_{1 \leq i \neq j \leq n}(a_{ij}^{2})^{2} \\
-&= \sum_{1 \leq i \leq n}\left(\sum_{1 \leq j \leq n}a_{ij}^{2}\right)^{2}+\sum_{1 \leq i \neq j \leq n}\left(\sum_{1 \leq k \leq n}a_{ki}a_{kj}\right)^{2}
-\end{align*}
-
-And the last two terms tend jointly toward zero if and only if the second limit holds. This proves the lemma.
-\end{proof}
-
-\begin{theorem}\label{theorem5-1}
-Let $W(g_{n})$ be multivariate clean with $\sum_{1 \leq j \leq g_{n}}N_{j} = n$, and let there exist a sequence of real numbers $K(g_{n})$ such that.
-
-\begin{align*}
-&K(g_{n})^{2}\sigma(g_{n})^{-2}\max_{1 \leq i \leq g_{n}}\sigma_{ij}^{2} \to 0,\ g_{n} \to \infty \\
-&\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}I_{\{|W_{ij}| > K(g_{n})\sigma_{ij}\}} \to 0, g_{n} \to \infty \\
-&\sigma(g_{n})^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0, g_{n} \to \infty
-\end{align*}
-Then,
-
-$$\sigma(g_{n})^{-1}W(g_{n}) \to^{d} N(0,1)$$
-\end{theorem}
-
-\begin{proof}
-Define the truncated variables $W_{ij}^{*} = W_{ij}1_{\{|W_{ij} \leq K(g_{n})\sigma_{ij}\}}$ and the clean version of $W_{ij}$;
-$$W_{ij}^{\prime} = W_{ij}^{*}-\mathrm{E}(W_{ij}^{*}\mid Z_{i})-\mathrm{E}(W_{ij}^{*} \mid Z_{j})+\mathrm{E}W_{ij}^{*}$$
-$$W^{\prime}(g_{n}) = \sum_{1 \leq i < j \leq g_{n}}W_{ij}'$$
-Notice that $W_{ij} - W_{ij}^{\prime}$ is the clean version of $W_{ij}-W_{ij}^{*}$, and by Lemma \ref{lemma2-2}, we have
-
-\begin{align*}
-\mathrm{Var}(W(g_{n})-W'(g_{n})) &= \sum_{1 \leq i < j \leq g_{n}}\mathrm{E}((W_{ij}'-W_{ij})^{2}) \\
-&\leq \sum_{1 \leq i < j \leq g_{n}}\sigma_{ij}^{2}(\max_{1 \leq i < j \leq g_{n}} \sigma_{ij}^{-2}\mathrm{E}W_{ij}^{2}1_{\{|W_{ij}| > K(g_{n})\sigma_{ij}} \\
-&= o(\sigma(g_{n})^{2})
-\end{align*}
-
-Since $W'(g_{n})$ tends to $W(g_{n})$ in $L^{2}$ it suffices to check that $G_{I}',G_{II}',G_{IV}'$ are $o(\sigma(g_{n})^{4})$ by Proposition 3.2. Condition 2 gives;
-
-$$\mathrm{E}W_{ij}'^{4} \leq 16K(g_{n})^{2}\sigma_{ij}^{4}$$
-this implies, by Condition 1, that $G_{I}',G_{II}'$ and $G_{III}'$ are all of lower order than $\sigma(g_{n})^{4}$. By Lemma \ref{lemma4-1} we have
-
-$$\mathrm{E}|W_{ij}'W_{ik}'W_{lj}'W_{lk}'| \leq \sigma_{ij}'\sigma_{ik}'\sigma_{lj}'\sigma_{lk}' \leq \sigma_{ij}\sigma_{ik}\sigma_{lj}\sigma_{lk}$$
-
-By Lemma \ref{lemma5-1} and Condition 3 it follows that $G_{IV}$ and $G_{IV}'$ are both of lower order than $\sigma(g_{n})^{4}$. This completes the proof.
-\end{proof}
-
-Note, a lot more machinery is involved in de Jong (1990), but that CLT allows for a more flexible  functional form. We can see this as de Jong (1987) and de Jong (1990) rely on a "free index" criteria, but in our multivariate extension rely on a "free set" criteria.   
-
 
 \end{document}
