@@ -24,6 +24,7 @@
 \DeclareMathOperator{\e}{\epsilon}
 \DeclareMathOperator{\bW}{\mathbf{W}}
 \DeclareMathOperator{\kP}{k^{\prime}}
+\DeclareMathOperator{\I}{\mathbf{I}_{n}}
 \DeclareMathOperator{\bu}{\mathbf{u}}
 \DeclareMathOperator{\by}{\mathbf{y}}
 \DeclareMathOperator{\bz}{\mathbf{z}}
@@ -124,7 +125,8 @@ $$\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E(\e_
  is uniformly positive.
 \end{assumption}
 
-Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, but still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. In particular, this acts like a martingale difference assumption, but accomdoates most models of heteroskedasticity, including time series conditional heteroskedasticity. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators, and consistency of the corresponding heteroskedasticity-robust covariance matrix estimators.
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, but still ruling out lagged dependent variables.\footnote{the form $\bZ_{n}$ is technically wrong, but I don't know an easy way to make this mapping} It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. In particular, this acts like a martingale difference assumption, but accomdoates most models of heteroskedasticity, including time series conditional heteroskedasticity. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators, and consistency of the corresponding heteroskedasticity-robust covariance matrix estimators.
+
 
 The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
@@ -271,7 +273,7 @@ $$\kappa_{n,i} = E(\epsilon_{g,j,1}^{4}\mid Z_{g})/\bs^{2} - 3$$
 \begin{proof}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(\be_{n}'(P_{n}^{*}-c_{n}(I_{nT}-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sigma_{i}^{2}\text{tr}(P_{g}^{*}-c_{g}(I_{g}-P_{g})) = \sigma^{2}(q_{g}-c_{g}(n-g_{n}k_{n})) \\&= 0\ a.s. \\
+\begin{align*} E(\be_{n}'(P_{n}^{*}-c_{n}(\I-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sigma_{i}^{2}\text{tr}(P_{g}^{*}-c_{g}(I_{g}-P_{g})) = \sigma^{2}(q_{g}-c_{g}(n-g_{n}k_{n})) \\&= 0\ a.s. \\
 \text{As, }\lim_{g_{n} \to \infty} c_{g} &= \frac{q_{g}+n-g_{n}k_{n}-2 - (n - g_{n}k_{n} -4)}{n-g_{n}k_{n}-4} \approx \frac{q_{g}}{n-g_{n}k_{n}}
 \end{align*}
 
@@ -282,6 +284,96 @@ $$\mathrm{Var}(q_{g}^{-1/2}(\epsilon_{g}'P_{g}^{*}\epsilon_{g}-c_{g}\epsilon_{g}
 
 \end{proof}
 
+\section{Estimation}
 
+We want to show that we can construct an asymptotically valid modified F-test. To do so requires finding an $\hat \omega_{n}$ such that $\hat \omega_{n} - \omega_{n} \to^{p} 0$. A natural choice for this coefficient might be,
+
+\begin{theorem}
+$$\hat \omega_{n} = \frac{\hat{\sigma}_{n}^{2}}{\sqrt{\hat{\kappa}/2}}$$
+
+Then
+
+$$\hat \omega_{n} - \omega_{n} \to^{p} 0$$
+\end{theorem}
+
+But we can show that there are other efficient estimators of $\hat \omega_{n}$, particularly if we impose more structure on the error variance-covariance matrix. If we can strengthen Assumption \ref{randomArray} with any of the following forms
+
+\begin{proposition}\label{randomArrayextra}
+
+In each of the following three cases, we there exists an $\hat{\omega}_{n} \to^{p} \omega_{n}$.
+
+\begin{enumerate}
+\item $\E(\e_{it}^{2}\e_{is}\e_{ir} = 0$ for $t > s > r$
+\item $\E(\e_{it}^{2} \mid \bX_{n,i},\e_{i,t-1},\e_{i,t-2},...) = \E(\e_{it}^{2} \mid \bX_{n,it}$ almost surely, for all $i$ and $t$
+\item $\{\e_{it}\}_{t=1}^{T}$ is a sequence of serially independent random variables, for all $i = 1,...,N$
+\end{enumerate}
+\end{proposition}
+
+These cases give rise to several cases of interesting heteroskedasticity. IN particular, we can show that \ref{randomArrayextra}(ii) gives cross-section heteroskedasticity with
+
+$$h_{i} = \E(\e_{it}^{2} \mid \bX_{n,i}),\quad \text{for all } i \text{ and } t$$
+
+so that $\sigma_{i}^{2} = \E(h_{i})  > 0$ is the unconditional variance and $\E(\e_{it}^{2}\e_{is}^{2} = \E(h_{i}^{2}) < \infty$. Similarly, we can get time series heterogeneity. First, let us use \ref{randomArrayextra}(ii) again, and,
+
+$$\sigma_{t}^{2} = \E(\e_{it}^{2} \mid \bX_{n,i})\quad \text{for all } i \text{ and } t$$
+
+are constants. Then,
+
+$$ \omega_{n}^{2} = \frac{(\frac{1}{T}\sum_{t=1}^{T}\sigma_{t}^{2})^{2}}{\frac{1}{T(T-1)}\sum_{t}\sum_{s\neq t}\sigma_{t}^{2}\sigma_{s}^{2}} > 1$$
+
+Finally, for the conditional time series heteroskedastic case, we restrict $\e_{it}$ to be a stationary time series, for all $i$, such that \ref{randomArrayextra} (i) holds either by implication or by direct supposition. Thus, symmetric ARCH/GARCH specifications are allowed for. Exploiting stationarity, and heteroskedasticity in the time series dimension only, we express the unconditional variance and convariances as $\E(\e_{it}^{2}) = \sigma^{2} > 0,\ \E(\e_{it}^{2}\e_{i,t-j}^{2}) = \gamma_{j} > 0$, say, so that
+
+$$ \omega_{n} = \frac{\sigma^{2}}{\sqrt{\frac{2}{T(T-1)}\sum_{t=2}^{T}\sum_{j=1}^{t-1}\gamma_{j}}}$$
+
+In all these cases, we can use Proposition ... in order to show that we can estimate each component of these statistics.
+
+\section{Monte Carlo Study}
+
+The Monte Carlo study investigates the sampling behavior of the statistics covered above for different choices of $\hat{\omega}_{n}$. We generally consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
+
+\begin{equation}
+y_{it} = 1 + z_{it,2}2+z_{it,3}3+u_{it}, u_{it} = \sigma_{it}\e_{it}
+\end{equation}
+
+$z_{it,2}$ is drawn from a uniform distribution on $(1,31)$ independently for $i$ and $t$, an $z_{it,3}$ is generated following Nerlove (1971) such that
+
+$$z_{it,3} = 0.1t+0.5z_{it-1,3}+v_{it}$$
+
+where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. Observe that the regression design is not quardratically balanced. The $i.i.d$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero. We then consider the following five specifications for $\sigma_{it}$.
+
+Homoskedastcitiy
+
+$$\sigma_{it} = \sigma = 1$$
+
+Cross Sectional One-Break-in-Volatility Heteroskedastcity
+
+\begin{align*} \sigma_{it} &= \sigma_{1},\quad i = 1,...,N_{1}, t = 1,...,T \\
+&= \sigma_{2}, \quad i = N_{1},...,n, t = 1,...,T\end{align*}
+
+With $N_{1} = \lceil n/2 \rceil$.
+
+Time Series One-Break-in-Volatility Heteroskedasticity
+
+\begin{align*} \sigma_{it} &= \sigma_{1},\quad i = 1,...,n,\ t = 1,...,T_{1} \\
+&= \sigma_{2}, \quad i = 1,...,n, t = T_{1},...,T\end{align*}
+
+With $T_{1} = \lceil T/2 \rceil$.
+
+Conditional heteroskedastcitity depending on a regressor
+
+$$\sigma_{it} = \nu_{c}[(z_{it,2}-1)/30]/c,\quad i =1,...,n;\ t = 1,..,T$$
+
+$\nu_{c}(\cdot)$ is the inverse of the cumulative distribution function of chi-squared distribution with degrees of freedom $c$. Since $z_{it,2}$ is drawn from a uniform distribution on $(1,31)$, $\sigma_{it}$ has mean $1$ and variance $2/c$, so it is easy to control the degree of heteroskedasticity through the choice of $c$. We employ $c = 1$.
+
+
+Time Series Conditional Heteroskedasticity GARCH(1,1)
+
+$$u_{it} = \sigma_{it}\e_{it},\quad t = -49,...,T,\ i = 1,...,n$$
+where
+$$\sigma_{it}^{2} = \phi_{0}+\phi_{1}u_{i,t-1}^{2}+\phi_{2}\sigma_{i,t-1}^{2}$$
+
+the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} = 0.25$ and $u_{i,-50} = 0$ with the first 50 observations being discarded, so that the unconditional variance is $\E(u_{it}^{2}) = \phi_{0}/(1-\phi_{1}-\phi_{2})$.
+
+For power comparisons, the individual effects are generated according to...
 
 \end{document}
