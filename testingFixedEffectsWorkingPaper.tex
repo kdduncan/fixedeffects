@@ -139,13 +139,13 @@ $$y_{n,it} = x_{n,it}^{\prime}\beta+z_{n,it}^{\prime}\gamma_{i}+e_{n,it}$$
 
 With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$. Moreover, we can stack these equations as the estimable equation,
 
-$$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\bg+\e_{n}$$
+$$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n}$$
 \end{assumption}
 
 The assumption that $|\theta_{n}|_{2} = O(1)$ ensures that the model does not asymptotically crowd out the error. If instead this diverged to $\infty$, the variance would also increase to infinity, and in the limit our equation would act as if there were no error. This situation would provide little practical value, as there is always substantial errors in real applications.
 
 Also, define the following notation. The OLS coefficient estimators are denoted $\hat \beta_{n}$ and the fixed effect estimators are $\tilde{\beta}_{n}$, and the residuals are $\hat \e_{n,t}$ and $\tilde{\e}_{n,t}$, respectively. The null hypothesis of interest is
-\begin{equation}\label{eq:null} H_{O}: R_{n}\gamma = r_{n} \end{equation}
+\begin{equation}\label{eq:null} H_{0}: R_{n}\gamma = r_{n} \end{equation}
 
 But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses.
 
@@ -301,7 +301,7 @@ And $Z_{g}'Z_{g} = \sigma I_{n}$, such that $E(Z_{g}'CZ_{g}) = \mu_{2}^{2}\mathr
 \end{proof}
 
 \begin{lemma}\label{asymnorm}
-Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $g_{n}k_{n} \to \infty$ with $\lim g_{n}k_{n}/n < 1$ and that the null hypothesis (\ref{null}) holds. Then,
+Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $g_{n}k_{n} \to \infty$ with $\lim g_{n}k_{n}/n < 1$ and that the null hypothesis (\ref{eq:null}) holds. Then,
 
 \begin{equation} \frac{\sqrt{q_{g}}}{\nu_{g}}(\hat F_{g} - 1) \to^{d} N(0,1) \end{equation}
 
@@ -362,7 +362,7 @@ Lemma 1 implies that the numerator is asymptotically normal and the denominator 
 Suppose that the conditions of Lemma 2.1 hold, but $q_{g}$ and $g_{n}k_{n}$ may be bounded. Define the random variable,
 $$G_{g} = \psi_{g} \hat F_{g} + (1-\psi_{g}), \quad \psi_{g} = \frac{\sqrt{2(1+c_{g})}}{\nu_{g}}$$
 
-Under (\ref{null}), $P[G_{g} > z_{g,\alpha}] \to \alpha$; each $z_{g,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{g}$ and $n-g_{n}k_{n}$ degrees of freedom.
+Under (...), $P[G_{g} > z_{g,\alpha}] \to \alpha$; each $z_{g,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{g}$ and $n-g_{n}k_{n}$ degrees of freedom.
 \end{theorem}
 
 \begin{proof} Define a sequence of random variables $\{F_{q}^{*}\}$ such that $F_{q}^{*} \sim F(q_{g},n-g_{n}k_{n})$. Lemma 2.1 implies that
