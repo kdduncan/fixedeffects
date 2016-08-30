@@ -55,13 +55,13 @@ Consider the basic linear panel data model
 
 $$y_{it} = x_{it}\p\beta+\e_{it},\quad i = 1,..,n; t = 1,...,T$$
  
-In many applications researchers may believe that a subset of regression coefficients vary across individuals. As a result, we can rewrite the above for each individual as,
+With $x_{it}, \e_{it}$ independent. In many applications researchers may believe that a subset of regression coefficients vary across individuals. In these cases, claims of error term independence may break down. As a result, we may believe the true model for each individual is,
 
 $$y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T$$
 
-If researchers want to make multiple hypothesis tests on these fixed efffects, then the number of possible hypotheses grows with the sample size. A growing body of literature has shown that traditional $F-tests$ overreject in these settings. This paper derives the asymptotic distribution of the pandel data $F-test$ for arbitrary linear hypothesis about these coefficients when $k/nT$ remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit. As a result, we derive a modified F-test for linear hypotheses for fixed effects as $k/nT$ remains positive in the limit or fixed $k$ asymptotics. This enables researchers to work on a spectrum of possible hypothesis and mental asymptotic frameworks while utilizing the same test.
+Usually estimation of $\beta$ is carried out through fixed effect estimation (Wooldridge (2010) pg. 300). However researchers may want to perform multiple hypothesis tests on these fixed effects, for example to test if they're equal to the Pooled OLS constant, or equal across some grouping mechanism. In these cases the number of possible hypotheses grows with the sample size. Existing literature has shown that traditional F-tests over reject in these settings. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis about these coefficients when $k/nT$ remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit. As a result, we derive a modified F-test for linear hypotheses for fixed effects as $k/nT$ remains positive in the limit or fixed-$k$ asymptotics. This enables researchers to work on a spectrum of possible hypothesis and asymptotic frameworks using a single method.
 
-A motivating example is the linar model with a fixed intercept for each individual left as a dummy variable (Wooldridge (2010) pg. 304). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
+A motivating example is the linear model with a fixed intercept for each individual left as a dummy variable (Wooldridge (2010) pg. 304). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
 
 \begin{equation}\label{eq:example}\by_{i} = \bX_{i}^{\prime}\beta +c_{i}\iota_{T}+\be_{i} \end{equation}
 
@@ -77,15 +77,15 @@ Which implies the null hypothesis
 
 \begin{equation} H_{0}: c_{i} = \beta_{0}:\quad \forall i \end{equation}
 
-As $n \to \infty$ the dimensionality of the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper size and power in these sitautions with a modified F-test, even in cases where we can relax homoskedasticity. Our paper extends this work into both generalized fixed effects, including both fixed intercepts and slopes, and generalized hypothesis, such that researchers are not stuck under the null testing that all coefficients are the same.
+As $n \to \infty$ the dimensionality of the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper size and power in these situations with a modified F-test, even in cases with heteroskedasticity. Our paper extends this work into both generalized fixed effects, including both fixed intercepts and slopes, and generalized hypothesis.
 
 Clearly this paper is not the first to explore asymptotics as $k/n > 0$ in the limit. Huber (1973) showed that the regular OLS regressors are consistent and asymptoticaly normal if $k = o(n)$, and argued that this condition is likely needed by any tractable asymptotic  theory and proves normality of the M-estimator of the coefficients of the linear regression model under $k^{3}/n \to 0$. This rate has been improved, including Yohai and Maronna (1979), Portnoy (1984, 1985), to $k \log k/n \to 0$ for consistency, and $(k \log k)^{1.5}/ n \to 0$ for asymptotic normality. 
 
-Within economics, the main literature that explores these asymptotics is with respect to the many instrument problem. These are IV estimators with a fixed number of coefficients, but an increasing number of instruments, $l$. Bekker (1994) studies the asymptotic behavior of the 2SLS and variations of the Limited Information Maximum Likelihood in models with normal errors as the number of instruments to the number of observations converges to a positive constant. Hansen et al (2008), Chao et al. (2008), and others have extended this to non-Gaussian errors. Similar results between Huber (1973) have been proven by Koenker and Machado (1999) with respect to GMM as long as, $l^{3}/n \to 0$. By combining the weak and many instrument literatures, Chao and Swanson (2005), Andrews and Stock (2007), argue that the relationship between the concentration parameter and $l$ is more important than that between the number of observations and $l$.
+Within economics, the main literature that explores these asymptotics is with respect to the many instrument problem. These are IV estimators with a fixed number of coefficients, but an increasing number of instruments, $l$. Bekker (1994) studies the asymptotic behavior of the 2SLS and variations of the Limited Information Maximum Likelihood in models with normal errors as the number of instruments to the number of observations converges to a positive constant. Hansen et al (2008), Chao et al. (2008), and others have extended this to non-Gaussian errors. Similar results between Huber (1973) have been proven by Koenker and Machado (1999) with respect to GMM as long as, $l^{3}/n \to 0$. By combining the weak and many instrument literature, Chao and Swanson (2005), Andrews and Stock (2007), argue that the relationship between the concentration parameter and $l$ is more important than that between the number of observations and $l$.
 
 Finally, a growing literature has examined the behavior of increasing $kP$ asymptotics for the F-test, particularly with respect to the ANOVA. Boos and Brownie (1995) find that the usual F-test is asymptotically invalid unless the design matrix is perfectly balanced, and propose a new Gaussian approximation for the statistic that gives an asymptotically valid test. This test is extended to two-way fixed-effects and mixed models (Akritas and Arnold, 2000), to allow for heteroskedasticity (Akritas and Papadatos, 2004; Bathke, 2004; Wang and Akritas, 2005). Within economics, several papers have also explored the $F-test$ under these dynamics. Calhoun (2011) derived a modified F-test that behaved well both under $k/n$ and fixed-$k$ asymptotics for homoskedastic data.  Anatolyev (2012) studied the behavior of the F, LM, and LR tests, showing that each requires a different correction, but that the F-test does not. Orme and Yamagata (2006, 2014) relate most closely to our own paper, both allowing for additional covariates, and creating tests for fixed effects under both homoskedastic and mildly heteroskedastic data structures. However, they only work out results for a single intercept fixed effect with a particular null in mind. At a high level, we combine Orme and Yamagata (2014) with the work of Calhoun (2011).
 
-This research shows that the standard F-test behaves poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs (Donald and Lang, 2007). Despite this, the standard F-test has been shown to behave quite well, but that improvements exist, but that just as often the proposed replacements overreject (Akritas and Papadatos, 2004; Orme and Yamagata, 2006). In particular, these corrections do not hold under conventional, fixed-$k$ asymptotics, forcing researchers to choose between two incompatible asymptotic approximations. Within the panel data settings, the methods do not extend to generalized hypotheses, something explicitly addressed in this paper.
+This research shows that the standard F-test behaves poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs (Donald and Lang, 2007). Despite this, the standard F-test has been shown to behave quite well, but that improvements exist, but that just as often the proposed replacements over reject (Akritas and Papadatos, 2004; Orme and Yamagata, 2006). In particular, these corrections do not hold under conventional, fixed-$k$ asymptotics, forcing researchers to choose between two incompatible asymptotic approximations. Within the panel data settings, the methods do not extend to generalized hypotheses, something explicitly addressed in this paper.
 
 
 \section{Limit Theory}
@@ -98,10 +98,10 @@ Let us be given a sample of $n$ individuals which we observe $T$ times. For each
 
 \begin{equation}\label{eq:individual}  \by_{i} =\bX_{i}\beta +\bZ_{i}\gamma_{i}+\be_{i} \end{equation}
 
-Where $y_{i} =  (y_{i1},...,y_{iT})'$, $be_{i} = (\e_{i1},...,\e_{iT})'$, $Z_{i}$ is a $T \times L$ vector of covariates, $\gamma_{i}$ is a $L \times 1$ vector of individual specific coefficients. $\bX_{i} = (x_{i1},...,x_{iT})'$ is a $T \times K$ matrix, and $\beta_{1}$ is a $K\times 1$ vector of coefficients shared across all individuals. The error terms, $u_{it}$, have zero mean and finite constant variance, $\sigma \in (0,\infty)$, for all $i$ and $t$. By stacking the $n$ equations of (\ref{eq:individual}), the model for all individuals becomes,
+Where $\by_{i} =  (y_{i1},...,y_{iT})'$, $\be_{i} = (\e_{i1},...,\e_{iT})'$, $\bZ_{i}$ is a $T \times L$ vector of covariates, $\gamma_{i}$ is a $L \times 1$ vector of individual specific coefficients. $\bX_{i} = (x_{i1},...,x_{iT})'$ is a $T \times K$ matrix, and $\beta_{1}$ is a $K\times 1$ vector of coefficients shared across all individuals. The error terms, $u_{it}$, have zero mean and finite constant variance, $\sigma \in (0,\infty)$, for all $i$ and $t$. By stacking the $n$ equations of (\ref{eq:individual}), the model for all individuals becomes,
 
-\begin{equation}\label{eq:all}y = X\beta_{1}+Z\gamma+u \end{equation}
-where $y = (y_{1}',...,y_{n}')'$, $u = (u_{1}',...,u_{n}')'$ are both $(NT \times 1)$ vectors, $Z = (Z_{1}',...,Z_{n}')'$ is $NT \times L$, $\gamma = (\gamma_{1},...,\gamma_{n}')$ is $NL \times 1$, $X = (X_{1}',...,X_{n}')'$ is $NT \times K$. $[Z,X]$ has full column rank. As a result, and for the purpose for the current exposition, $[Z,X]$ contains at most 1 time invariant regressors. However, extensions of our paper into group notation allows us to relieve this problem.
+\begin{equation}\label{eq:all}\by = \bX\p\beta+\bZ\p\bg+\be \end{equation}
+where $\by = (y_{1}',...,y_{n}')'$, $\be = (\be_{1}',...,\be_{n}')'$ are both $(NT \times 1)$ vectors, $\bZ$ is a $NT \times NL$ matrix, $\bg = (\gamma_{1},...,\gamma_{n}')$ is $NL \times 1$, $\bX = (X_{1}',...,X_{n}')'$ is $NT \times K$. $[Z,X]$ has full column rank. As a result, and for the purpose for the current exposition, $[Z,X]$ contains at most 1 time invariant regressors. However, extensions of our paper into group notation allows us to relieve this problem.
 
 Since the number of restrictions imposed by the null hypothesis and the total number of predictors both increase with $n$, some assumptions take an unfamiliar form. However, they are generally analogous to the usual fixed-$k$ asymptotic theory, just extended to be over infinite sequences. The observations are required to be independent, the errors are required to be uncorrelated but allowed to mild dependence or heteroskedasticity across groups, and the matrix across all regressors is required to be uniformly positive definite.
 
@@ -111,25 +111,29 @@ The first assumption defines the behavior of the regressors and errors.
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and
 
 \begin{align*}
-\bX_{n,i} &= (x_{n,i1},...,x_{n,iT})\p \\
-\bX_{n} &= (\bX_{n,1},...,\bX_{n,n})\p \\
-\bZ_{n,i} &= (z_{n,i1},...,z_{n,iT})\p \\
-\bZ_{n} &= I_{n} \otimes (\bZ_{n,1},...,\bZ_{n,n})\p \\
+\bX_{n,i} &= (x_{n,i1},\ldots,x_{n,iT})\p \\
+\bX_{n} &= (\bX_{n,1},\ldots,\bX_{n,n})\p \\
+\bZ_{n,i} &= (z_{n,i1},\ldots,z_{n,iT})\p \\
+\bZ_{n} &= \left[ \begin{array}{cccc}
+\bZ_{n,1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & \bZ_{n,2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & \bZ_{n,n} \end{array} \right] \\
 \bW_{n} &= [X_{n}\ Z_{n}] \\
 \be_{n,i} &= (\e_{n,i1},...,\e_{n,iT})\p \\
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
-The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it} \mid \bX_{n,i}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$.
-
-Finally, define, $\iota_{T}$ as a $T \times 1$ vector of ones. Then,
+The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$. Claims about variance structure to be added. Right now assuming $\E(\be_{n,i}\be_{n,j})  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$.\footnote{Orme and Yamagata are able to use a more general structure. This appears to be a byproduct of specific hypothesis being tested coupled with the asymptotic behavior of different projection matrices. In general, they define, $\iota_{T}$ as a $T \times 1$ vector of ones. Then,
 $$A = \iota_{T}\iota_{T} - I_{t}$$
 Then, we require,
-$$\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E(\e_{i}A\e_{i})^{2}$$
- is uniformly positive.
+$$\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E
+\left[ (\e_{i}A\e_{i})^{2}\right] $$
+ is uniformly positive.}
 \end{assumption}
 
-Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, but rules out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. In particular, this acts like a martingale difference assumption, but accomdoates most models of heteroskedasticity, including time series conditional heteroskedasticity. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators, and consistency of the corresponding heteroskedasticity-robust covariance matrix estimators.
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, but still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. In particular, this acts like a martingale difference assumption, but accomdoates most models of heteroskedasticity, including time series conditional heteroskedasticity. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators, and consistency of the corresponding heteroskedasticity-robust covariance matrix estimators.
+
 
 The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
@@ -145,7 +149,7 @@ $$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n}$$
 The assumption that $|\theta_{n}|_{2} = O(1)$ ensures that the model does not asymptotically crowd out the error. If instead this diverged to $\infty$, the variance would also increase to infinity, and in the limit our equation would act as if there were no error. This situation would provide little practical value, as there is always substantial errors in real applications.
 
 Also, define the following notation. The OLS coefficient estimators are denoted $\hat \beta_{n}$ and the fixed effect estimators are $\tilde{\beta}_{n}$, and the residuals are $\hat \e_{n,t}$ and $\tilde{\e}_{n,t}$, respectively. The null hypothesis of interest is
-\begin{equation}\label{eq:null} H_{0}: R_{n}\gamma = r_{n} \end{equation}
+\begin{equation}\label{eq:null} H_{0}: R_{n}\bg = r_{n} \end{equation}
 
 But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses.
 
@@ -153,11 +157,7 @@ But we can generalize and nest this within a sequence of asymptotically well beh
 $\{R_{n}\}$ is a sequence of $q_{n} \times nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
 \end{assumption}
 
-Under this asymptotic framework, our null hypothesis can be rewritten as,
-
-\begin{equation} \by = \bX\p\beta+\bZ\p(R_{n}\p R_{n})^{-1}R_{n}\p r_{n}+\be \end{equation}
-
-Then, in our notation, the standard $F-test$ is based on the statistic
+In our notation, the standard $F-test$ is based on the statistic
 
 \begin{equation}\hat F_{n} = \frac{\sum_{i=1}^{n}\sum_{t =1}^{T}(\e_{n,it}^{2}-\e_{n,it,\null}^{2})/q_{n}}{(\sum_{i=1}^{n}\sum_{t=1}^{T}\e_{n,it}^{2}/(n(T-l)-k)} \end{equation}
 
