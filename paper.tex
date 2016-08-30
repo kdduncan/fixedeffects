@@ -155,11 +155,7 @@ But we can generalize and nest this within a sequence of asymptotically well beh
 $\{R_{n}\}$ is a sequence of $q_{n} \times nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
 \end{assumption}
 
-Under this asymptotic framework, our null hypothesis can be rewritten as,
-
-\begin{equation} \by = \bX\p\beta+\bZ\p(R_{n}\p R_{n})^{-1}R_{n}\p r_{n}+\be \end{equation}
-
-Then, in our notation, the standard $F-test$ is based on the statistic
+In our notation, the standard $F-test$ is based on the statistic
 
 \begin{equation}\hat F_{n} = \frac{\sum_{i=1}^{n}\sum_{t =1}^{T}(\e_{n,it}^{2}-\e_{n,it,\null}^{2})/q_{n}}{(\sum_{i=1}^{n}\sum_{t=1}^{T}\e_{n,it}^{2}/(n(T-l)-k)} \end{equation}
 
@@ -255,6 +251,43 @@ But, the same arguments as above hold.
 
 \end{proof}
 
+\begin{proposition}
+
+\end{proposition}
+Let $\E(\e_{n,it} \mid ) = 0$ and $\Var(\be_{n,i}\be_{n,i}\p) = \Omega_{i}$ and $\E(\be_{n,i}\be_{n,j}) = 0,\ i \neq j$. Then, for a $n \times n$ symmetric matrix $A$,
+
+
+$$ \Var(\be_{n}\p A \be_{n}) = $$
+
+\begin{proof}
+
+Without loss of generality, through our assumptions, we know that
+
+$$  \Var(\be_{n}\p A \be_{n}) = \E((\be_{n}\p A \be_{n})^{2}) $$
+
+Then,
+
+\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \right) \\
+&= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \right)+ \sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\right) +\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,i}\p A_{ij} \be_{n,j}\right)\right)
+\end{align*}
+
+Since $A$ is symmetric, we have,
+
+\begin{align*}
+\E\left((\be_{n}\p A \be_{n})^{2}\right) &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \right)+ 2\sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\right)\right) \\
+&\text{If we further restrict $\E(\e_{n,it}\e_{n,is}) = 0$, then, this reduces even further to,} \\
+&= \sum_{i}\sum_{t}\sum_{s}\E(\e_{n,it}^{4}A_{ii,tt}^{2}+\E(\e_{n,it}^{2}\e_{n,is}^{2})A_{ii,tt}A_{ii,ss} \\
+&+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}A_{ij,ts}A_{ji,st})+\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}A_{ii,tt}A_{kk,ss})\right)
+\end{align*}
+
+
+
+
+
+
+\end{proof}
 
 \begin{lemma}\label{asymnorm}
 
@@ -266,8 +299,8 @@ with
 
 \begin{align*} &\nu_{n}^{2} = 2(1+c_{n})+q_{n}^{-1/4}\sum_{i=1}^{n}\kappa_{n,i}D_{n,i}\footnote{this is going to change under my alternative approximation} \\
 &D_{n,j} = \sum_{t=1}^{T}(P_{n,jj,tt}^{*}+c_{n}P_{n,jj,tt}-c_{n})^{2} \\
-&P_{n}^{*} = \bX_{n}(\bX_{n}'\bX_{n})^{-1}R_{n}'(R_{n}(\bX_{n}'\bX_{n})^{-1}R_{n}')^{-1}R_{n}(\bX_{n}'\bX_{n})^{-1}\bX_{n}' \\
-&P_{n} = \bX_{n}(\bX_{n}'\bX_{n})^{-1}\bX_{n}' \\
+&P_{n}^{*} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
+&P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
 &c_{n} = (\frac{n(T-l)-k}{n(T-l)-k-2})^{2}\frac{q_{n}+n(T-l)-k-2}{n(T-l)-k-4}-1 \end{align*}
 
 and
