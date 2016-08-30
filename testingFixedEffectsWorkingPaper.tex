@@ -21,6 +21,7 @@
 \DeclareMathOperator{\tr}{tr}
 
 \DeclareMathOperator{\Ps}{P^{*}}
+\DeclareMathOperator{\I}{\mathbf{I}_{nT}}
 \DeclareMathOperator{\bs}{\bar{\sigma}_{n}^{2}}
 \DeclareMathOperator{\e}{\epsilon}
 \DeclareMathOperator{\bW}{\mathbf{W}}
@@ -90,22 +91,11 @@ This research shows that the standard F-test behaves poorly in finite samples un
 
 \section{Limit Theory}
 
-This section derives the asymptotic distribution of the F-test of the null hypothesis $R\theta = r$ for $\theta = [\beta \bg]$, as $q \to \infty$, $n \to \infty$, and $q/nT$ remains uniformly positive. $q$ is the number of restrictions imposed by the null hypothesis. This limiting distribution implies that the F-test is not valid, and we present a new statistic, $\hat G$, that should be used instead of the F-statistic. We show that $\hat G$ is an asymptotically valid test. Section 2.1 discusses the paper's notation and assumption, Section 2.2 presents asymptotic theory and the new test statistic, and Section 2.3 studies the differences between the uncorrected and corrected statistics in more detail.
+This section derives the asymptotic distribution of the F-test of the null hypothesis $R \bg = r$, as $q \to \infty$, $n \to \infty$, and $q/nT$ remains uniformly positive. $q$ is the number of restrictions imposed by the null hypothesis. In practice, this is imposing a hypothesis just on the fixed effects, rather than on coefficients that are already believed to be shared across individuals in the sample. This limiting distribution implies that the F-test is not valid, and we present a new statistic, $\hat G$, that should be used instead of the F-statistic. We show that $\hat G$ is an asymptotically valid test. Section 2.1 discusses the paper's notation and assumption, Section 2.2 presents asymptotic theory and the new test statistic, and Section 2.3 studies the differences between the uncorrected and corrected statistics in more detail.
 
 \subsection{Asymptotic Theory}
 
-Let us be given a sample of $n$ individuals which we observe $T$ times. For each individual we assume that the data follows a data generating process,
-
-\begin{equation}\label{eq:individual}  \by_{i} =\bX_{i}\beta +\bZ_{i}\gamma_{i}+\be_{i} \end{equation}
-
-Where $\by_{i} =  (y_{i1},...,y_{iT})'$, $\be_{i} = (\e_{i1},...,\e_{iT})'$, $\bZ_{i}$ is a $T \times L$ vector of covariates, $\gamma_{i}$ is a $L \times 1$ vector of individual specific coefficients. $\bX_{i} = (x_{i1},...,x_{iT})'$ is a $T \times K$ matrix, and $\beta_{1}$ is a $K\times 1$ vector of coefficients shared across all individuals. The error terms, $u_{it}$, have zero mean and finite constant variance, $\sigma \in (0,\infty)$, for all $i$ and $t$. By stacking the $n$ equations of (\ref{eq:individual}), the model for all individuals becomes,
-
-\begin{equation}\label{eq:all}\by = \bX\p\beta+\bZ\p\bg+\be \end{equation}
-where $\by = (y_{1}',...,y_{n}')'$, $\be = (\be_{1}',...,\be_{n}')'$ are both $(NT \times 1)$ vectors, $\bZ$ is a $NT \times NL$ matrix, $\bg = (\gamma_{1},...,\gamma_{n}')$ is $NL \times 1$, $\bX = (X_{1}',...,X_{n}')'$ is $NT \times K$. $[Z,X]$ has full column rank. As a result, and for the purpose for the current exposition, $[Z,X]$ contains at most 1 time invariant regressors. However, extensions of our paper into group notation allows us to relieve this problem.
-
-Since the number of restrictions imposed by the null hypothesis and the total number of predictors both increase with $n$, some assumptions take an unfamiliar form. However, they are generally analogous to the usual fixed-$k$ asymptotic theory, just extended to be over infinite sequences. The observations are required to be independent, the errors are required to be uncorrelated but allowed to mild dependence or heteroskedasticity across groups, and the matrix across all regressors is required to be uniformly positive definite.
-
-The first assumption defines the behavior of the regressors and errors.
+Since the number of restrictions imposed by the null hypothesis and the total number of predictors increase linearly with $n$, some assumptions take an unfamiliar form. However, they are generally analogous to the usual fixed-$k$ asymptotic theory, just extended to be over infinite sequences. The observations are required to be independent, the errors are required to be uncorrelated but allowed vary a bit across groups, and the matrix across all regressors is required to be uniformly positive definite. The first assumption defines the behavior of the regressors and errors.
 
 \begin{assumption}\label{randomArray}
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and
@@ -132,8 +122,7 @@ $$\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E
  is uniformly positive.}
 \end{assumption}
 
-Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, but still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. In particular, this acts like a martingale difference assumption, but accomdoates most models of heteroskedasticity, including time series conditional heteroskedasticity. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators, and consistency of the corresponding heteroskedasticity-robust covariance matrix estimators.
-
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, in particular by allowing the moments to be different across individuals, but homoskedastic within each individual, while still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators.
 
 The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
@@ -157,7 +146,7 @@ But we can generalize and nest this within a sequence of asymptotically well beh
 $\{R_{n}\}$ is a sequence of $q_{n} \times nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
 \end{assumption}
 
-In our notation, the standard $F-test$ is based on the statistic
+In our notation, the standard F-test is based on the statistic
 
 \begin{equation}\hat F_{n} = \frac{\sum_{i=1}^{n}\sum_{t =1}^{T}(\e_{n,it}^{2}-\e_{n,it,\null}^{2})/q_{n}}{(\sum_{i=1}^{n}\sum_{t=1}^{T}\e_{n,it}^{2}/(n(T-l)-k)} \end{equation}
 
@@ -170,7 +159,7 @@ Where $RSS_{R} = \hat{\be}\p\hat{\be}$ is the restricted sum of squares, and $RS
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
-\begin{lemma}
+\begin{lemma} \label{LemA1}
 Let assumption \ref{randomArray}, \ref{eq}, and ref{Rn} hold. Next, define $\bs = \frac{1}{NT}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2})$, and $\omega_{n} = \frac{\bs}{\sqrt{\kappa_{n}/2}}$, with
 
 $$\kappa_{n} = $$
@@ -192,8 +181,12 @@ The two proofs are nearly identical, so we only show the asymptotic nomrality of
 
 \begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\bs) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\bs \end{equation}
 
-Now, let us break up $q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\bs$.
+Now, let us break up
 
+$$q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\bs = q_{n}^{-1/2}\left( \sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*} + \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}\right) $$
+
+
+For the first part,
 \begin{align*} &=  q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}
 \end{align*}
 
@@ -251,6 +244,172 @@ Then, need to show there exists an $M_{n}$, such that,
 But, the same arguments as above hold.
 
 \end{proof}
+
+
+\begin{proposition} \label{variance}
+Let $\E(\e_{n,it} \mid ) = 0$ and $\Var(\be_{n,i}\be_{n,i}\p) = \Omega_{i}$ and $\E(\be_{n,i}\be_{n,j}) = 0,\ i \neq j$. Then, for a $n \times n$ symmetric matrix $A$,
+
+
+$$ \Var(\be_{n}\p A \be_{n}) = $$
+\end{proposition}
+
+
+\begin{proof}
+
+Without loss of generality, through our assumptions, we know that
+
+$$  \Var(\be_{n}\p A \be_{n}) = \E((\be_{n}\p A \be_{n})^{2}) $$
+
+Then,
+
+\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \right) \\
+&= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \right)+ \sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\right) +\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,i}\p A_{ij} \be_{n,j}\right)\right)
+\end{align*}
+
+Since $A$ is symmetric, we have,
+
+\begin{align*}
+\E\left((\be_{n}\p A \be_{n})^{2}\right) &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \right)+ 2\sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\right)\right) \\
+&\text{If we further restrict $\E(\e_{n,it}\e_{n,is}) = 0$, then, this reduces even further to,} \\
+&= \sum_{i}\sum_{t}\sum_{s}\E(\e_{n,it}^{4}A_{ii,tt}^{2}+\E(\e_{n,it}^{2}\e_{n,is}^{2})A_{ii,tt}A_{ii,ss} \\
+&+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}A_{ij,ts}A_{ji,st})+\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}A_{ii,tt}A_{kk,ss})\right)
+\end{align*}
+
+
+
+
+
+
+\end{proof}
+
+\begin{lemma}\label{asymnorm}
+
+Suppose the null hypothesis (\ref{eq:null}) holds. Then,
+
+\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,1) \end{equation}
+
+with
+
+\begin{align*}
+&P_{n}^{*} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
+&P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}'
+ \end{align*}
+\end{lemma}
+
+\begin{proof}
+
+Then, straightforward calculation shows that,
+\begin{align*} E(\be_{n}'(P_{n}^{*}-c_{n}(\I-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma_{it}^{2}\E(P_{n,ii,tt}^{*}-c_{n}(1-P_{n,ii,tt}))  \\
+&= (q_{n}-c_{n}(nT-K-nL))\sum_{i=1}^{n}\sum_{t=1}^{T}\sigma_{it}^{2} \\&= 0\ a.s. \\
+\text{As, }\lim_{n \to \infty} c_{n} &= \frac{q_{n}+n(T-L)-K-2- (n(T-L) - K -4)}{n(T-L)-K-4} \approx \frac{q_{n}}{n(T-L)-K}
+\end{align*}
+
+Then define the variance,
+
+$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-c_{n}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
+
+By Proposition \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\bs$, completing the proof.
+
+
+\end{proof}
+
+\section{Estimation}
+
+We want to show that we can construct an asymptotically valid modified F-test. To do so requires finding an $\hat \omega_{n}$ such that $\hat \omega_{n} - \omega_{n} \to^{p} 0$. A natural choice for this coefficient might be,
+
+\begin{theorem}
+$$\hat \omega_{n} = \frac{\hat{\sigma}_{n}^{2}}{\sqrt{\hat{\kappa}/2}}$$
+
+Then
+
+$$\hat \omega_{n} - \omega_{n} \to^{p} 0$$
+\end{theorem}
+
+But we can show that there are other efficient estimators of $\hat \omega_{n}$, particularly if we impose more structure on the error variance-covariance matrix. If we can strengthen Assumption \ref{randomArray} with any of the following forms
+
+\begin{proposition}\label{randomArrayextra}
+
+In each of the following three cases, we there exists an $\hat{\omega}_{n} \to^{p} \omega_{n}$.
+
+\begin{enumerate}
+\item $\E(\e_{it}^{2}\e_{is}\e_{ir} = 0$ for $t > s > r$
+\item $\E(\e_{it}^{2} \mid \bX_{n,i},\e_{i,t-1},\e_{i,t-2},...) = \E(\e_{it}^{2} \mid \bX_{n,it}$ almost surely, for all $i$ and $t$
+\item $\{\e_{it}\}_{t=1}^{T}$ is a sequence of serially independent random variables, for all $i = 1,...,N$
+\end{enumerate}
+\end{proposition}
+
+These cases give rise to several cases of interesting heteroskedasticity. IN particular, we can show that \ref{randomArrayextra}(ii) gives cross-section heteroskedasticity with
+
+$$h_{i} = \E(\e_{it}^{2} \mid \bX_{n,i}),\quad \text{for all } i \text{ and } t$$
+
+so that $\sigma_{i}^{2} = \E(h_{i})  > 0$ is the unconditional variance and $\E(\e_{it}^{2}\e_{is}^{2} = \E(h_{i}^{2}) < \infty$. Similarly, we can get time series heterogeneity. First, let us use \ref{randomArrayextra}(ii) again, and,
+
+$$\sigma_{t}^{2} = \E(\e_{it}^{2} \mid \bX_{n,i})\quad \text{for all } i \text{ and } t$$
+
+are constants. Then,
+
+$$ \omega_{n}^{2} = \frac{(\frac{1}{T}\sum_{t=1}^{T}\sigma_{t}^{2})^{2}}{\frac{1}{T(T-1)}\sum_{t}\sum_{s\neq t}\sigma_{t}^{2}\sigma_{s}^{2}} > 1$$
+
+Finally, for the conditional time series heteroskedastic case, we restrict $\e_{it}$ to be a stationary time series, for all $i$, such that \ref{randomArrayextra} (i) holds either by implication or by direct supposition. Thus, symmetric ARCH/GARCH specifications are allowed for. Exploiting stationarity, and heteroskedasticity in the time series dimension only, we express the unconditional variance and convariances as $\E(\e_{it}^{2}) = \sigma^{2} > 0,\ \E(\e_{it}^{2}\e_{i,t-j}^{2}) = \gamma_{j} > 0$, say, so that
+
+$$ \omega_{n} = \frac{\sigma^{2}}{\sqrt{\frac{2}{T(T-1)}\sum_{t=2}^{T}\sum_{j=1}^{t-1}\gamma_{j}}}$$
+
+In all these cases, we can use Proposition ... in order to show that we can estimate each component of these statistics.
+
+\section{Monte Carlo Study}
+
+The Monte Carlo study investigates the sampling behavior of the statistics covered above for different choices of $\hat{\omega}_{n}$. We generally consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
+
+\begin{equation}
+y_{it} = 1 + z_{it,2}2+z_{it,3}3+u_{it}, u_{it} = \sigma_{it}\e_{it}
+\end{equation}
+
+$z_{it,2}$ is drawn from a uniform distribution on $(1,31)$ independently for $i$ and $t$, an $z_{it,3}$ is generated following Nerlove (1971) such that
+
+$$z_{it,3} = 0.1t+0.5z_{it-1,3}+v_{it}$$
+
+where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. Observe that the regression design is not quardratically balanced. The $i.i.d$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero. We then consider the following five specifications for $\sigma_{it}$.
+
+Homoskedastcitiy
+
+$$\sigma_{it} = \sigma = 1$$
+
+Cross Sectional One-Break-in-Volatility Heteroskedastcity
+
+\begin{align*} \sigma_{it} &= \sigma_{1},\quad i = 1,...,N_{1}, t = 1,...,T \\
+&= \sigma_{2}, \quad i = N_{1},...,n, t = 1,...,T\end{align*}
+
+With $N_{1} = \lceil n/2 \rceil$.
+
+Time Series One-Break-in-Volatility Heteroskedasticity
+
+\begin{align*} \sigma_{it} &= \sigma_{1},\quad i = 1,...,n,\ t = 1,...,T_{1} \\
+&= \sigma_{2}, \quad i = 1,...,n, t = T_{1},...,T\end{align*}
+
+With $T_{1} = \lceil T/2 \rceil$.
+
+Conditional heteroskedastcitity depending on a regressor
+
+$$\sigma_{it} = \nu_{c}[(z_{it,2}-1)/30]/c,\quad i =1,...,n;\ t = 1,..,T$$
+
+$\nu_{c}(\cdot)$ is the inverse of the cumulative distribution function of chi-squared distribution with degrees of freedom $c$. Since $z_{it,2}$ is drawn from a uniform distribution on $(1,31)$, $\sigma_{it}$ has mean $1$ and variance $2/c$, so it is easy to control the degree of heteroskedasticity through the choice of $c$. We employ $c = 1$.
+
+
+Time Series Conditional Heteroskedasticity GARCH(1,1)
+
+$$u_{it} = \sigma_{it}\e_{it},\quad t = -49,...,T,\ i = 1,...,n$$
+where
+$$\sigma_{it}^{2} = \phi_{0}+\phi_{1}u_{i,t-1}^{2}+\phi_{2}\sigma_{i,t-1}^{2}$$
+
+the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} = 0.25$ and $u_{i,-50} = 0$ with the first 50 observations being discarded, so that the unconditional variance is $\E(u_{it}^{2}) = \phi_{0}/(1-\phi_{1}-\phi_{2})$.
+
+For power comparisons, the individual effects are generated according to...
+
+
+\newpage
+\section{OLD}
 
 \begin{proposition}\label{variancebloxmatrix}
 Let us have $g$ $N_{j} \times 1$ vectors $Z_{g,j}$, with mean zero and componentwise four finite moments. Then denote $Z_{g} = [Z_{g,1}\ Z_{g,2}\ ...\ Z_{g,g}]$ as a $\sum_{j}N_{j} \times 1$ vector. Further, let $C$ be a $\sum_{j}N_{j} \times \sum_{j}N_{j}$ block symmetric matrix. Then,
