@@ -13,6 +13,7 @@
 \newtheorem{claim}{Claim}[section]
 \newtheorem{definition}{Definition}[section]
 \newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
 
 \onehalfspacing
 
@@ -294,8 +295,9 @@ with
 
 \begin{align*}
 &P_{n}^{*} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
-&P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}'
- \end{align*}
+&P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
+c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1
+\end{align*}
 \end{lemma}
 
 \begin{proof}
@@ -314,6 +316,42 @@ By Proposition \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is 
 
 
 \end{proof}
+
+\begin{theorem}
+Suppose the conditions of Lemma \ref{asymnorm} hold but $q_{n}$ and $k\p$ may be bounded. Define the random variable
+
+$$G_{n} = \nu_{n}\hat{F}_{n}+(1-\nu_{n}),\quad \nu_{n} = $$
+
+Under (\ref{eq:null}), $\mathbf{P}(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
+\end{theorem}
+
+\begin{proof}
+Define a sequence of random variables $\{F_{n}^{*}\}$ such that $F_{n}^{*} \sim F(q_{n},n(T-L)-K)$. Lemma \ref{asymnorm} implies that,
+
+
+
+\end{proof}
+
+The correction term $nu_{n}$ is a variance correction. However, this correction must be estimated to make testing feasible.
+
+\begin{lemma}
+Statement of how to estimate our correction term
+\end{lemma}
+
+\begin{corollary}
+
+Statement that our estimated test statistic performs asymptotically well.
+\end{corollary}
+
+\begin{lemma}
+
+Behavior of the test statistic around local alternative hypotheses
+\end{lemma}
+
+\begin{corollary}
+Asymptotic behavior of our test statistic under local alternative hypotheses.
+\end{corollary}
+
 
 \section{Estimation}
 
