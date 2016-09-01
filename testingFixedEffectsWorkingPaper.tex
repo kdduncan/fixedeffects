@@ -44,7 +44,7 @@
 
 \begin{document}
 
-\title{Multiple Hypothesis Testing of Fixed Effect Equality when k/n is Large}
+\title{General Multiple Hypothesis Tests for Fixed Effect when k/nT is Large}
 \author{Kevin D. Duncan}
 \maketitle
 
@@ -82,7 +82,9 @@ Which implies the null hypothesis
 
 As $n \to \infty$ the dimensionality of the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper size and power in these situations with a modified F-test, even in cases with heteroskedasticity. Our paper extends this work into both generalized fixed effects, including both fixed intercepts and slopes, and generalized hypothesis.
 
-Clearly this paper is not the first to explore asymptotics as $k/n > 0$ in the limit. Huber (1973) showed that the regular OLS regressors are consistent and asymptoticaly normal if $k = o(n)$, and argued that this condition is likely needed by any tractable asymptotic  theory and proves normality of the M-estimator of the coefficients of the linear regression model under $k^{3}/n \to 0$. This rate has been improved, including Yohai and Maronna (1979), Portnoy (1984, 1985), to $k \log k/n \to 0$ for consistency, and $(k \log k)^{1.5}/ n \to 0$ for asymptotic normality. 
+A variety of recently papers could make use of this test. Chetty (2011) examines the value added of teachers through enabling a single fixed effect constant on the future earnings equations of students. Throughout, there are a number of individual teacher and time specific estimates, and a plethora of unexplored hypothesis to test on the stability or relationship between teachers over time, within the same school, etc. They then use these estimates to calculate impacts of teacher value added on student outcomes. Doing multiple hypothesis tests on the teacher value added, can help improve second stage estimation procedures.
+
+This paper is not the first to explore asymptotics as $k/n > 0$ in the limit. Huber (1973) showed that the regular OLS regressors are consistent and asymptoticaly normal if $k = o(n)$, and argued that this condition is likely needed by any tractable asymptotic  theory and proves normality of the M-estimator of the coefficients of the linear regression model under $k^{3}/n \to 0$. This rate has been improved, including Yohai and Maronna (1979), Portnoy (1984, 1985), to $k \log k/n \to 0$ for consistency, and $(k \log k)^{1.5}/ n \to 0$ for asymptotic normality. 
 
 Within economics, the main literature that explores these asymptotics is with respect to the many instrument problem. These are IV estimators with a fixed number of coefficients, but an increasing number of instruments, $l$. Bekker (1994) studies the asymptotic behavior of the 2SLS and variations of the Limited Information Maximum Likelihood in models with normal errors as the number of instruments to the number of observations converges to a positive constant. Hansen et al (2008), Chao et al. (2008), and others have extended this to non-Gaussian errors. Similar results between Huber (1973) have been proven by Koenker and Machado (1999) with respect to GMM as long as, $l^{3}/n \to 0$. By combining the weak and many instrument literature, Chao and Swanson (2005), Andrews and Stock (2007), argue that the relationship between the concentration parameter and $l$ is more important than that between the number of observations and $l$.
 
@@ -116,12 +118,8 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
-The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$. Claims about variance structure to be added. Right now assuming $\E(\be_{n,i}\be_{n,j})  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$.\footnote{Orme and Yamagata are able to use a more general structure. This appears to be a byproduct of specific hypothesis being tested coupled with the asymptotic behavior of different projection matrices. In general, they define, $\iota_{T}$ as a $T \times 1$ vector of ones. Then,
-$$A = \iota_{T}\iota_{T} - I_{t}$$
-Then, we require,
-$$\Var(n^{-1/2}\be_{n}\p(\mathbf{I}_{n}\otimes A)\be_{n}) = \sum_{i=1}^{n}\E
-\left[ (\e_{i}A\e_{i})^{2}\right] $$
- is uniformly positive.}
+The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}, \e_{n,it-1},\e_{n,it-2},...) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p)  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$. Finally, let 
+$\E(\e_{n,it}^{2}) = \sigma_{t}^{2} \forall i = 1,...,n$, and as a result, $\E(\e_{n,it}^{2}\e_{n,it-j}^{2}) = \alpha_{j}$
 \end{assumption}
 
 Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, in particular by allowing the moments to be different across individuals, but homoskedastic within each individual, while still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators.
@@ -137,7 +135,11 @@ With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$. Moreove
 $$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n}$$
 \end{assumption}
 
-The assumption that $|\theta_{n}|_{2} = O(1)$ ensures that the model does not asymptotically crowd out the error. If instead this diverged to $\infty$, the variance would also increase to infinity, and in the limit our equation would act as if there were no error. This situation would provide little practical value, as there is always substantial errors in real applications.
+The assumption that $|\theta_{n}|_{2} = O(1)$ ensures that the model does not asymptotically crowd out the error. If instead this diverged to $\infty$, the variance would also increase to infinity, and in the limit our equation would act as if there were no error. This situation would provide little practical value, as there is always substantial errors in real applications. Note some properties about our estimators.
+
+We can estimate $\hat \beta$ by the regular fixed effect estimator, $\tilde \beta = (\bX\p M_{\bZ_{n}}\bX_{n})^{-1}\bX_{n}\p M_{\bZ_{n}}\by$, and, as $n \to \infty$, this converges to a standard normal distribution. However, $\bg$ never converges. Each $\gamma_{i}$ however is an unbiased but finite sample result. Where 
+
+$$\gamma_{i} = (\bZ_{n,i}\p M_{\tilde \bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}M_{\tilde \bX_{n,i}}\by_{i}$$
 
 Also, define the following notation. The OLS coefficient estimators are denoted $\hat \beta_{n}$ and the fixed effect estimators are $\tilde{\beta}_{n}$, and the residuals are $\hat \e_{n,t}$ and $\tilde{\e}_{n,t}$, respectively. The null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{0}: R_{n}\bg = r_{n} \end{equation}
@@ -162,7 +164,7 @@ Where $RSS_{R} = \hat{\be}\p\hat{\be}$ is the restricted sum of squares, and $RS
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
 \begin{lemma} \label{LemA1}
-Let assumption \ref{randomArray}, \ref{eq}, and ref{Rn} hold. Next, define $\bs = \frac{1}{NT}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2})$, and $\omega_{n} = \frac{\bs}{\sqrt{\kappa_{n}/2}}$, with
+Let assumption \ref{randomArray}, \ref{eq}, and \ref{Rn} hold. Next, define $\bs = \frac{1}{NT}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2})$, and $\omega_{n} = \frac{\bs}{\sqrt{\kappa_{n}/2}}$, with
 
 $$\kappa_{n} = $$
 
@@ -249,7 +251,7 @@ But, the same arguments as above hold.
 
 
 \begin{proposition} \label{variance}
-Let $\E(\e_{n,it} \mid ) = 0$ and $\Var(\be_{n,i}\be_{n,i}\p) = \Omega_{i}$ and $\E(\be_{n,i}\be_{n,j}) = 0,\ i \neq j$. Then, for a $n \times n$ symmetric matrix $A$,
+Let $\E(\e_{n,it} \mid \bX_{n},\e_{n,it-1},... ) = 0$ and $\Var(\be_{n,it}\be_{n,is}\p) = 0$ and $\E(\be_{n,i}\be_{n,j}) = 0,\ i \neq j$. Then, for a $n \times n$ symmetric matrix $A$,
 
 
 $$ \Var(\be_{n}\p A \be_{n}) = $$
@@ -337,12 +339,35 @@ The correction term $nu_{n}$ is a variance correction. However, this correction 
 Statement of how to estimate our correction term
 \end{lemma}
 
+When it comes to estimation we run into a problem. Lemma \ref{asymnorm} shows that the naive estimator of $\be_{n}(\I-P_{n})\be_{n}$ does not converge to the preferred estimator. Further, our estimators $\alpha_{n}$ are inconsistent, as they are finite sample variables for each individual. As a result, we generally want to carry out expansions to find and remove the asymptotic bias  of our estimators and show the variance of this new estimator converges to zero.
+
+
 \begin{corollary}
 
 Statement that our estimated test statistic performs asymptotically well.
 \end{corollary}
 
+
+\begin{proof}
+By our assumptions, we have
+
+$$\E(\e_{it}^{2}) = \sigma_{t}^{2}$$
+$$\E(\e_{it}^{4}) = \mu_{4} $$
+and
+$$\E(\e_{n,it}^{2}\e_{n,it-j}) = \alpha_{j}$$
+and we have to estimate each part of this. Lemma \ref{asmnorm} implies that $\hat{\sigma}^{2} \to^{p} \sigma^{2}$ as $\E(\e_{it}^{2}) = \sigma_{t}^{2}$ to $\bs = \sigma_{t}^{2}$.
+
+Now we need to develop and estimator for $\alpha_{j}$, $j = 1,..,T-1$. The trick of this is summing over $n$ for terms of the appropriate...
+
+$$\hat{e}_{n,it}^{2}\hat{e}_{n,it-j}^{2} = \left( \e_{n,it}-\sum_{j}P_{n,ij,tt}\e_{n,jt}\right)^{2}$$
+
+Finally, we need to develop an estimator for $\mu_{4}$.
+$$\hat{\e}_{n,it}^{4} = \left( \e_{n,it} - \sum_{j=1}^{n}P_{n,ij,tt}\e_{n,jt}\right)^{4}$$
+The logic of this, again, is that we are fixing $t$ and then summing across $i$.
+\end{proof}
+
 \begin{lemma}
+
 
 Behavior of the test statistic around local alternative hypotheses
 \end{lemma}
@@ -353,6 +378,7 @@ Asymptotic behavior of our test statistic under local alternative hypotheses.
 
 
 \section{Estimation}
+
 
 We want to show that we can construct an asymptotically valid modified F-test. To do so requires finding an $\hat \omega_{n}$ such that $\hat \omega_{n} - \omega_{n} \to^{p} 0$. A natural choice for this coefficient might be,
 
