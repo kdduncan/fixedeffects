@@ -39,6 +39,7 @@
 \DeclareMathOperator{\be}{\boldsymbol{\epsilon}}
 \DeclareMathOperator{\p}{^{\prime}}
 \DeclareMathOperator{\M}{M_{g}}
+\DeclareMathOperator{\bA}{\mathbf{A}}
 
 
 \begin{document}
@@ -277,13 +278,11 @@ Since $A$ is symmetric, we have,
 &= \sum_{i}\sum_{t}\sum_{s}\E(\e_{n,it}^{4}A_{ii,tt}^{2}+\E(\e_{n,it}^{2}\e_{n,is}^{2})A_{ii,tt}A_{ii,ss} \\
 &+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}A_{ij,ts}A_{ji,st})+\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}A_{ii,tt}A_{kk,ss})\right)
 \end{align*}
-
-
-
-
-
-
 \end{proof}
+
+Now, let $\bA = (P_{n}^{*}-c_{n}(\I-P_{n}))$, then, if $\bW_{n}$ is balanced, then, $P_{n,ii,tt}^{*} = q_{n}/nT\ a.s.$, and $P_{n,ii,tt} = (k+nL)/nT\ a.s.$. Since $\e_{n,it}$, $\bW_{n,i}$ are independent, we have
+
+$$E(\e_{n,it}^{2}\e_{n,ks}^{2}A_{ii,tt}A_{kk,ss}) = E(\e_{n,it}^{2}\e_{n,ks}^{2})(0) = 0$$
 
 \begin{lemma}\label{asymnorm}
 
