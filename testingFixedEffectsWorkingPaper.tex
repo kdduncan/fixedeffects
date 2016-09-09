@@ -122,7 +122,7 @@ The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second
 $\E(\e_{n,it}^{2}) = \sigma_{t}^{2} \forall i = 1,...,n$, and as a result, $\E(\e_{n,it}^{2}\e_{n,it-j}^{2}) = \alpha_{j}$
 \end{assumption}
 
-Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, in particular by allowing the moments to be different across individuals, but homoskedastic within each individual, while still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimators.
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, in particular by allowing the moments to be different across individuals, but homoskedastic within each individual, while still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$.
 
 The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
@@ -162,6 +162,75 @@ With $\e_{it,\null}$ denoting the residuals from the restricted model. We will a
 Where $RSS_{R} = \hat{\be}\p\hat{\be}$ is the restricted sum of squares, and $RSS_{u} = \tilde{\be}\p\tilde{\be}$ is the unrestricted sum of squares from the fixed effects regression, with $\tilde{\be} = M_{\hat{\bX}}\hat{\by}$.
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
+
+We first want to show that the F-statistic convergences to a Normal distribution. However, due to our assumptions about the variance, usual variances of quadratic forms do not apply (e.g Saber and Lee). So instead we first show what the variance is for a quadratic form under assumption \ref{randomArrayextra}.
+
+\begin{proposition} \label{variance}
+Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-c_{n}(\I-P_{n}))$. Then, for each $n$, we have:
+
+$$ \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = $$
+\end{proposition}
+
+
+\begin{proof}
+
+Without loss of generality, through our assumptions, we know that
+
+$$  \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = \E((\be_{n}\p A \be_{n})^{2}\mid \bW_{n}) $$
+
+Then,
+
+\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \right) \\
+&= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \right)+ \sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\right) +\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,i}\p A_{ij} \be_{n,j}\right)\right)
+\end{align*}
+
+Since $A$ is symmetric, we have,
+
+\begin{align*}
+\E\left((\be_{n}\p A \be_{n})^{2}\right) &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \right)+ 2\sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\right)\right) \\
+&\text{If we further restrict $\E(\e_{n,it}\e_{n,is}) = 0$, then, this reduces even further to,} \\
+&= \sum_{i}\sum_{t}\sum_{s}\E(\e_{n,it}^{4}A_{ii,tt}^{2}+\E(\e_{n,it}^{2}\e_{n,is}^{2})A_{ii,tt}A_{ii,ss} \\
+&+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}A_{ij,ts}A_{ji,st})+\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}A_{ii,tt}A_{kk,ss})\right)
+\end{align*}
+\end{proof}
+
+In our cases, we let . Further, there are several other useful claims. If $\bW_{n}$ is balanced, then, $P_{n,ii,tt}^{*} = q_{n}/nT\ a.s.$, and $P_{n,ii,tt} = (k+nL)/nT\ a.s.$.
+
+\begin{theorem}\label{asymnorm}
+
+Suppose the null hypothesis (\ref{eq:null}) holds. Then,
+
+\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,1) \end{equation}
+
+with
+
+\begin{align*}
+&P_{n}^{*} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
+&P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
+c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+
+Then, straightforward calculation shows that,
+\begin{align*} E(\be_{n}'(P_{n}^{*}-c_{n}(\I-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma_{it}^{2}\E(P_{n,ii,tt}^{*}-c_{n}(1-P_{n,ii,tt}))  \\
+&= (q_{n}-c_{n}(nT-K-nL))\sum_{i=1}^{n}\sum_{t=1}^{T}\sigma_{it}^{2} \\&= 0\ a.s. \\
+\text{As, }\lim_{n \to \infty} c_{n} &= \frac{q_{n}+n(T-L)-K-2- (n(T-L) - K -4)}{n(T-L)-K-4} \\
+&\approx \frac{q_{n}}{n(T-L)-K}
+\end{align*}
+
+Then define the variance,
+
+$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-c_{n}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
+
+By Proposition \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\bs$, completing the proof.
+
+
+\end{proof}
+
 
 \begin{lemma} \label{LemA1}
 Let assumption \ref{randomArray}, \ref{eq}, and \ref{Rn} hold. Next, define $\bs = \frac{1}{NT}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2})$, and $\omega_{n} = \frac{\bs}{\sqrt{\kappa_{n}/2}}$, with
@@ -249,91 +318,82 @@ But, the same arguments as above hold.
 
 \end{proof}
 
+Lemma \ref{asymnorm} points out that the F-statistic does not converge to the usual $\chi^{2}$ statistic as it does on the fixed-$k$ asymptotic framework. Instead, the F-statistic converges to a Normal distribution. A variety of work has tended to show that such normal approximations compare poorly to the real F-test, drawing explicitly from the real F-distribution in homoskedastic cases has traditionally outperformed many of the Normal approximations.
 
-\begin{proposition} \label{variance}
-Let $\E(\e_{n,it} \mid \bX_{n},\e_{n,it-1},... ) = 0$ and $\Var(\be_{n,it}\be_{n,is}\p) = 0$ and $\E(\be_{n,i}\be_{n,j}) = 0,\ i \neq j$. Then, for a $n \times n$ symmetric matrix $A$,
-
-
-$$ \Var(\be_{n}\p A \be_{n}) = $$
+\begin{proposition}
+Proof that the real F distribution will under/over reject in this case
 \end{proposition}
 
+The above proposition shows that it is impossible to restructure this asymptotic framework back to the standard F distribution due to the presence of time series heteroskedasticity in the model. This is an advantage of papers such as Calhoun (2011) which allow researchers to explicitly pull from the F-distribution to get the right critical values. At this point we want to show that this normal approximation performs asymptotically well, and that we can create a viable estimator for the new variance term, $nu_{n}$. Finally, we need to show that this estimated test statistic likewise performs asymptotically well.
 
-\begin{proof}
-
-Without loss of generality, through our assumptions, we know that
-
-$$  \Var(\be_{n}\p A \be_{n}) = \E((\be_{n}\p A \be_{n})^{2}) $$
-
-Then,
-
-\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \right) \\
-&= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \right)+ \sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \right) \right) \\
-&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\right) +\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,i}\p A_{ij} \be_{n,j}\right)\right)
-\end{align*}
-
-Since $A$ is symmetric, we have,
+To generate our estimator, we have to note that the naive estimators of our variance terms are not necessarily well identified. Our estimator for $\bg$ is not consistent, as it takes on finite-sample properties for each individual. As a result, the natural estimators for higher order statistics. First, we need to estimate $\sigma_{t}$ for all $t = 1,...,T$. First, note that our estimated errors are equal to
 
 \begin{align*}
-\E\left((\be_{n}\p A \be_{n})^{2}\right) &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \right)+ 2\sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \right) \right) \\
-&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\right)\right) \\
-&\text{If we further restrict $\E(\e_{n,it}\e_{n,is}) = 0$, then, this reduces even further to,} \\
-&= \sum_{i}\sum_{t}\sum_{s}\E(\e_{n,it}^{4}A_{ii,tt}^{2}+\E(\e_{n,it}^{2}\e_{n,is}^{2})A_{ii,tt}A_{ii,ss} \\
-&+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}A_{ij,ts}A_{ji,st})+\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}A_{ii,tt}A_{kk,ss})\right)
-\end{align*}
-\end{proof}
-
-Now, let $\bA = (P_{n}^{*}-c_{n}(\I-P_{n}))$, then, if $\bW_{n}$ is balanced, then, $P_{n,ii,tt}^{*} = q_{n}/nT\ a.s.$, and $P_{n,ii,tt} = (k+nL)/nT\ a.s.$. Since $\e_{n,it}$, $\bW_{n,i}$ are independent, we have
-
-$$E(\e_{n,it}^{2}\e_{n,ks}^{2}A_{ii,tt}A_{kk,ss}) = E(\e_{n,it}^{2}\e_{n,ks}^{2})(0) = 0$$
-
-\begin{lemma}\label{asymnorm}
-
-Suppose the null hypothesis (\ref{eq:null}) holds. Then,
-
-\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,1) \end{equation}
-
-with
-
-\begin{align*}
-&P_{n}^{*} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
-&P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
-c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1
-\end{align*}
-\end{lemma}
-
-\begin{proof}
-
-Then, straightforward calculation shows that,
-\begin{align*} E(\be_{n}'(P_{n}^{*}-c_{n}(\I-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma_{it}^{2}\E(P_{n,ii,tt}^{*}-c_{n}(1-P_{n,ii,tt}))  \\
-&= (q_{n}-c_{n}(nT-K-nL))\sum_{i=1}^{n}\sum_{t=1}^{T}\sigma_{it}^{2} \\&= 0\ a.s. \\
-\text{As, }\lim_{n \to \infty} c_{n} &= \frac{q_{n}+n(T-L)-K-2- (n(T-L) - K -4)}{n(T-L)-K-4} \approx \frac{q_{n}}{n(T-L)-K}
-\end{align*}
-
-Then define the variance,
-
-$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-c_{n}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
-
-By Proposition \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\bs$, completing the proof.
-
-
-\end{proof}
+\hat \e_{it} &= \e_{it}-x_{it}(\beta-\hat \beta)-z_{it}(\gamma_{i}-\hat \gamma_{i} \\
+&= \e_{it}-w_{it}\theta
+ \end{align*}
 
 \begin{theorem}
-Suppose the conditions of Lemma \ref{asymnorm} hold but $q_{n}$ and $k\p$ may be bounded. Define the random variable
+Suppose the conditions of \ref{asymnorm} hold. Then,
 
-$$G_{n} = \nu_{n}\hat{F}_{n}+(1-\nu_{n}),\quad \nu_{n} = $$
 
-Under (\ref{eq:null}), $\mathbf{P}(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
+\begin{equation} \label{eq:est} \hat \nu^{2} = \nu^{2}+o_{p}(1) \end{equation}
+
+where
+
+$$ \hat \nu^{2} = ... $$
+
+If, in addition, the null hypothesis is true then (\ref{eq:est}) also holds with the residuals from the restricted model replacing each $\hat \e_{n,it}$ and $P_{n,..} - P_{n,...}^{*}$ replacing each instance of $P_{n,...}$ in 
 \end{theorem}
 
 \begin{proof}
-Define a sequence of random variables $\{F_{n}^{*}\}$ such that $F_{n}^{*} \sim F(q_{n},n(T-L)-K)$. Lemma \ref{asymnorm} implies that,
+To solve this we need estimators for $\alpha_{j},\ j = 1,...,T_1$, and $\mu_{t,4}$, being the $4$th moment %k
+\end{proof}
+
+\begin{lemma}
+Suppose the conditions of \ref{asymnorm} hold. Then,
+
+$$n^{-1}\sum_{i=1}^{n}\hat \e_{n,it}^{2}/\phi_{t} \to \sigma_{t}^{2}$$
+
+where
+
+$$\phi_{t} = (1-2\sum_{j}P_{n,ij,tt}+\sum_{jk}P_{n,ij,tt}P_{n,ik,tt})$$
+\end{lemma}
+
+\begin{proof}
+Define $\sigma_{t} = \E(\e_{it}^{2} \mid \bW_{n})$ for all $i$ and fixed $t$. Now note that
+
+$$\hat \e_{it}^{2} = (\e_{it}-w_{it}\theta)^{2}$$
+
+Then we calculate the expected value of $\hat \e_{it}^{2}$:
+
+\begin{align*}
+\E(\e_{it} \mid X_{n}) &= \sigma_{t}^{2}-2\sum_{j}P_{n,ij,tt}\e_{jt}\e_{it}+\sum_{j}\sum_{k}P_{n,ij,tt}P_{n,ik,tt}\e_{jt}\e_{kt} \\
+&= \sigma_{t}^{2}(1-2\sum_{j}P_{n,ij,tt}+\sum_{jk}P_{n,ij,tt}P_{n,ik,tt})
+\end{align*}
 
 
+This result follows immediately from...
+\end{proof}
+
+\begin{lemma}
+Proof for estimating $\alpha_{j}$ autocovariances
+\end{lemma}
+
+\begin{proof} Same as above, we now have
+
+\begin{align*}
+\hat \e_{it}^{2} \hat \e_{it-s}^{2} &= (\e_{it}-\sum_{j}P_{n,ij,tt}\e_{jt})^{2}(\e_{it-s}-\sum_{j}P_{n,ij}\e_{jt-s})^{2} \\
+&= \alpha_{t-s}-lots of stuff
+\end{align*}
 
 \end{proof}
 
-The correction term $nu_{n}$ is a variance correction. However, this correction must be estimated to make testing feasible.
+\begin{lemma}
+Proof for estimating $\mu_{t}^{4}$
+
+
+\end{lemma}
 
 \begin{lemma}
 Statement of how to estimate our correction term
