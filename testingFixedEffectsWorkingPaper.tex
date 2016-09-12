@@ -200,7 +200,7 @@ Then define the variance,
 
 $$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-c_{n}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
 
-By Proposition \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\bs$, completing the proof.
+By Lemma \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\bs$, completing the proof.
 
 
 \end{proof}
@@ -209,13 +209,15 @@ By Proposition \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is 
 \begin{lemma} \label{variance}
 Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-c_{n}(\I-P_{n}))$. Then, for each $n$, we have:
 
-$$ \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = $$
+\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = &= \sum_{t}\left(\sum_{i}\mu_{4,t}A_{ii,tt}^{2}+\sum_{s \neq t}\alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
+&+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\end{align*}
 \end{lemma}
 
 
 \begin{proof}
 
-Without loss of generality, through our assumptions, we know that
+Since $\E(\e_{n,it}) = 0$, we get that,
 
 $$  \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = \E((\be_{n}\p A \be_{n})^{2}\mid \bW_{n}) $$
 
@@ -243,14 +245,15 @@ Since $A$ is symmetric, we have,
 Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$ for $j = \pm 1, \pm 2,...$, and that $\E(\e_{n,it}^{4} \mid \bW_{n}) = \mu_{4,t},\ i = 1,...,n$
 
 \begin{align*}
-\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \sum_{t}\sum_{i}\mu_{4,t}
+\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \sum_{t}\left(\sum_{i}\mu_{4,t}A_{ii,tt}^{2}+\sum_{s \neq t}\alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
+&+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
 \end{align*}
 \end{proof}
 
 \begin{lemma} \label{LemA1}
 Let assumption \ref{randomArray}, \ref{eq}, and \ref{Rn} hold. Next, define $\bs = \frac{1}{NT}\sum_{i=1}^{n}\sum_{t=1}^{T}\E(\e_{it}^{2})$, and $\omega_{n} = \frac{\bs}{\sqrt{\kappa_{n}/2}}$, with
 
-$$\kappa_{n} = $$
+$$\kappa_{n} = \Var(\be_{n}\p A \be_{n} \mid \bW_{n} )$$
 
  Then,
 
@@ -264,7 +267,7 @@ and
 \end{equation}
 
 \begin{equation}
-.... \to^{p} \omega_{n}
+\frac{\frac{1}{nT}\sum_{i=1}^{n}\be_{n,i}\p\be_{n,i}}{\sqrt{\frac{1}{2nT(T-1)}\sum_{i=1}^{n}(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i})^{2}}} - \omega_{n} \to^{p} 0
 \end{equation}
 \end{lemma}
 
@@ -334,6 +337,10 @@ Then, need to show there exists an $M_{n}$, such that,
 \end{enumerate}
 
 But, the same arguments as above hold.
+
+Then, as $\frac{1}{n(T0l)-k}\sum_{i=1}^{n}\be_{n,i}\p\be_{n,i} \to^{p} \bs^{2}$ and $\frac{1}{2nT(T-1)}\sum_{i=1}^{n}(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i})^{2})^{2} \to^{p} \Var(\be_{n}\p P_{n,ii}^{*}\be_{n} \mid \bW_{n})$. Thus,
+
+$$\frac{\frac{1}{nT}\sum_{i=1}^{n}\be_{n,i}\p\be_{n,i}}{\sqrt{\frac{1}{2nT(T-1)}\sum_{i=1}^{n}(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i})^{2}}} - \omega_{n} \to^{p} 0$$
 
 \end{proof}
 
@@ -617,7 +624,7 @@ We have,
  &= \frac{q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g}}{(n-g_{n}k_{n})^{-1}\epsilon_{g}'(I_{n}-P_{g})\epsilon_{g}}\end{align*}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(\epsilon_{g}'(P_{g}^{*}-c_{g}(I_{g}-P_{g}))\epsilon_{g} \mid  Z_{g}) &= \sigma^{2}\text{tr}(P_{g}^{*}-c_{g}(I_{g}-P_{g})) = \sigma^{2}(q_{g}-c_{g}(n-g_{n}k_{n})) \\&= 0\ a.s. \\
+\begin{align*} E(\epsilon_{g}'(P_{g}^{*}-c_{g}(I_{g}-P_{g}))\epsilon_{g} \mid  \bW_{g}) &= \sigma^{2}\text{tr}(P_{g}^{*}-c_{g}(I_{g}-P_{g})) = \sigma^{2}(q_{g}-c_{g}(n-g_{n}k_{n})) \\&= 0\ a.s. \\
 \text{As, }\lim_{g_{n} \to \infty} c_{g} &= \frac{q_{g}+n-g_{n}k_{n}-2 - (n - g_{n}k_{n} -4)}{n-g_{n}k_{n}-4} \approx \frac{q_{g}}{n-g_{n}k_{n}}
 \end{align*}
 
