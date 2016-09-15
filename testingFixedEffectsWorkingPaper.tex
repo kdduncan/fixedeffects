@@ -162,7 +162,7 @@ With $\e_{it,\null}$ denoting the residuals from the restricted model.
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
-Under the fixed-$k$ asymptotic framework, as $n \to \infty$, the F-statistic traditionally converges to a $chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution.
+Under the fixed-$k$ asymptotic framework, as $n \to \infty$, the F-statistic traditionally converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution.
 
 It helps at this point to define several things. Let $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix, where each sub-block can be indexed by $B_{n,ij}$ to be a $T \times T$ submatrix, with $ i = 1,...,n$. Then, $B_{n,ij,ts}$ denotes a specific entry in the submatrix. This can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$. Secondly, if $\bW_{n}$ is balanced, then, $P_{n,ii,tt}^{*} = q_{n}/nT\ a.s.$, and $P_{n,ii,tt} = (k+nL)/nT\ a.s.$. 
 
@@ -170,7 +170,7 @@ It helps at this point to define several things. Let $\mathbf{B}_{n}$ be a $nT \
 
 Suppose the null hypothesis (\ref{eq:null}) holds. Then,
 
-\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,1) \end{equation}
+\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,(2(1+c_{n})) \end{equation}
 
 with
 
@@ -178,22 +178,20 @@ with
 &P_{n}^{*} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
 &P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
 c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1\\
-\omega_{n} &= \frac{\bs}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})/(2(1+c_{n})}}
+\omega_{n} &= \frac{\sigma^{2}}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})/(2(1+c_{n})}}
 \end{align*}
 \end{theorem}
 
 \begin{proof}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(\be_{n}'(P_{n}^{*}-c_{n}(\I-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma_{it}^{2}\E(P_{n,ii,tt}^{*}-c_{n}(1-P_{n,ii,tt}))  \\
-&= (q_{n}-c_{n}(nT-K-nL))\sum_{i=1}^{n}\sum_{t=1}^{T}\sigma_{it}^{2} \\&= 0\ a.s. \\
-\text{As, }\lim_{n \to \infty} c_{n} &= \frac{q_{n}+n(T-L)-K-2- (n(T-L) - K -4)}{n(T-L)-K-4} \\
-&\approx \frac{q_{n}}{n(T-L)-K}
+\begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma^{2}\E(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(1-P_{n,ii,tt}))  \\
+&= \sigma^{2}\sum_{i=1}^{n}\sum_{t=1}^{T}(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n,ii,tt})) \\&= \sigma^{2}\tr\left(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n})\right) = 0\ a.s. \\
 \end{align*}
 
 Then define the variance,
 
-$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-c_{n}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
+$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-\frac{q_{n}}{n(T-l)-k}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
 
 By Lemma \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\bs$, completing the proof.
 
@@ -202,9 +200,9 @@ By Lemma \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is asympt
 
 
 \begin{lemma} \label{variance}
-Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-c_{n}(\I-P_{n}))$. Then, for each $n$, we have:
+Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))$. Then, for each $n$, we have:
 
-\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = &= \sum_{t}\left(\sum_{i}\mu_{4,t}A_{ii,tt}^{2}+\sum_{s \neq t}\alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
+\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= \sum_{t}\left(\sum_{i}\mu_{4,t}A_{ii,tt}^{2}+\sum_{s \neq t}\alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
 &+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
 \end{align*}
 \end{lemma}
@@ -339,7 +337,12 @@ $$\frac{\frac{1}{nT}\sum_{i=1}^{n}\be_{n,i}\p\be_{n,i}}{\sqrt{\frac{1}{2nT(T-1)}
 
 \end{proof}
 
+
 Lemma \ref{asymnorm} points out that the F-statistic does not converge to the usual $\chi^{2}$ statistic as it does on the fixed-$k$ asymptotic framework. Instead, the F-statistic converges to a Normal distribution. A variety of work has tended to show that such normal approximations compare poorly to the real F-test, drawing explicitly from the real F-distribution in homoskedastic cases has traditionally outperformed many of the Normal approximations.
+
+The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (Calhoun (2011)). In the cases explored by Orme and Yamagata (2006, 2014), this converges to their asymptotic variance, but allows for a greater generality in hypothesis tests. Further, this allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
+
+$$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n}) \approx F(q_{n},n(T-L)-K)$$
 
 \begin{proposition}
 Proof that the real F distribution will under/over reject in this case
