@@ -185,7 +185,7 @@ c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T
 \begin{proof}
 
 Then, straightforward calculation shows that,
-\begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))\be_{n} \mid  Z_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma^{2}\E(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(1-P_{n,ii,tt}))  \\
+\begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))\be_{n} \mid  \bW_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma^{2}\E(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(1-P_{n,ii,tt}))  \\
 &= \sigma^{2}\sum_{i=1}^{n}\sum_{t=1}^{T}(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n,ii,tt})) \\&= \sigma^{2}\tr\left(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n})\right) = 0\ a.s. \\
 \end{align*}
 
@@ -250,13 +250,13 @@ $$\kappa_{n} = \Var(\be_{n}\p A \be_{n} \mid \bW_{n} )$$
 
  Then,
 
-\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\bs}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
 \end{equation}
 
 and
 
 \begin{equation}
-\frac{\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n}-(n(T-l)-k)\bs}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\frac{\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n}-(n(T-l)-k)\sigma^{2}}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
 \end{equation}
 
 \begin{equation}
@@ -267,15 +267,15 @@ and
 \begin{proof}
 The two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
 
-\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\bs) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\bs \end{equation}
+\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
 
 Now, let us break up
 
-$$q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\bs = q_{n}^{-1/2}\left( \sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*} + \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}\right) $$
+$$q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\sigma^{2} = q_{n}^{-1/2}\left( \sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma^{2})P_{n,ii,tt}^{*} + \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}\right) $$
 
 
 For the first part,
-\begin{align*} &=  q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}
+\begin{align*} q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}
 \end{align*}
 
 But since the errors form an independent sequence with mean zero, these two sums are uncorrelated and it suffices to prove that each term is individually asumptotically normal. The proof that $q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}$ is asymptotically normal is immediate. Each summand is independent and each $P_{n,ii,tt}^{*}$ is bounded between zero and one, as $P_{n,ii,tt}^{*}$ is a projection matrix. Since $\e_{n,it}$ has bounded $r$th moments and $q_{n} \to \infty$, the summation satisfies the Lindeberg-Feller central limit theory.
@@ -284,7 +284,7 @@ The proof for
 
 $$q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}$$
 
-is only slightly more difficult and follows follows from a central limit theorem for quadratic forms developed by de Jong (1987). We know from Assumption \ref{randomArray} that there is no serial correlation between the error terms, and so it is a mean zero process. Define
+follows from a central limit theorem for quadratic forms developed by de Jong (1987). We know from Assumption \ref{randomArray} that there is no serial correlation between the error terms, and so it is a mean zero process. Define
 
 $$\xi_{n}^{2} = \Var(q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,ts}^{*} \mid \bX_{n},\bZ_{n})$$
 
@@ -329,9 +329,7 @@ Then, need to show there exists an $M_{n}$, such that,
 \item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
 \end{enumerate}
 
-But, the same arguments as above hold.
-
-Then, as $\frac{1}{n(T0l)-k}\sum_{i=1}^{n}\be_{n,i}\p\be_{n,i} \to^{p} \bs^{2}$ and $\frac{1}{2nT(T-1)}\sum_{i=1}^{n}(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i})^{2})^{2} \to^{p} \Var(\be_{n}\p P_{n,ii}^{*}\be_{n} \mid \bW_{n})$. Thus,
+But, the same arguments as above hold. Finally, as $\frac{1}{n(T-l)-k}\be_{n}\p(\I-P_{n})\be_{n} \to^{p} \sigma^{2}$ and $\frac{1}{nT(T-1)}\sum_{i=1}^{n}(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i})^{2} \to^{p} \Var(\be_{n}\p P_{n,ii}^{*}\be_{n} \mid \bW_{n})$. Thus,
 
 $$\frac{\frac{1}{nT}\sum_{i=1}^{n}\be_{n,i}\p\be_{n,i}}{\sqrt{\frac{1}{2nT(T-1)}\sum_{i=1}^{n}(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i})^{2}}} - \omega_{n} \to^{p} 0$$
 
@@ -369,38 +367,6 @@ To solve this we need estimators for $\alpha_{j},\ j = 1,...,T_1$, and $\mu_{t,4
 \end{proof}
 
 \begin{lemma}
-Suppose the conditions of \ref{asymnorm} hold. Then,
-
-$$n^{-1}\sum_{i=1}^{n}\sum_{t}^{T}\hat \e_{n,it}^{2}/\phi_{t} \to \sigma^{2}$$
-
-where
-
-$$\phi_{t} = (1-2\sum_{j}P_{n,ij,tt}+\sum_{jk}P_{n,ij,tt}P_{n,ik,tt})$$
-\end{lemma}
-
-\begin{proof}
-Define $\sigma = \E(\e_{it}^{2} \mid \bW_{n})$ for all $i$ and $t$. Now note that
-
-$$\hat \e_{it}^{2} = (\e_{it}-w_{it}\theta)^{2}$$
-
-Then we calculate the expected value of $\hat \e_{it}^{2}$. First, since this is constant for any $t$, we fix for a particular $t$. Then,
-
-\begin{align*}
-\E(\e_{it}^{2} \mid \bW_{n}) &=\sigma^{2}-2\sum_{j}P_{n,ij,tt}\e_{jt}\e_{it}+\sum_{j}\sum_{k}P_{n,ij,tt}P_{n,ik,tt}\e_{jt}\e_{kt} \\
-&= \sigma_{t}^{2}(1-2\sum_{j}P_{n,ij,tt}+\sum_{jk}P_{n,ij,tt}P_{n,ik,tt})
-\end{align*}
-
-Alternatively, if we completely estimate it
-
-\begin{align*}
-\E(\e_{it}^{2} \mid \bW_{n}) &= \E\left((\e_{it}-\sum_{j}P_{n,jj}\e_{j})^{2}\right) \\&= \sigma^{2}-2\sum_{j}\sum_{t}P_{n,ij,tt}\E(\e_{jt}\e_{it} \mid \bW_{n})+\sum_{j}\sum_{k}\sum_{t}P_{n,ij,tt}P_{n,ik,tt}\E(\e_{jt}\e_{kt} \mid \bW_{n}) \\
-&= \sigma^{2}\left(1-2\sum_{j}\sum_{t}P_{n,ij,tt}+\sum_{j}\sum_{k}\sum_{t}P_{n,ij,tt}P_{n,ik,tt}\right)
-\end{align*}
-
-This result follows immediately from...
-\end{proof}
-
-\begin{lemma}
 Proof for estimating $\alpha_{j}$ autocovariances
 \end{lemma}
 
@@ -412,19 +378,28 @@ $$\E(\e_{n,it}^{2}\e_{n,it-j}^{2}) = \alpha_{j}$$
 
 Now we develop and estimator for $\alpha_{j}$, $j = 1,..,T-1$. The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $t$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
+$$\E(a^2 b^2 - 2 a A b^2 + A^2 b^2 - 2 a^2 b B + 4 a A b B - 2 A^2 b B + 
+ a^2 B^2 - 2 a A B^2 + A^2 B^2)$$
+
 \begin{align*}\hat \alpha_{t-s} &= \E\left( (\e_{n,it}-\sum_{j}P_{n,ij,tt}\e_{n,jt})^{2}(\e_{n,is}-\sum_{j}P_{n,ij,ss}\e_{n,js})^{2}\right) \\
-&= \alpha_{t-s}+...lotsofstuff
+&= \alpha_{t-s}-2\sum_{j}P_{ij,tt}\E(\e_{jt}\e_{is}^{2}\e_{it} \mid \bW_{n})+\sum_{j,k}P_{ij,tt}P_{ik,tt}\E(\e_{jt}\e_{kt}\e_{is}^{2} \mid \bW_{n})-2\sum_{j}P_{ij,ss}\E(\e_{js}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
+&+4\sum_{j}\sum_{k}P_{ij,tt}P_{ik,ss}\E(\e_{jt}\e_{ks}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{j,k,l}P_{ij,tt}P_{ik,tt}P_{il,ss}\E(\e_{jt}\e_{kt}\e_{ls}\e_{is} \mid \bW_{n}) \\
+&+\sum_{j,k}P_{ij,ss}P_{ik,ss}\E(\e_{js}\e_{ks}\e_{it}^{2} \mid \bW_{n})+\sum_{j,k,Sl,m}P_{ij,tt}P_{ik,tt}P_{il,ss}P_{iu,ss}\E(\e_{jt}\e_{kt}\e_{ls}\e_{ms}\mid \bW_{n}) \\
+&= \alpha_{t-s}(1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,ss}+4P_{ii,tt}P_{ii,ss}-2P_{ii,tt}^{2}P_{ii,ss}+P_{ii,ss}^{2}+\sum_{j}P_{ij,tt}^{2}P_{ij,ss}^{2})
 \end{align*}
 
+The results follows from the following limits:
+
 \end{proof}
-Finally, we need to develop an estimator for $\mu_{4}$.
-$$\hat{\e}_{n,it}^{4} = \left( \e_{n,it} - \sum_{j=1}^{n}P_{n,ij,tt}\e_{n,jt}\right)^{4}$$
-The logic of this, again, is that we are fixing $t$ and then summing across $i$.
+
 \begin{lemma}
 Proof for estimating $\hat \mu_{t}^{4}$
 \end{lemma}
 
-
+\begin{proof}
+we need to develop an estimator for $\mu_{4}$.
+$$\hat{\e}_{n,it}^{4} = \left( \e_{n,it} - \sum_{j=1}^{n}\sum_{t}P_{n,ij,tt}\e_{n,jt}\right)^{4}$$
+\end{proof}
 
 
 \begin{corollary}
