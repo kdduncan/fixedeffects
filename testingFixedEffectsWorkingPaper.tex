@@ -123,7 +123,7 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \end{align*}
 
 The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p)  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$. Finally, let 
-$\E(\e_{n,it}^{2}) = \sigma_{t}^{2}\ \forall i = 1,...,n$, and as a result, $\E(\e_{n,it}^{2}\e_{n,it-j}^{2}) = \alpha_{j}$
+$\E(\e_{n,it}^{2}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, and as a result, $\E(\e_{n,it}^{2}\e_{n,it-j}^{2}) = \alpha_{j}$
 \end{assumption}
 
 Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, in particular by allowing the moments to be different across individuals, but homoskedastic within each individual, while still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$.
@@ -183,7 +183,7 @@ with
 &P_{n}^{*} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
 &P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
 c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1\\
-\omega_{n} &= \frac{\bs}{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})}
+\omega_{n} &= \frac{\bs}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})/(2(1+c_{n})}}
 \end{align*}
 \end{theorem}
 
