@@ -344,38 +344,6 @@ The term $c_{n}$ here is designed in such a way to mirror the asymptotic varianc
 
 $$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n}) \approx F(q_{n},n(T-L)-K)$$
 
-\begin{proposition}
-Proof that the real F distribution will under/over reject in this case
-\end{proposition}
-
-\begin{proof}
-Note that in this case 
-$$\frac{1}{nT}\sum_{t}^{T}\sum_{i}^{n}\e_{n,it}^{2} = \frac{1}{T}\sum_{t}^{T}\sigma_{t}^{2}$$
-
-Then
-
-\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \sum_{t}\left(\sum_{i}\mu_{4,t}A_{ii,tt}^{2}+\sum_{s \neq t}\alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
-&+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})  \\
-&=\sum_{t}\left(n\mu_{4,t}\frac{\sum_{i}A_{ii,tt}^{2}}{n}+\sum_{s \neq t}n\alpha_{t-s}\frac{\sum_{i}A_{ii,tt}A_{ii,ss}}{n}\right) \\
-&+ \sum_{t}\sum_{s}n\alpha_{t-s}(2\frac{\sum_{i}\sum_{j \neq i}A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}}{n})
-\end{align*}
-
-
-this allows us to show that,
-
-\begin{align*} \footnotesize \left(\frac{1}{T}\sum_{t}^{T}\sigma_{t}\right)^{2} &-\frac{1}{nT(T-1)}\sum_{t}\left(n\mu_{4,t}\frac{\sum_{i}A_{ii,tt}^{2}}{n}+\sum_{s \neq t}n\alpha_{t-s}\frac{\sum_{i}A_{ii,tt}A_{ii,ss}}{n}\right) \\
-&- \sum_{t}\sum_{s}n\alpha_{t-s}(2\frac{\sum_{i}\sum_{j \neq i}A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}}{n})\\
-&= \left(\frac{1}{T}\sum_{t}^{T}\sigma_{t}\right)^{2}-\frac{1}{T(T-1)}\sum_{t}\left(\mu_{4,t}\frac{\sum_{i}A_{ii,tt}^{2}}{n}+\sum_{s \neq t}\alpha_{t-s}\frac{\sum_{i}A_{ii,tt}A_{ii,ss}}{n}\right) \\
-&- \sum_{t}\sum_{s}\alpha_{t-s}(2\frac{\sum_{i}\sum_{j \neq i}A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}}{n}) \\
-&= \left(\frac{1}{T^{2}}\sum_{t,s}\alpha_{t-s}\right)-\frac{1}{T(T-1)}\sum_{t}\left(\mu_{4,t}\frac{\sum_{i}A_{ii,tt}^{2}}{n}+\sum_{s \neq t}\alpha_{t-s}\frac{\sum_{i}A_{ii,tt}A_{ii,ss}}{n}\right) \\
-&- \sum_{t,s}\alpha_{t-s}(2\frac{\sum_{i}\sum_{j \neq i}A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}}{n}) \\
-&= \left(\frac{1}{T^{2}}\sum_{t,s}\alpha_{t-s}\right)-\frac{1}{T(T-1)}\sum_{t}\left(\mu_{4,t}\frac{\sum_{i}A_{ii,tt}^{2}}{n}+\sum_{s \neq t}\alpha_{t-s}\frac{\sum_{i}A_{ii,tt}A_{ii,ss}}{n}\right) \\
-&- \frac{1}{T(T-1)}\sum_{t,s}\alpha_{t-s}(2\frac{\sum_{i}\sum_{j \neq i}A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}}{n}) \\
- \end{align*}
-\end{proof}
-
-The above proposition shows that it is impossible to restructure this asymptotic framework back to the standard F distribution due to the presence of time series heteroskedasticity in the model. This is an advantage of papers such as Calhoun (2011) which allow researchers to explicitly pull from the F-distribution to get the right critical values. At this point we want to show that this normal approximation performs asymptotically well, and that we can create a viable estimator for the new variance term, $nu_{n}$. Finally, we need to show that this estimated test statistic likewise performs asymptotically well.
-
 To generate our estimator, we have to note that the naive estimators of our variance terms are not necessarily well identified. Our estimator for $\bg$ is not consistent, as it takes on finite-sample properties for each individual. As a result, the natural estimators for higher order statistics. First, we need to estimate $\sigma_{t}$ for all $t = 1,...,T$. First, note that our estimated errors are equal to
 
 \begin{align*}
