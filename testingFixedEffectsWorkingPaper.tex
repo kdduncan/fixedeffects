@@ -347,8 +347,8 @@ $$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n}) \approx F(q_{n},n(T-L)-K)$
 To generate our estimator, we have to note that the naive estimators of our variance terms are not necessarily well identified. Our estimator for $\bg$ is not consistent, as it takes on finite-sample properties for each individual. As a result, the natural estimators for higher order statistics. First, we need to estimate $\sigma_{t}$ for all $t = 1,...,T$. First, note that our estimated errors are equal to
 
 \begin{align*}
-\hat \e_{it} &= \e_{it}-x_{it}(\beta-\hat \beta)-z_{it}(\gamma_{i}-\hat \gamma_{i} \\
-&= \e_{it}-w_{it}\theta
+\hat \e_{it} &= \e_{it}-x_{it}(\beta-\hat \beta)-z_{it}(\gamma_{i}-\hat \gamma_{i}) \\
+&= \e_{it}-w_{it}(\theta-\hat \theta)
  \end{align*}
 
 \begin{theorem}
@@ -371,7 +371,7 @@ To solve this we need estimators for $\alpha_{j},\ j = 1,...,T_1$, and $\mu_{t,4
 \begin{lemma}
 Suppose the conditions of \ref{asymnorm} hold. Then,
 
-$$n^{-1}\sum_{i=1}^{n}\hat \e_{n,it}^{2}/\phi_{t} \to \sigma_{t}^{2}$$
+$$n^{-1}\sum_{i=1}^{n}\sum_{t}^{T}\hat \e_{n,it}^{2}/\phi_{t} \to \sigma^{2}$$
 
 where
 
@@ -379,17 +379,23 @@ $$\phi_{t} = (1-2\sum_{j}P_{n,ij,tt}+\sum_{jk}P_{n,ij,tt}P_{n,ik,tt})$$
 \end{lemma}
 
 \begin{proof}
-Define $\sigma_{t} = \E(\e_{it}^{2} \mid \bW_{n})$ for all $i$ and fixed $t$. Now note that
+Define $\sigma = \E(\e_{it}^{2} \mid \bW_{n})$ for all $i$ and $t$. Now note that
 
 $$\hat \e_{it}^{2} = (\e_{it}-w_{it}\theta)^{2}$$
 
-Then we calculate the expected value of $\hat \e_{it}^{2}$:
+Then we calculate the expected value of $\hat \e_{it}^{2}$. First, since this is constant for any $t$, we fix for a particular $t$. Then,
 
 \begin{align*}
-\E(\e_{it} \mid X_{n}) &= \sigma_{t}^{2}-2\sum_{j}P_{n,ij,tt}\e_{jt}\e_{it}+\sum_{j}\sum_{k}P_{n,ij,tt}P_{n,ik,tt}\e_{jt}\e_{kt} \\
+\E(\e_{it}^{2} \mid \bW_{n}) &=\sigma^{2}-2\sum_{j}P_{n,ij,tt}\e_{jt}\e_{it}+\sum_{j}\sum_{k}P_{n,ij,tt}P_{n,ik,tt}\e_{jt}\e_{kt} \\
 &= \sigma_{t}^{2}(1-2\sum_{j}P_{n,ij,tt}+\sum_{jk}P_{n,ij,tt}P_{n,ik,tt})
 \end{align*}
 
+Alternatively, if we completely estimate it
+
+\begin{align*}
+\E(\e_{it}^{2} \mid \bW_{n}) &= \E\left((\e_{it}-\sum_{j}P_{n,jj}\e_{j})^{2}\right) \\&= \sigma^{2}-2\sum_{j}\sum_{t}P_{n,ij,tt}\E(\e_{jt}\e_{it} \mid \bW_{n})+\sum_{j}\sum_{k}\sum_{t}P_{n,ij,tt}P_{n,ik,tt}\E(\e_{jt}\e_{kt} \mid \bW_{n}) \\
+&= \sigma^{2}\left(1-2\sum_{j}\sum_{t}P_{n,ij,tt}+\sum_{j}\sum_{k}\sum_{t}P_{n,ij,tt}P_{n,ik,tt}\right)
+\end{align*}
 
 This result follows immediately from...
 \end{proof}
@@ -398,26 +404,27 @@ This result follows immediately from...
 Proof for estimating $\alpha_{j}$ autocovariances
 \end{lemma}
 
-\begin{proof} Same as above, we now have
+\begin{proof} By our assumptions, we have
 
-\begin{align*}
-\hat \e_{it}^{2} \hat \e_{it-s}^{2} &= (\e_{it}-\sum_{j}P_{n,ij,tt}\e_{jt})^{2}(\e_{it-s}-\sum_{j}P_{n,ij}\e_{jt-s})^{2} \\
-&= \alpha_{t-s}-lots of stuff
+$$\E(\e_{it}^{2}) = \sigma^{2}$$
+$$\E(\e_{it}^{4}) = \mu_{4} $$
+$$\E(\e_{n,it}^{2}\e_{n,it-j}^{2}) = \alpha_{j}$$
+
+Now we develop and estimator for $\alpha_{j}$, $j = 1,..,T-1$. The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $t$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
+
+\begin{align*}\hat \alpha_{t-s} &= \E\left( (\e_{n,it}-\sum_{j}P_{n,ij,tt}\e_{n,jt})^{2}(\e_{n,is}-\sum_{j}P_{n,ij,ss}\e_{n,js})^{2}\right) \\
+&= \alpha_{t-s}+...lotsofstuff
 \end{align*}
 
 \end{proof}
-
+Finally, we need to develop an estimator for $\mu_{4}$.
+$$\hat{\e}_{n,it}^{4} = \left( \e_{n,it} - \sum_{j=1}^{n}P_{n,ij,tt}\e_{n,jt}\right)^{4}$$
+The logic of this, again, is that we are fixing $t$ and then summing across $i$.
 \begin{lemma}
-Proof for estimating $\mu_{t}^{4}$
-
-
+Proof for estimating $\hat \mu_{t}^{4}$
 \end{lemma}
 
-\begin{lemma}
-Statement of how to estimate our correction term
-\end{lemma}
 
-When it comes to estimation we run into a problem. Lemma \ref{asymnorm} shows that the naive estimator of $\be_{n}(\I-P_{n})\be_{n}$ does not converge to the preferred estimator. Further, our estimators $\alpha_{n}$ are inconsistent, as they are finite sample variables for each individual. As a result, we generally want to carry out expansions to find and remove the asymptotic bias  of our estimators and show the variance of this new estimator converges to zero.
 
 
 \begin{corollary}
@@ -427,67 +434,8 @@ Statement that our estimated test statistic performs asymptotically well.
 
 
 \begin{proof}
-By our assumptions, we have
-
-$$\E(\e_{it}^{2}) = \sigma_{t}^{2}$$
-$$\E(\e_{it}^{4}) = \mu_{4} $$
-and
-$$\E(\e_{n,it}^{2}\e_{n,it-j}) = \alpha_{j}$$
-and we have to estimate each part of this. Lemma \ref{asmnorm} implies that $\hat{\sigma}^{2} \to^{p} \sigma^{2}$ as $\E(\e_{it}^{2}) = \sigma_{t}^{2}$ to $\bs = \sigma_{t}^{2}$.
-
-Now we need to develop and estimator for $\alpha_{j}$, $j = 1,..,T-1$. The trick of this is summing over $n$ for terms of the appropriate...
-
-$$\hat{e}_{n,it}^{2}\hat{e}_{n,it-j}^{2} = \left( \e_{n,it}-\sum_{j}P_{n,ij,tt}\e_{n,jt}\right)^{2}$$
-
-Finally, we need to develop an estimator for $\mu_{4}$.
-$$\hat{\e}_{n,it}^{4} = \left( \e_{n,it} - \sum_{j=1}^{n}P_{n,ij,tt}\e_{n,jt}\right)^{4}$$
-The logic of this, again, is that we are fixing $t$ and then summing across $i$.
+stuff
 \end{proof}
-
-
-\section{Estimation}
-
-
-We want to show that we can construct an asymptotically valid modified F-test. To do so requires finding an $\hat \omega_{n}$ such that $\hat \omega_{n} - \omega_{n} \to^{p} 0$. A natural choice for this coefficient might be,
-
-\begin{theorem}
-$$\hat \omega_{n} = \frac{\hat{\sigma}_{n}^{2}}{\sqrt{\hat{\kappa}/2}}$$
-
-Then
-
-$$\hat \omega_{n} - \omega_{n} \to^{p} 0$$
-\end{theorem}
-
-But we can show that there are other efficient estimators of $\hat \omega_{n}$, particularly if we impose more structure on the error variance-covariance matrix. If we can strengthen Assumption \ref{randomArray} with any of the following forms
-
-\begin{proposition}\label{randomArrayextra}
-
-In each of the following three cases, we there exists an $\hat{\omega}_{n} \to^{p} \omega_{n}$.
-
-\begin{enumerate}
-\item $\E(\e_{it}^{2}\e_{is}\e_{ir} = 0$ for $t > s > r$
-\item $\E(\e_{it}^{2} \mid \bX_{n,i},\e_{i,t-1},\e_{i,t-2},...) = \E(\e_{it}^{2} \mid \bX_{n,it}$ almost surely, for all $i$ and $t$
-\item $\{\e_{it}\}_{t=1}^{T}$ is a sequence of serially independent random variables, for all $i = 1,...,N$
-\end{enumerate}
-\end{proposition}
-
-These cases give rise to several cases of interesting heteroskedasticity. IN particular, we can show that \ref{randomArrayextra}(ii) gives cross-section heteroskedasticity with
-
-$$h_{i} = \E(\e_{it}^{2} \mid \bX_{n,i}),\quad \text{for all } i \text{ and } t$$
-
-so that $\sigma_{i}^{2} = \E(h_{i})  > 0$ is the unconditional variance and $\E(\e_{it}^{2}\e_{is}^{2} = \E(h_{i}^{2}) < \infty$. Similarly, we can get time series heterogeneity. First, let us use \ref{randomArrayextra}(ii) again, and,
-
-$$\sigma_{t}^{2} = \E(\e_{it}^{2} \mid \bX_{n,i})\quad \text{for all } i \text{ and } t$$
-
-are constants. Then,
-
-$$ \omega_{n}^{2} = \frac{(\frac{1}{T}\sum_{t=1}^{T}\sigma_{t}^{2})^{2}}{\frac{1}{T(T-1)}\sum_{t}\sum_{s\neq t}\sigma_{t}^{2}\sigma_{s}^{2}} > 1$$
-
-Finally, for the conditional time series heteroskedastic case, we restrict $\e_{it}$ to be a stationary time series, for all $i$, such that \ref{randomArrayextra} (i) holds either by implication or by direct supposition. Thus, symmetric ARCH/GARCH specifications are allowed for. Exploiting stationarity, and heteroskedasticity in the time series dimension only, we express the unconditional variance and convariances as $\E(\e_{it}^{2}) = \sigma^{2} > 0,\ \E(\e_{it}^{2}\e_{i,t-j}^{2}) = \gamma_{j} > 0$, say, so that
-
-$$ \omega_{n} = \frac{\sigma^{2}}{\sqrt{\frac{2}{T(T-1)}\sum_{t=2}^{T}\sum_{j=1}^{t-1}\gamma_{j}}}$$
-
-In all these cases, we can use Proposition ... in order to show that we can estimate each component of these statistics.
 
 \section{Monte Carlo Study}
 
@@ -537,177 +485,5 @@ $$\sigma_{it}^{2} = \phi_{0}+\phi_{1}u_{i,t-1}^{2}+\phi_{2}\sigma_{i,t-1}^{2}$$
 the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} = 0.25$ and $u_{i,-50} = 0$ with the first 50 observations being discarded, so that the unconditional variance is $\E(u_{it}^{2}) = \phi_{0}/(1-\phi_{1}-\phi_{2})$.
 
 For power comparisons, the individual effects are generated according to...
-
-
-\newpage
-\section{OLD}
-
-\begin{proposition}\label{variancebloxmatrix}
-Let us have $g$ $N_{j} \times 1$ vectors $Z_{g,j}$, with mean zero and componentwise four finite moments. Then denote $Z_{g} = [Z_{g,1}\ Z_{g,2}\ ...\ Z_{g,g}]$ as a $\sum_{j}N_{j} \times 1$ vector. Further, let $C$ be a $\sum_{j}N_{j} \times \sum_{j}N_{j}$ block symmetric matrix. Then,
-
-$$\mathrm{Var}(Z_{g}'CZ_{g}) = (\mu_{4}-3\mu_{2}^{2})\sum_{i=1}^{n}C{ii}^{2}+2\mu_{2}^{2}\mathrm{tr}(C^{2})$$
-\end{proposition}
-
-\begin{proof}
-Let $A_{ij}$ denote a $N_{i} \times N_{j}$ block within C. Then,
-$$(Z_{g}'CZ_{g})^{2} = \sum_{1 \leq i,j,k,l \leq g}Z_{i}^{\prime}A_{ij}Z_{j}Z_{k}^{\prime}A_{kl}Z_{l}$$
-
-Where we have five cases. First, all the groups are the same $(i = j = k = l)$, and then three cases where two of each index matches up, $(i = j \neq k = l),\ (i = k \neq j = l),\ (i = l \neq j = l)$, and then cases that have zero expectation, where there is a free index that has no matching pair. Then, for each of these cases, we get the same criteria within each quadratic form.
-
-$$\scriptsize \mathrm{E}(Z_{i}^{\prime}A_{ij}Z_{j}Z_{k}^{\prime}A_{kl}Z_{l}) = \left\{ \begin{array}{ll} \mu_{4}\sum_{m}^{N_{j}}A_{ii,mm}^{2}+\mu_{2}^{2}(\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mm}A_{ii,nn}+\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mn}^{2}) & \text{if } i = j = k = l \\
-\mu_{2}^{2}(\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mm}A_{kk,nn}+\sum_{1 \leq m \neq n \leq N_{j}}A_{ik,mn}^{2}) & \text{if } i = j \neq k = l \\
-\mu_{2}^{2}(\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mm}A_{jj,nn}+\sum_{1 \leq m \neq n \leq N_{j}}A_{ij,mn}^{2}) & \text{if } i = k \neq j = l \\
-\mu_{2}^{2}(\sum_{1 \leq m \neq n \leq N_{j}}A_{ii,mm}A_{kk,nn}+\sum_{1 \leq m \neq n \leq N_{j}}A_{ik,mn}^{2}) & \text{if } i = l \neq k = j \\
-0 & \text{ otherwise} 
-\end{array}\right. \normalsize$$
-
-Then,
-\begin{align*}\mathrm{E}((Z_{g}'CZ_{g})^{2}) = \mu_{4}\sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2}+ \mu_{2}^{2}\left(\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mm}A_{jk,nn}+2\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}^{2}\right)
-\end{align*}
-
-Next we identify the quad sums in turn;
-
-\begin{align*}\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n, (k,n) \neq (g,m)}^{N_{j}}A_{jk,mm}A_{jk,nn}&=\sum_{j=1}^{g}\sum_{m}^{N_{J}}A_{jk,mm}\sum_{k}^{g}\sum_{n}A_{jk,nn}-\sum_{j}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2} \\
-&= (\mathrm{tr}(A))^{2}-\sum_{j}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2}) \\
-\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n, (k,n) \neq (g,m)}^{N_{j}}A_{jk,mn}^{2} &= \sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}^{2} - \sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2} \\
-&= \sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}A_{jk,nm} - \sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2} \\
-&= \sum_{j}^{g}\sum_{m}(A^{2})_{jk,mn}-\sum_{j}^{g}\sum_{m}A_{jj,mm}^{2} = \mathrm{tr}(A^{2}) - \sum_{j}^{g}\sum_{m}A_{jj,mm}^{2}
-\end{align*}
-
-Consequently,
-\begin{align*}
-\mathrm{E}(Z_{g}'CZ_{g}) &= \mu_{4}\sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2}+\mu_{2}^{2}(\mathrm{tr}(C^{2})-\sum_{j=1}^{g}\sum_{m}A_{jj,mm}^{2}+2\mathrm{tr}(C^{2})-2\sum_{j}^{g}\sum_{m}A_{jj,mm}^{2}) \\
-&= (\mu_{4}-3\mu_{2}^{2})\sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2}+\mu_{2}^{2}(\mathrm{tr}(C^{2})+2\mathrm{tr}(C^{2}))-\mathrm{E}(Z_{g}'CZ_{g})
-\end{align*}
-
-These summations and the proposition follow as,
-
-\begin{align*}
-\sum_{j=1}^{g}\sum_{m}^{N_{j}}A_{jj,mm}^{2} &= \sum_{i=1}^{n}C_{ii}^{2} \\
-\sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}^{2} &= \sum_{j=1}^{g}\sum_{m}^{N_{J}}\sum_{k}^{g}\sum_{n}^{N_{j}}A_{jk,mn}A_{jk,mn} = \sum_{i=1}^{n}\sum_{j=1}^{n}C_{ij}C_{ij} \\
-\end{align*}
-
-And $Z_{g}'Z_{g} = \sigma I_{n}$, such that $E(Z_{g}'CZ_{g}) = \mu_{2}^{2}\mathrm{tr}(A)^{2}$.
-\end{proof}
-
-\begin{lemma}\label{asymnorm}
-Suppose that Assumptions 1, 2, and 3 hold, that $q_{n} \to \infty$ and $g_{n}k_{n} \to \infty$ with $\lim g_{n}k_{n}/n < 1$ and that the null hypothesis (\ref{eq:null}) holds. Then,
-
-\begin{equation} \frac{\sqrt{q_{g}}}{\nu_{g}}(\hat F_{g} - 1) \to^{d} N(0,1) \end{equation}
-
-with
-
-\begin{align*} &\nu_{g}^{2} = 2(1+c_{g})+q_{g}^{-1/4}\sum_{i=1}^{g_{n}}\kappa_{g,i}D_{g,i} \\
-&D_{g,j} = \sum_{m=1}^{N_{j}}(P_{g,jj,mm}^{*}+c_{g}P_{g,jj,mm}-c_{g})^{2} \\
-&P_{g}^{*} = Z_{g}(Z_{g}'Z_{g})^{-1}R_{g}'(R_{g}(Z_{g}'Z_{g})^{-1}R_{g}')^{-1}R_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
-&P_{g} = Z_{g}(Z_{g}'Z_{g})^{-1}Z_{g}' \\
-&c_{g} = (\frac{n-g_{n}k_{n}}{n-g_{n}k_{n}-2})^{2}\frac{q_{n}+n-g_{n}k_{n}-2}{n-g_{n}k_{n}-4}-1 \end{align*}
-
-and
-
-$$\kappa_{g,i} = E(\epsilon_{g,j,1}^{4}\mid Z_{g})/\sigma^{4} - 3$$
-\end{lemma}
-
-\begin{proof}
-
-We have,
-
-\begin{align*} \sqrt{q_{g}}(\hat F_{g} - 1) &=  \frac{q_{g}^{-1/2}[\epsilon_{g}'P_{g}^{*}\epsilon_{g}-(c_{g}+o(1))\epsilon_{g}'(I_{g}-P_{g})\epsilon_{g}]}{(n-k_{n})^{-1}\epsilon_{g}'(I_{g}-P_{g})\epsilon_{g}} \\
- &= \frac{q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g}}{(n-g_{n}k_{n})^{-1}\epsilon_{g}'(I_{n}-P_{g})\epsilon_{g}}\end{align*}
-
-Then, straightforward calculation shows that,
-\begin{align*} E(\epsilon_{g}'(P_{g}^{*}-c_{g}(I_{g}-P_{g}))\epsilon_{g} \mid  \bW_{g}) &= \sigma^{2}\text{tr}(P_{g}^{*}-c_{g}(I_{g}-P_{g})) = \sigma^{2}(q_{g}-c_{g}(n-g_{n}k_{n})) \\&= 0\ a.s. \\
-\text{As, }\lim_{g_{n} \to \infty} c_{g} &= \frac{q_{g}+n-g_{n}k_{n}-2 - (n - g_{n}k_{n} -4)}{n-g_{n}k_{n}-4} \approx \frac{q_{g}}{n-g_{n}k_{n}}
-\end{align*}
-
-Then define the variance,
-
-$$\mathrm{Var}(q_{g}^{-1/2}(\epsilon_{g}'P_{g}^{*}\epsilon_{g}-c_{g}\epsilon_{g}'(I_{g}-P_{g})\epsilon_{g}) \mid  Z_{g}) = \nu_{g}^{2}\ a.s. $$
-
-Where $\nu_{g}^{2}$ is the asymptotic variance of $\sqrt{q_{g}}(\hat F_{g}-1)$ and comes from variance of a quadratic form, applied to the numerator. Let $\mathrm{E}(\epsilon_{g} \mid  Z_{g}) = 0$, common component-wise variance $\mathrm{E}(\epsilon_{g,j,i}^{2} \mid  Z_{g}) = \mu_{2}$, and commmon component wise third and forth moments $\mu_{3},\ \mu_{4}$. Then, by Proposition \ref{variancebloxmatrix} we get that,\footnote{I never really understood where the normalization around the squared second moment comes from.}
-
-\begin{align*}
-\footnotesize \mathrm{Var}[q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g}]= q_{g}^{-1}&((\mu_{4}/\sigma^{4}-3)\sum_{j}^{g}\sum_{m}^{N_{j}}(P_{g,jj,mm}^{*}+c_{J}P_{g,jj,mm}-c_{g})^{2} \\
-&+ 2\text{tr}((P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})^{2})) \end{align*}
-
-Now, let $k_{g,j} = \mathrm{E}(\epsilon_{g,j,1}^{4} \mid Z_{g})/\sigma^{4}-3$, and $D_{g,j} = \sum_{m}^{N_{j}}(P_{g,jj,mm}^{*}+c_{J}P_{g,jj,mm}-c_{g})^{2}$, then,
-
-$$q_{g}^{-1}(\mu_{4}/\sigma^{4}-3)\sum_{j}^{g}\sum_{m}^{N_{j}}(P_{g,jj,mm}^{*}+c_{J}P_{g,jj,mm}-c_{g})^{2} = q_{g}^{-1}\sum_{j=1}^{g_{n}}k_{g,j}D_{g,j}$$
-
-And,
-\begin{align*}
-\text{tr}((P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})^{2}) &= \mathrm{tr}((P_{g}^{*}+c_{g}2P_{g}^{*}(I_{g}-P_{g})+c_{g}^{2}(I_{g}-P_{g}))) \\
-&= \mathrm{tr}(P_{g}^{*}-c_{g}^{2}P_{g}+c_{g}^{2}I_{g}) \\
-&= q_{g}+c_{g}q_{g} + o(1) \\
-\implies q_{g}^{-1}\text{tr}(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g}) &= (1+c_{g}) \end{align*}
-
-Finally,
-$$\mathrm{Var}(q_{g}^{-1/2}\epsilon_{g}'(P_{g}^{*}+c_{g}P_{g}-c_{g}I_{g})\epsilon_{g})= 2(1+c_{g})+ q_{g}^{-1}\sum_{j=1}^{g_{n}}k_{g,j}D_{g,j}$$
-
-Lemma 1 implies that the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
-\end{proof}
-
-
-\begin{theorem} \label{gstat}
-Suppose that the conditions of Lemma 2.1 hold, but $q_{g}$ and $g_{n}k_{n}$ may be bounded. Define the random variable,
-$$G_{g} = \psi_{g} \hat F_{g} + (1-\psi_{g}), \quad \psi_{g} = \frac{\sqrt{2(1+c_{g})}}{\nu_{g}}$$
-
-Under (...), $P[G_{g} > z_{g,\alpha}] \to \alpha$; each $z_{g,a}$ is the $(1-\alpha)$ critical value for the F distribution with $q_{g}$ and $n-g_{n}k_{n}$ degrees of freedom.
-\end{theorem}
-
-\begin{proof} Define a sequence of random variables $\{F_{q}^{*}\}$ such that $F_{q}^{*} \sim F(q_{g},n-g_{n}k_{n})$. Lemma 2.1 implies that
-
-$$\sqrt{\frac{q_{g}}{2(1+c_{g})}}(F_{g}-1) \to^{d} N(0,1)$$
-
-and
-
-$$\frac{\sqrt{q_{g}}}{\nu_{g}}(\hat{F_{g}}-1) \to^{d} N(0,1)$$
-
-as $q_{g} \to \infty$. As a result,
-
-$$\frac{\sqrt{2(1+c_{g})q_{g}}}{\nu_{g}}(\hat{F_{g}}-1) =^{d} \sqrt{q_{g}}(F_{g}^{*}-1)+o_{p}(1)$$
-
-and convergence in distribution follows.
-
-Now suppose that $q_{g}$ is bounded. The numerator of the $F$-statistic under the null is equal to,
-
-$$\epsilon_{g}'P_{g}^{*}\epsilon_{g}/q_{g} = \hat{\alpha_{g}}'R_{g}(Z_{g}'Z_{g})^{-1}R_{g}'\hat{\alpha_{g}}/q_{g}$$
-
-with
-
-$$\hat{\alpha_{g}} = [R_{g}(Z_{g}'Z_{g})^{-1}R_{g}^{\prime}]^{-1}R_{g}(Z_{g}^{\prime}Z_{g})^{-1}Z_{g}^{\prime}\epsilon_{g}$$
-
-the coefficient estimates from the regression of $\epsilon_{g}$ on $Z_{g}(Z_{g}^{\prime}Z_{g})^{-1}R_{g}$. Then, we can show that $\hat{\alpha_{g}}$ is asymptotically normal, so $q_{g}\hat{F_{g}} =^{d} \chi_{q_{g}}^{2}+o_{p}(1)$ and, since $(q_{g}\hat{F_{g}})^{2}$ is uniformly integrable, $\mathrm{Var}(q_{n}\hat{F_{g}} \mid Z_{g})-2q_{g} \to 0$ as $g \to \infty$. Since $c_{g} \to 0$ as well, $\nu_{g} \to 1$, completing the proof.
-\end{proof}
-
-\begin{lemma}
-Suppose the conditions of Theorem \ref{gstat} hold and that $\kappa_{g,i} = \kappa_{g}$ for all $i$, and define.
-
-$$\hat \kappa_{g} = n^{-1}\sum_{j=1}^{g_{n}} \frac{e_{g,j,1}^{4}/\hat \sigma^{4} - W_{g,1}}{W_{g,2}} - 3$$
-with
-$$W_{g,1} = n^{-1}\sum_{j=1}^{g_{n}}\left(6P_{g,jj}-15P_{g,ii}^{2}+12P_{g,ii}^{3}-3\sum_{k=1}^{g_{n}}P_{g,st}^{4}\right)$$
-and
-$$W_{g,2} = n^{-1}\sum_{j=1}^{g_{n}}\left(1-4P_{g,jj}-6P_{g,jj}^{2}+4P_{g,ii}^{3}+\sum_{k=1}^{g_{n}}P_{g,kj}^{4}\right)$$
-Then,
-$$2(1+c_{g})+(\hat k_{g} / q_{g} )\sum_{j=1}^{g_{n}}D_{g,j} = \nu_{g}^{2}+o_{p}(1)$$
-\end{lemma}
-
-\begin{proof}
-
-\end{proof}
-
-\section{Monte Carlo Comparisons}
-
-To study the size of these tests, we simulate data for the equation,
-
-$$Y_{J_{n},j} = X_{n,i}I(\{i \in J_{1}\})\beta_{1}+X_{n,2}I(\{i \in J_{2}\})\beta_{2} +...+x_{n,j_{3}}I_{\{i \in g_{n}\}}\beta_{g_{n}} + \epsilon_{n}$$
-
-where for each group we draw a constant, and $k-1$ continuous covariates from either a Normal or Cauchy distribution. Each element $x_{t}$ is drawn from the same distribution, either Normal or Cauchy, and $\epsilon_{n}$ is drawn from either the Student's t-distribution with 5 or 30 degrees of freedom, or from a centered Exponential distribution. These distributions let us study the effects of heavy tails and asymmetric errors on the test statistics.
-
-Our primary hypothesis is that for some subset of variables for each group, $r < q$, we have
-
-$$\beta_{1,1}=\beta_{1,2}=...=\beta_{1,r}=\beta_{2,1}=\beta_{2,2}=...=\beta_{2,r} =...=\beta_{g_{n},r}= 0$$
-
-We produce these tests for the F test, the Normal approximation, and the Wald test. Of this we let $r$ be $1$, haf of each group's total number of regressors ($r = Gk/2$), and every regressor but the constant $r = G(k-1)$.
 
 \end{document}
