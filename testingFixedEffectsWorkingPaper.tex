@@ -122,8 +122,8 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
-The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}^{2}\mid \bX_{n,i}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p)  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$. Finally, let 
-$\E(\e_{n,it}^{2}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, and as a result, $\E(\e_{n,it}^{2}\e_{n,it-j}^{2}) = \alpha_{j}$
+The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}\mid \bW_{n,i}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p)  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$. Finally, let 
+$\E(\e_{n,it}^{2} \mid \bW_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, and $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
 \end{assumption}
 
 Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, in particular by allowing the moments to be different across individuals, but homoskedastic within each individual, while still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$.
@@ -141,11 +141,7 @@ $$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n}$$
 
 The assumption that $|\theta_{n}|_{2} = O(1)$ ensures that the model does not asymptotically crowd out the error. If instead this diverged to $\infty$, the variance would also increase to infinity, and in the limit our equation would act as if there were no error. This situation would provide little practical value, as there is always substantial errors in real applications. Note some properties about our estimators.
 
-We can estimate $\hat \beta$ by the regular fixed effect estimator, $\tilde \beta = (\bX\p M_{\bZ_{n}}\bX_{n})^{-1}\bX_{n}\p M_{\bZ_{n}}\by$, and, as $n \to \infty$, this converges to a standard normal distribution. However, $\bg$ never converges. Each $\gamma_{i}$ however is an unbiased but finite sample result. Where 
-
-$$\gamma_{i} = (\bZ_{n,i}\p M_{\tilde \bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}M_{\tilde \bX_{n,i}}\by_{i}$$
-
-Also, define the following notation. The OLS coefficient estimators are denoted $\hat \beta_{n}$ and the fixed effect estimators are $\tilde{\beta}_{n}$, and the residuals are $\hat \e_{n,t}$ and $\tilde{\e}_{n,t}$, respectively. The null hypothesis of interest is
+The null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{0}: R_{n}\bg = r_{n} \end{equation}
 
 But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses.
@@ -342,13 +338,29 @@ The term $c_{n}$ here is designed in such a way to mirror the asymptotic varianc
 
 $$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n}) \approx F(q_{n},n(T-L)-K)$$
 
-To generate our estimator, we have to note that the naive estimators of our variance terms are not necessarily well identified. Our estimator for $\bg$ is not consistent, as it takes on finite-sample properties for each individual. As a result, the natural estimators for higher order statistics. First, we need to estimate $\sigma_{t}$ for all $t = 1,...,T$. First, note that our estimated errors are equal to
+\subsection{Estimation}
+
+To generate our estimator, we have to note that the naive estimators of our variance terms are not necessarily well identified. Our estimator for $\bg$ is not consistent, as it takes on finite-sample properties for each individual. As a result, the natural estimators for higher order statistics. We have that
+
+$$\hat \beta = (\bX M_{\bZ} \bX)^{-1}\bX M_{\bZ} \by$$
+
+Converges almost surely to $\beta$ under our assumptions. For a better discussion of this, see Wooldridge (2010, pg 303), and its consistency is provided under Assumption \ref{asymnorm}. Comparably, our estimator for the individual effects has the equivalent form,
+
+$$\hat \gamma_{i} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\by_{n,i}$$
+
+However this estimator does not improve as $n \to \infty$. These 'within transformation' estimators are a natural extension of the regular fixed effects estimator for both $\hat \beta$ and $\hat \gamma_{i}$. For $\hat \beta$ we are 'demeaning' with respect to the parts of $\bX_{i}$ that are explained by $\bZ_{i}$, and the opposite for estimation of $\hat \alpha_{i}$. However, this estimator is still unbiased under our assumption set by applying expectations, but with actual persistent error,
+
+$$(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}$$
+
+This incidental parameter problem has been relatively well documented (...), and in our case is made more difficult as we're effectively trying to perform analysis on these 
+First, we need to estimate $\sigma_{t}$ for all $t = 1,...,T$. First, note that our estimated errors are equal to
 
 \begin{align*}
-\hat \e_{it} &= \e_{it}-x_{it}(\beta-\hat \beta)-z_{it}(\gamma_{i}-\hat \gamma_{i}) \\
-&= \e_{it}-w_{it}(\theta-\hat \theta)
+\hat \e_{it} &= \e_{it}-x_{it}(\hat \beta- \beta)-z_{it}(\hat \gamma_{i}- \gamma_{i}) \\
+&= \e_{it}-z_{it}(\hat \gamma- \gamma_{i}) \\
  \end{align*}
 
+Where $P_{\tilde \bZ_{n,i}} = \bZ_{n,i}(Z_{n,i}\p M_{X_{n,i}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n,i}}$.
 \begin{theorem}
 Suppose the conditions of \ref{asymnorm} hold. Then,
 
@@ -357,29 +369,23 @@ Suppose the conditions of \ref{asymnorm} hold. Then,
 
 where
 
-$$ \hat \nu^{2} = ... $$
+\begin{align*} \hat \nu^{2} &= \sum_{t}\left(\sum_{i}\mu_{4,t}A_{ii,tt}^{2}+\sum_{s \neq t}\alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
+&+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\end{align*}
 
 If, in addition, the null hypothesis is true then (\ref{eq:est}) also holds with the residuals from the restricted model replacing each $\hat \e_{n,it}$ and $P_{n,..} - P_{n,...}^{*}$ replacing each instance of $P_{n,...}$ in 
 \end{theorem}
 
 \begin{proof}
-To solve this we need estimators for $\alpha_{j},\ j = 1,...,T_1$, and $\mu_{t,4}$, being the $4$th moment %k
+To solve this we need estimators for $\alpha_{j},\ j = 1,...,T_1$, and $\mu_{4,t}$, being the $4$th moment. Lemma \ref{auto} shows that $n^{-1}\sum_{i=1}^{n}(\hat \e_{n,it}^{2}\e_{n,is}^{2}/\omega_{1}) \to \alpha_{t-s}$ for all $t,s \neq t$, and Lemma \ref{fourth} shows that $n^{-1}\sum_{i=1}^{n}(\e_{n,it}-\sigma^{4}\omega_{2})/\omega_{3} \to \mu_{4,t}$ for all $t$. Finally, $c_{n}$, and the elements of our matrix are given condition on $\bW_{n}$.
 \end{proof}
 
-\begin{lemma}
+\begin{lemma}\label{auto}
 Proof for estimating $\alpha_{j}$ autocovariances
 \end{lemma}
 
-\begin{proof} By our assumptions, we have
+\begin{proof} The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $t$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
-$$\E(\e_{it}^{2}) = \sigma^{2}$$
-$$\E(\e_{it}^{4}) = \mu_{4} $$
-$$\E(\e_{n,it}^{2}\e_{n,it-j}^{2}) = \alpha_{j}$$
-
-Now we develop and estimator for $\alpha_{j}$, $j = 1,..,T-1$. The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $t$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
-
-$$\E(a^2 b^2 - 2 a A b^2 + A^2 b^2 - 2 a^2 b B + 4 a A b B - 2 A^2 b B + 
- a^2 B^2 - 2 a A B^2 + A^2 B^2)$$
 
 \begin{align*}\hat \alpha_{t-s} &= \E\left( (\e_{n,it}-\sum_{j}P_{n,ij,tt}\e_{n,jt})^{2}(\e_{n,is}-\sum_{j}P_{n,ij,ss}\e_{n,js})^{2}\right) \\
 &= \alpha_{t-s}-2\sum_{j}P_{ij,tt}\E(\e_{jt}\e_{is}^{2}\e_{it} \mid \bW_{n})+\sum_{j,k}P_{ij,tt}P_{ik,tt}\E(\e_{jt}\e_{kt}\e_{is}^{2} \mid \bW_{n})-2\sum_{j}P_{ij,ss}\E(\e_{js}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
@@ -393,8 +399,8 @@ The results follows from the following limits:
 
 \end{proof}
 
-\begin{lemma}
-Proof for estimating $\hat \mu_{t}^{4}$
+\begin{lemma} \label{fourth}
+Proof for estimating $\hat \mu_{4,t}$
 \end{lemma}
 
 \begin{proof}
