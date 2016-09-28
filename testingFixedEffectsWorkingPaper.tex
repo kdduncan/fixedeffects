@@ -369,8 +369,8 @@ Suppose the conditions of \ref{asymnorm} hold. Then,
 
 where
 
-\begin{align*} \hat \nu^{2} &= \sum_{t}\left(\sum_{i}\mu_{4,t}A_{ii,tt}^{2}+\sum_{s \neq t}\alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
-&+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\begin{align*} \hat \nu^{2} &= \sum_{t}\left(\sum_{i}\hat \mu_{4,t} A_{ii,tt}^{2}+\sum_{s \neq t}\hat \alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
+&+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\hat{•}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
 \end{align*}
 
 If, in addition, the null hypothesis is true then (\ref{eq:est}) also holds with the residuals from the restricted model replacing each $\hat \e_{n,it}$ and $P_{n,..} - P_{n,...}^{*}$ replacing each instance of $P_{n,...}$ in 
@@ -383,6 +383,23 @@ To solve this we need estimators for $\alpha_{j},\ j = 1,...,T_1$, and $\mu_{4,t
 \begin{lemma}\label{auto}
 Proof for estimating $\alpha_{j}$ autocovariances
 \end{lemma}
+\begin{proof}
+The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $t$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
+
+
+\begin{align*}\hat \alpha_{t-s} &= \E\left( (\e_{n,it}-\sum_{u}P_{\tilde \bX,ts}\e_{n,iu})^{2}(\e_{n,is}-\sum_{u}P_{\tilde \bX,tu}\e_{n,iu})^{2}\right) \\
+&= \alpha_{t-s}-2\sum_{u}P_{\tilde \bX,tu}\E(\e_{iu}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
+&+\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{\tilde \bX,tu}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
+&+4\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,tw}\E(\e_{tu}\e_{tv}\e_{iw}\e_{is} \mid \bW_{n}) \\
+&+\sum_{u,v}P_{\tilde \bX,su}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}^{2} \mid \bW_{n})+\sum_{u,v,w,r}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}P_{\tilde \bX,sr}\E(\e_{iu}\e_{iv}\e_{iw}\e_{ir}\mid \bW_{n}) \\
+&= \alpha_{t-s}(1-2P_{\tilde \bX,tt}+P_{\tilde \bX,tt}^{2}-2P_{\tilde \bX,ss}+4P_{\tilde \bX,tt}P_{\tilde \bX,ss}-2P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}+P_{\tilde \bX,ss}^{2}+\sum_{j}P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}^{2}) \\
+&+ \sum_{t}\mu_{4,t}
+\end{align*}
+
+The results follows from the following limits:
+\end{proof}
+
+old proof
 
 \begin{proof} The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $t$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
@@ -391,7 +408,7 @@ Proof for estimating $\alpha_{j}$ autocovariances
 &= \alpha_{t-s}-2\sum_{j}P_{ij,tt}\E(\e_{jt}\e_{is}^{2}\e_{it} \mid \bW_{n})+\sum_{j,k}P_{ij,tt}P_{ik,tt}\E(\e_{jt}\e_{kt}\e_{is}^{2} \mid \bW_{n})-2\sum_{j}P_{ij,ss}\E(\e_{js}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
 &+4\sum_{j,k}P_{ij,tt}P_{ik,ss}\E(\e_{jt}\e_{ks}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{j,k,l}P_{ij,tt}P_{ik,tt}P_{il,ss}\E(\e_{jt}\e_{kt}\e_{ls}\e_{is} \mid \bW_{n}) \\
 &+\sum_{j,k}P_{ij,ss}P_{ik,ss}\E(\e_{js}\e_{ks}\e_{it}^{2} \mid \bW_{n})+\sum_{j,k,Sl,m}P_{ij,tt}P_{ik,tt}P_{il,ss}P_{iu,ss}\E(\e_{jt}\e_{kt}\e_{ls}\e_{ms}\mid \bW_{n}) \\
-&= \alpha_{t-s}(1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,ss}+4P_{ii,tt}P_{ii,ss}-2P_{ii,tt}^{2}P_{ii,ss}+P_{ii,ss}^{2}+\sum_{j}P_{ij,tt}^{2}P_{ij,ss}^{2}) \\
+&= \alpha_{t-s}(1-2P_{\tilde \bX_{i},tt}+P_{\tilde \bX_{i},tt}^{2}-2P_{\tilde \bX_{i},ts}+4P_{\tilde \bX_{i},tt}P_{ii,ss}-2P_{ii,tt}^{2}P_{ii,ss}+P_{ii,ss}^{2}+\sum_{j}P_{ij,tt}^{2}P_{ij,ss}^{2}) \\
 &+ \text{stuff with } \sigma^{4}(.....)
 \end{align*}
 
