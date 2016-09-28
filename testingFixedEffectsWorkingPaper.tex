@@ -70,11 +70,11 @@ This problem is particularly troublesome in the sense that each estimator for gr
 
 A motivating applied example is the linear model with a fixed intercept for each individual left as a dummy variable (Wooldridge (2010) pg. 304). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
 
-\begin{equation}\label{eq:example}\by_{i} = \bX_{i}^{\prime}\beta +c_{i}\iota_{T}+\be_{i} \end{equation}
+\begin{equation} \label{eq:example}\by_{i} = \bX_{i}^{\prime}\beta +c_{i}\iota_{T}+\be_{i} \end{equation}
 
 Where $\iota_{T}$ is a $T \times 1$ vector of ones. By stacking the equation gives rise to linear equation,
 
-\begin{equation}\label{eq:examplept2} \by = \bX^{\prime}\beta+\bD\bc + e_{i} \end{equation}
+\begin{equation} \label{eq:examplept2} \by = \bX^{\prime}\beta+\bD\bc + e_{i} \end{equation}
 
 Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
@@ -105,7 +105,7 @@ This section derives the asymptotic distribution of the F-test of the null hypot
 
 Since the number of restrictions imposed by the null hypothesis and the total number of predictors increase linearly with $n$, some assumptions take an unfamiliar form. However, they are generally analogous to the usual fixed-$k$ asymptotic theory, just extended to be over infinite sequences. The observations are required to be independent, the errors are required to be uncorrelated but allowed vary a bit across groups, and the matrix across all regressors is required to be uniformly positive definite. The first assumption defines the behavior of the regressors and errors.
 
-\begin{assumption}\label{randomArray}
+\begin{assumption} \label{randomArray}
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and
 
 \begin{align*}
@@ -130,7 +130,7 @@ Assumption \ref{randomArray} restricts the errors to be strictly exogenous but h
 
 The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
-\begin{assumption}\label{eq}
+\begin{assumption} \label{eq}
 For each individual, the dependent and independent variables are related through the equations
 $$y_{n,it} = x_{n,it}^{\prime}\beta+z_{n,it}^{\prime}\gamma_{i}+e_{n,it}$$
 
@@ -337,6 +337,29 @@ Lemma \ref{asymnorm} points out that the F-statistic does not converge to the us
 The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (Calhoun (2011)). In the cases explored by Orme and Yamagata (2006, 2014), this converges to their asymptotic variance, but allows for a greater generality in hypothesis tests. Further, this allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
 
 $$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n}) \approx F(q_{n},n(T-L)-K)$$
+
+\begin{theorem}
+Suppose the conditions of Theorem \ref{asymnorm} hold. Define the random variable
+
+$$G_{n} = \eta_{n}\hat F_{n}+(1-\eta_{n}),\quad \eta_{n} = \frac{\sqrt{2(1+c_{n})}}{\nu_{n}}$$
+
+Under (\ref{Rn}), $P(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is the $(1-\alpha)$ critical value of the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
+\end{theorem}
+
+\begin{proof}
+Define a sequence of random variables $\{F_{n}^{*}\}$ such that $F_{n}^{*} \sim F(q_{n},n-k_{n})$. Lemma 2.1 implies that
+
+$$\frac{\sqrt{q_{n}}}{2(1+c_{n})}(F_{n}^{*}-1) \to^{d} N(0,1)$$
+
+and
+
+$$\frac{\sqrt{2(1+c_{n})q_{n}}}{\omega_{n}}(\hat F_{n} -1) \to^{d} N(0,1)$$
+as $q_{n} \to \infty$. As a result,
+
+$$\frac{\sqrt{2(1+c_{n})q_{n}}}{\omega_{n}}(\hat F_{n} -1) =^{d} \frac{\sqrt{q_{n}}}{2(1+c_{n})}(F_{n}^{*}-1) + o(1)$$
+
+and convergence in distribution follows.
+\end{proof}
 
 \subsection{Estimation}
 
