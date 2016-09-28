@@ -363,11 +363,20 @@ and convergence in distribution follows.
 
 \subsection{Estimation}
 
-To generate our estimator, we have to note that the naive estimators of our variance terms are not necessarily well identified. Our estimator for $\bg$ is not consistent, as it takes on finite-sample properties for each individual. As a result, the natural estimators for higher order statistics. We have that
+To generate our estimator, we have to note that the naive estimators of our variance terms are not necessarily well identified. 
 
-$$\hat \beta = (\bX M_{\bZ} \bX)^{-1}\bX M_{\bZ} \by$$
+The usual fixed effect model takes on the form
 
-Converges almost surely to $\beta$ under our assumptions. For a better discussion of this, see Wooldridge (2010, pg 303), and its consistency is provided under Assumption \ref{asymnorm}. Comparably, our estimator for the individual effects has the equivalent form,
+$$y_{it} = x_{it}\beta + \gamma_{i} + u_{it}$$
+which can be rewritten in matrix form as,
+
+$$y_{i} = \bX_{i}\beta+e\gamma_{i}+u_{i}$$
+
+Then, the matrix (covariance) transformation is $Q_{e} = I_{T} - T^{-1}ee'$. However, we can generalize $e$ and $\gamma_{i}$ to be both a set of covariates $\bZ_{i}$ and a set of fixed intercepts and slopes $\bg_{i}$. Then, the Covariance transformation takes on $M_{Z_{i}} = I_{T} - \bZ_{i}'(\bZ_{i}'\bZ_{i})^{-1}\bZ_{i}$. Then, the fixed effect estimator takes on
+
+$$\hat \beta = (\sum_{i=1}^{n}\bX_{i} M_{\bZ_{i}} \bX_{i})^{-1}(\sum_{i}\bX_{i} M_{\bZ_{i}} \by_{i})$$
+
+This estimator is still a consistent estimator of $\beta$. The actual covariance matrix of this estimator is irrelevant for our purposes, as we are trying to estimate the variance for the equation described in Assumption \ref{eq}. Consistency is provided under Assumption \ref{asymnorm}. Comparably, our estimator for the individual effects has the equivalent form,
 
 $$\hat \gamma_{i} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\by_{n,i}$$
 

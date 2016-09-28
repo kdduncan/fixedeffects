@@ -61,6 +61,7 @@ for (j in 1:nsim){
 
 hist(Frslt, freq = FALSE, breaks = 40)
 
+count <- Frslt[Frslt <= 0.05]
 test <- hist(Frslt, freq = FALSE, breaks = 40)
 prob <- test$counts/nsim
 sum(prob)
