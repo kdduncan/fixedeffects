@@ -184,7 +184,7 @@ $$y_{itg} = x_{it}\beta+v_{itg}\gamma_{g}+e_{it}$$
 
 Then, the stacked model takes on the form
 
-$$\by_{n} = \bX_{n}\p \beta+\bV_{n}\p \bg+\be_{n}$$
+$$\by_{n} = \bX_{n}\p \beta+\bV_{n}\p r+\be_{n}$$
 
  In the linear model, the usual within transformation estimators remain unbiased, but are inconsistent. However, by only testing over the set of nuissance parameters, we can cary out within transformation estimator with respect to the shared regressors to get a general form of our estimate for $\bg$. 
 
@@ -202,22 +202,19 @@ As $n \to \infty$, the total sample size $nT \to \infty$ as well for any fixed $
 
 $$\hat \theta_{\null} = (\bV_{g}\p M_{\bX_{n}}\bV_{n})^{-1}\bV_{n}\p M_{\bX_{n}}\by_{n}$$
 
-The Frisch-Waugh-Lowell theorem proves that...
 
 We can also rewrite the F-test as
 
 $$\frac{(RSS_{R}-RSS_{U})/q_{n}}{RSS_{U}/(n(T-L)-K}$$
 
-By the Frisch–Waugh theorem, $RSS_U$ is identical to that obtained from the ordinary least–squares regression of $\tilde y$ on $\tilde X$, so that,
+Then,
 
-\begin{align*} RSS_{U} &= \be_{n}\p M_{\bZ_{n}}M_{\tilde \bX_{n}}M_{\bZ_{n}}\be_{n} \\
-&= \be_{n}\p (M_{\tilde \bX}-P_{Z}) \be_{n} \end{align*}
+\begin{align*} RSS_{U} &= \be_{n}\p (\I-\bM_{\bZ_{n}}\bX_{n}(\bX_{n}'\bM_{\bZ_{n}}\bX_{n})^{-1}M_{\bZ_{n}})\be_{n} \end{align*}
 
-Since $M_{\bZ_{n}}M_{\tilde \bX_{n}}M_{\bZ_{n}} = M_{\bZ_{n}}(M_{\tilde \bX_{n}}-P_{\bZ_{n}} = M_{\tilde \bX_{n}}-P_{\bZ_{n}}$. Similarly, we can write $RSS_{R}$ as,
+and
 
 \begin{align*}
-RSS_{R} &= \be_{n}M_{\bV_{n}}M_{\tilde \bX_{n}}M_{\bV_{n}}\be_{n}\\
- &= \be\p M_{R\bZ_{n}}M_{\tilde \bX_{n}}M_{R\bZ_{n}}\be_{n}
+RSS_{R}-RSS_{U} = M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}
 \end{align*}
 
 Then, the usual F-test can be rewritten as,
@@ -237,13 +234,12 @@ Equivalently, we have
 
 $$\tr(P_{n}) = nL$$
 
-Finally, as by assumption $\bW_{n}$ is balanced, $P_{n,ii,tt}^{*} = q_{n}/nT$ and $P_{n,ii,tt} = \frac{nL}{nT} = L/T$ almost surely.
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
 Under the fixed-$k$ asymptotic framework, as $n \to \infty$, the F-statistic traditionally converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution.
 
-It helps at this point to define several things. Let $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix, where each sub-block can be indexed by $B_{n,ij}$ to be a $T \times T$ submatrix, with $ i = 1,...,n$. Then, $B_{n,ij,ts}$ denotes a specific entry in the submatrix. This can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$. Secondly, if $\bW_{n}$ is balanced, then, $P_{n,ii,tt}^{*} = q_{n}/nT\ a.s.$, and $P_{n,ii,tt} = (k+nL)/nT\ a.s.$. 
+It helps at this point to define several things. Let $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix, where each sub-block can be indexed by $B_{n,ij}$ to be a $T \times T$ submatrix, with $ i = 1,...,n$. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the submatrix. This can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$.
 
 \begin{theorem}\label{asymnorm}
 
@@ -255,7 +251,7 @@ with
 
 \begin{align*}
 &P_{n}^{*} =  M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}\\
-&P_{n} = M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}} \\
+&P_{n} =M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}} \\
 c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1\\
 \omega_{n} &= \frac{\sigma^{2}}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})/(2(1+c_{n})}}
 \end{align*}
@@ -263,18 +259,16 @@ c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T
 
 \begin{proof}
 
-Then, straightforward calculation shows that,
+Straightforward calculation shows that,
 \begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))\be_{n} \mid  \bW_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma^{2}\E(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(1-P_{n,ii,tt}))  \\
 &= \sigma^{2}\sum_{i=1}^{n}\sum_{t=1}^{T}(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n,ii,tt})) \\&= \sigma^{2}\tr\left(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n})\right) = 0\ a.s. \\
 \end{align*}
 
-Then define the variance,
+Then, by Lemma \ref{variance}, we know that,
 
 $$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-\frac{q_{n}}{n(T-l)-k}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
 
-By Lemma \ref{variance}. Then, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\bs$, completing the proof.
-
-
+Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
 \end{proof}
 
 
