@@ -220,6 +220,25 @@ RSS_{R} &= \be_{n}M_{\bV_{n}}M_{\tilde \bX_{n}}M_{\bV_{n}}\be_{n}\\
  &= \be\p M_{R\bZ_{n}}M_{\tilde \bX_{n}}M_{R\bZ_{n}}\be_{n}
 \end{align*}
 
+Then, the usual F-test can be rewritten as,
+
+$$P_{n}^{*} = M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}$$
+
+$$P_{n} = M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}$$
+
+There are a variety of useful relations we can pull out of these relationships,
+
+\begin{align*}\tr(P_{n}^{*}) &= \tr(M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}) \\
+&= \tr((R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}') \\
+&= \tr((R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')=q_{n}
+\end{align*}
+
+Equivalently, we have
+
+$$\tr(P_{n}) = nL$$
+
+Finally, as by assumption $\bW_{n}$ is balanced, $P_{n,ii,tt}^{*} = q_{n}/nT$ and $P_{n,ii,tt} = \frac{nL}{nT} = L/T$ almost surely.
+
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
 Under the fixed-$k$ asymptotic framework, as $n \to \infty$, the F-statistic traditionally converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution.
@@ -235,8 +254,8 @@ Suppose the null hypothesis (\ref{eq:null}) holds. Then,
 with
 
 \begin{align*}
-&P_{n}^{*} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
-&P_{n} = \bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
+&P_{n}^{*} =  M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}\\
+&P_{n} = M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}} \\
 c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1\\
 \omega_{n} &= \frac{\sigma^{2}}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})/(2(1+c_{n})}}
 \end{align*}
