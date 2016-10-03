@@ -275,9 +275,16 @@ Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and th
 \begin{lemma} \label{variance}
 Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))$. Then, for each $n$, we have:
 
-\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= \sum_{t}\left(\sum_{i}\mu_{4,t}A_{ii,tt}^{2}+\sum_{s \neq t}\alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
-&+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j \neq i}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
 \end{align*}
+
+
+\begin{align*}
+ \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j \neq i}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\end{align*}
+
 \end{lemma}
 
 
