@@ -521,14 +521,17 @@ Proof for estimating $\alpha_{j}$ autocovariances
 \begin{proof}
 The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $t$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
+$${a^2 b^2 - 2 a A b^2 + A^2 b^2 - 2 a^2 b B + 4 a A b B - 2 A^2 b B + 
+  a^2 B^2 - 2 a A B^2 + A^2 B^2}$$
 
-\begin{align*}\hat \alpha_{t-s} &= \E\left( (\e_{n,it}-\sum_{u}P_{\tilde \bX,ts}\e_{n,iu})^{2}(\e_{n,is}-\sum_{u}P_{\tilde \bX,tu}\e_{n,iu})^{2}\right) \\
+\begin{align*}\hat \alpha_{t-s} &= \E\left( (\e_{n,it}-\sum_{u}P_{\tilde \bX,tu}\e_{n,iu})^{2}(\e_{n,is}-\sum_{u}P_{\tilde \bX,su}\e_{n,iu})^{2}\right) \\
 &= \alpha_{t-s}-2\sum_{u}P_{\tilde \bX,tu}\E(\e_{iu}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
-&+\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{\tilde \bX,tu}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
-&+4\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,tw}\E(\e_{tu}\e_{tv}\e_{iw}\e_{is} \mid \bW_{n}) \\
-&+\sum_{u,v}P_{\tilde \bX,su}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}^{2} \mid \bW_{n})+\sum_{u,v,w,r}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}P_{\tilde \bX,sr}\E(\e_{iu}\e_{iv}\e_{iw}\e_{ir}\mid \bW_{n}) \\
+&+\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{\tilde \bX,su}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
+&+4\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}\E(\e_{tu}\e_{tv}\e_{iw}\e_{is} \mid \bW_{n}) \\
+&+\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,sv}P_{\tilde \bX,sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{it}\mid\bW_{n})+\sum_{u,v}P_{\tilde \bX,su}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}^{2} \mid \bW_{n}) \\
+&+\sum_{u,v,w,r}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}P_{\tilde \bX,sr}\E(\e_{iu}\e_{iv}\e_{iw}\e_{ir}\mid \bW_{n}) \\
 &= \alpha_{t-s}(1-2P_{\tilde \bX,tt}+P_{\tilde \bX,tt}^{2}-2P_{\tilde \bX,ss}+4P_{\tilde \bX,tt}P_{\tilde \bX,ss}-2P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}+P_{\tilde \bX,ss}^{2}+\sum_{j}P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}^{2}) \\
-&+ \sum_{t}\mu_{4,t}
+&+ \mu_{4}(P_{\tilde \bX,ss}^{2}+\sum_{t}P_{\tilde \bX,st}^{2}+\sum_{u}P_{\tilde \bX,tu}^{2}P_{\tilde \bX,su}^{2})
 \end{align*}
 
 The results follows from the following limits:
