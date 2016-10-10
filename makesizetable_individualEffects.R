@@ -1,5 +1,5 @@
 set.seed(1989)
-nsim <- 2
+nsim <- 10
 
 #### test notes ###
 # running the mcdesign with nsim = 50 and n = 100 did not throw any errors (x3)
@@ -66,14 +66,18 @@ rpval <- function(n,T,rx, px, re) {
 
 ### MONTE-CARLO ###
 
+
+
+## throwing errors, running the 'replicate(nsim, { ...})' part runs fine.
+# taking the rowMeans over this is not
 domc <- function(mcdesign, nsim, size = 0.05) {
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
-    simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
-      rx <- eval(parse(text = paste("r", mcdesign[i,]$x, sep = "")))
-      px <- eval(parse(text = paste("p", mcdesign[i,]$x, sep = "")))
-      re <- eval(parse(text = if (is.na(mcdesign[i,]$edf)) {mcdesign[i,]$e} else {paste("function(n)", mcdesign[i,]$e, "(n,", mcdesign[i,]$edf, ")")}))
+    simavg <- colMeans(as.data.frame(with(mcdesign[i,], replicate(nsim, {
+      rx <- eval(parse(text = paste("r", x, sep = "")))
+      px <- eval(parse(text = paste("p", x, sep = "")))
+      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
       rpval(n,T, rx, px, re)
-    })) < size)
+    })) < size))
     data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
   }))
 }
