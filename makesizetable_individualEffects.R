@@ -1,5 +1,5 @@
 set.seed(1989)
-nsim <- 20
+nsim <- 2
 
 #### test notes ###
 # running the mcdesign with nsim = 50 and n = 100 did not throw any errors (x3)
@@ -15,19 +15,18 @@ require(geoR)
 
 mcdesign <- expand.grid(n = c(100,200,600), # number of observations
                         T = c(5,10,20),
-                        x = c("norm","cauchy"), # what distribution to pull regressors from
-                        e = c("rt", "re2"), # error term structure
-                        edf = c(5, 30), #  effective degrees of freedom if using the students t-test
-                         stringsAsFactors = FALSE)
+                        x = c("norm","cauchy"),
+                        e = c("rt", "re2"),
+                        edf = c(5, 30), stringsAsFactors = FALSE)
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
 row.names(mcdesign) <- seq_along(mcdesign$n)
 
+# runs test given a bunch of covariates
 rpval <- function(n,T,rx, px, re) {
-
   sub1 <- seq(1,n*T,by = T)
   sub2 <- seq(1,n*3, by = 3)
-  # now matches Orme and Yamagata 2014
+  
   x <- c() # shared coefficients
   z <- matrix(0,n*T,n*3) # stacked fixed effect regressors
   for (i in 1:n){
@@ -40,33 +39,6 @@ rpval <- function(n,T,rx, px, re) {
     x <- rbind(x,xt)
     z[sub1[i]:(sub1[i]+T-1),sub2[i]:(sub2[i]+2)] <- xt
   }
-  
-
-  # how do I want to fit in my extra regressors?
-  
-  # homoskedasticity
-  y1 <- x[,1]+x[,2]*2+x[,3]*3+re(n)
-  
-  # cross-sectional one-break-in-volatitility Heteroskedastcitiy
-  sig1 <- 0.5
-  sig2 <- 1.5
-  b <- ceiling(n/2)
-  u <- c(sig1*re2(T*b),sig2*re(T*(n-b)))
-  
-  y2 <- x[,1]+x[,2]*2+x[,3]*3+u
-  
-  # time series one-break-in-volatility heteroskedasticity
-  sig1 <- 0.5
-  sig2 <- 1.5
-  b <- ceiling(T/2)
-  u <- rep(c(sig1*re(b),sig2*re(T-b)),n)
-  
-  y3 <- x[,1]+x[,2]*2+x[,3]*3+re(n*T)
-  
-  # conditional heteroskedasticity depending on a regressor
-  sig <- rinvchisq(n*T,1,scale = (x[,2]-1)/30)
-  
-  y4 <- x[,1]+x[,2]*2+x[,3]*3+sig*+re(n)
   
   # time series conditional heteroskedasticity
   u <- c()
@@ -81,44 +53,30 @@ rpval <- function(n,T,rx, px, re) {
     ut <- ut[51:length(t2)]
     u <- c(u,ut)
   }
-
   
-  y5 <- x[,1]+x[,2]*2+x[,3]*3+u
+  
+  y <- x[,1]+x[,2]*2+x[,3]*3+u
   
   
   # calculates the f and normal approximation for now
-  stats1 <- AllStats(y1, X.null = x, X.alt = z)
-  stats2 <- AllStats(y2, X.null = x, X.alt = z)
-  stats3 <- AllStats(y3, X.null = x, X.alt = z)
-  stats4 <- AllStats(y4, X.null = x, X.alt = z)
-  stats5 <- AllStats(y5, X.null = x, X.alt = z)
+  stats <- AllStats(y, X.null = x, X.alt = z)
   
-  
-  c("F1"    = pf(stats1[1], (n-1)*3 ,n*(T-3), lower.tail = FALSE),
-    "F2"    = pf(stats2[1], (n-1)*3 ,n*(T-3),lower.tail = FALSE),
-    "F3"    = pf(stats3[1], (n-1)*3 ,n*(T-3),lower.tail = FALSE),
-    "F4"    = pf(stats4[1], (n-1)*3 ,n*(T-3),lower.tail = FALSE),
-    "F5"    = pf(stats5[1], (n-1)*3 ,n*(T-3),lower.tail = FALSE),
-    "N1"    = pnorm(stats1[2], lower.tail = FALSE),
-    "N2"    = pnorm(stats2[2], lower.tail = FALSE),
-    "N3"    = pnorm(stats3[2], lower.tail = FALSE),
-    "N4"    = pnorm(stats4[2], lower.tail = FALSE),
-    "N5"    = pnorm(stats5[2], lower.tail = FALSE))
+  c("F" = pf(stats[1], (n-1)*3 ,n*(T-3),lower.tail = FALSE))
 }           
-
 
 ### MONTE-CARLO ###
 
-domc <- function(mcdesign, nsim, het = FALSE, size = 0.05) {
+domc <- function(mcdesign, nsim, size = 0.05) {
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
     simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
-      rx <- eval(parse(text = paste("r", x, sep = ""))) # rnorm or rcauchy gives draws from the distribution
-      px <- eval(parse(text = paste("p", x, sep = ""))) # pnorm gives distribution function
-      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
+      rx <- eval(parse(text = paste("r", mcdesign[i,]$x, sep = "")))
+      px <- eval(parse(text = paste("p", mcdesign[i,]$x, sep = "")))
+      re <- eval(parse(text = if (is.na(mcdesign[i,]$edf)) {mcdesign[i,]$e} else {paste("function(n)", mcdesign[i,]$e, "(n,", mcdesign[i,]$edf, ")")}))
       rpval(n,T, rx, px, re)
     })) < size)
     data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
-  }))}
+  }))
+}
 
 ### GENERAL FUNCTIONS ###
 
@@ -129,13 +87,13 @@ AllStats <-
     n <- length(Y)
     k <- dim(X.alt)[2]
     nrst <- k - dim(X.null)[2]
-    sdest <- sdf(Y, X.null, X.alt, P.null, P.alt)
+    #sdest <- sdf(Y, X.null, X.alt, P.null, P.alt)
     
     ## Finally, calculate and return the different tests.
     fvalue <- fstat(Y, X.null, X.alt, P.null, P.alt)
-    nvalue <- (fvalue - 1) / sdest
+    #nvalue <- (fvalue - 1) / sdest
     
-    c(fvalue, nvalue)
+    c(fvalue)
   }
 
 fstat <-
@@ -159,7 +117,6 @@ cterm.proposed <- function(n, k, nrst)
 cterm <-function(n, k, nrst)
   (n - k)^2 / (n - k - 2)^2 * (nrst + n - k - 2) / (n - k - 4) - 1
 
-# throwing errors!
 sdf <-
   function(Y, X.null, X.alt, P.null = P(X.null), P.alt = P(X.alt), useProposed = FALSE) {
     dim(Y) <- NULL
@@ -231,13 +188,6 @@ ekurtosis <- function(Y, X, P.X = P(X)) {
 }
 
 ## homoskedastic monte carlo
-mc.hom <- domc(mcdesign, nsim, FALSE)
-
-mc.hom.N <- mc.hom[mc.hom$stat == "N",]
-mc.hom.f <- mc.hom[mc.hom$stat == "F",]
-mc.hom.Wald <- mc.hom[mc.hom$stat == "Wald",]
-
-## heteroskedastic monte carlo
-# mc.het <- domc(mcdesign, nsim, TRUE)
+mc.hom <- domc(mcdesign, nsim)
 
 save(mc.hom, file = "makesizetable.Rdata")
