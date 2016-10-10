@@ -303,7 +303,7 @@ Since $A$ is symmetric, we have,
 &+\sum_{i=1}\left(\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}\mid \bW_{n})A_{ii,tt}A_{kk,ss})\right)
 \end{align*}
 
-Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$ for $j = \pm 1, \pm 2,...$, and that $\E(\e_{n,it}^{4} \mid \bW_{n}) = \mu_{4,t},\ i = 1,...,n$
+Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$ for $j = \pm 1, \pm 2,...$, and that $\E(\e_{n,it}^{4} \mid \bW_{n}) = \mu_{4},\ i = 1,...,n;\ t = 1,...,T$
 
 \begin{align*}
 \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
@@ -342,10 +342,6 @@ and
 
 \begin{equation}
 \frac{\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n}-(n(T-l)-k)\sigma^{2}}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
-\end{equation}
-
-\begin{equation}
-\frac{\frac{1}{nT}\sum_{i=1}^{n}\be_{n,i}\p\be_{n,i}}{\sqrt{\frac{1}{2nT(T-1)}\sum_{i=1}^{n}(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i})^{2}}} - \omega_{n} \to^{p} 0
 \end{equation}
 \end{lemma}
 
@@ -490,8 +486,9 @@ Suppose the conditions of \ref{asymnorm} hold. Then,
 
 where
 
-\begin{align*} \hat \nu^{2} &= \sum_{t}\left(\sum_{i}\hat \mu_{4,t} A_{ii,tt}^{2}+\sum_{s \neq t}\hat \alpha_{t-s}A_{ii,tt}A_{ii,ss}\right) \\
-&+ \sum_{i}\sum_{j \neq i}\sum_{t}\sum_{s}\hat{•}\alpha_{t-s}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\begin{align*} \hat \nu^{2} &= (\mu_{4}-3\sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\sigma^{4}2(1+c_{n})\\
+&+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j}(\alpha_{t-s}-\sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
 \end{align*}
 
 If, in addition, the null hypothesis is true then (\ref{eq:est}) also holds with the residuals from the restricted model replacing each $\hat \e_{n,it}$ and $P_{n,..} - P_{n,...}^{*}$ replacing each instance of $P_{n,...}$ in 
@@ -505,7 +502,7 @@ To solve this we need estimators for $\alpha_{j},\ j = 1,...,T_1$, and $\mu_{4,t
 Proof for estimating $\alpha_{j}$ autocovariances
 \end{lemma}
 \begin{proof}
-The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $t$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
+The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $s$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
 $${a^2 b^2 - 2 a A b^2 + A^2 b^2 - 2 a^2 b B + 4 a A b B - 2 A^2 b B + 
   a^2 B^2 - 2 a A B^2 + A^2 B^2}$$
@@ -513,35 +510,37 @@ $${a^2 b^2 - 2 a A b^2 + A^2 b^2 - 2 a^2 b B + 4 a A b B - 2 A^2 b B +
 \begin{align*}\E(\e_{n,it}^{2}\e_{n,is}^{2}) &= \E\left( (\e_{n,it}-\sum_{u}P_{\tilde \bX,tu}\e_{n,iu})^{2}(\e_{n,is}-\sum_{u}P_{\tilde \bX,su}\e_{n,iu})^{2}\right) \\
 &= \alpha_{t-s}-2\sum_{u}P_{\tilde \bX,tu}\E(\e_{iu}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
 &+\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{\tilde \bX,su}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
-&+4\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}\E(\e_{tu}\e_{tv}\e_{iw}\e_{is} \mid \bW_{n}) \\
-&+\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,sv}P_{\tilde \bX,sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{it}\mid\bW_{n})+\sum_{u,v}P_{\tilde \bX,su}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}^{2} \mid \bW_{n}) \\
+&+4\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{is} \mid \bW_{n}) \\
+&+\sum_{u,v}P_{\tilde \bX,su}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}^{2} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,sv}P_{\tilde \bX,sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{it}\mid\bW_{n}) \\
 &+\sum_{u,v,w,r}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}P_{\tilde \bX,sr}\E(\e_{iu}\e_{iv}\e_{iw}\e_{ir}\mid \bW_{n}) \\
-&= \alpha_{t-s}(1-2P_{\tilde \bX,tt}+P_{\tilde \bX,tt}^{2}-2P_{\tilde \bX,ss}+4P_{\tilde \bX,tt}P_{\tilde \bX,ss}-2P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}+P_{\tilde \bX,ss}^{2}+\sum_{j}P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}^{2}) \\
-&+ \mu_{4}(P_{\tilde \bX,ss}^{2}+\sum_{t}P_{\tilde \bX,st}^{2}+\sum_{u}P_{\tilde \bX,tu}^{2}P_{\tilde \bX,su}^{2})
+&= \alpha_{t-s}(1-2P_{tt}+P_{tt}^{2}-2P_{ss}+4P_{\tt}P_{ss}+4P_{ts}P_{st}-2P_{tt}^{2}P_{ss}-2P_{tt}P_{ts}P_{st}-P_{ts}P_{tt}P_{st} \\
+&+P_{\tilde \bX,ss}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ss}P_{\tilde \bX,st}-2P_{\tilde \bX,ts}P_{\tilde \bX,st}P_{\tilde \bX,ss}-2P_{\tilde \bX,tt}P_{\tilde \bX,ss}P_{\tilde \bX,ss}+\sum_{u}P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}^{2}) \\
+&+\sum_{u}\alpha_{u-s}(P_{tu}^{2}-2P_{tu}P_{tu}P_{ss}-2P_{tu}P_{ts}P_{su}-2P_{ts}P_{tu}P_{su}...) \\
+&+\sum_{u}\alpha_{t-u}(P_{su}^{2}-2P_{su}-2P_{tu}P_{su}P_{st}-2P_{tu}P_{st}P_{su}-2P_{tt}P_{su}^{2})\\
+&+\sum_{u,v}\alpha_{u-v}(2P_{uu}P_{uu}P_{vv}P_{vv}+2P_{uv}P_{uu}P_{vu}P_{vv}) \\
+&+ \mu_{4}(P_{\tilde \bX,ts}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ts}P_{\tilde \bX,ss}+P_{\tilde \bX,st}P_{\tilde \bX,st}+\sum_{u}P_{\tilde \bX,st}^{2}+\sum_{u}P_{\tilde \bX,tu}^{2}P_{\tilde \bX,su}^{2})
 \end{align*}
 
 The results follows from the following limits:
-\end{proof}
 
-
-\begin{lemma} \label{fourth}
-Proof for estimating $\hat \mu_{4,t}$
-\end{lemma}
-
-\begin{proof}
-we need to develop an estimator for $\mu_{4,t}$. First, we fix $t = 1,...,T$, then,
 \begin{align*}
-\E(\hat{\e}_{n,it}^{4}) &= \E\left( (\e_{n,it} - \sum_{j=1}^{n}P_{n,ij,tt}\e_{n,jt})^{4}\right) \\
-&= \mu_{4,t}-4\sum_{j}P_{n,ij,tt}\E(\e_{n,it}\e_{n,it}^{3}\mid \bW_{n})+6\sum_{j,k}P_{n,ij,tt}P_{n,ik,tt}\E(\e_{n,jt}\e_{n,kt}\e_{n,it}^{2}\mid \bW_{n}) \\
-&-4\sum_{j,k,l}P_{n,ij,tt}P_{n,ik,tt}P_{n,il,tt}\E(\e_{jt}\e_{kt}\e_{lt}\e_{it}\mid \bW_{n}) \\
-&+\sum_{j,k,l,m}P_{n,ij,tt}P_{n,ik,tt}P_{n,il,tt}P_{n,im,tt}\E(\e_{n,jt}\e_{n,kt}\e_{n,lt}\e_{mt}\mid \bW_{n}) \\
-&= \mu_{4,t}(1-4P_{ii,tt}+6P_{ii,tt}^{2}-4P_{ii,tt}^{3}+\sum_{j}P_{ij,tt}^{4}) \\
-&+\sum_{s}\alpha_{t-s}(6\sum_{j \neq i}P_{ij,ts}^{2}-12\sum_{j \neq i}P_{ii,ts}P_{ij,ts}^{2}+3\sum_{j}P_{ij,ts}^{2}\sum_{k \neq j}P_{jk,ts}^{2})
+n^{-1}\sum_{i}\e_{n,it}^{2}\e_{n,is}^{2} &= \alpha_{t-s}+o_{p}(1) \\
+n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{t}P_{ii,tt}+o_{p}(1) \\
+n^{-1}\sum_{i}\e_{it}^{2}\e_{is}^{2}P_{ii,tt}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{t}P_{ii,tt}^{2}+o_{p}(1) \\
 \end{align*}
 
-The results follows from the following limits:
-\end{proof}
 
+
+
+Next, note that if $s = t$, we have $\E(\e_{it}^{4})$, now we can think of this as trying to estimating $T^{2}$ variables with $T^{2}$ equations. We can then define this as a matrix in the form
+
+$$ E = Ab$$
+
+Where $E$ is a column vector of the expected values, $A$ is a matrix of the linear constant terms implies earlier in the proof, and $b$ is the set of terms trying to be estimated. If we can show that we can invert $A$, we can show that,
+
+$$b = A^{-1}E$$
+
+in which case, we can claim $$b = n^{-1}\sum_{i}A_{i}^{-1}E_{i}+o_{p}(1)$$ almost surely.\end{proof}
 
 \begin{corollary}
 
@@ -571,19 +570,6 @@ Homoskedastcitiy
 
 $$\sigma_{it} = \sigma = 1$$
 
-Cross Sectional One-Break-in-Volatility Heteroskedastcity
-
-\begin{align*} \sigma_{it} &= \sigma_{1},\quad i = 1,...,N_{1}, t = 1,...,T \\
-&= \sigma_{2}, \quad i = N_{1},...,n, t = 1,...,T\end{align*}
-
-With $N_{1} = \lceil n/2 \rceil$.
-
-Time Series One-Break-in-Volatility Heteroskedasticity
-
-\begin{align*} \sigma_{it} &= \sigma_{1},\quad i = 1,...,n,\ t = 1,...,T_{1} \\
-&= \sigma_{2}, \quad i = 1,...,n, t = T_{1},...,T\end{align*}
-
-With $T_{1} = \lceil T/2 \rceil$.
 
 Conditional heteroskedastcitity depending on a regressor
 
