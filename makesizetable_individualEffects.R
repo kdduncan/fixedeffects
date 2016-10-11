@@ -1,5 +1,5 @@
 set.seed(1989)
-nsim <- 5
+nsim <- 1000
 
 #### test notes ###
 # running the mcdesign with nsim = 50 and n = 100 did not throw any errors (x3)
