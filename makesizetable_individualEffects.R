@@ -72,13 +72,13 @@ rpval <- function(n,T,rx, px, re) {
 # taking the rowMeans over this is not
 domc <- function(mcdesign, nsim, size = 0.05) {
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
-    simavg <- colMeans(as.data.frame(with(mcdesign[i,], replicate(nsim, {
+    simavg <- colMeans(as.matrix(with(mcdesign[i,], replicate(nsim, {
       rx <- eval(parse(text = paste("r", x, sep = "")))
       px <- eval(parse(text = paste("p", x, sep = "")))
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
       rpval(n,T, rx, px, re)
     })) < size))
-    data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
+    data.frame(mcdesign[i,], stat = "F", r.prob = simavg, row.names = seq_along(simavg))
   }))
 }
 

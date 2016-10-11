@@ -482,7 +482,7 @@ Where $P_{\tilde \bZ_{n,i}} = \bZ_{n,i}(Z_{n,i}\p M_{X_{n,i}}\bZ_{n,i})^{-1}\bZ_
 Note that we can generalize this to the stacked equation. Let $\be_{n,it}$ benote the $i$th's individual's, observation in period $t$, $\bZ_{n,ii}$ be the $T \times L$ submatrix conforming to individual $i$'s onbservatoin, and $\bZ_{n,ii,t}$ be the $1 \times L$ array for each individual time period. Then,
 
 \begin{align*} \hat e_{n,it} &= \e_{n,it} - \bZ_{n,ii,t}(\hat \bg - \bg) \\ 
-&= \e_{n,it} - \bZ_{n,i}(\bZ_{n,i}\p M_{X_{n}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n}}
+&= \e_{n,it} - \bZ_{n,i}(\bZ_{n,i}\p M_{X_{n}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n}}\be_{n,i}
 \end{align*}
 
 \begin{theorem}
@@ -511,9 +511,6 @@ Proof for estimating $\alpha_{j}$ autocovariances
 \begin{proof}
 The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $s$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
-$${a^2 b^2 - 2 a A b^2 + A^2 b^2 - 2 a^2 b B + 4 a A b B - 2 A^2 b B + 
-  a^2 B^2 - 2 a A B^2 + A^2 B^2}$$
-
 \begin{align*}\E(\e_{n,it}^{2}\e_{n,is}^{2}) &= \E\left( (\e_{n,it}-\sum_{u}P_{\tilde \bX,tu}\e_{n,iu})^{2}(\e_{n,is}-\sum_{u}P_{\tilde \bX,su}\e_{n,iu})^{2}\right) \\
 &= \alpha_{t-s}-2\sum_{u}P_{\tilde \bX,tu}\E(\e_{iu}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
 &+\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{\tilde \bX,su}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
@@ -528,7 +525,30 @@ $${a^2 b^2 - 2 a A b^2 + A^2 b^2 - 2 a^2 b B + 4 a A b B - 2 A^2 b B +
 &+ \mu_{4}(P_{\tilde \bX,ts}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ts}P_{\tilde \bX,ss}+P_{\tilde \bX,st}P_{\tilde \bX,st}+\sum_{u}P_{\tilde \bX,st}^{2}+\sum_{u}P_{\tilde \bX,tu}^{2}P_{\tilde \bX,su}^{2})
 \end{align*}
 
-The results follows from the following limits:
+Now we set up a $T^{2} \times 1$ column vector of..
+
+$$b = \left[\begin{array}{c} \E(\e_{i1}^{2}\e_{i1}^{2}) \\ \E(\e_{i1}^{2}\e_{i2}^{2}) \\ \vdots
+\\ \E(\e_{i2}^{2}\e_{i1}^{2}) \\ \vdots \\ \E(\e_{iT}^{2}\e_{iT}^{2}) \end{array}\right]$$
+
+Similarly we can then define a matrix
+
+$$\phi = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1} \end{array}\right]$$
+
+And finally a matrix
+
+$$\boldsymbol{\psi} = \left[\begin{array}{cccc} \psi_{11} & \psi_{12} & \vdots & \psi_{1T}\\
+\psi_{21} & \vdots & & \\
+\vdots \\
+\vdots & \vdots & \vdots & \psi_{TT}
+\end{array}\right]$$
+
+That contains the linear terms from our expected values in it. This describes the system of equations and the coefficients we are trying to identify. Next, we show that $\psi^{-1}$ exists and is unique. First, $\psi$ is a square matrix so need to show $det(\psi) \neq 0$.....
+
+Thus, we get that,
+
+\begin{equation}\psi^{-1}b = \phi \end{equation} 
+
+Then, our results follows from the following limits (we do $n^{-1}\sum_{i}\psi_{i}^{-1}e_{it}^{2}\e_{is}^{2} \to^{p} \alpha_{t-s}$)
 
 \begin{align*}
 n^{-1}\sum_{i}\e_{n,it}^{2}\e_{n,is}^{2} &= \alpha_{t-s}+o_{p}(1) \\
