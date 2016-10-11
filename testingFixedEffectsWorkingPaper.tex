@@ -478,6 +478,13 @@ First, we need to estimate $\sigma_{t}$ for all $t = 1,...,T$. First, note that 
  \end{align*}
 
 Where $P_{\tilde \bZ_{n,i}} = \bZ_{n,i}(Z_{n,i}\p M_{X_{n,i}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n,i}}$.
+
+Note that we can generalize this to the stacked equation. Let $\be_{n,it}$ benote the $i$th's individual's, observation in period $t$, $\bZ_{n,ii}$ be the $T \times L$ submatrix conforming to individual $i$'s onbservatoin, and $\bZ_{n,ii,t}$ be the $1 \times L$ array for each individual time period. Then,
+
+\begin{align*} \hat e_{n,it} &= \e_{n,it} - \bZ_{n,ii,t}(\hat \bg - \bg) \\ 
+&= \e_{n,it} - \bZ_{n,i}(\bZ_{n,i}\p M_{X_{n}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n}}
+\end{align*}
+
 \begin{theorem}
 Suppose the conditions of \ref{asymnorm} hold. Then,
 
