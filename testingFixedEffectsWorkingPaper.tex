@@ -511,7 +511,7 @@ Proof for estimating $\alpha_{j}$ autocovariances
 \begin{proof}
 The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $s$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
-\begin{align*}\E(\e_{n,it}^{2}\e_{n,is}^{2}) &= \E\left( (\e_{n,it}-\sum_{u}P_{\tilde \bX,tu}\e_{n,iu})^{2}(\e_{n,is}-\sum_{u}P_{\tilde \bX,su}\e_{n,iu})^{2}\right) \\
+\begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2}) &= \E\left( (\e_{n,it}-\sum_{u}P_{\tilde \bX,tu}\e_{n,iu})^{2}(\e_{n,is}-\sum_{u}P_{\tilde \bX,su}\e_{n,iu})^{2}\right) \\
 &= \alpha_{t-s}-2\sum_{u}P_{\tilde \bX,tu}\E(\e_{iu}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
 &+\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{\tilde \bX,su}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
 &+4\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{is} \mid \bW_{n}) \\
@@ -527,8 +527,8 @@ The trick of this drawing all $n$ observations from time period $t$, and then al
 
 Now we set up a $T^{2} \times 1$ column vector of..
 
-$$b = \left[\begin{array}{c} \E(\e_{i1}^{2}\e_{i1}^{2}) \\ \E(\e_{i1}^{2}\e_{i2}^{2}) \\ \vdots
-\\ \E(\e_{i2}^{2}\e_{i1}^{2}) \\ \vdots \\ \E(\e_{iT}^{2}\e_{iT}^{2}) \end{array}\right]$$
+$$b = \left[\begin{array}{c} \E(\hat \e_{i1}^{2}\hat \e_{i1}^{2}) \\ \E(\hat \e_{i1}^{2}\hat \e_{i2}^{2}) \\ \vdots
+\\ \E(\hat \e_{i2}^{2}\hat \e_{i1}^{2}) \\ \vdots \\ \E(\hat \e_{iT}^{2}\hat \e_{iT}^{2}) \end{array}\right]$$
 
 Similarly we can then define a matrix
 
@@ -548,7 +548,7 @@ Thus, we get that,
 
 \begin{equation}\psi^{-1}b = \phi \end{equation} 
 
-Then, our results follows from the following limits (we do $n^{-1}\sum_{i}\psi_{i}^{-1}e_{it}^{2}\e_{is}^{2} \to^{p} \alpha_{t-s}$)
+Then, our results follows from the following limits (we do $n^{-1}\sum_{i}\psi_{i}^{-1}\hat e_{it}^{2}\hat \e_{is}^{2} \to^{p} \alpha_{t-s}$)
 
 \begin{align*}
 n^{-1}\sum_{i}\e_{n,it}^{2}\e_{n,is}^{2} &= \alpha_{t-s}+o_{p}(1) \\
@@ -556,18 +556,7 @@ n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_
 n^{-1}\sum_{i}\e_{it}^{2}\e_{is}^{2}P_{ii,tt}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{t}P_{ii,tt}^{2}+o_{p}(1) \\
 \end{align*}
 
-
-
-
-Next, note that if $s = t$, we have $\E(\e_{it}^{4})$, now we can think of this as trying to estimating $T^{2}$ variables with $T^{2}$ equations. We can then define this as a matrix in the form
-
-$$ E = Ab$$
-
-Where $E$ is a column vector of the expected values, $A$ is a matrix of the linear constant terms implies earlier in the proof, and $b$ is the set of terms trying to be estimated. If we can show that we can invert $A$, we can show that,
-
-$$b = A^{-1}E$$
-
-in which case, we can claim $$b = n^{-1}\sum_{i}A_{i}^{-1}E_{i}+o_{p}(1)$$ almost surely.\end{proof}
+\end{proof}
 
 \begin{corollary}
 

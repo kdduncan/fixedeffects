@@ -23,6 +23,8 @@ mcdesign <- unique(mcdesign)
 row.names(mcdesign) <- seq_along(mcdesign$n)
 
 # runs test given a bunch of covariates
+
+# rx, and px never actually interact with this rpval function!!!
 rpval <- function(n,T,rx, px, re) {
   sub1 <- seq(1,n*T,by = T)
   sub2 <- seq(1,n*3, by = 3)
