@@ -15,7 +15,6 @@ require(geoR)
 
 mcdesign <- expand.grid(n = c(100,200,600), # number of observations
                         T = c(5,10,20),
-                        x = c("norm","cauchy"),
                         e = c("rt", "re2"),
                         edf = c(5, 30), stringsAsFactors = FALSE)
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
@@ -25,7 +24,7 @@ row.names(mcdesign) <- seq_along(mcdesign$n)
 # runs test given a bunch of covariates
 
 # rx, and px never actually interact with this rpval function!!!
-rpval <- function(n,T,rx, px, re) {
+rpval <- function(n,T, re) {
   sub1 <- seq(1,n*T,by = T)
   sub2 <- seq(1,n*3, by = 3)
   
@@ -75,10 +74,8 @@ rpval <- function(n,T,rx, px, re) {
 domc <- function(mcdesign, nsim, size = 0.05) {
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
     simavg <- colMeans(as.matrix(with(mcdesign[i,], replicate(nsim, {
-      rx <- eval(parse(text = paste("r", x, sep = "")))
-      px <- eval(parse(text = paste("p", x, sep = "")))
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-      rpval(n,T, rx, px, re)
+      rpval(n,T, re)
     })) < size))
     data.frame(mcdesign[i,], stat = "F", r.prob = simavg, row.names = seq_along(simavg))
   }))
