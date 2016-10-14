@@ -6,6 +6,8 @@
 \usepackage[small]{caption}
 \usepackage{setspace}
 
+\usepackage[nottoc]{tocbibind}
+
 \newtheorem{example}{Example}[section]
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{assumption}{Assumption}[section]
@@ -56,21 +58,17 @@ This paper develops a multiple hypothesis test to for fixed effects in panel dat
 
 \section{Introduction}
 
-Consider the basic linear panel data model
+Consider the basic linear panel data model with $n$ individuals and a fixed number, $T$, of time periods
 
-$$y_{it} = x_{it}\p\beta+\e_{it},\quad i = 1,..,n; t = 1,...,T$$
+$$y_{it} = x_{it}\p\beta+\e_{it}$$
  
-With $x_{it}, \e_{it}$ independent. In many applications researchers may believe that a subset of regression coefficients vary across individuals. In these cases, claims of error term independence may break down. As a result, we may believe the true model for each individual is,
+With $x_{it}, \e_{it}$ independent. In many applications researchers may believe that a subset of coefficients vary across individuals. As a result, we may believe the true model for each individual is,
 
 $$y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T$$
 
-Usually estimation of $\beta$ is carried out through fixed effect estimation (Wooldridge (2010) pg. 300). However researchers may want to perform multiple hypothesis tests on these fixed effects, for example to test if they're equal to the Pooled OLS constant, or equal across some grouping mechanism. In these cases the number of possible hypotheses grows with the sample size. Existing literature has shown that traditional F-tests over reject in these settings. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis about these coefficients when $k/nT$ remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit. As a result, we derive a modified F-test for linear hypotheses for fixed effects as $k/nT$ remains positive in the limit or fixed-$k$ asymptotics. This enables researchers to work on a spectrum of possible hypothesis and asymptotic frameworks using a single method.
+Usually estimation of $\beta$ is carried out through fixed effect estimation (Wooldridge (2010) pg. 300). However researchers may want to perform multiple hypothesis tests on these fixed effects, for example to test if they're equal to the Pooled OLS constant, or equal across some grouping mechanism. In these cases the number of possible hypotheses grows with the sample size. Existing literature has shown that traditional F-tests over reject in these settings. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on $\gamma_{i}$ across individuals. As a result, the number of regressors to the number of observations remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit.
 
-This problem is particularly troublesome in the sense that each estimator for group specific fixed effects are effectively finite sample results, and thus are unbiased but inconsistent. As $n$ grows, so do our number of inconsistent estimators, and controlling for them takes some care. Namely, asymptotic corrections are made for each of our estimators. It is easy to create cases where lacking these asymptotic corrections, nor properly accounting for the differing variance estimators, could lead to drastically poor results for the traditional F-statistic.
-
-[note at least for presentations, can I at least generate examples where this is true? Even if this isn't included in the paper]
-
-A motivating applied example is the linear model with a fixed intercept for each individual left as a dummy variable (Wooldridge (2010) pg. 304). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
+A motivating example is the linear model with a fixed intercept for each individual left as a dummy variable (Wooldridge (2010) pg. 304). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
 
 \begin{equation} \label{eq:example}\by_{i} = \bX_{i}^{\prime}\beta +c_{i}\iota_{T}+\be_{i} \end{equation}
 
@@ -84,20 +82,15 @@ Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
 Which implies the null hypothesis
 
-\begin{equation} H_{0}: c_{i} = \beta_{0}:\quad \forall i \end{equation}
+\begin{equation} H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i \end{equation}
 
-As $n \to \infty$ the dimensionality of the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper size and power in these situations with a modified F-test, even in cases with heteroskedasticity. Our paper extends this work into both generalized fixed effects, including both fixed intercepts and slopes, and generalized hypothesis.
+As $n \to \infty$ the number of restrictions on the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper size using a modified F-test, even in cases with heteroskedasticity. Our paper extends this work into both generalized fixed effects, including both fixed intercepts and slopes, and a more generalized hypothesis.
 
-A variety of recently papers could make use of this test. Chetty (2011) examines the value added of teachers through enabling a single fixed effect constant on the future earnings equations of students. Throughout, there are a number of individual teacher and time specific estimates, and a plethora of unexplored hypothesis to test on the stability or relationship between teachers over time, within the same school, etc. They then use these estimates to calculate impacts of teacher value added on student outcomes. Doing multiple hypothesis tests on the teacher value added, can help improve second stage estimation procedures.
+A good application of this test is for research on teacher value added. Chetty, Friedman, and Rockoff (2011) examines the value added of teachers through enabling a single fixed effect constant on the future earnings equations of students. Throughout, there are a number of individual teacher and time specific estimates, and a plethora of unexplored hypothesis to test on the stability or relationship between teachers over time, within the same school, etc. They then use these estimates to calculate impacts of teacher value added on student outcomes. Doing multiple hypothesis tests on the teacher value added, can help improve second stage estimation procedures.
 
-This paper is not the first to explore asymptotics as $k/n > 0$ in the limit. Huber (1973) showed that the regular OLS regressors are consistent and asymptoticaly normal if $k = o(n)$, and argued that this condition is likely needed by any tractable asymptotic  theory and proves normality of the M-estimator of the coefficients of the linear regression model under $k^{3}/n \to 0$. This rate has been improved, including Yohai and Maronna (1979), Portnoy (1984, 1985), to $k \log k/n \to 0$ for consistency, and $(k \log k)^{1.5}/ n \to 0$ for asymptotic normality. 
+This paper is not the first to explore the asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. Boos and Brownie (1995) find that the usual F-test is asymptotically invalid unless the design matrix is perfectly balanced, but show an alternative Gaussian approximation for the statistic that gives an asymptotically valid test. This test is extended to two-way fixed-effects and mixed models (Akritas and Arnold, 2000), to allow for heteroskedasticity (Akritas and Papadatos, 2004; Bathke, 2004; Wang and Akritas, 2005). Within economics, several papers have also explored the F-test under these dynamics. Calhoun (2011) derived a modified F-test that behaved well both under increasing regressors and fixed regressor asymptotics for homoskedastic data.  Anatolyev (2012) studied the behavior of the F, LM, and LR tests, showing that each requires a different correction, but that the F-test does not. Orme and Yamagata (2006, 2014) creates tests for fixed effects under both homoskedastic and mildly heteroskedastic data structures.
 
-Within economics, the main literature that explores these asymptotics is with respect to the many instrument problem. These are IV estimators with a fixed number of coefficients, but an increasing number of instruments, $l$. Bekker (1994) studies the asymptotic behavior of the 2SLS and variations of the Limited Information Maximum Likelihood in models with normal errors as the number of instruments to the number of observations converges to a positive constant. Hansen et al (2008), Chao et al. (2008), and others have extended this to non-Gaussian errors. Similar results between Huber (1973) have been proven by Koenker and Machado (1999) with respect to GMM as long as, $l^{3}/n \to 0$. By combining the weak and many instrument literature, Chao and Swanson (2005), Andrews and Stock (2007), argue that the relationship between the concentration parameter and $l$ is more important than that between the number of observations and $l$.
-
-Finally, a growing literature has examined the behavior of increasing $kP$ asymptotics for the F-test, particularly with respect to the ANOVA. Boos and Brownie (1995) find that the usual F-test is asymptotically invalid unless the design matrix is perfectly balanced, and propose a new Gaussian approximation for the statistic that gives an asymptotically valid test. This test is extended to two-way fixed-effects and mixed models (Akritas and Arnold, 2000), to allow for heteroskedasticity (Akritas and Papadatos, 2004; Bathke, 2004; Wang and Akritas, 2005). Within economics, several papers have also explored the $F-test$ under these dynamics. Calhoun (2011) derived a modified F-test that behaved well both under $k/n$ and fixed-$k$ asymptotics for homoskedastic data.  Anatolyev (2012) studied the behavior of the F, LM, and LR tests, showing that each requires a different correction, but that the F-test does not. Orme and Yamagata (2006, 2014) relate most closely to our own paper, both allowing for additional covariates, and creating tests for fixed effects under both homoskedastic and mildly heteroskedastic data structures. However, they only work out results for a single intercept fixed effect with a particular null in mind. At a high level, we combine Orme and Yamagata (2014) with the work of Calhoun (2011).
-
-This research shows that the standard F-test behaves poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs (Donald and Lang, 2007). Despite this, the standard F-test has been shown to behave quite well, but that improvements exist, but that just as often the proposed replacements over reject (Akritas and Papadatos, 2004; Orme and Yamagata, 2006). In particular, these corrections do not hold under conventional, fixed-$k$ asymptotics, forcing researchers to choose between two incompatible asymptotic approximations. Within the panel data settings, the methods do not extend to generalized hypotheses, something explicitly addressed in this paper.
-
+This research shows that the standard F-test will behave poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs, and ridge regression style estimates may destroy desirable economic intuition over parameters. Asymptotic improvements to the F-test exist, but often these improvements over reject more often than the F-test (Akritas and Papadatos, 2004; Orme and Yamagata, 2006). Therefore, creating test statistics that behave better than the F-test is important for practitioners.
 
 \section{Limit Theory}
 
@@ -599,5 +592,7 @@ $$\sigma_{it}^{2} = \phi_{0}+\phi_{1}u_{i,t-1}^{2}+\phi_{2}\sigma_{i,t-1}^{2}$$
 the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} = 0.25$ and $u_{i,-50} = 0$ with the first 50 observations being discarded, so that the unconditional variance is $\E(u_{it}^{2}) = \phi_{0}/(1-\phi_{1}-\phi_{2})$.
 
 For power comparisons, the individual effects are generated according to...
+
+\addcontentsline{toc}{section}{References}
 
 \end{document}
