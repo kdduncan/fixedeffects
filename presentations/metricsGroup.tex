@@ -138,7 +138,7 @@ With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$.
 
 
 \begin{assumption} \label{eq}
-The elements $x_{n,it}$ are random $K$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $L$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left([\bX_{n}\ \bZ_{n}]\p[\bX_{n}\ \bZ_{n}]\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}\mid \bX_{n}\ \bZ_{n}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p \mid \bX_{n}\ \bZ_{n})  = 0$ and, $\E(\e_{n,it}\e_{n,is}\mid \bX_{n}\ \bZ_{n}) = 0$. Finally, let 
+The elements $x_{n,it}$ are random $K$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $L$-vectors of regressors with bounded second moments. The process $\{\e_{n,it}\}_{t=1}^{T}$ is stationary. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left([\bX_{n}\ \bZ_{n}]\p[\bX_{n}\ \bZ_{n}]\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}\mid \bX_{n}\ \bZ_{n}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p \mid \bX_{n}\ \bZ_{n})  = 0$ and, $\E(\e_{n,it}\e_{n,is}\mid \bX_{n}\ \bZ_{n}) = 0$. Finally, let 
 $\E(\e_{n,it}^{2} \mid \bX_{n}\ \bZ_{n}) = \sigma^{2}\  \forall\ i = 1,...,n;\ t = 1,...,T$, and $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bX_{n}\ \bZ_{n}) = \alpha_{j}$
 \end{assumption}
 
@@ -251,6 +251,8 @@ Suppose the null hypothesis (\ref{eq:null}) holds. Then,
 \begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,(2(1+c_{n})) \end{equation}
 
 with
+
+$$\hat F_{n} = \frac{\be_{n}'P_{n}^{*}\be_{n}/q_{n}}{\be_{n}'(I_{nT}-P_{n})\be_{n}/(n(T-L)-K)}$$
 \footnotesize
 \begin{align*}
 &P_{n}^{*} =  M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}\\
@@ -348,12 +350,10 @@ Suppose the conditions of \ref{asymnorm} hold. Then,
 
 where
 
-\begin{align*} \hat \nu^{2} &= (\mu_{4}-3\sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\sigma^{4}2(1+c_{n})\\
-&+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j}(\alpha_{t-s}-\sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\begin{align*} \hat \nu^{2} &= (\mu_{4}-3\sigma^{4})\sum_{t,i}P_{n,ii,tt}^{2}+\sigma^{4}2(1+c_{n})\\
+&+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}P_{n,ii,tt}P_{n,ii,ss} \\
+&+ \sum_{t,s,i,j}(\alpha_{t-s}-\sigma^{4})(2P_{n,ij,ts}^{2}+P_{n,ii,tt}P_{n,jj,ss})
 \end{align*}
-
-If, in addition, the null hypothesis is true then (\ref{eq:est}) also holds with the residuals from the restricted model replacing each $\hat \e_{n,it}$ and $P_{n,..} - P_{n,...}^{*}$ replacing each instance of $P_{n,...}$ in 
 \end{theorem}
 \end{frame}
 
