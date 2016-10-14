@@ -40,7 +40,7 @@
 \begin{document}
 
 \begin{frame}
-\title{Linear Hypothesis Tests for Fixed Effects}
+\title{Linear Hypothesis Tests for Fixed Effects with Conditional Time Series Heteroskedasticity}
 \author{Kevin D. Duncan \\ Iowa State University \\ Econometrics Group Seminar}
 \maketitle
 \end{frame}
@@ -50,26 +50,17 @@
 \frametitle{Introduction}
 
 \begin{itemize}
-\item Let us have a sample of $i = 1,...,n$ individuals that we observe $t = 1,...,T$ times. 
-\item We believe there to be general heterogeneity in the coefficients for each individual, which leads us to want to estimate the model
+\item Let us have a sample of $i = 1,...,n$ individuals that we observe a fixed $T$ times. 
+\item We believe there to be heterogeneity in the coefficients for each individual for a subset of regressors, which leads us to want to estimate the model
 
-\begin{equation} \label{eq:feIndv} y_{n,it} = x_{n,it}\beta+z_{n,it}\gamma_{i}+e_{n,it} \end{equation}
+\begin{equation} \label{eq:feIndv} y_{n,it} = x_{n,it}\beta+z_{n,it}\gamma_{i}+e_{n,it};\ i = 1,...,n; t =1,...,T \end{equation}
 
 Where $[x_{n,it}\ z_{n,it}]$ is independent of $e_{n,it}$.
-\item Moreover, we are interested in performing hypothesis tests over the fixed effects parameters, $\gamma_{i}$ over either a subset, or all $i$.
+\item Moreover, we are interested in performing hypothesis tests over the fixed effects parameters, $\gamma_{i}$ over for all $i$.
 \end{itemize}
 
 \end{frame}
 
-\begin{frame}
-\frametitle{Introduction pt II}
-
-\begin{itemize}
-\item In these situations, as $n \to \infty$, the number of hypothesis, $q_{n}$, goes to infinity as well. 
-\item In error structures where the F-test is the naive preferred hypothesis test, the F-statistic no longer converges to a $\chi_{q_{n}}^{2}$ distribution, and depending on error structure pulling from both the $\chi_{q_{n}}^{2}$ or the F-distribution directly may not have the right size.
-\end{itemize}
-
-\end{frame}
 
 \begin{frame}
 \frametitle{Motivating Example I}
@@ -77,8 +68,7 @@ Where $[x_{n,it}\ z_{n,it}]$ is independent of $e_{n,it}$.
 \item You are testing the impacts of taxes on firm entry
 \item You come up with some sensible results
 \item Either reviewer \# 2 or your advisors ask to see how robust these results are for different firms/locations/etc, and you have increasing asymptotics with respect to this variable
-\item When you run these regressions the results are different than they are under your initial results, but all have the same sign, and you're interested in testing whether or not they're actually different or not
-\item I swear I didn't run into this problem ;)
+\item When you run these regressions the results are slightly different than they are under your initial results, and you're interested in testing whether or not they're actually different or not
 \end{itemize}
 \end{frame}
 
@@ -88,18 +78,34 @@ Where $[x_{n,it}\ z_{n,it}]$ is independent of $e_{n,it}$.
 \begin{itemize}
 \item Trying to estimate teacher value added on student outcomes
 \item Effect is only identified as number of teachers goes to infinity
+\item After looking at these generated estimates, you see that the terms are close to each other for teachers who all work in the same school
 \item Want to test at what "level" the effect enters, i.e. is grouping at the teacher, school, district, level most appropriate
 \item Since our asymptotics are with respect to the number of teachers, we get increasing number of hypotheses that need to be handled
 \end{itemize}
+
+Existing solutions to this problem only allow researchers to test these hypothesis for the 'individual' versus 'all,' or pooled OLS model. My paper generalizes this research to enable a larger scope of possible hypotheses.
 \end{frame}
+
+\begin{frame}
+\frametitle{Introduction pt II}
+
+\begin{itemize}
+\item In these situations, as $n \to \infty$, the number of hypothesis, $q_{n}$, goes to infinity as well. 
+\item The F-statistic no longer converges to a $\chi_{q_{n}}^{2}$ distribution,
+\item We further assume that errors have conditional time series heteroskedasticity. As a result, higher order on error structure pulling from both the $\chi_{q_{n}}^{2}$ or the F-distribution directly may not have the right size. (expand more in a moment)
+\item In both these cases either pulling from the $\chi_{q_{n}}^{2}$ or empirical F-statistic will not have the proper size
+\end{itemize}
+
+\end{frame}
+
 
 \begin{frame}
 \frametitle{Paper Outline}
 \begin{itemize}
-\item We develop a statistic for testing hypothesis over fixed effects when there is serial dependence. The aim is to enable researchers to be able to employ multiple hypothesis tests over parameters that are not consistently estimated
+\item We develop a statistic for testing hypothesis over fixed effects when there is conditional time series heterogeneity. The aim is to enable researchers to be able to employ multiple hypothesis tests over parameters that are not consistently estimated
 \item Show that the F-test converges to an alternative standard normal distribution than it does under the "fixed-$q_{n}$" framework
 \item Develop a test statistic for our problem that converges in distribution to the F-distribution
-\item (In Progress) Show that we can estimate our test's variance almost surely by pooling information across individuals in the sample.
+\item (In Progress) Show that we can estimate our test's variance by pooling information across individuals in the sample.
 \item (In Progress) Provide Monte Carlo simulations comparing our estimator to alternatives
 \end{itemize}
 \end{frame}
@@ -108,14 +114,22 @@ Where $[x_{n,it}\ z_{n,it}]$ is independent of $e_{n,it}$.
 \frametitle{Assumptions}
 
 \begin{assumption} \label{randomArray}
-Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$. For each individual, the dependent and independent variables are related through the equations
+Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$. $x_{n,it}$ is $1 \times K$, $z_{n,it}$ is $1 \times L$. For each individual, the dependent and independent variables are related through the equations
 $$y_{n,it} = x_{n,it}^{\prime}\beta+z_{n,it}^{\prime}\gamma_{i}+e_{n,it}$$
 
 Moreover, we can stack these equations as the estimable equation,
 
 $$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n}$$
 
+$$\bZ_{n} = \left[ \begin{array}{cccc}
+\bZ_{n,1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & \bZ_{n,2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & \bZ_{n,n} \end{array} \right]$$
+
 With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$.
+
+
 \end{assumption}
 
 \end{frame}
@@ -124,8 +138,8 @@ With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$.
 
 
 \begin{assumption} \label{eq}
-The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}\mid \bW_{n,i}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p)  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$. Finally, let 
-$\E(\e_{n,it}^{2} \mid \bW_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, and $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
+The elements $x_{n,it}$ are random $K$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $L$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left([\bX_{n}\ \bZ_{n}]\p[\bX_{n}\ \bZ_{n}]\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}\mid \bX_{n}\ \bZ_{n}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p \mid \bX_{n}\ \bZ_{n})  = 0$ and, $\E(\e_{n,it}\e_{n,is}\mid \bX_{n}\ \bZ_{n}) = 0$. Finally, let 
+$\E(\e_{n,it}^{2} \mid \bX_{n}\ \bZ_{n}) = \sigma^{2}\  \forall\ i = 1,...,n;\ t = 1,...,T$, and $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bX_{n}\ \bZ_{n}) = \alpha_{j}$
 \end{assumption}
 
 \end{frame}
@@ -150,7 +164,7 @@ By our assumptions we only care about the 'incidental'/fixed effects parameters 
 
 We set up the annihilator matrix
 
-$$M_{\bX_{n}} = I_{nT}-\bX_{n}'(\bX_{n}'\bX_{n})^{-1}\bX_{n}$$, and then get
+$$M_{\bX_{n}} = I_{nT}-\bX_{n}(\bX_{n}'\bX_{n})^{-1}\bX_{n}'$$, and then get
 
 $$M_{\bX_{n}}\by_{n} = M_{\bX_{n}}\bZ_{n}\bg + M_{\bX_{n}}\be_{n}$$
 
@@ -162,17 +176,17 @@ $$\hat \gamma = (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n}M_{\bX_{n}}\by_{n}$$
 
 \begin{frame}
 \frametitle{Some Notes II}
+\begin{itemize}
+\item Under the linear model, and our assumptions, we know that $\hat \gamma$ is an unbiased estimator for $\gamma$, but that as $T$ is fixed for each individual, as $n \to \infty$ our estimator gets no more consistent.
 
-Under the linear model, and our assumptions, we know that $\hat \gamma$ is an unbiased estimator for $\gamma$, but that as $T$ is fixed for each individual, as $n \to \infty$ our estimator gets no more consistent. Part of the problem and solution will be in controlling for this asymptotic bias.
-
-
-Not only that, but by the Frisch-Waugh-Lowell theorem we can replace the $RSS_{U}$ and $RSS_{R}$ for the full model to that obtained by taking the within transformation with respect to $\bX_{n}$. This allows us to reconstruct the usual F-statistic with respect to just the series of inconsistent estimators for $\gamma$ as $n \to \infty$.
+\item Secondly, but by the Frisch-Waugh-Lowell theorem we can replace the $RSS_{U}$ and $RSS_{R}$ for the full model to that obtained by taking the within transformation with respect to $\bX_{n}$. This allows us to reconstruct the usual F-statistic with respect to just the series of inconsistent estimators for $\gamma$ as $n \to \infty$.
+\end{itemize}
 
 \end{frame}
 
 \begin{frame}
 \begin{lemma} \label{variance}
-Let assumption's \ref{asymnorm}-\ref{Rn} hold. Then, for each $n$, and $nT \times nT$ block symmetric matrix $A$, we have:
+Let assumption's \ref{randomArray}-\ref{Rn} hold. Then, for each $n$, and a $nT \times nT$ block symmetric matrix $A$, we have:
 
 \begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= (\mu_{4}-3\sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\sigma^{4}2(1+c_{n})\\
 &+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
@@ -185,7 +199,8 @@ Let assumption's \ref{asymnorm}-\ref{Rn} hold. Then, for each $n$, and $nT \time
 
 \begin{frame}
 \begin{lemma} \label{LemA1}
-Let assumption \ref{randomArray}, \ref{eq}, and \ref{Rn} hold. Then,
+Let assumption \ref{randomArray}- \ref{Rn} hold. Then,
+
 
 \begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
 \end{equation}
@@ -200,18 +215,30 @@ and
 \end{frame}
 
 \begin{frame}
-\begin{proof}
+\frametitle{Proof}
 The methods of proving these rely on thinking about the terms as a martingale difference series. We can first break up each expansion with respect to each individual to get
 
-....
+\small
+\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
+\normalsize
+Now, let us expand the firm term
+\tiny
+$$q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\sigma^{2} = q_{n}^{-1/2}\left( \sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma^{2})P_{n,ii,tt}^{*} + \sum_{i=1}^{n}\sum_{t=1, s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}\right) $$
+\normalsize
+\end{frame}
 
-Then, for each individual, we can apply a CLT for generalized quadratic forms...
+\begin{frame}
+For the first part,
+\begin{align*} q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}
+\end{align*}
+We have that this is a mean zero process, and from Assumption \ref{randomArray} we know that the errors have finite 4th moments, and each $P_{n,ii,tt}^{*}$ is bounded between zero and one, thus it satisfies a Lindberg-Feller CLT. The proof for
 
-Now we repeat this process for the remainder term that describes the off-diagonal relationships between individuals.
+$$q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}$$
 
-....
+follows from a central limit theorem for quadratic forms developed by de Jong (1987). Now we repeat this process for the remainder term that describes the off-diagonal relationships between individuals.
 
-\end{proof}
+$$\sum_{i=1}^{n}\sum_{j\neq i} \e_{n,i}\p P_{n}^{*}\e_{n,j} = \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{j\neq i}^{n}\sum_{s=1}^{T}\e_{n,it}\e_{n,js}P_{n,ij,ts}$$
+
 
 \end{frame}
 
@@ -224,20 +251,21 @@ Suppose the null hypothesis (\ref{eq:null}) holds. Then,
 \begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,(2(1+c_{n})) \end{equation}
 
 with
-
+\footnotesize
 \begin{align*}
 &P_{n}^{*} =  M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}\\
 &P_{n} =M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}} \\
 c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1\\
 \omega_{n} &= \frac{\sigma^{2}}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})/(2(1+c_{n})}}
 \end{align*}
+\normalsize
 \end{theorem}
 
 \end{frame}
 
 \begin{frame}
 \begin{proof}
-Lemma ... tells us what the variance of the numerator will be. Lemma ... tells us that the numerator converges to a normal distribution, and that the denominator converges to a standard normal, such that normalizing by .... creates a degenerate distribution and convergence in probability. Combining the two completes the proof.
+Lemma \ref{variance} tells us what the variance of the numerator will be. Lemma \ref{LemA1} tells us that the numerator converges to a normal distribution, and that the denominator converges to a standard normal, such that normalizing by $n(T-L)-K$ creates a degenerate distribution and convergence in probability. Combining the two completes the proof.
 
 \end{proof}
 
@@ -257,7 +285,17 @@ Under (\ref{Rn}), $P(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is t
 
 \begin{frame}
 \begin{proof}
-Follows directly from Theorem .... Under normal, homoskedastic errors, a sequence of ... with $q_{n}^{-1}(F(q_{n},n(T-L)-K)-1) \to N(0,2(1+c_{n}))$, and we showed that under our test statistic, we get the same thing.
+Follows directly from Theorem \ref{asymnorm} Under normal, homoskedastic errors, a sequence of random variables $F_{n}^{*} \sim F(q_{n},n-k_{n})$ has,
+
+$$q_{n}^{-1}(F(q_{n},n(T-L)-K)-1) \to N(0,2(1+c_{n}))$$
+
+and we showed that under our test statistic,
+$$\omega_{n}\sqrt{q_{n}}(\hat F_{n} -1) \to^{d} N(0,2(1+c_{n}))$$
+as $q_{n} \to \infty$. As a result,
+
+$$\omega_{n}\sqrt{q_{n}}(\hat F_{n} -1) =^{d} \sqrt{q_{n}}(F_{n}^{*}-1) + o(1)$$
+
+and convergence in distribution follows.
 
 \end{proof}
 
@@ -269,14 +307,14 @@ Follows directly from Theorem .... Under normal, homoskedastic errors, a sequenc
 We generally consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
 
 \begin{equation}
-y_{it} = 1 + z_{it,2}2+z_{it,3}3+u_{it}, u_{it} = \sigma_{it}\e_{it}
+y_{it} = 1 + z_{it,2}2+z_{it,3}3+u_{it};\ u_{it} = \sigma_{it}\e_{it}
 \end{equation}
 
 $z_{it,2}$ is drawn from a uniform distribution on $(1,31)$ independently for $i$ and $t$, an $z_{it,3}$ is generated following Nerlove (1971) such that
 
 $$z_{it,3} = 0.1t+0.5z_{it-1,3}+v_{it}$$
 
-where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. Observe that the regression design is not quardratically balanced. The $i.i.d$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero. We then consider the following specification for $\sigma_{it}$.
+where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. The $i.i.d$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero.
 \end{frame}
 
 \begin{frame}
@@ -326,18 +364,19 @@ Define $\underline{B_{n}} = M_{\bX_{n}}B_{n}$ for any $nT \times S$ matrix $B_{n
 
 $$ \underline{\hat \e_{n,it}} = \underline{\e_{n,it}}-\underline{\bZ_{n,it}}(\hat \bg - \bg)$$
 
-Lemma... proved that $\hat \sigma^{2} \to \sigma^{2}$ in probability. So now we need to show we can estimate $\mu_{4},\ \alpha_{1},\ ...,\ \alpha_{T-1}$.
+Lemma \ref{LemA1} proved that $\hat \sigma^{2} \to \sigma^{2}$ in probability. So now we need to show we can estimate $\mu_{4},\ \alpha_{1},\ ...,\ \alpha_{T-1}$.
 
 \end{frame}
 
 
 \begin{frame}
 \frametitle{Proof outline II}
+Despite notational overload, define $P_{ts} = P_{n,ii,ts}$ to be the $ts$'s square in the $ii$th submatrix of the projection matrix $P_{n}$ defined in Theorem \ref{asymnorm}.
 
-\tiny \begin{align*} \E(\underline{\e_{n,it}}^{2}\underline{\e_{n,is}}^{2}) &= \alpha_{t-s}(1-2P_{tt}+P_{tt}^{2}-2P_{ss}+4P_{\tt}P_{ss}+4P_{ts}P_{st}-2P_{tt}^{2}P_{ss}-2P_{tt}P_{ts}P_{st}-P_{ts}P_{tt}P_{st} \\
+\tiny \begin{align*} \E(\underline{\e_{n,it}}^{2}\underline{\e_{n,is}}^{2}) &= \alpha_{t-s}(1-2P_{tt}+P_{tt}^{2}-2P_{ss}+4P_{tt}P_{ss}+4P_{ts}P_{st}-2P_{tt}^{2}P_{ss}-2P_{tt}P_{ts}P_{st}-P_{ts}P_{tt}P_{st} \\
 &+P_{\tilde \bX,ss}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ss}P_{\tilde \bX,st}-2P_{\tilde \bX,ts}P_{\tilde \bX,st}P_{\tilde \bX,ss}-2P_{\tilde \bX,tt}P_{\tilde \bX,ss}P_{\tilde \bX,ss}+\sum_{u}P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}^{2}) \\
-&+\sum_{u}\alpha_{u-s}(P_{tu}^{2}-2P_{tu}P_{tu}P_{ss}-2P_{tu}P_{ts}P_{su}-2P_{ts}P_{tu}P_{su}...) \\
-&+\sum_{u}\alpha_{t-u}(P_{su}^{2}-2P_{su}-2P_{tu}P_{su}P_{st}-2P_{tu}P_{st}P_{su}-2P_{tt}P_{su}^{2})\\
+&+\sum_{u \neq t}\alpha_{u-s}(P_{tu}^{2}-2P_{tu}P_{tu}P_{ss}-2P_{tu}P_{ts}P_{su}-2P_{ts}P_{tu}P_{su}...) \\
+&+\sum_{u \neq s}\alpha_{t-u}(P_{su}^{2}-2P_{su}-2P_{tu}P_{su}P_{st}-2P_{tu}P_{st}P_{su}-2P_{tt}P_{su}^{2})\\
 &+\sum_{u,v}\alpha_{u-v}(2P_{uu}P_{uu}P_{vv}P_{vv}+2P_{uv}P_{uu}P_{vu}P_{vv}) \\
 &+ \mu_{4}(P_{\tilde \bX,ts}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ts}P_{\tilde \bX,ss}+P_{\tilde \bX,st}P_{\tilde \bX,st}+\sum_{u}P_{\tilde \bX,st}^{2}+\sum_{u}P_{\tilde \bX,tu}^{2}P_{\tilde \bX,su}^{2}) \end{align*} \normalsize
 
@@ -349,13 +388,13 @@ Lemma... proved that $\hat \sigma^{2} \to \sigma^{2}$ in probability. So now we 
 
 Let us rewrite this as
 
-\begin{align*} \E(\underline{\e_{n,it}}^{2}\underline{\e_{n,is}}^{2}) &= \alpha_{t-s}\phi_{ts,t-s}+\sum_{u}\alpha_{u-s}\phi_{ts,u-s}+\sum_{u}\alpha_{t-u}\phi_{ts,t-u} \\
+\begin{align*} \E(\underline{\e_{n,it}}^{2}\underline{\e_{n,is}}^{2}) &= \alpha_{t-s}\phi_{ts,t-s}+\sum_{u \neq t}\alpha_{u-s}\phi_{ts,u-s}+\sum_{u \neq s}\alpha_{t-u}\phi_{ts,t-u} \\ 
 &+\sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \mu_{4}\phi_{ts,0} \end{align*}
-In this form we've described each of our expected values as a function of all the other dependence terms. Then, we have $T^{2}$ equations trying to estimate $T$ terms. We can set this up as a system of equations
+In this form we've described each of our expected values as a function of all the other dependence terms. Then, for each $i$, we have $T^{2}$ equations trying to estimate $T$ terms. We can set this up as a system of equations
 
-$$b = \boldsymbol{\phi}a$$
+$$b_{i} = \boldsymbol{\phi}_{i}$$
 
-Where $b$ is a $T^{2} \times 1$ vector of all our expected values, $\boldsymbol{\phi}$ is a $nT \times T$ matrix with our terms, and $a = (\mu_{4},\ \alpha_{1},\ \dots, \alpha_{T-1}$.
+Where $b_{i}$ is a $T^{2} \times 1$ vector of all our expected values, $\boldsymbol{\phi}_{i}$ is a $T \times T$ matrix with our terms, and $a_{i} = (\mu_{4},\ \alpha_{1},\ \dots, \alpha_{T-1}$.
 
 \end{frame}
 
@@ -364,17 +403,18 @@ If we can show $\boldsymbol{\phi}$ is invertible, then we have
 
 $$\boldsymbol{\phi}^{-1}b = a$$
 
-From this, we can sum across individuals to create consistent estimators for each of our higher order terms, and create an estimatable test statistic.
+From this, we can sum across individuals to create consistent estimators for each of our higher order terms, and create an estimatable test statistic, coupled with showing the relevant limits are what "they should be."
 
 \begin{itemize}
-\item Trying to first prove by monte carlo that $\boldsymbol{\phi}$ is invertible as a way to creating code to estimate my test statistic in the same process
-\item Been delaying by running my monte carlo code for the F-test for most of the week, but started to develop the rough code
+\item Trying to first "prove by monte carlo" that $\boldsymbol{\phi}$ is invertible as a way to creating code to estimate my test statistic in the same process
+\item Been delaying by running my monte carlo code for the F-test, but started to develop the rough code
 \end{itemize}
 \end{frame}
 
 \begin{frame}
-\frametitle{Other research}
+\frametitle{Final Comments}
 
+This research has two clear extensions that seem to reuse most of the existing limit theory subject to different errors or terms researchers are taking limits of.
 \begin{itemize}
 \item Recent research has shown we can't estimate a White-style Var-Cov matrix under $k/n \not \to 0$ asymptotics. However, this research shows that we may be able to get a wald style statistic for ANOVA error structures using a similar technique.
 \item if we have fixed $n$ but increasing $T$ and impose no dependence across time but dependence across individuals, I may also be able to estimate a case for more general heterogeneity between individuals
