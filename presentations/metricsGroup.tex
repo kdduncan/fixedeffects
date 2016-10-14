@@ -218,8 +218,8 @@ and
 \frametitle{Proof}
 The methods of proving these rely on thinking about the terms as a martingale difference series. We can first break up each expansion with respect to each individual to get
 
-\small
-\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
+\tiny
+\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}^{-1/2}\sigma^{2} \end{equation}
 \normalsize
 Now, let us expand the firm term
 \tiny
@@ -399,11 +399,14 @@ Where $b_{i}$ is a $T^{2} \times 1$ vector of all our expected values, $\boldsym
 \end{frame}
 
 \begin{frame}
-If we can show $\boldsymbol{\phi}$ is invertible, then we have
+If we can show $\boldsymbol{\phi}'\boldsymbol{\phi}$ is invertible, then we have
 
-$$\boldsymbol{\phi}^{-1}b = a$$
+$$(\boldsymbol{\phi}_{i}'\boldsymbol{\phi}_{i})^{-1}\boldsymbol{\phi}_{i}'b_{i} = a$$
 
-From this, we can sum across individuals to create consistent estimators for each of our higher order terms, and create an estimatable test statistic, coupled with showing the relevant limits are what "they should be."
+where the matrix $(\boldsymbol{\phi}_{i}'\boldsymbol{\phi}_{i})^{-1}\boldsymbol{\phi}_{i}'$ can be identified from our data. From this, we try to show
+
+$$n^{-1}\sum_{i}(\boldsymbol{\phi}_{i}'\boldsymbol{\phi}_{i})^{-1}\boldsymbol{\phi}_{i}'\hat b_{i} = a+o(1)$$
+by showing that the relevant limits are what "they should be."
 
 \begin{itemize}
 \item Trying to first "prove by monte carlo" that $\boldsymbol{\phi}$ is invertible as a way to creating code to estimate my test statistic in the same process
