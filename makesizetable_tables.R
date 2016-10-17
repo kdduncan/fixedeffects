@@ -1,4 +1,4 @@
-setwd("~/fixedeffects/fixedeffects")
+setwd("~/fixedeffects")
 load("makesizetable.Rdata")
 
 MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists) {
@@ -11,7 +11,7 @@ MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists) {
   ## awkard code that generates the latex code for our table.  This
   ## ensures that we have horizontal bars separating the degrees of
   ## freedom, and have the size of each statistic next to eachother.
-  SetupTex <- paste("\\begin{tabular}{cllr|",
+  SetupTex <- paste("\\begin{tabular}{cr|",
                      paste(rep(paste(rep("r", length(StatNames)), collapse = ""),
                                length(unique(MCSubFrame$dist))), collapse = "|"),
                      "}\n", collapse = "")
@@ -30,7 +30,7 @@ MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists) {
 
   RowTex <- paste(unlist(lapply(split(MCSubFrame, subset(MCSubFrame, select = c(n, T))), function(d) {
     mframe <- merge(sortframe, d, by.x = c("Var1", "Var2"), by.y = c("stat", "dist"))
-    sprintf("$%s$ & $%s$ & $%s$ & %s & %s ", d$T[1], d$n[1], 
+    sprintf("$%s$ & $%s$ & %s ", d$T[1], d$n[1], 
             paste(round(100 * mframe[order(mframe$o),"r.prob"]), collapse = " & "))
   })), collapse =  "\\\\\n")
   
