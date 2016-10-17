@@ -20,7 +20,7 @@ MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists) {
                           collapse = " & "),
                     "\\\\\n")
   ## second row of column labels -- list the statistics
-  LabelTex2 <- paste("$q$ & $k/n$ & $n$ &",
+  LabelTex2 <- paste("$n$ & $n$  &",
                      paste(rep(StatLabels, length(dists)), collapse = " & "),
                      "\\\\\n\\hline\\hline")
 

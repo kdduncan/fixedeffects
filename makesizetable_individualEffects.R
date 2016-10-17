@@ -177,7 +177,6 @@ nstat <-
       max(sdf.pop(Y, X.null, X.alt), sdf(Y, X.null, X.alt, P.null, P.alt))
   }
 
-
 ekurtosis <- function(Y, X, P.X = P(X)) {
   nobs <- nrow(X)
   nreg <- ncol(X)
@@ -194,3 +193,4 @@ ekurtosis <- function(Y, X, P.X = P(X)) {
 mc.hom <- domc(mcdesign, nsim)
 
 save(mc.hom, file = "makesizetable.Rdata")
+save(mc.hom, file = "makesizetable_IE.Rdata")

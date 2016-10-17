@@ -1,4 +1,4 @@
-setwd("~/fixedeffects")
+setwd("~/fixedeffects/fixedeffects")
 load("makesizetable.Rdata")
 
 MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists) {
@@ -21,27 +21,27 @@ MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists) {
                           collapse = " & "),
                     "\\\\\n")
   ## second row of column labels -- list the statistics
-  LabelTex2 <- paste("$q$ & $k/N_{j}$ & $G/n$ & $n$ &",
+  LabelTex2 <- paste("$n$ & $T$ &",
                      paste(rep(StatLabels, length(dists)), collapse = " & "),
                      "\\\\\n\\hline\\hline")
 
   sortframe <- expand.grid(StatNames, dists)
   sortframe$o <- seq_along(sortframe$Var1)
 
-  RowTex <- paste(unlist(lapply(split(MCSubFrame, subset(MCSubFrame, select = c(n, k,j, nrest))), function(d) {
+  RowTex <- paste(unlist(lapply(split(MCSubFrame, subset(MCSubFrame, select = c(n, T))), function(d) {
     mframe <- merge(sortframe, d, by.x = c("Var1", "Var2"), by.y = c("stat", "dist"))
-    sprintf("$%s$ & $%s$ & $%s$ & %s & %s ", d$nrest[1], d$k[1], d$j[1], d$n[1], 
+    sprintf("$%s$ & $%s$ & $%s$ & %s & %s ", d$T[1], d$n[1], 
             paste(round(100 * mframe[order(mframe$o),"r.prob"]), collapse = " & "))
   })), collapse =  "\\\\\n")
   
   paste(SetupTex, LabelTex1, LabelTex2, RowTex, "\\\\\\hline\n\\end{tabular}\n")
 }
 
-StatNames <- c("F", "N", "Wald")
-StatLabels <- c("$\\hat F$", "$N$", "Wald")
+StatNames <- c("F")
+StatLabels <- c("$\\hat F$")
 dists <- c("$t(5)$", "$t(30)$", "Exponential")
-cat(MakeTable(subset(mc.hom, x == "norm"), StatNames, StatLabels, dists), file = "tables/size-normal-hom.tex")
-cat(MakeTable(subset(mc.hom, x == "cauchy"), StatNames, StatLabels, dists), file = "tables/size-cauchy-hom.tex")
+cat(MakeTable(subset(mc.hom), StatNames, StatLabels, dists), file = "tables/size.tex")
+#cat(MakeTable(subset(mc.hom, x == "cauchy"), StatNames, StatLabels, dists), file = "tables/size-cauchy-hom.tex")
 #cat(MakeTable(subset(mc.het, x == "norm"), StatNames, StatLabels, dists), file = "tables/size-normal-het.tex")
 #cat(MakeTable(subset(mc.het, x == "cauchy"), StatNames, StatLabels, dists), file = "tables/size-cauchy-het.tex")
 
