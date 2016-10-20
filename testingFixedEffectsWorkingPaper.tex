@@ -94,11 +94,32 @@ This research shows that the standard F-test will behave poorly in finite sample
 
 \section{Limit Theory}
 
-This section derives the asymptotic distribution of the F-test of the null hypothesis $R \bg = r$, as $q \to \infty$, $n \to \infty$, and $q/nT$ remains uniformly positive. $q$ is the number of restrictions imposed by the null hypothesis. In practice, this is imposing a hypothesis just on the fixed effects, rather than on coefficients that are already believed to be shared across individuals in the sample. This limiting distribution implies that the F-test is not valid, and we present a new statistic, $\hat G$, that should be used instead of the F-statistic. We show that $\hat G$ is an asymptotically valid test. Section 2.1 discusses the paper's notation and assumption, Section 2.2 presents asymptotic theory and the new test statistic, and Section 2.3 studies the differences between the uncorrected and corrected statistics in more detail.
+This section derives the asymptotic distribution of the F-test of the null hypothesis $R \bg = r$, as $q \to \infty$, $n \to \infty$, and $q/nT$ remains uniformly positive. $q$ is the number of restrictions imposed by the null hypothesis. We first show that limiting distribution implies that the F-test is not valid. We then present an alternative statistic, $\hat G$, that should be used instead of the F-statistic. We show that $\hat G$ is an asymptotically valid test. Finally, we show that we can estimate $\hat G$. Section 2.1 discusses the paper's notation and assumptions, Section 2.2 presents asymptotic theory and the new test statistic, and Section 2.3 studies the differences between the uncorrected and corrected statistics in more detail.
 
 \subsection{Asymptotic Theory}
 
-Since the number of restrictions imposed by the null hypothesis and the total number of predictors increase linearly with $n$, some assumptions take an unfamiliar form. However, they are generally analogous to the usual fixed-$k$ asymptotic theory, just extended to be over infinite sequences. The observations are required to be independent, the errors are required to be uncorrelated but allowed vary a bit across groups, and the matrix across all regressors is required to be uniformly positive definite. The first assumption defines the behavior of the regressors and errors.
+
+The\ hypotheses (\ref{eq:null}) implies that we are testing a set of linear hypothesis over a set of nuisance parameters- that is, parameters that we cannot consistently estimate and that vary across individuals in our sample. In the linear model, the usual within transformation estimators for $\bg$ remain unbiased, but are inconsistent. However, we can still carry out consistent estimation of $\beta$, and recover unbiased estimates for $\bg$.
+
+Define the projection matrices, $P_{B} = B(B\p B)^{-1}B\p$ and the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the general estimator for $\beta$ is,
+
+\begin{align*}
+\hat \beta &= (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n} \\
+&= (\tilde \bX_{n}'\tilde \bX_{n})^{-1}\tilde \bX_{n}\tilde \by_{n} \end{align*}
+
+and the corresponding estimator of $\bg$ is,
+
+$$\hat{\bg} = (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n} M_{\bX_{n}} \by_{n}$$
+
+As $n \to \infty$, the total sample size $nT \to \infty$ as well for any fixed $T$. Further, we are given some $L < T$ individual specific effects. As a result, the number of hypotheses, $q_{n}$, grows at rate $L/T < 1$ such that $\lim_{n} q_{n}/nT < 1$ as well, even though the two grow linearly. Now, we can rewrite the equation \ref{eq:est} as,
+
+\begin{equation} \by_{n} = \phi_{n} \theta_{n} + \be_{n} \end{equation}
+
+Where $\phi_{n} = [\bX_{n}\ \bZ_{n}]$ and $\theta_{n} = [\beta\ \bg_{n}]$. Further, under the null we have the model,
+
+$$\by_{n} = \phi_{n} R' r + \be_{n}$$
+
+Now we formalize some of the notation and assumptions for our estimators. The observations are required to be independent across individuals, with matrices of full rank. The first assumption defines the behavior of the regressors and errors.
 
 \begin{assumption} \label{randomArray}
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and
@@ -112,16 +133,19 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \mathbf{0} & \bZ_{n,2} & & \vdots \\
 \vdots &  & \ddots  & \vdots \\
 \mathbf{0} & \ldots & \ldots & \bZ_{n,n} \end{array} \right] \\
-\bW_{n} &= [X_{n}\ Z_{n}] \\
+\phi_{n} &= [\bX_{n}\ \bZ_{n}] \\
+\theta_{n} &= [\beta\ \bg_{n}] \\
 \be_{n,i} &= (\e_{n,i1},...,\e_{n,iT})\p \\
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
-The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\bW_{n}\p\bW_{n}\right)$ are less than $B$ and greater than $b$ for all $n$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}\mid \bW_{n,i}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p)  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$. Finally, let 
-$\E(\e_{n,it}^{2} \mid \bW_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, and $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
+The elements $x_{n,it}$ are random $k$-vectors of regressors with bounded second moments. The elements $z_{n,it}$ are random $l$-vectors of regressors with bounded second moments. Further, there exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ are less than $B$ and greater than $b$ for all $n$, $\text{rank}(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\text{rank}(\E(\bZ_{n}'\bZ_{n})) = L$, $\text{rank}([\bX_{n}\ \bZ_{n}]'[\bX_{n}\ \bZ_{n}]) = K+L$. For each $n$, the elements of the series $\{(x_{n,it},z_{n,it}),\e_{n,it}: i = 1,...,n, t = 1,...,T\}$ are independent and there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. Moreover, $\E(\e_{n,it}\mid \bX_{n}\ \bZ_{n}) = 0$ for all $i,t$ and $n$. Further, assume $\E(\be_{n,i}\be_{n,j}\p)  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$. Finally, let 
+$\E(\e_{n,it}^{2} \mid \bX_{n}\ \bZ_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, and $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bX_{n}\ \bZ_{n}) = \alpha_{j}$
 \end{assumption}
 
-Assumption \ref{randomArray} restricts the errors to be strictly exogenous but have mild forms of heteroskedasticity, in particular by allowing the moments to be different across individuals, but homoskedastic within each individual, while still ruling out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$.
+[Trying to see if I can relax $\E(\e_{n,it}\e_{n,is}) = 0$ and create a Wald style statistic]
+
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous of our regressors. However, we allow there to be serial correlation between our variables to be estimated. Our restrictions rule out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$.
 
 The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
@@ -129,20 +153,20 @@ The next assumption defines the relationship between our different components, w
 For each individual, the dependent and independent variables are related through the equations
 $$y_{n,it} = x_{n,it}^{\prime}\beta+z_{n,it}^{\prime}\gamma_{i}+e_{n,it}$$
 
-With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(1)$ as $n \to \infty$. Moreover, we can stack these equations as the estimable equation,
+With $| [\beta,\gamma_{1},...,\gamma_{n}|_{2} = O(n)$ as $n \to \infty$. Moreover, we can stack these equations as the estimable equation,
 
 $$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n}$$
 \end{assumption}
 
-The assumption that $|\theta_{n}|_{2} = O(1)$ ensures that the model does not asymptotically crowd out the error. If instead this diverged to $\infty$, the variance would also increase to infinity, and in the limit our equation would act as if there were no error. This situation would provide little practical value, as there is always substantial errors in real applications. Note some properties about our estimators.
+[work out impacts of this being $O(n)$]
 
 The null hypothesis of interest is
-\begin{equation}\label{eq:null} H_{0}: R_{n}\bg = r_{n} \end{equation}
+\begin{equation}\label{eq:null} H_{0}: R_{n}\theta_{n} = r_{n} \end{equation}
 
-But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses.
+But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses. The main purpose of this is to generalize the hypotheses as non-random even in the limit, and that believe that there is a true non-random underlying structure.
 
 \begin{assumption}\label{Rn}
-$\{R_{n}\}$ is a sequence of $q_{n} \times nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
+$\{R_{n}\}$ is a sequence of $q_{n} \times K+nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
 \end{assumption}
 
 In our notation, the standard F-test is based on the statistic
@@ -150,68 +174,6 @@ In our notation, the standard F-test is based on the statistic
 \begin{equation}\hat F_{n} = \frac{\sum_{i=1}^{n}\sum_{t =1}^{T}(\e_{n,it}^{2}-\e_{n,it,\null}^{2})/q_{n}}{(\sum_{i=1}^{n}\sum_{t=1}^{T}\e_{n,it}^{2}/(n(T-l)-k)} \end{equation}
 
 With $\e_{it,\null}$ denoting the residuals from the restricted model.
-
-\subsubsection{The Incidental Parameters Problem}
-
-At the core, our hypotheses in equation (\ref{eq:null}) implies that we are testing a set of linear hypothesis over a set of nuissance parameters- that is, parameters that we cannot consistently estimate. The range of hypothesis we are allowed to test is subject to any grouping mechanism that sorts the individuals into one of $G_{n}$ groups, so long as assumptions about independence of the regressors is maintained.
-
-Then, we get the restricted model, which takes the form
-
-$$y_{itg} = x_{it}\beta+v_{itg}\gamma_{g}+e_{it}$$
-
-Now, we can rewrite $\bZ_{n}$ equivalently for $v_{it}$, with
-
-\begin{align*}
-V_{n,ig} &= (v_{n,i1},...,v_{n,iT})' \\ 
-V_{n,i} &= \\
-V_{n} &= \left[ \begin{array}{cccc}
-V_{n,1} & \mathbf{0} & \ldots & \mathbf{0} \\
-\mathbf{0} & V_{n,2} & & \vdots \\
-\vdots &  & \ddots  & \vdots \\
-\mathbf{0} & \ldots & \ldots & V_{n,n} \end{array} \right]
-\end{align*}
-
-Then, we can think of the alternative model in the form of,
-
-$$y_{itg} = x_{it}\beta+v_{itg}\gamma_{g}+e_{it}$$
-
-Then, the stacked model takes on the form
-
-$$\by_{n} = \bX_{n}\p \beta+\bV_{n}\p r+\be_{n}$$
-
- In the linear model, the usual within transformation estimators remain unbiased, but are inconsistent. However, by only testing over the set of nuissance parameters, we can cary out within transformation estimator with respect to the shared regressors to get a general form of our estimate for $\bg$. 
-
-In general, define the projection matrices, $P_{B} = B(B\p B)^{-1}B\p$ and the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation.
-
-Then, the general estimator for $\beta$ is,
-
-$$\hat \beta = (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n}$$
-
-and the corresponding estimator of $\bg$ is,
-
-$$\hat{\bg} = (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n} M_{\bX_{n}} \by_{n}$$
-
-As $n \to \infty$, the total sample size $nT \to \infty$ as well for any fixed $T$. Further, we are given some $L < T$ individual specific effects. As a result, the number of hypotheses, $q_{n}$, grows at rate $L/T < 1$ such that $\lim_{n} q_{n}/nT < 1$ as well, even though the two grow linearly. Then the estimator for the null takes the form of,
-
-$$\hat \theta_{\null} = (\bV_{g}\p M_{\bX_{n}}\bV_{n})^{-1}\bV_{n}\p M_{\bX_{n}}\by_{n}$$
-
-
-Then, the usual F-test can be rewritten as,
-
-$$P_{n}^{*} = M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}$$
-
-$$P_{n} = M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}$$
-
-There are a variety of useful relations we can pull out of these relationships,
-
-\begin{align*}\tr(P_{n}^{*}) &= \tr(M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}'(R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}) \\
-&= \tr((R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}\bZ_{n}'M_{\tilde X_{n}}M_{\tilde X_{n}}\bZ_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}') \\
-&= \tr((R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')^{-1}R_{n}(\bZ_{n}'M_{\tilde X_{n}}\bZ_{n})^{-1}R_{n}')=q_{n}
-\end{align*}
-
-Equivalently, we have
-
-$$\tr(P_{n}) = nL$$
 
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
