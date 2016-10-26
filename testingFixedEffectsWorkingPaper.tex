@@ -48,7 +48,7 @@
 
 \begin{document}
 
-\title{General Multiple Hypothesis Tests for Fixed Effect with Time Series Heteroskedasticity}
+\title{Multiple Hypothesis Tests for Fixed Effect with Conditional Time Series Heteroskedasticity}
 \author{Kevin D. Duncan}
 \maketitle
 
@@ -458,19 +458,22 @@ Proof for estimating $\alpha_{j}$ autocovariances
 The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $s$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
 \begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
-\mid \bX_{n}\ \bZ_{n}) &= \E\left( (\e_{n,it}-\sum_{u}P_{\tilde \bX,tu}\e_{n,iu})^{2}(\e_{n,is}-\sum_{u}P_{\tilde \bX,su}\e_{n,iu})^{2}\right) \\
-&= \alpha_{t-s}-2\sum_{u}P_{\tilde \bX,tu}\E(\e_{iu}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
-&+\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{\tilde \bX,su}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
-&+4\sum_{u,v}P_{\tilde \bX,tu}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{is} \mid \bW_{n}) \\
-&+\sum_{u,v}P_{\tilde \bX,su}P_{\tilde \bX,sv}\E(\e_{iu}\e_{iv}\e_{it}^{2} \mid \bW_{n})-2\sum_{u,v,w}P_{\tilde \bX,tu}P_{\tilde \bX,sv}P_{\tilde \bX,sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{it}\mid\bW_{n}) \\
-&+\sum_{u,v,w,r}P_{\tilde \bX,tu}P_{\tilde \bX,tv}P_{\tilde \bX,sw}P_{\tilde \bX,sr}\E(\e_{iu}\e_{iv}\e_{iw}\e_{ir}\mid \bW_{n}) \\
-&= \alpha_{t-s}(1-2P_{tt}+P_{tt}^{2}-2P_{ss}+4P_{\tt}P_{ss}+4P_{ts}P_{st}-2P_{tt}^{2}P_{ss}-2P_{tt}P_{ts}P_{st}-P_{ts}P_{tt}P_{st} \\
-&+P_{\tilde \bX,ss}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ss}P_{\tilde \bX,st}-2P_{\tilde \bX,ts}P_{\tilde \bX,st}P_{\tilde \bX,ss}-2P_{\tilde \bX,tt}P_{\tilde \bX,ss}P_{\tilde \bX,ss}+\sum_{u}P_{\tilde \bX,tt}^{2}P_{\tilde \bX,ss}^{2}) \\
+\mid \bX_{n}\ \bZ_{n}) &= \E\left( (\e_{n,it}-\sum_{j}\sum_{u}P_{tu}\e_{n,ju})^{2}(\e_{n,is}-\sum_{j}\sum_{u}P_{su}\e_{n,ju})^{2}\right) \\
+&= \alpha_{t-s}-2\sum_{u}P_{tu}\E(\e_{iu}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
+&+\sum_{u,v}P_{tu}P_{tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{su}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
+&+4\sum_{u,v}P_{tu}P_{sv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{tu}P_{tv}P_{sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{is} \mid \bW_{n}) \\
+&+\sum_{u,v}P_{su}P_{sv}\E(\e_{iu}\e_{iv}\e_{it}^{2} \mid \bW_{n})-2\sum_{u,v,w}P_{tu}P_{sv}P_{sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{it}\mid\bW_{n}) \\
+&+\sum_{u,v,w,r}P_{tu}P_{tv}P_{sw}P_{sr}\E(\e_{iu}\e_{iv}\e_{iw}\e_{ir}\mid \bW_{n}) \\
+&= \alpha_{t-s}(1-2P_{tt}+P_{tt}^{2}-2P_{ss}+4P_{tt}P_{ss}+4P_{ts}P_{st}-2P_{tt}^{2}P_{ss}-2P_{tt}P_{ts}P_{st}-P_{ts}P_{tt}P_{st} \\
+&+P_{\tilde \bX,ss}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ss}P_{st}-2P_{ts}P_{st}P_{ss}-2P_{tt}P_{ss}P_{ss}+\sum_{u}P_{tt}^{2}P_{ss}^{2}) \\
 &+\sum_{u}\alpha_{u-s}(P_{tu}^{2}-2P_{tu}P_{tu}P_{ss}-2P_{tu}P_{ts}P_{su}-2P_{ts}P_{tu}P_{su}...) \\
 &+\sum_{u}\alpha_{t-u}(P_{su}^{2}-2P_{su}-2P_{tu}P_{su}P_{st}-2P_{tu}P_{st}P_{su}-2P_{tt}P_{su}^{2})\\
 &+\sum_{u,v}\alpha_{u-v}(2P_{uu}P_{uu}P_{vv}P_{vv}+2P_{uv}P_{uu}P_{vu}P_{vv}) \\
-&+ \mu_{4}(P_{\tilde \bX,ts}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ts}P_{\tilde \bX,ss}+P_{\tilde \bX,st}P_{\tilde \bX,st}+\sum_{u}P_{\tilde \bX,st}^{2}+\sum_{u}P_{\tilde \bX,tu}^{2}P_{\tilde \bX,su}^{2})
+&+ \mu_{4}(P_{ts}^{2}-2P_{ts}P_{ts}P_{ss}+P_{st}P_{st}+\sum_{u}P_{st}^{2}+\sum_{u}P_{tu}^{2}P_{su}^{2}) \\
+&+ \sigma^{4}(...)
 \end{align*}
+
+[note: now that I'm adding in sums across individuals, as well as individual time periods, this leads to situations where if $\E(e_{is}^{2}e_{it}^{2} \mid \bW_{n}) \neq 0, \E(\e_{jt}^{2}\e_{js}^{2} \mid \bW_{n}) \neq 0$. as the two cases that need to be filled in ]]
 
 Now we set up a $T^{2} \times 1$ column vector of..
 
