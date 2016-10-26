@@ -458,19 +458,48 @@ Proof for estimating $\alpha_{j}$ autocovariances
 The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $s$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
 
 \begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
-\mid \bX_{n}\ \bZ_{n}) &= \E\left( (\e_{n,it}-\sum_{j}\sum_{u}P_{tu}\e_{n,ju})^{2}(\e_{n,is}-\sum_{j}\sum_{u}P_{su}\e_{n,ju})^{2}\right) \\
-&= \alpha_{t-s}-2\sum_{u}P_{tu}\E(\e_{iu}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
-&+\sum_{u,v}P_{tu}P_{tv}\E(\e_{iu}\e_{iv}\e_{is}^{2} \mid \bW_{n})-2\sum_{u}P_{su}\E(\e_{iu}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
-&+4\sum_{u,v}P_{tu}P_{sv}\E(\e_{iu}\e_{iv}\e_{it}\e_{is} \mid \bW_{n})-2\sum_{u,v,w}P_{tu}P_{tv}P_{sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{is} \mid \bW_{n}) \\
-&+\sum_{u,v}P_{su}P_{sv}\E(\e_{iu}\e_{iv}\e_{it}^{2} \mid \bW_{n})-2\sum_{u,v,w}P_{tu}P_{sv}P_{sw}\E(\e_{iu}\e_{iv}\e_{iw}\e_{it}\mid\bW_{n}) \\
-&+\sum_{u,v,w,r}P_{tu}P_{tv}P_{sw}P_{sr}\E(\e_{iu}\e_{iv}\e_{iw}\e_{ir}\mid \bW_{n}) \\
-&= \alpha_{t-s}(1-2P_{tt}+P_{tt}^{2}-2P_{ss}+4P_{tt}P_{ss}+4P_{ts}P_{st}-2P_{tt}^{2}P_{ss}-2P_{tt}P_{ts}P_{st}-P_{ts}P_{tt}P_{st} \\
-&+P_{\tilde \bX,ss}^{2}-2P_{\tilde \bX,ts}P_{\tilde \bX,ss}P_{st}-2P_{ts}P_{st}P_{ss}-2P_{tt}P_{ss}P_{ss}+\sum_{u}P_{tt}^{2}P_{ss}^{2}) \\
-&+\sum_{u}\alpha_{u-s}(P_{tu}^{2}-2P_{tu}P_{tu}P_{ss}-2P_{tu}P_{ts}P_{su}-2P_{ts}P_{tu}P_{su}...) \\
-&+\sum_{u}\alpha_{t-u}(P_{su}^{2}-2P_{su}-2P_{tu}P_{su}P_{st}-2P_{tu}P_{st}P_{su}-2P_{tt}P_{su}^{2})\\
-&+\sum_{u,v}\alpha_{u-v}(2P_{uu}P_{uu}P_{vv}P_{vv}+2P_{uv}P_{uu}P_{vu}P_{vv}) \\
-&+ \mu_{4}(P_{ts}^{2}-2P_{ts}P_{ts}P_{ss}+P_{st}P_{st}+\sum_{u}P_{st}^{2}+\sum_{u}P_{tu}^{2}P_{su}^{2}) \\
+\mid \bW_{n}) &= \E\left( (\e_{n,it}-\sum_{j}^{n}\sum_{u}^{T}P_{ij,tu}\e_{n,ju})^{2}(\e_{n,is}-\sum_{j}^{n}\sum_{u}^{T}P_{ij,su}\e_{n,ju})^{2} \mid \bW_{n}\right) \\
+&= \alpha_{t-s}\\
+&-2\sum_{j,u}P_{ii,tu}\E(\e_{ju}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
+&+\sum_{j,k,u,v}P_{ij,tu}P_{ik,tv}\E(\e_{ju}\e_{kv}\e_{is}^{2} \mid \bW_{n}) \\
+&-2\sum_{j,u}P_{ij,su}\E(\e_{ju}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
+&+4\sum_{j,k,u,v}P_{ij,tu}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}\e_{is} \mid \bW_{n}) \\
+&-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n}) \\
+&+\sum_{j,k,u,v}P_{ij,su}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) \\
+&-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,sv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) \\
+&+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,sw}P_{im,sr}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) \\
+&= \alpha_{t-s}(1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,ss}+4P_{ii,tt}P_{ii,ss}+4P_{ii,ts}P_{ii,st}-2P_{ii,tt}^{2}P_{ii,ss}-2P_{ii,tt}P_{ii,ts}P_{ii,st} \\
+&-P_{ii,ts}P_{ii,tt}P_{ii,st}+P_{ii,ss}^{2}-2P_{ii,ts}P_{ii,ss}P_{ii,st}-2P_{ii,ts}P_{ii,st}P_{ii,ss}-2P_{ii,tt}P_{ii,ss}P_{ii,ss} \\
+&+\sum_{u}P_{ii,tt}^{2}P_{ii,ss}^{2})\\
+&+\sum_{u}\alpha_{u-s}(P_{ii,tu}^{2}-2P_{ii,tu}P_{ii,tu}P_{ii,ss}-2P_{ii,tu}P_{ii,ts}P_{ii,su}-2P_{ii,ts}P_{ii,tu}P_{ii,su}...) \\
+&+\sum_{u}\alpha_{t-u}(P_{ii,su}^{2}-2P_{ii,su}-2P_{ii,tu}P_{ii,su}P_{ii,st}-2P_{ii,tu}P_{ii,st}P_{ii,su}-2P_{ii,tt}P_{ii,su}^{2})\\
+&+\sum_{u,v}\alpha_{u-v}(2P_{ii,uu}P_{ii,uu}P_{ii,vv}P_{ii,vv}+2P_{ii,uv}P_{ii,uu}P_{ii,vu}P_{ii,vv}) \\
+&+ \mu_{4}(P_{ii,ts}^{2}-2P_{ii,ts}P_{ii,ts}P_{ii,ss}+P_{ii,st}P_{ii,st}+\sum_{u}P_{ii,st}^{2}+\sum_{u}P_{ii,tu}^{2}P_{ii,su}^{2}) \\
 &+ \sigma^{4}(...)
+\end{align*}
+
+\begin{align*}
+-2\sum_{j,u}P_{ii,tu}\E(\e_{ju}\e_{is}^{2}\e_{it} \mid \bW_{n}) &= -2P_{ii,tt}\alpha_{t-s};\ j=i\ u=t \\
+&= 0\ o.w. \\
++\sum_{j,k,u,v}P_{ij,tu}P_{ik,tv}\E(\e_{ju}\e_{kv}\e_{is}^{2} \mid \bW_{n}) &= P_{n,ii,tt}P_{n,ii,tt}\alpha_{t-s};\ j,k = i,\ u,v = t \\
+&= P_{ii,ts}P_{ii,ts}\mu_{4};\ j,k = i,\ u,v = s \\
+&= P_{ij,tu}^{2}\sigma^{4};\ k = j,\ v = u; \\
+-2\sum_{j,u}P_{ij,su}\E(\e_{ju}\e_{is}\e_{it}^{2} \mid \bW_{n}) &= -2P_{ii,st}\alpha_{t-s};\ j = i,\ u = t\\
+&= 0\ o.w. \\
++4\sum_{j,k,u,v}P_{ij,tu}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}\e_{is} \mid \bW_{n}) &= 4P_{ii,tt}P_{ii,ss}\alpha_{t-s};\ j,k = i,\ u = t, v = s \\
+&= 4P_{ii,ts}P_{ii,st}\alpha_{t-s};\ j,k = i,\ u = s, v = t \\
+&= 0\ o.w.\\
+-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n}) &= -2P_{ii,tt}P_{ii,tt}P_{ii,ss}\alpha_{t-s};\ j,k,l = i\ u = v = t,\ w = s\\
+&= -2P_{ii,tt}P_{ii,ts}P_{ii,st}\alpha_{t-s};\ j,k,l = i\ u = w = t,\ v = s\\
+&= -2P_{ii,ts}P_{ii,tt}P_{ii,st}\alpha_{t-s};\ j,k,l = i\ v = w = t,\ u = s\\
+&= -2P_{ii,ts}P_{ii,ts}P_{ii,ss}\mu_{4}; j=k=l = i,\ u = v = w = s \\
+&= -2P_{ij,tu}P_{ij,tu}P_{ii,ss}\sigma^{4}; j = k,\ v = u,\ w = s \\
+&= -2P_{ij,tu}P_{ii,ts}P_{ij,su}\sigma^{4}; j = l,\ w = u,\ v = s \\
+&= -2P_{ii,ts}P_{ik,tw}P_{il,sv}\sigma^{4}; k = l,\ u = s\ w = v \\
+-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n})  &= \\
+\sum_{j,k,u,v}P_{ij,su}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) &= \\
+-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,sv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) &= \\
+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,sw}P_{im,sr}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) &= 
 \end{align*}
 
 [note: now that I'm adding in sums across individuals, as well as individual time periods, this leads to situations where if $\E(e_{is}^{2}e_{it}^{2} \mid \bW_{n}) \neq 0, \E(\e_{jt}^{2}\e_{js}^{2} \mid \bW_{n}) \neq 0$. as the two cases that need to be filled in ]]
