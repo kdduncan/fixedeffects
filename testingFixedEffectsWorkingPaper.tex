@@ -8,6 +8,8 @@
 
 \usepackage[nottoc]{tocbibind}
 
+\bibliographystyle{abbrvnat}
+
 \newtheorem{example}{Example}[section]
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{assumption}{Assumption}[section]
@@ -53,20 +55,24 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test to for fixed effects in panel data as the number of individuals tends to infinity. As a result the ratio of composite regressors to the number of observations remains positive in the limit, and the usual limiting behavior of the F-statistic becomes invalid. This paper develops asymptotic limit theory for fixed effects in a general setting, allowing for researchers to test any hypothesis they want, particularly in cases where there may be time series heteroskedasticity. Even in this asymptotic framework researchers are able to identify and estimate the ARMA standard errors. This test is useful when the observations per individual is small relative to the total number of observations and when model complexity varies with the number of observations in a sample. We provide monte carlo simulations comparing the efficiency of our test statistic to traditional alternatives.
+This paper develops a multiple hypothesis test for fixed effects in panel data as the number of individuals tends to infinity. As a result the ratio of regressors to the number of observations remains positive in the limit, and the usual limiting behavior of the F-statistic becomes invalid. This paper develops asymptotic limit theory for fixed effects for any linear hypothesis in cases where there is conditional time series heteroskedasticity. We provide monte carlo simulations comparing the efficiency of our test statistic to alternative procedures.
 \end{abstract}
 
 \section{Introduction}
 
-Consider the basic linear panel data model with $n$ individuals and a fixed number, $T$, of time periods
+Consider the basic linear panel data model with $n$ individuals and a fixed number, $T$, time periods
 
-$$y_{it} = x_{it}\p\beta+\e_{it}$$
+\begin{equation}\label{eq:all} y_{it} = x_{it}\p\beta+\e_{it} \end{equation}
  
-With $x_{it}, \e_{it}$ independent. In many applications researchers may believe that a subset of coefficients vary across individuals. As a result, we may believe the true model for each individual is,
+With $x_{it},\ \e_{it}$ independent. In many applications researchers may believe that a subset of coefficients vary across individuals, in which case this model is invalid and instead the true model for each individual is,
 
-$$y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T$$
+\begin{equation}\label{eq:indv} y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T \end{equation}
 
-Usually estimation of $\beta$ is carried out through fixed effect estimation (Wooldridge (2010) pg. 300). However researchers may want to perform multiple hypothesis tests on these fixed effects, for example to test if they're equal to the Pooled OLS constant, or equal across some grouping mechanism. In these cases the number of possible hypotheses grows with the sample size. Existing literature has shown that traditional F-tests over reject in these settings. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on $\gamma_{i}$ across individuals. As a result, the number of regressors to the number of observations remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit.
+Usually estimation of $\beta$ is carried out through fixed effect estimation (Wooldridge (2010) pg. 300). However researchers can gain insight into either further estimation procedures or policy implications by performing multiple hypothesis tests over indidividual specific effects. For example to test if they're equal to the Pooled OLS constant, or equal across some grouping mechanism. In these cases the number of possible hypotheses grows with the sample size. Existing literature has shown that traditional F-tests over reject in these settings. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}). As a result, the number of regressors to the number of observations remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit.
+
+This paper is not the first to explore the asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. Boos and Brownie (1995) find that the usual F-test is asymptotically invalid for ANOVA models when the number of levels and the number of observations are positive in the limit unless the design matrix is balanced. They show an alternative Gaussian approximation for the statistic gives an asymptotically valid test. This test is extended to two-way fixed-effects and mixed models (Akritas and Arnold, 2000), to allow for heteroskedasticity (Akritas and Papadatos, 2004; Bathke, 2004; Wang and Akritas, 2005). Several papers have also explored the F-test for regression models under these dynamics. Calhoun (2011) derived a modified F-test that behaved asymptotically well under both increasing and fixed regressor asymptotics for homoskedastic data.  Anatolyev (2012) studied the behavior of the F, LM, and LR tests, showing that each requires a different correction, but that the F-test does not. Orme and Yamagata (2006, 2014) creates tests for fixed effects under both homoskedastic and mildly heteroskedastic data structures.
+
+This research shows that the standard F-test will behave poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs, and ridge regression style estimates may destroy desirable economic intuition over parameters.
 
 A motivating example is the linear model with a fixed intercept for each individual left as a dummy variable (Wooldridge (2010) pg. 304). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
 
@@ -80,17 +86,13 @@ Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
 \begin{equation} \by = \beta_{0}+\bX\p\beta+\be \end{equation}
 
-Which implies the null hypothesis
+Which implies the null hypothesis is,
 
 \begin{equation} H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i \end{equation}
 
-As $n \to \infty$ the number of restrictions on the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests with proper size using a modified F-test, even in cases with heteroskedasticity. Our paper extends this work into both generalized fixed effects, including both fixed intercepts and slopes, and a more generalized hypothesis.
+As $n \to \infty$ the number of restrictions on the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests for this specific problem using a modified F-test. Our paper extends this work into models with both fixed intercepts and slopes, and a more generalized linear hypothesis.
 
-A good application of this test is for research on teacher value added. Chetty, Friedman, and Rockoff (2011) examines the value added of teachers through enabling a single fixed effect constant on the future earnings equations of students. Throughout, there are a number of individual teacher and time specific estimates, and a plethora of unexplored hypothesis to test on the stability or relationship between teachers over time, within the same school, etc. They then use these estimates to calculate impacts of teacher value added on student outcomes. Doing multiple hypothesis tests on the teacher value added, can help improve second stage estimation procedures.
-
-This paper is not the first to explore the asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. Boos and Brownie (1995) find that the usual F-test is asymptotically invalid unless the design matrix is perfectly balanced, but show an alternative Gaussian approximation for the statistic that gives an asymptotically valid test. This test is extended to two-way fixed-effects and mixed models (Akritas and Arnold, 2000), to allow for heteroskedasticity (Akritas and Papadatos, 2004; Bathke, 2004; Wang and Akritas, 2005). Within economics, several papers have also explored the F-test under these dynamics. Calhoun (2011) derived a modified F-test that behaved well both under increasing regressors and fixed regressor asymptotics for homoskedastic data.  Anatolyev (2012) studied the behavior of the F, LM, and LR tests, showing that each requires a different correction, but that the F-test does not. Orme and Yamagata (2006, 2014) creates tests for fixed effects under both homoskedastic and mildly heteroskedastic data structures.
-
-This research shows that the standard F-test will behave poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs, and ridge regression style estimates may destroy desirable economic intuition over parameters. Asymptotic improvements to the F-test exist, but often these improvements over reject more often than the F-test (Akritas and Papadatos, 2004; Orme and Yamagata, 2006). Therefore, creating test statistics that behave better than the F-test is important for practitioners.
+A good application of this test is for research on teacher value added. Chetty, Friedman, and Rockoff (2011) examines the value added of teachers through enabling a single fixed effect constant on the future earnings equations of students. Throughout, there are a number of individual teacher and time specific estimates, and a plethora of unexplored hypothesis to test on the stability or relationship between teachers over time, within the same school, etc. They then use these estimates to calculate impacts of teacher value added on student outcomes. Doing multiple hypothesis tests on the teacher value added, can help improve second stage estimation procedures and inform policy.
 
 \section{Limit Theory}
 
@@ -98,10 +100,7 @@ This section derives the asymptotic distribution of the F-test of the null hypot
 
 \subsection{Asymptotic Theory}
 
-
-The\ hypotheses (\ref{eq:null}) implies that we are testing a set of linear hypothesis over a set of nuisance parameters- that is, parameters that we cannot consistently estimate and that vary across individuals in our sample. In the linear model, the usual within transformation estimators for $\bg$ remain unbiased, but are inconsistent. However, we can still carry out consistent estimation of $\beta$, and recover unbiased estimates for $\bg$.
-
-Define the projection matrices, $P_{B} = B(B\p B)^{-1}B\p$ and the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the general estimator for $\beta$ is,
+Define the projection matrices, $P_{B} = B(B\p B)^{-1}B\p$ and the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the general fixed effect estimator for $\beta$ is by the Frisch-Waugh-Lowell theorem,
 
 \begin{align*}
 \hat \beta &= (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n} \\
@@ -111,16 +110,7 @@ and the corresponding estimator of $\bg$ is,
 
 $$\hat{\bg} = (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n} M_{\bX_{n}} \by_{n}$$
 
-As $n \to \infty$, the total sample size $nT \to \infty$ as well for any fixed $T$. Further, we are given some $L < T$ individual specific effects. As a result, the number of hypotheses, $q_{n}$, grows at rate $L/T < 1$ such that $\lim_{n} q_{n}/nT < 1$ as well, even though the two grow linearly. Now, we can rewrite the equation \ref{eq:est} as,
-
-\begin{equation} \by_{n} = \bW_{n} \theta_{n} + \be_{n} \end{equation}
-
-Where $\bW_{n} = [\bX_{n}\ \bZ_{n}]$ and $\theta_{n} = [\beta\ \bg_{n}]$. Further, under the null we have the model,
-
-$$\by_{n} = \bW_{n} R' r + \be_{n}$$
-
-Now we formalize some of the notation and assumptions for our estimators. 
-
+As $n \to \infty$, the total sample size $nT \to \infty$ as well for any fixed $T$. Further, we are given some $L < T$ individual specific effects. Therefore, the number of hypotheses, $q_{n}$, grows at rate $L/T < 1$ such that $\lim_{n} q_{n}/nT < 1$.
 
 \begin{assumption} \label{eq}
 For each individual, the dependent and independent variables are related through the equations
@@ -128,10 +118,11 @@ $$y_{n,it} = x_{n,it}^{\prime}\beta+z_{n,it}^{\prime}\gamma_{i}+e_{n,it}$$
 
 Moreover, we can stack these equations as the estimable equation,
 
-$$\by_{n} = \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n}$$
+\begin{align*} \by_{n} &= \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n} \\
+&=  \bW_{n} \theta_{n} + \be_{n} \end{align*}
 \end{assumption}
 
-Next,  define
+Where
 \begin{align*}
 \bX_{n,i} &= (x_{n,i1},\ldots,x_{n,iT})\p \\
 \bX_{n} &= (\bX_{n,1},\ldots,\bX_{n,n})\p \\
@@ -151,22 +142,18 @@ Next,  define
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and the data are generated by Assumption \ref{eq}.
 
 \begin{itemize}
-\item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. 
+\item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 4$ and $B\p > 0$ such that $E(| \e_{n,it}|^{r}) < B\p$ for all $i,t$ and $n$. 
 \item There exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ are less than $B$ and greater than $b$ for all $n$, 
-\item $\text{rank}(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\text{rank}(\E(\bZ_{n}'\bZ_{n})) = L$, $\text{rank}([\bX_{n}\ \bZ_{n}]'[\bX_{n}\ \bZ_{n}]) = K+L$.
-\item there are constants $r > 4$ and $B\p > 0$ such that $E\mid \e_{n,it}\mid^{r} < B\p$ for all $i,t$ and $n$. 
-\item $\E(\e_{n,it}\mid \bX_{n}\ \bZ_{n}) = 0$ for all $i,t$ and $n$.
-\item $\E(\be_{n,i}\be_{n,j}\p)  = 0$ and, $\E(\e_{n,it}\e_{n,is}) = 0$.
-\item $\E(\e_{n,it}^{2} \mid \bX_{n}\ \bZ_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, 
-\item $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bX_{n}\ \bZ_{n}) = \alpha_{j}$
+\item $\text{rank}(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\text{rank}(\E(\bZ_{n}'\bZ_{n})) = L$, $\text{rank}(\bW_{n}'\bW_{n}) = K+L$.
+\item $\E(\e_{n,it}\mid \bW_{n}) = 0$ for all $i,t$ and $n$.
+\item $\E(\be_{n,i}\be_{n,j}\p \mid \bW_{n})  = 0$ and, $\E(\e_{n,it}\e_{n,is} \mid \bW_{n}) = 0$.
+\item $\E(\e_{n,it}^{2} \mid \bW_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, 
+\item $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
 \end{itemize}
 \end{assumption}
 
 
-Assumption \ref{randomArray} restricts the errors to be strictly exogenous of our regressors. However, we allow there to be serial correlation between our variables to be estimated. Our restrictions rule out lagged dependent variables. It also constraints the $\e_{it}$ to be conditionally serially uncorrelated, and and therefore serially uncorrelated, but not necessarily serially independent. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$.
-
-The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
-
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous of our regressors and are conditionally serially uncorrelated. However, we allow there to be serial dependence between our variables to be estimated. Our restrictions rule out lagged dependent variables. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$. The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
 The null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{0}: R_{n}\theta_{n} = r_{n} \end{equation}
@@ -189,9 +176,9 @@ With $\e_{it,\null}$ denoting the residuals from the restricted model. We can al
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
-Under the fixed-$k$ asymptotic framework, as $n \to \infty$, the F-statistic traditionally converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution.
+Under the fixed-$k$ asymptotic framework, as $n \to \infty$, the F-statistic converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution.
 
-Define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $i(n-1)$th row and $j(n-1)$th column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the submatrix. This can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$.
+Define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $i(n-1)+1$ row and $j(n-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the submatrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$.
 
 \begin{theorem}\label{asymnorm}
 
@@ -205,22 +192,23 @@ with
 &P_{n}^{*} =  \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}'\\
 &P_{n} =\bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
 c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1\\
-\omega_{n} &= \frac{\sigma^{2}}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})/(2(1+c_{n})}}
+\omega_{n} &= \frac{\sqrt{(2(1+c_{n})}\sigma^{2}}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})}}
 \end{align*}
 \end{theorem}
 
 \begin{proof}
+We first show that the numerator is mean zero. Note through definition of a projection matrix, $\tr(P_{n}^{*}) = \frac{q_{n}}{nT}$ and $\tr(P_{n}) = \frac{K+nL}{nT}$. Then,
 
-Straightforward calculation shows that,
-\begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))\be_{n} \mid  \bW_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma^{2}\E(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(1-P_{n,ii,tt}))  \\
-&= \sigma^{2}\sum_{i=1}^{n}\sum_{t=1}^{T}(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n,ii,tt})) \\&= \sigma^{2}\tr\left(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n})\right) = 0\ a.s. \\
+
+\begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))\be_{n} \mid  \bW_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma^{2}\E(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-L)-K}(1-P_{n,ii,tt}))  \\
+&= \sigma^{2}\E\left(\sum_{i=1}^{n}\sum_{t=1}^{T}(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-L)-K}(1-P_{n,ii,tt}))\right) \\&= \sigma^{2}\tr\left(P_{n}^{*}-\frac{q_{n}}{n(T-L)-K}(\I-P_{n})\right) = 0\ a.s. \\
 \end{align*}
 
 Then, by Lemma \ref{variance}, we know that,
 
-$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-\frac{q_{n}}{n(T-l)-k}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
+$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-\frac{q_{n}}{n(T-L)-K}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
 
-Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof.
+Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof by Slutsky's Theorem (Athreya and Lehiri (2006) pg 290).
 \end{proof}
 
 
@@ -583,14 +571,6 @@ Homoskedastcitiy
 
 $$\sigma_{it} = \sigma = 1$$
 
-
-Conditional heteroskedastcitity depending on a regressor
-
-$$\sigma_{it} = \nu_{c}[(z_{it,2}-1)/30]/c,\quad i =1,...,n;\ t = 1,..,T$$
-
-$\nu_{c}(\cdot)$ is the inverse of the cumulative distribution function of chi-squared distribution with degrees of freedom $c$. Since $z_{it,2}$ is drawn from a uniform distribution on $(1,31)$, $\sigma_{it}$ has mean $1$ and variance $2/c$, so it is easy to control the degree of heteroskedasticity through the choice of $c$. We employ $c = 1$.
-
-
 Time Series Conditional Heteroskedasticity GARCH(1,1)
 
 $$u_{it} = \sigma_{it}\e_{it},\quad t = -49,...,T,\ i = 1,...,n$$
@@ -599,8 +579,10 @@ $$\sigma_{it}^{2} = \phi_{0}+\phi_{1}u_{i,t-1}^{2}+\phi_{2}\sigma_{i,t-1}^{2}$$
 
 the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} = 0.25$ and $u_{i,-50} = 0$ with the first 50 observations being discarded, so that the unconditional variance is $\E(u_{it}^{2}) = \phi_{0}/(1-\phi_{1}-\phi_{2})$.
 
-For power comparisons, the individual effects are generated according to...
+\subsection{Results}
 
-\addcontentsline{toc}{section}{References}
+\section{Conclusion}
+
+\bibliography{bibliography}
 
 \end{document}
