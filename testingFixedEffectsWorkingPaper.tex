@@ -232,13 +232,13 @@ Alternatively this can be written as
 
 \begin{proof}
 
-Since $\E(\e_{n,it}) = 0$, we get that,
+Since $\E(\e_{n,it} \mid \bW_{n}) = 0$, and $\E(\be_{n}'A\be_{n} \mid \bW_{n}) = 0$,
 
 $$  \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = \E((\be_{n}\p A \be_{n})^{2}\mid \bW_{n}) $$
 
 Then,
 
-\begin{align*} \E\left((\be_{n}\p A \be_{n} \mid \bW_{n})^{2}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \mid \bW_{n}\right) \\
+\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \mid \bW_{n}\right) \\
 &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \mid \bW_{n} \right) \\
 &+ \sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i}\mid \bW_{n} \right) \right) \\
 &+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\mid \bW_{n}\right)\right) \\
@@ -251,23 +251,16 @@ Since $A$ is symmetric, we have,
 \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \mid \bW_{n} \right) \\
 &+ 2\sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \mid \bW_{n}\right) \right) \\
 &+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k} \mid \bW_{n}\right)\right) \\
-&\text{By Assumption \ref{randomArray} $\E(\e_{n,it}\e_{n,is}) = 0$, then, } \\
 &= \sum_{i}\sum_{t}\left(\E(\e_{n,it}^{4}\mid \bW_{n})A_{ii,tt}^{2}+\sum_{s \neq t}\E(\e_{n,it}^{2}\e_{n,is}^{2} \mid \bW_{n})A_{ii,tt}A_{ii,ss}\right) \\
 &+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}\mid \bW_{n})A_{ij,ts}A_{ji,st})\right) \\
 &+\sum_{i=1}\left(\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}\mid \bW_{n})A_{ii,tt}A_{kk,ss})\right)
 \end{align*}
 
-Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$ for $j = \pm 1, \pm 2,...$, and that $\E(\e_{n,it}^{4} \mid \bW_{n}) = \mu_{4},\ i = 1,...,n;\ t = 1,...,T$
+Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$ for $j = \pm 1, \pm 2,...$, $\E(\e_{n,it}^{2}\e_{n,js}^{2} \mid \bW_{n}) = \sigma^{4}$ for $j \neq i$ and all $t,s$, and finally that $\E(\e_{n,it}^{4} \mid \bW_{n}) = \mu_{4},\ i = 1,...,n;\ t = 1,...,T$
 
 \begin{align*}
-\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j \neq i}(\alpha_{t-s}-\sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
-&= (\mu_{4}-3\sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\sigma^{4}2\tr(A^{2}) \\
-&+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j}(\alpha_{t-s}-\sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
-&= (\mu_{4}-3\sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\sigma^{4}2(1+c_{n})\\
-&+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j}(\alpha_{t-s}-\sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
 \end{align*}
 \end{proof}
 
@@ -291,7 +284,7 @@ Let assumption \ref{randomArray}, \ref{eq}, and \ref{Rn} hold. Then,
 and
 
 \begin{equation}
-\frac{\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n}-(n(T-l)-k)\sigma^{2}}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-l)-k)\sigma^{2}}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
 \end{equation}
 \end{lemma}
 
@@ -300,7 +293,7 @@ The two proofs are nearly identical, so we only show the asymptotic nomrality of
 
 \begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
 
-Now, let us break up
+Now, let us break up the first term,
 
 $$q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\sigma^{2} = q_{n}^{-1/2}\left( \sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma^{2})P_{n,ii,tt}^{*} + \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}\right) $$
 
@@ -405,7 +398,7 @@ We know $\hat \beta$ estimator is still a consistent estimator of $\beta$. Consi
 
 $$(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}$$
 
-First, we need to estimate $\sigma_{t}$ for all $t = 1,...,T$. First, note that our estimated errors are equal to
+Note that our estimated errors are equal to
 
 \begin{align*}
 \hat \e_{it} &= \e_{it}-x_{it}(\hat \beta- \beta)-z_{it}(\hat \gamma_{i}- \gamma_{i}) \\
@@ -413,9 +406,9 @@ First, we need to estimate $\sigma_{t}$ for all $t = 1,...,T$. First, note that 
 &= \e_{it} - z_{it}(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}
  \end{align*}
 
-We can generalize this to the stacked equation. Let $\be_{n,it}$ benote the $i$th's individual's, observation in period $t$, $\bZ_{n,ii}$ be the $T \times L$ submatrix conforming to individual $i$'s onbservatoin, and $\bZ_{n,ii,t}$ be the $1 \times L$ array for each individual time period. Then,
+Then,
 
-\begin{align*} \hat e_{n,it} &= \e_{n,it} - \bZ_{n,ii,t}(\hat \bg - \bg) \\ 
+\begin{align*} \E(\hat e_{n,it} \mid \bW_{n}) &= \e_{n,it} - \bZ_{n,ii,t}(\hat \bg - \bg) \\ 
 &= \e_{n,it} - \bZ_{n,i}(\bZ_{n,i}\p M_{X_{n}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n}}\be_{n,i}
 \end{align*}
 
@@ -427,23 +420,23 @@ Suppose the conditions of \ref{asymnorm} hold. Then,
 
 where
 
-\begin{align*} \hat \nu^{2} &= (\mu_{4}-3\sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\sigma^{4}2(1+c_{n})\\
-&+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j}(\alpha_{t-s}-\sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\begin{align*} \hat \nu^{2} &= (\hat \mu_{4}-3\hat \sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})\\
+&+\sum_{t,s \neq t}(\hat \alpha_{t-s}-\hat \sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j}(\hat \alpha_{t-s}-\hat \sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
 \end{align*}
 
 If, in addition, the null hypothesis is true then (\ref{eq:est}) also holds with the residuals from the restricted model replacing each $\hat \e_{n,it}$ and $P_{n,..} - P_{n,...}^{*}$ replacing each instance of $P_{n,...}$ in 
 \end{theorem}
 
 \begin{proof}
-To solve this we need estimators for $\alpha_{j},\ j = 1,...,T_1$, and $\mu_{4,t}$, being the $4$th moment. Lemma \ref{auto} shows that $n^{-1}\sum_{i=1}^{n}(\hat \e_{n,it}^{2}\e_{n,is}^{2}/\omega_{1}) \to \alpha_{t-s}$ for all $t,s \neq t$, and Lemma \ref{fourth} shows that $n^{-1}\sum_{i=1}^{n}(\e_{n,it}-\sigma^{4}\omega_{2})/\omega_{3} \to \mu_{4,t}$ for all $t$. Finally, $c_{n}$, and the elements of our matrix are given condition on $\bW_{n}$.
+To solve this we need estimators for $\alpha_{j},\ j = 0,...,T-1$, and $\mu_{4}$. Lemma \ref{auto} shows that $n^{-1}\sum_{i=1}^{n}(\hat \e_{n,it}^{2}\e_{n,is}^{2}-\omega_{ts,1}/\omega_{ts,2}) \to \alpha_{t-s}$ for all $t,s$. Finally, $c_{n}$, and the elements of our matrix are given condition on $\bW_{n}$.
 \end{proof}
 
 \begin{lemma}\label{auto}
 Proof for estimating $\alpha_{j}$ autocovariances
 \end{lemma}
 \begin{proof}
-The trick of this drawing all $n$ observations from time period $t$, and then all $n$ observations we have for time period $s$. modified the approach for estimating $\E(\sigma^{2} \mid \bW_{n})$, we get that,
+We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n})$ for each individual. Then we show we can create a system of equations that has a unique solution for any given set of time periods $T$ that can be consistently solved.
 
 \begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
 \mid \bW_{n}) &= \E\left( (\e_{n,it}-\sum_{j}^{n}\sum_{u}^{T}P_{ij,tu}\e_{n,ju})^{2}(\e_{n,is}-\sum_{j}^{n}\sum_{u}^{T}P_{ij,su}\e_{n,ju})^{2} \mid \bW_{n}\right) \\
