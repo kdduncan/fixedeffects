@@ -24,9 +24,10 @@
 \DeclareMathOperator{\E}{E}
 \DeclareMathOperator{\Var}{Var} 
 \DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{Rank}
 
 \DeclareMathOperator{\Ps}{P^{*}}
-\DeclareMathOperator{\I}{\mathbf{I}_{nT}}
+\DeclareMathOperator{\I}{I_{nT}}
 \DeclareMathOperator{\bs}{\bar{\sigma}_{n}^{2}}
 \DeclareMathOperator{\e}{\epsilon}
 \DeclareMathOperator{\bW}{\mathbf{W}}
@@ -55,20 +56,16 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for fixed effects in panel data as the number of individuals tends to infinity. As a result the ratio of regressors to the number of observations remains positive in the limit, and the usual limiting behavior of the F-statistic becomes invalid. This paper develops asymptotic limit theory for fixed effects for any linear hypothesis in cases where there is conditional time series heteroskedasticity. We provide monte carlo simulations comparing the efficiency of our test statistic to alternative procedures.
+This paper develops a multiple hypothesis test for fixed effects in panel data models as the number of individuals tends to infinity. Ini this situation the ratio of regressors to the number of observations remains positive in the limit, and the usual limiting behavior of the F-statistic becomes invalid. This paper develops asymptotic limit theory for any linear hypothesis over fixed effects in cases where there is conditional time series heteroskedasticity. We provide monte carlo simulations comparing the efficiency of our test statistic to alternative procedures.
 \end{abstract}
 
 \section{Introduction}
 
-Consider the basic linear panel data model with $n$ individuals and a fixed number, $T$, time periods
-
-\begin{equation}\label{eq:all} y_{it} = x_{it}\p\beta+\e_{it} \end{equation}
- 
-With $x_{it},\ \e_{it}$ independent. In many applications researchers may believe that a subset of coefficients vary across individuals, in which case this model is invalid and instead the true model for each individual is,
+Consider the basic linear panel data model with $n$ individuals and a fixed number of time periods, $T$. In many applications researchers may believe that a subset of coefficients vary across individuals, in which the model for each individual is,
 
 \begin{equation}\label{eq:indv} y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T \end{equation}
 
-Usually estimation of $\beta$ is carried out through fixed effect estimation (Wooldridge (2010) pg. 300). However researchers can gain insight into either further estimation procedures or policy implications by performing multiple hypothesis tests over indidividual specific effects. For example to test if they're equal to the Pooled OLS constant, or equal across some grouping mechanism. In these cases the number of possible hypotheses grows with the sample size. Existing literature has shown that traditional F-tests over reject in these settings. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}). As a result, the number of regressors to the number of observations remains positive in the limit, even enabling data to be mildly heteroskedastic. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit.
+Usually estimation of $\beta$ is carried out through fixed effect estimation (Wooldridge (2010) pg. 300). However researchers can gain insight into either further estimation procedures or policy implications by performing multiple hypothesis tests over indidividual specific effects. For example to test if they're equal to the Pooled OLS intercept, or equal across some grouping mechanism. In these cases the number of possible hypotheses grows with the sample size. Existing literature has shown that traditional F-tests over reject in these settings. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}). As a result, the number of regressors to the number of observations remains positive in the limit. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit.
 
 This paper is not the first to explore the asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. Boos and Brownie (1995) find that the usual F-test is asymptotically invalid for ANOVA models when the number of levels and the number of observations are positive in the limit unless the design matrix is balanced. They show an alternative Gaussian approximation for the statistic gives an asymptotically valid test. This test is extended to two-way fixed-effects and mixed models (Akritas and Arnold, 2000), to allow for heteroskedasticity (Akritas and Papadatos, 2004; Bathke, 2004; Wang and Akritas, 2005). Several papers have also explored the F-test for regression models under these dynamics. Calhoun (2011) derived a modified F-test that behaved asymptotically well under both increasing and fixed regressor asymptotics for homoskedastic data.  Anatolyev (2012) studied the behavior of the F, LM, and LR tests, showing that each requires a different correction, but that the F-test does not. Orme and Yamagata (2006, 2014) creates tests for fixed effects under both homoskedastic and mildly heteroskedastic data structures.
 
@@ -90,7 +87,7 @@ Which implies the null hypothesis is,
 
 \begin{equation} H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i \end{equation}
 
-As $n \to \infty$ the number of restrictions on the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests for this specific problem using a modified F-test. Our paper extends this work into models with both fixed intercepts and slopes, and a more generalized linear hypothesis.
+As $n \to \infty$ the number of restrictions on the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests for this specific problem using a modified F-test. Our paper extends this work into models with both fixed intercepts and slopes, and a more generalized linear hypothesis. As a downside, we restrict the error process to be restricted to have conditional time series heteroskedasticity.
 
 A good application of this test is for research on teacher value added. Chetty, Friedman, and Rockoff (2011) examines the value added of teachers through enabling a single fixed effect constant on the future earnings equations of students. Throughout, there are a number of individual teacher and time specific estimates, and a plethora of unexplored hypothesis to test on the stability or relationship between teachers over time, within the same school, etc. They then use these estimates to calculate impacts of teacher value added on student outcomes. Doing multiple hypothesis tests on the teacher value added, can help improve second stage estimation procedures and inform policy.
 
@@ -144,7 +141,7 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \begin{itemize}
 \item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 4$ and $B\p > 0$ such that $E(| \e_{n,it}|^{r}) < B\p$ for all $i,t$ and $n$. 
 \item There exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ are less than $B$ and greater than $b$ for all $n$, 
-\item $\text{rank}(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\text{rank}(\E(\bZ_{n}'\bZ_{n})) = L$, $\text{rank}(\bW_{n}'\bW_{n}) = K+L$.
+\item $\rank(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\rank(\E(\bZ_{n}'\bZ_{n})) = L$, $\rank(\bW_{n}'\bW_{n}) = K+L$.
 \item $\E(\e_{n,it}\mid \bW_{n}) = 0$ for all $i,t$ and $n$.
 \item $\E(\be_{n,i}\be_{n,j}\p \mid \bW_{n})  = 0$ and, $\E(\e_{n,it}\e_{n,is} \mid \bW_{n}) = 0$.
 \item $\E(\e_{n,it}^{2} \mid \bW_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, 
