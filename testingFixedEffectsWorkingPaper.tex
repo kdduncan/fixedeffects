@@ -257,13 +257,13 @@ Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
 \begin{align*}
 \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
 &+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
-&= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{2}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
+&= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{4}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
 \end{align*}
 \end{proof}
 
-Lemma \ref{variance} relates the variance of a quadratic form with a homoskedastic error structure to one with possible serial dependence. We see that our first term two terms relate back to the regular homoskedastic error structure explored in Calhoun (2011), where we then pick up two additional terms that describe the differences between the serial dependence and the squared variance. In the cases without serial dependence, we have $\alpha_{t-s} = \sigma^{4}$ and these terms drop out. In cases with serial dependence, we don't know if $\alpha_{t-s} - \sigma^{4} \lessgtr 0$, and in a more general context if
+Lemma \ref{variance} relates the variance of a quadratic form with a homoskedastic error structure to one with possible serial dependence. We see that our first term two terms relate back to the regular homoskedastic error structure explored in Calhoun (2011), where we then pick up one additional term that accounts for the serial dependence among each individual. In the cases without serial dependence, we have $\alpha_{t-s} = 0$, and we return to the homoskedastic case. In cases with serial dependence, we don't know if $\alpha_{t-s} - \sigma^{4} \lessgtr 0$, and in a more general context if
 
-$$\mu_{4}\sum_{i,t}A_{ii,tt}^{2}-\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\left(\sum_{i}A_{ii,tt}A_{ii,ss}+ \sum_{t,s,i,j}(\alpha_{t-s}-\sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})\right) \lessgtr 0$$
+$$2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} + \sigma^{4}\sum_{i,t,s\neq t}A_{ii,tt}A_{ii,ss}\lessgtr 0$$
 
 As a result, the composite term in Theorem \ref{asymnorm},
 
@@ -355,77 +355,6 @@ $$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n}| \leq |\lambda_{\max}(P_{n}^{*}) - \lamb
 by construction, ensuring that the third condition is met.
 \end{proof}
 
-OLD PROOF
-
-\begin{proof}
-The two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
-
-\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
-
-Now, let us break up the first term,
-
-$$q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}\e_{n,i}-q_{n}\sigma^{2} = q_{n}^{-1/2}\left( \sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma^{2})P_{n,ii,tt}^{*} + \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}\right) $$
-
-
-For the first part,
-\begin{align*} q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}
-\end{align*}
-
-But since the errors form an independent sequence with mean zero, these two sums are uncorrelated and it suffices to prove that each term is individually asumptotically normal. The proof that $q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}(\e_{n,it}^{2}-\sigma_{it}^{2})P_{n,ii,tt}^{*}$ is asymptotically normal is immediate. Each summand is independent and each $P_{n,ii,tt}^{*}$ is bounded between zero and one, as $P_{n,ii,tt}^{*}$ is a projection matrix. Since $\e_{n,it}$ has bounded $r$th moments and $q_{n} \to \infty$, the summation satisfies the Lindeberg-Feller central limit theory.
-
-The proof for
-
-$$q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,st}$$
-
-follows from a central limit theorem for quadratic forms developed by de Jong (1987). We know from Assumption \ref{randomArray} that there is no serial correlation between the error terms, and so it is a mean zero process. Define
-
-$$\xi_{n}^{2} = \Var(q_{n}^{-1/2}\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{s\neq t}^{T}\e_{n,it}\e_{n,is}P_{n,ii,ts}^{*} \mid \bX_{n},\bZ_{n})$$
-
-We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation... vanishes and the proof is complete. To apply de Jong's central limit theorem (Theorem 5.2 of de Jong, 1987), we must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,\footnote{The original de Jong theorem is indexing with respect to $i = 1...,n$. In our case we index with respect to $i = 1....,n; t = 1...,T$. As a result, his conditions just need to be reformulated with respect to our indexing when choosing what max value to use}
-
-\begin{enumerate}
-\item $\xi_{n}^{-2}M_{n} \max_{j = 1,..,n, s = 1,...,T}\sum_{i,t; (i,t) \neq (j,s)}(q_{n}^{-1/2}P_{n,ji,ts}^{*})^{2} \to 0$ in probability
-\item $\max_{i=1,...,n; t= 1,...,T} \E(\e_{n,it}^{2}1\{\mid \e_{n,it} \mid > M_{n}\}) \to 0$
-\item $\xi_{n}^{-2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability, with $\Lambda_{n}$ being the diagonal matrix with elements $P_{n,ii}^{*}$.
-\end{enumerate}
-
-But we know $P_{n}^{*}$ is idempotent such that  for each $(i,t)$ pair, we have
-
-$$\sum_{j = 1,...,n; s = 1,...,T; (j,s) \neq (i,t)}P_{n,ij,ts}^{*2} = P_{n,ii,tt}-P_{n,ii,tt}^{*2}$$
-which is less than one almost surely. We can expand this around the individual groupings to show
-
-\begin{align*}
-\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&+\sum_{s\neq t}P_{n,ii,st}^{2} = P_{n,ii,tt}-P_{n,ii,tt}^{2} \\
-\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&= P_{n,ii,tt}-P_{n,ii,tt}^{2}-\sum_{s\neq t}P_{n,ii,st}^{2} = c_{it} < 1 \text{ a.s.}
-\end{align*}
-
-This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{n,ij,st}^{2} > 0,\ \forall i,j,s,t$, then $c_{it}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq n$ we get that
-
-$$\sum_{1 \leq t \leq T} \sum_{j \neq i}^{n}\sum_{1 \leq s \leq T}P_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < N_{i} < \infty$$
-
-Thus the first condition is satisfied for any $M_{n} = o(q_{n}^{1/4})$. The second condition is satisfied automatically because $\e_{n,it}$ has bounded $r$th moments, and $M_{n} \to \infty$, finally,
-
-$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n}| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
-
-by construction, ensuring that the third condition is met. Now we repeat this process on the equation,
-
-$$\sum_{i=1}^{n}\sum_{j\neq i} \e_{n,i}\p P_{n}^{*}\e_{n,j} = \sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{j\neq i}^{n}\sum_{s=1}^{T}\e_{n,it}\e_{n,js}P_{n,ij,ts}$$
-
-Again, we can rewrite the above criteria and show an equivalent form of de Jong holds for this last equation. Again, define
-
-$$\xi_{n}^{2} = \Var(\sum_{i=1}^{n}\sum_{t=1}^{T}\sum_{j\neq i}\sum_{s=1}^{T}\e_{n,it}\e_{n,js}P_{n,ij,st}^{*}\mid \bX_{n}, \bZ_{n})$$
-
-Then, need to show there exists an $M_{n}$, such that,
-\begin{enumerate}
-\item $\xi_{n}^{-2}M_{n} \max_{j=1,...,n;s=1...,T}\sum_{i,t}P_{n,ij,ts} \to 0$ in probability.
-\item $\max_{i=1,...,n;t=1,...,T} \E(e_{n,it}^{2}1\{\mid \e_{n,it} \mid > M_{n}\}) \to $.
-\item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
-\end{enumerate}
-
-But, the same arguments as above hold.
-\end{proof}
-
-
 Lemma \ref{asymnorm} points out that the F-statistic does not converge to the usual $\chi^{2}$ statistic as it does on the fixed-$k$ asymptotic framework. Instead, the F-statistic converges to a Normal distribution. A variety of work has tended to show that such normal approximations compare poorly to the real F-test, drawing explicitly from the real F-distribution in homoskedastic cases has traditionally outperformed many of the Normal approximations.
 
 The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (Calhoun (2011)). In the cases explored by Orme and Yamagata (2006, 2014), this converges to their asymptotic variance, but allows for a greater generality in hypothesis tests. Further, this allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
@@ -441,7 +370,7 @@ Under (\ref{Rn}), $P(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is t
 \end{theorem}
 
 \begin{proof}
-Define a sequence of random variables $\{F_{n}^{*}\}$ such that $F_{n}^{*} \sim F(q_{n},n-k_{n})$. Lemma 2.1 implies that
+Define a sequence of random variables $\{F_{n}^{*}\}$ such that for each $n$, $F_{n}^{*} \sim F(q_{n},n-k_{n})$. Lemma 2.1 implies that
 
 $$\frac{\sqrt{q_{n}}}{2(1+c_{n})}(F_{n}^{*}-1) \to^{d} N(0,1)$$
 
@@ -489,20 +418,16 @@ Suppose the conditions of \ref{asymnorm} hold. Then,
 
 where
 
-\begin{align*} \hat \nu^{2} &= (\hat \mu_{4}-3\hat \sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})\\
-&+\sum_{t,s \neq t}(\hat \alpha_{t-s}-\hat \sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j}(\hat \alpha_{t-s}-\hat \sigma^{4})(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\begin{align*} \hat \nu^{2} &= (\hat \mu_{4}-3\hat \sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})+\sum_{t,s \neq t}(\hat \alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
 \end{align*}
-
-If, in addition, the null hypothesis is true then (\ref{eq:est}) also holds with the residuals from the restricted model replacing each $\hat \e_{n,it}$ and $P_{n,..} - P_{n,...}^{*}$ replacing each instance of $P_{n,...}$ in 
 \end{theorem}
 
 \begin{proof}
-To solve this we need estimators for $\alpha_{j},\ j = 0,...,T-1$, and $\mu_{4}$. Lemma \ref{auto} shows that $n^{-1}\sum_{i=1}^{n}(\hat \e_{n,it}^{2}\e_{n,is}^{2}-\omega_{ts,1}/\omega_{ts,2}) \to \alpha_{t-s}$ for all $t,s$. Finally, $c_{n}$, and the elements of our matrix are given condition on $\bW_{n}$.
+To solve this we need estimators for $\alpha_{j},\ j = 0,...,T-1$, and $\mu_{4}$. Lemma \ref{auto} shows that $n^{-1}\sum_{i=1}^{n}(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2}-\omega_{ts,1}/\omega_{ts,2}) \to \alpha_{t-s}$ for all $t,s$. Finally, $c_{n}$, and the elements of our matrix are given condition on $\bW_{n}$.
 \end{proof}
 
 \begin{lemma}\label{auto}
-Proof for estimating $\alpha_{j}$ autocovariances
+Proof for estimating $\alpha_{j}$ "higher order autocovariances"
 \end{lemma}
 \begin{proof}
 We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n})$ for each individual. Then we show we can create a system of equations that has a unique solution for any given set of time periods $T$ that can be consistently solved.
