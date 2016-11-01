@@ -196,6 +196,7 @@ c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T
 \end{align*}
 \end{theorem}
 
+
 \begin{proof}
 We first show that the numerator is mean zero. Note through definition of a projection matrix, $\tr(P_{n}^{*}) = \frac{q_{n}}{nT}$ and $\tr(P_{n}) = \frac{K+nL}{nT}$. Then,
 
@@ -287,6 +288,78 @@ and
 \frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-l)-k)\sigma^{2}}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
 \end{equation}
 \end{lemma}
+
+\begin{proof}
+
+In what follows for a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the Frobenius norm of a matrix $C = \{c_{ij}\}$. Further, the two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
+
+\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
+
+We can split this up, and show that each component follows a CLT respectively. We rewrite the first term as,
+
+\begin{equation}\label{eq:lemA1clt} q_{n}^{-1/2}\sum_{i}^{n}\left(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}-\frac{\sigma^{2}}{n}\sum_{t}P_{n,ii,tt}\right)\end{equation}
+
+But each term is independent sequence with mean zero. Then, by the Cauchy-Schwarz Inequality,
+
+$$|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}| \leq ||\be_{n,i}|| ||P_{n,ii}^{*}|| < ||\be_{n,i}||M < ||\be_{n,i}||$$
+
+as, $P_{n,ii}^{*}$ is a sub-matrix of a projection matrix, which has Euclidian norm 1. Therefore, by Minkowski's inequality, for some $\nu > 0$,
+
+$$\E(|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}|^{2+\nu}) \leq \E |\sum_{t=1}^{T}\e_{n,it}^{2}|^{2+\nu}\E(||P_{n,ii}||) \leq [\sum_{t=1}^{T}\{\E(|\e_{n,it}^{2}|^{2+\nu}\}^{\frac{1}{2+\nu}}]^{2+\nu} = O(1)$$
+
+But as $\e_{n,it}$ has bounded $r$th moments and $q_{n} \to \infty$, the summation satisfies the Lindberg-Feller central limit theory. For the second term, we have 
+
+$$ \sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j} = 2\sum_{i=2}^{n}\left(\be_{n,i}\sum_{j < i}P_{n,ij}\be_{n,j}\right)$$
+
+We set this up as a Martingale Difference Array,
+
+Since this is independent across $i$, we have for $\mathbb{F}_{i} = \sigma(\be_{n,1},...,\be_{n,i-1})$
+$$\E(\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j} \mid \mathbb{F}_{i}) = 0$$
+
+Then, need to show...
+
+$$\sum_{i}^{n}\E((\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j})^{2} \mid \mathbb{F}_{i})  \to^{p} \sigma^{2}$$
+
+and for all $\delta > 0$,
+
+$$\Delta_{n}(\delta) = \sum_{i=1}^{n}\E((\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j})I(|\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j}| > \delta) \mid \mathbb{F}_{i}) \to^{p} 0$$
+
+CLT Athreya and Lehiri pg 510.
+
+Alternatively, define,
+
+$$\xi_{n}^{2} = 4\Var(q_{n}^{-1/2}\sum_{i=2}^{n}\sum_{j<i}\be_{n,i}'P_{n,ij}^{*}\be_{n,j} \mid \bW_{n})$$
+
+We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{eq:lemA1clt}) vanishes and the proof is complete. To apply de Jong's central limit theorem (Theorem 5.2 of de Jong, 1987), we must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,
+
+\begin{enumerate}
+\item $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
+\item $\max_{i=1,...,n} \E(||\be_{n,i}||^{2}1\{||\be_{n,i}||^{2} > M_{n}\}) \to 0 $.
+\item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
+\end{enumerate}
+
+But we know $P_{n}^{*}$ is idempotent such that  for each $(i,t)$ pair, we have
+
+$$\sum_{j = 1,...,n; s = 1,...,T; (j,s) \neq (i,t)}P_{n,ij,ts}^{*2} = P_{n,ii,tt}^{*}-P_{n,ii,tt}^{*2}$$
+which is less than one almost surely. However, the relevant symmetric matrix here is missing the $T \times T$ diagonal block's. As a result, we expand this around the individual groupings to show
+
+\begin{align*}
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&+\sum_{s\neq t}P_{n,ii,st}^{2} = P_{n,ii,tt}-P_{n,ii,tt}^{2} \\
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&= P_{n,ii,tt}-P_{n,ii,tt}^{2}-\sum_{s\neq t}P_{n,ii,st}^{2} = c_{it} < 1 \text{ a.s.}
+\end{align*}
+
+This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{n,ij,st}^{2} > 0,\ \forall i,j,s,t$, then $c_{it}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq n$ we get that
+
+$$\sum_{1 \leq t \leq T} \sum_{j \neq i}^{n}\sum_{1 \leq s \leq T}P_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < N_{i} < \infty$$
+
+Thus the first condition is satisfied for any $M_{n} = o(q_{n}^{1/4})$. The second condition is satisfied automatically because $\e_{n,it}$ has bounded $r$th moments, and $M_{n} \to \infty$, finally,
+
+$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n}| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
+
+by construction, ensuring that the third condition is met.
+\end{proof}
+
+OLD PROOF
 
 \begin{proof}
 The two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
