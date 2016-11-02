@@ -434,13 +434,9 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 
 \begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
 \mid \bW_{n}) &= \E\left( (\e_{n,it}-\sum_{j}^{n}\sum_{u}^{T}P_{ij,tu}\e_{n,ju})^{2}(\e_{n,is}-\sum_{j}^{n}\sum_{u}^{T}P_{ij,su}\e_{n,ju})^{2} \mid \bW_{n}\right) \\
-&= \alpha_{t-s}\\
-&-2\sum_{j,u}P_{ii,tu}\E(\e_{ju}\e_{is}^{2}\e_{it} \mid \bW_{n}) \\
-&+\sum_{j,k,u,v}P_{ij,tu}P_{ik,tv}\E(\e_{ju}\e_{kv}\e_{is}^{2} \mid \bW_{n}) \\
-&-2\sum_{j,u}P_{ij,su}\E(\e_{ju}\e_{is}\e_{it}^{2} \mid \bW_{n}) \\
-&+4\sum_{j,k,u,v}P_{ij,tu}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}\e_{is} \mid \bW_{n}) \\
-&-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n}) \\
-&+\sum_{j,k,u,v}P_{ij,su}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) \\
+&= \alpha_{t-s}-2\sum_{j,u}P_{ii,tu}\E(\e_{ju}\e_{is}^{2}\e_{it} \mid \bW_{n})+\sum_{j,k,u,v}P_{ij,tu}P_{ik,tv}\E(\e_{ju}\e_{kv}\e_{is}^{2} \mid \bW_{n}) \\
+&-2\sum_{j,u}P_{ij,su}\E(\e_{ju}\e_{is}\e_{it}^{2} \mid \bW_{n})+4\sum_{j,k,u,v}P_{ij,tu}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}\e_{is} \mid \bW_{n}) \\
+&-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n})+\sum_{j,k,u,v}P_{ij,su}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) \\
 &-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,sv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) \\
 &+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,sw}P_{im,sr}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) \\
 &= \alpha_{t-s}(1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,ss}+4P_{ii,tt}P_{ii,ss}+4P_{ii,ts}^{2}-2P_{ii,tt}^{2}P_{ii,ss}-4P_{ii,tt}P_{ii,ts}^{2} \\
@@ -449,7 +445,9 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 &+\sum_{u}\alpha_{t-u}(P_{ii,su}^{2}-2P_{ii,tu}P_{ii,su}P_{ii,st}-2P_{ii,tu}P_{ii,st}P_{ii,su}-2P_{ii,tt}P_{ii,su}^{2})\\
 &+\sum_{u,v}\alpha_{u-v}(P_{ii,tu}^{2}P_{ii,sv}^{2}+P_{ii,tu}P_{ii,tv}P_{ii,su}P_{ii,sv}+P_{ii,tv}P_{ii,tu}P_{ii,su}P_{ii,sv}+P_{ii,tv}^{2}P_{ii,su}^{2}) \\
 &+ \mu_{4}(P_{ii,ts}^{2}-2P_{ii,ts}P_{ii,ts}P_{ii,ss}+P_{ii,st}P_{ii,st}-2P_{ii,tt}P_{ii,st}^{2}+\sum_{u}P_{ii,tu}^{2}P_{ii,su}^{2}) \\
-&+ \sigma^{4}(\sum_{j,u}P_{ij,tu}+P_{ij,su}^{2})
+&+ \sigma^{4}\sum_{j,u}(P_{ij,tu}+P_{ij,su}^{2}-2P_{ij,tu}^{2}P_{ii,ss}-2P_{ij,tu}P_{ii,ts}P_{ij,su}-2P_{ii,tu}P_{ij,ts}P_{ij,su} \\
+&-2P_{ij,tu}P_{ij,su}P_{ii,st}-2P_{ii,tu}P_{ij,ts}P_{ij,su}-2P_{ij,tu}P_{ii,su}P_{ij,st} \\
+&-\sum_{k}(P_{ij,tu}^{2}P_{ik,sv}^{2}+P_{ij,tu}P_{ik,tu}P_{ij,sv}P_{ik,sv}+P_{ik,tu}P_{ij,tu}P_{ij,sv}P_{ik,sv}+P_{ij,tu}^{2}P_{ik,sv}^{2}))
 \end{align*}
 
 \footnotesize
