@@ -452,7 +452,7 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 &-2P_{ij,tu}P_{ij,su}P_{ii,ss}-2P_{ij,tu}P_{ii,su}P_{ij,ss}-2P_{ii,tu}P_{ij,su}P_{ij,ss} \\
 &-2P_{ij,tu}P_{ij,ss}P_{ii,su}-2P_{ij,tu}P_{ii,ss}P_{ij,su}-2P_{ii,tu}P_{ij,ss}P_{ij,su}\\
 &-2P_{ij,ts}P_{ij,su}P_{ii,su}-2P_{ij,ts}P_{ii,su}P_{ij,su}-2P_{ii,ts}P_{ij,su}P_{ij,su} \\
-&+\sum_{k}(P_{ij,tu}^{2}P_{ik,sv}^{2}+P_{ij,tu}P_{ik,tu}P_{ij,sv}P_{ik,sv}+P_{ik,tu}P_{ij,tu}P_{ij,sv}P_{ik,sv}+P_{ij,tu}^{2}P_{ik,sv}^{2} \\
+&+\sum_{v,k}(P_{ij,tu}^{2}P_{ik,sv}^{2}+P_{ij,tu}P_{ik,tu}P_{ij,sv}P_{ik,sv}+P_{ik,tu}P_{ij,tu}P_{ij,sv}P_{ik,sv}+P_{ij,tu}^{2}P_{ik,sv}^{2} \\
 &+P_{ij,tu}P_{ij,tv}P_{ik,su}P_{ik,sv}+P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv}+P_{ik,tu}P_{ij,tv}P_{ij,su}P_{ik,sv}+P_{ij,tu}P_{ij,tv}P_{ik,su}P_{ik,sv} \\
 &+P_{ij,tu}P_{ij,tv}P_{ik,sv}P_{ik,su}+P_{ij,tu}P_{ik,tv}P_{ij,sv}P_{ik,su}+P_{ik,tu}P_{ij,tv}P_{ij,sv}P_{ik,su}+P_{ij,tu}P_{ij,tv}P_{ik,sv}P_{ik,su}\\
 &+P_{ij,tv}P_{ij,tu}P_{ik,su}P_{ik,sv}+P_{ij,tv}P_{ik,tu}P_{ij,su}P_{ik,sv}+P_{ik,tv}P_{ij,tu}P_{ij,su}P_{ik,sv}+P_{ij,tv}P_{ij,tu}P_{ik,su}P_{ik,sv}\\
@@ -518,33 +518,44 @@ We get this as,
 \end{align*}
 \normalsize
 
-\newpage
+Now, we can write this in the more general form, with $\alpha_{0} = \mu_{4}$,
 
+\begin{align*}
+\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi
+\end{align*}
 
-Now we set up a $T^{2} \times 1$ column vector of..
+Lemma \ref{asymnorm} implies $\hat \sigma^{2} \to \sigma^{2}$, and $\psi$ is a function of the data. Now we can set up a system of equations...
 
 $$b = \left[\begin{array}{c} \E(\hat \e_{i1}^{2}\hat \e_{i1}^{2}) \\ \E(\hat \e_{i1}^{2}\hat \e_{i2}^{2}) \\ \vdots
 \\ \E(\hat \e_{i2}^{2}\hat \e_{i1}^{2}) \\ \vdots \\ \E(\hat \e_{iT}^{2}\hat \e_{iT}^{2}) \end{array}\right]$$
 
 Similarly we can then define a matrix
 
-$$\phi = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1} \end{array}\right]$$
+$$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1} \end{array}\right]$$
 
 And finally a matrix
 
-$$\boldsymbol{\psi} = \left[\begin{array}{cccc} \psi_{11} & \psi_{12} & \dots & \psi_{1T}\\
-\psi_{21} & \ddots & & \\
+$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \phi_{11} & \phi_{12} & \dots & \phi_{1T}\\
+\phi_{21} & \ddots & & \\
 \vdots \\
- \psi_{T1} & \dots & \dots & \psi_{TT}
+ \phi_{T1} & \dots & \dots & \phi_{TT}
 \end{array}\right]$$
 
-That contains the linear terms from our expected values in it. This describes the system of equations and the coefficients we are trying to identify. Next, we show that $\psi^{-1}$ exists and is unique. First, $\psi$ is a square matrix so need to show $det(\psi) \neq 0$.....
+That contains the linear terms from our expected values in it. This describes the system of equations and the coefficients we are trying to identify. Thus, we get that,
 
-Thus, we get that,
+\begin{equation} \psi \alpha = b \end{equation} 
 
-\begin{equation}b = \psi \phi \end{equation} 
+Note, that our results here depend on $T$, such that a specific solution to this problem does not exist and will vary by implementation. Thus we want to show that we can use echelon form row reduction to find a solution to any problem based around assumption \ref{randomArray}. So define the augmented matrix $A = [\psi\ b]$, and it suffices to show that $\rank(A) = \rank(\psi)$. But we know that the rank of $A$ equals the maximum number of linearly independent column vectors. So first want to show $\rank(\psi) = ...$. But we also know the columns of a matrix $\psi$ are linearly independent if and only if the equation $\psi x = 0$ has only the trivial solution.
 
-At this point we want to use row reduction to solve this system of equations.
+Some contents we (don't) know
+
+\begin{itemize}
+\item the terms in $\phi$ are pulled from a projection matrix with rank $L$ (or, depending on set up, rank $K+L$).
+\item What dimension is $\phi$? Are we setting up each $t,s$ as functions for each individual $i$, or are we setting it up as the average across $i$. In the first case we have $T^{2}$ sets of matrices that are $n \times T$ indexed $\phi_{ts}$, and in the later we have a single matrix that is $T^{2} \times T$. In both cases that are not invertible as long as $T > 1$. This approach seems to lead to the results of Calhoun (2011) through row reduction.
+\end{itemize}
+
+
+
 
 Then, our results follows from the following limits
 
