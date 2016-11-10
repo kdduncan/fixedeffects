@@ -518,9 +518,7 @@ We get this as,
 \end{align*}
 \normalsize
 
-We get this as,
-
-(terms that have $\alpha_{t-s}$ in them...)
+Empirical equivalents can be calculated for these terms as, (terms that have $\alpha_{t-s}$ in them...)
 \begin{align*}
 -n^{-1}2\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= ...;\ \forall t,s \\
 n^{-1}\sum_{i}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \\
@@ -552,6 +550,58 @@ n^{-1}\sum_{i}\sum_{j}P_{ij,tu}^{2}P_{ij,su}^{2}\e_{n,iu}^{4} &= \\
 
 (terms that have $\sigma^{4}$ in them...)
 
+\small
+\begin{align*}
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}\e_{n,it}^{2}\e_{n,ju}^{2} &= ... \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,su}\e_{n,is}^{2}\e_{n,ju}^{2} &= ... \\
+-n^{-1}2\sum_{i}\sum_{j}P_{ij,tu}P_{ij,tu}P_{ii,ss}\e_{n,is}^{2}\e_{n,iu}^{2} &= ... \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,tu}P_{ij,ss}\e_{n,is}^{2}\e_{n,ju}^{2} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ii,tu}P_{ij,tu}P_{ij,ss} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,ts}P_{ii,su} \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,ts}P_{ij,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ii,tu}P_{ij,ts}P_{ij,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,ts}P_{ij,tu}P_{ii,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,ts}P_{ii,tu}P_{ij,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ii,ts}P_{ij,tu}P_{ij,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,ss} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,su}P_{ij,ss} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ii,tu}P_{ij,su}P_{ij,ss} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,ss}P_{ii,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,ss}P_{ij,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ii,tu}P_{ij,ss}P_{ij,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,ts}P_{ij,su}P_{ii,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ij,ts}P_{ii,su}P_{ij,su} &= \\
+-n^{-1}2\sum_{i}\sum_{j}\sum_{u}P_{ii,ts}P_{ij,su}P_{ij,su} &= \\
+\end{align*}
+
+\begin{align*}
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}^{2}&= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ik,sv}^{2}&= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}P_{ik,tu}P_{ij,sv}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ik,tu}P_{ij,tu}P_{ij,sv}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}^{2}P_{ik,sv}^{2} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}P_{ij,tv}P_{ik,su}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ik,tu}P_{ij,tv}P_{ij,su}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}P_{ij,tv}P_{ik,su}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}P_{ij,tv}P_{ik,sv}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}P_{ik,tv}P_{ij,sv}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ik,tu}P_{ij,tv}P_{ij,sv}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tu}P_{ij,tv}P_{ik,sv}P_{ik,su} &= \\
+\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ij,tu}P_{ik,su}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ik,tu}P_{ij,su}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ik,tv}P_{ij,tu}P_{ij,su}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ij,tu}P_{ik,su}P_{ik,sv} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ij,tu}P_{ik,sv}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ik,tu}P_{ij,sv}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ik,tv}P_{ij,tu}P_{ij,sv}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ij,tu}P_{ik,sv}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ij,tv}P_{ik,su}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ik,tv}P_{ij,su}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ik,tv}P_{ij,tv}P_{ij,su}P_{ik,su} &= \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}\sum_{v,k}P_{ij,tv}P_{ij,tv}P_{ik,su}P_{ik,su}) &= \\
+\end{align*}
+\normalsize
 
 (terms that are asymptotically negligible)
 
