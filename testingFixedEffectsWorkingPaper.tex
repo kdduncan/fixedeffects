@@ -452,6 +452,190 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 \end{align*}
 \normalsize
 
+Empirical equivalents can be calculated for these terms as, (terms that have $\alpha_{t-s}$ in them...)
+\begin{align*}
+n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}2\sum_{i}P_{ii,tt}+o_{p}(1)\ \forall t,s \\
+n^{-1}\sum_{i}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &=  \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}^{2}+o_{p}(1) \\
+n^{-1}\sum_{i}P_{ii,ss}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ss}^{2}+o_{p}(1) \\
+n^{-1}\sum_{i}P_{ii,tt}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ss}+o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,ts}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}+o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,tt}^{2}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}^{2}P_{ii,ss}+o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,tt}P_{ii,ts}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ts}^{2}+o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,ts}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}+o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,ss}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ss}^{2}+o_{p}(1) \\
+n^{-1}\sum_{i}P_{ii,tt}P_{ii,ss}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ss}^{2}+o_{p}(1) \\
+n^{-1}\sum_{i}P_{ii,ts}P_{ii,ss}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}P_{ii,ss}+o_{p}(1) \\
+n^{-1}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,su}P_{ii,sw}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,su}P_{ii,sw} +o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,tu}P_{ii,tu}P_{ii,sw}P_{ii,sw}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}^{2}P_{ii,sw}^{2} +o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,sw}P_{ii,su}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,sw}P_{ii,su} +o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,tw}P_{ii,tw}P_{ii,su}P_{ii,su}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tw}^{2}P_{ii,su}^{2} +o_{p}(1)
+\end{align*}
+
+(terms that have $\mu_{4}$ in them...)
+
+\begin{align*}
+n^{-1}\sum_{i}P_{ii,ts}P_{ii,ts}\e_{n,is}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,ts}P_{ii,ts} + o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,ts}P_{ii,ts}P_{ii,ss}\e_{n,is}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,ts}P_{ii,ts}P_{ii,ss}+o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,st}P_{ii,st}\e_{n,it}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,st}P_{ii,st}+o_{p}(1)\\
+n^{-1}\sum_{i}P_{ii,tt}P_{ii,st}P_{ii,st}\e_{n,it}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,tt}P_{ii,st}P_{ii,st}\e_{n,it}^{4}+o_{p}(1)\\
+n^{-1}\sum_{i}\sum_{j}P_{ij,tu}^{2}P_{ij,su}^{2}\e_{n,iu}^{4} &= \frac{\mu_{4}}{n}\sum_{i}\sum_{j}P_{ij,tu}^{2}P_{ij,su}^{2} + o_{p}(1)\\
+\end{align*}
+
+(terms that have $\sigma^{4}$ in them...)
+
+\footnotesize
+\begin{align*}
+n^{-1}\sum_{i}\sum_{j}\sum_{u} P_{ij,tu}^{2} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}^{2}+o_{p}(1) \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,ss} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,ss}+o_{p}(1) \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,ts}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,ts}P_{ij,su}+o_{p}(1) \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ii,ts}P_{ik,tw}P_{il,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ii,ts}P_{ik,tw}P_{il,sv}+o_{p}(1) \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,su}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,su}P_{ij,su}+o_{p}(1) \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st}+o_{p}(1) \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,su}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,su}P_{ij,su}+o_{p}(1) \\
+n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st}+o_{p}(1)\\
+n^{-1}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv}+o_{p}(1) \\
+n^{-1}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv}+o_{p}(1)\\
+\end{align*}
+\normalsize
+
+(terms that are asymptotically negligible)
+
+\begin{align*}
+stuff
+\end{align*}
+
+This gives arise to natural estimators for these terms by averaging across $i$. Furst we  rewrite our problem in in the more general form, with $\alpha_{0} = \mu_{4}$,
+
+\begin{align*}
+\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi
+\end{align*}
+
+Lemma \ref{asymnorm} implies $\hat \sigma^{2} \to \sigma^{2}$, and $\psi$ is a function of the data. Now we can set up a system of equations...
+
+$$b = \left[\begin{array}{c} \E(\hat \e_{i1}^{2}\hat \e_{i1}^{2}) \\ \E(\hat \e_{i1}^{2}\hat \e_{i2}^{2}) \\ \vdots
+\\ \E(\hat \e_{i2}^{2}\hat \e_{i1}^{2}) \\ \vdots \\ \E(\hat \e_{iT}^{2}\hat \e_{iT}^{2}) \end{array}\right]$$
+
+Similarly we can then define a matrix
+
+$$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1} \\ \sigma^{4} \end{array}\right]$$
+
+And finally a matrix
+
+$$\boldsymbol{\phi} = \left[\begin{array}{ccccc} \bar{\phi}_{11,1} & \bar{\phi}_{11,2} & \dots & \bar{\phi}_{11,T-1} & \bar{\psi}_{11}\\
+\bar{\phi_{21,1}} & \ddots & & & \bar{\psi}_{21}\\
+\vdots \\
+ \bar{\phi}_{TT,1} & \dots & \dots & \bar{\phi}_{TT,T-1}& \bar{\psi}_{TT}
+\end{array}\right]$$
+
+With $\bar \phi_{ij}$ as defined above. This matrix contains the linear terms from our expected values. This describes the system of equations and the coefficients we are trying to identify. Thus, we get that,
+
+\begin{equation} \psi \alpha = b \end{equation} 
+
+Note, that our results here depend on $T$, such that a specific solution to this problem does not exist and will vary by implementation. Thus we want to show that we can use echelon form row reduction to find a solution to any problem based around assumption \ref{randomArray}. So define the augmented matrix $A = [\psi\ b]$, and it suffices to show that $\rank(A) = \rank(\psi)$. But we know that the rank of $A$ equals the maximum number of linearly independent column vectors. So first want to show $\rank(\psi) = ...$. But we also know the columns of a matrix $\psi$ are linearly independent if and only if the equation $\psi x = 0$ has only the trivial solution.
+
+Proof provided in Lemma \ref{rowechelon}
+
+
+At this point, we can invoke echelon form row reduction to solve this system of equations as it has rank $T$ by construction.
+\end{proof}
+
+\begin{lemma}\label{rowechelon}
+$\rank([A\ b]) = \rank(A)$.
+\end{lemma}
+
+\begin{proof}
+Some contents we (don't) know
+
+\begin{itemize}
+\item the terms in $\phi$ are pulled from a projection matrix with rank $L$ (or, depending on set up, rank $K+L$).
+\item What dimension is $\phi$? Are we setting up each $t,s$ as functions for each individual $i$, or are we setting it up as the average across $i$. In the first case we have $T^{2}$ sets of matrices that are $n \times T$ indexed $\phi_{ts}$, and in the later we have a single matrix that is $T^{2} \times T$. In both cases that are not invertible as long as $T > 1$. This approach seems to lead to the results of Calhoun (2011) through row reduction.
+\end{itemize}
+
+We proceed by using proof by induction. Let $T = 1$. In this case we are in the same world as Calhoun (2011) with the  homoskedastic case.
+
+Define 
+\begin{align*}
+\bar{\phi}_{11,1} &= n^{-1}\sum_{i=1}^{n}(6P_{n,ii}-15P_{n,ii}^{2}+12P_{n,ii}^{3}-3\sum_{j=1}^{n}P_{n,ji}^{2}) \\
+\bar{\phi}_{11,2} &= n^{-1}\sum_{i=1}^{n}(1-4P_{n,ii}+6P_{n,ii}^{2}-4P_{n,ii}^{3}+\sum_{j=1}^{n}P_{n,ji}^{4}) \\
+\alpha &= [\mu_{4}\ \sigma]' \\
+b &= [\E(\hat \e_{n,i}^{4} \mid \bW_{n})\ \E(\hat \e_{n,i}^{2} \mid \bW_{n})]'
+\end{align*}
+then we get the matrix
+
+$$\left[\begin{array}{cc}\phi_{11,1} & \phi_{11,2} \\ 0 & 1 \end{array}\right] \alpha = \left[\begin{array}{c} \E(\hat \e_{n,i}^{4} \mid \bW_{n}) \\ \E(\hat \e_{n,i}^{2} \mid \bW_{n}) \end{array}\right] $$
+
+Which leads to the row echelon reduced form 
+
+$$\left[\begin{array}{cc}1 &  0 \\ 0 & 1 \end{array}\right] \alpha = \left[\begin{array}{c} \frac{\E(\hat \e_{n,i}^{4} \mid \bW_{n})-\phi_{11,2}\E(\hat \e_{n,i}^{2} \mid \bW_{n})}{\phi_{11,1}} \\ \E(\hat \e_{n,i}^{2} \mid \bW_{n}) \end{array}\right] $$
+
+Such that $n^{-1}\sum_{i=1}^{n}(\hat \e_{n,i}^{4}-\hat \sigma^{4}\phi_{11,2})/\phi_{11,1} \to^{p} \mu_{4}$. Now assume it holds for $T = T^{*}$. Want to show it also holds for $T = T^{*}+1$. Then, we gain an additional $T^{*}$ terms for each $s$ of 
+\begin{align*} \E(\e_{n,iT^{*}+1}\e_{n,is} \mid \bW_{n}) &= \alpha_{T^{*}}(1-2P_{ii,(T^{*}+1)(T^{*}+1)}+P_{ii,(T^{*}+1)(T^{*}+1)}^{2}-2P_{ii,ss}+4P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,ss} \\
+&+4P_{ii,(T^{*}+1)s}-2P_{ii,(T^{*}+1)(T^{*}+1)}^{2}P_{ii,ss}-4P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,(T^{*}+1)s}^{2}+P_{ii,ss}^{2} \\
+&-4P_{ii,(T^{*}+1)s}^{2}P_{ii,ss}-2P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,ss}^{2})
+&+\sum_{u}\alpha_{u-s}(P_{ii,(T^{*}+1)u}^{2}-2P_{ii,(T^{*}+1)u}P_{ii,(T^{*}+1)u}P_{ii,ss}-4P_{ii,(T^{*}+1)u}P_{ii,(T^{*}+1)s}P_{ii,su}) \\
+&+\sum_{u}\alpha_{(T^{*}+1)-u}(P_{ii,su}^{2}-4P_{ii,(T^{*}+1)u}P_{ii,su}P_{ii,s(T^{*}+1)}-2P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,su}^{2})\\
+&+\sum_{u,v}\alpha_{u-v}(2P_{ii,(T^{*}+1)u}^{2}P_{ii,sv}^{2}2+P_{ii,(T^{*}+1)u}P_{ii,(T^{*}+1)v}P_{ii,su}P_{ii,sv}) \\
+&+ \mu_{4}(P_{ii,(T^{*}+1)s}^{2}-2P_{ii,(T^{*}+1)1}P_{ii,(T^{*}+1)s}P_{ii,ss}+P_{ii,s(T^{*}+1)}P_{ii,s(T^{*}+1)}-2P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,s(T^{*}+1)}^{2}+\sum_{u}P_{ii,(T^{*}+1)u}^{2}P_{ii,su}^{2}) \\
+&+ \sigma^{4}\sum_{j,u}(P_{ij,(T^{*}+1)u}-2P_{ij,(T^{*}+1)u}P_{ij,(T^{*}+1)u}P_{ii,ss}-2P_{ij,(T^{*}+1)u}P_{ii,(T^{*}+1)s}P_{ij,su}-2P_{ii,(T^{*}+1)s}P_{ik,(T^{*}+1)w}P_{il,sv} \\
+&-2P_{ij,(T^{*}+1)u}P_{ij,su}P_{ii,s(T^{*}+1)}-2P_{ii,(T^{*}+1)(T^{*}+1)}P_{ij,su}P_{ij,su}-2P_{ij,(T^{*}+1)u}P_{ij,(T^{*}+1)u}P_{ik,sv}P_{ik,sv} \\
+&+\sum_{k \neq j}^{n}\sum_{v}^{T}2P_{ij,(T^{*}+1)u}P_{ij,(T^{*}+1)u}P_{ik,sv}P_{ik,sv}+2P_{ij,(T^{*}+1)u}P_{ik,(T^{*}+1)v}P_{ij,su}P_{ij,sv}))
+ \end{align*}
+ 
+ Further, we gain the column for each other $t,s, t \neq T^{*}+1$ pair as, ...
+ 
+ Now, it suffices to show that there still exists no linear combination of columns, or rows using these new terms
+ 
+ $$\bar{\phi}_{ts,T^{*}+1-s} = ... $$
+ $$\bar{\phi}_{ts,t-(T^{*}+1)} = $$
+ 
+ As a result, we can rewrite the matrix as...
+ 
+ $$\begin{array}{lccccccr} \bar{\phi}_{11,1} &\bar{\phi}_{11,2} & \vdots & \dots & \dots &\dots &\dots & \bar{\phi}_{11,T^{*}} \\
+ \bar{\phi}_{12,1} & \ddots & & & & & & \bar{\phi}_{12, T^{*}} \\
+ \vdots & \ddots & & & & & & \vdots \\
+ \bar{\phi}_{1(T^{*}+1),1} & \bar{\phi}_{1(T^{*}+1),2} & \dots &\dots &\dots &\dots &\dots & \bar{\phi}_{1(T^{*}+1),T^{*}} \\
+\vdots & & & & & & & \vdots \\
+\bar{\phi}_{(T^{*}+1)(T^{*}+1),1} & \vdots & \vdots & \vdots & \vdots & \vdots &\vdots & \bar{\phi}_{(T^{*}+1)(T^{*}+1),T^{*})} 
+ \end{array}$$
+
+...Thus the matrix $A$ has rank $T$, and $\rank([A\ b]) = T$, and we can use row reduction to solve for the population parameters.
+\end{proof}
+\section{Monte Carlo Study}
+
+The Monte Carlo study investigates the sampling behavior of the statistics covered above for different choices of $\hat{\omega}_{n}$. We generally consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
+
+\begin{equation}
+y_{it} = 1 + z_{it,2}2+z_{it,3}3+u_{it}, u_{it} = \sigma_{it}\e_{it}
+\end{equation}
+
+$z_{it,2}$ is drawn from a uniform distribution on $(1,31)$ independently for $i$ and $t$, an $z_{it,3}$ is generated following Nerlove (1971) such that
+
+$$z_{it,3} = 0.1t+0.5z_{it-1,3}+v_{it}$$
+
+where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. Observe that the regression design is not quardratically balanced. The $i.i.d$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero. We then consider the following five specifications for $\sigma_{it}$.
+
+Homoskedastcitiy
+
+$$\sigma_{it} = \sigma = 1$$
+
+Time Series Conditional Heteroskedasticity GARCH(1,1)
+
+$$u_{it} = \sigma_{it}\e_{it},\quad t = -49,...,T,\ i = 1,...,n$$
+where
+$$\sigma_{it}^{2} = \phi_{0}+\phi_{1}u_{i,t-1}^{2}+\phi_{2}\sigma_{i,t-1}^{2}$$
+
+the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} = 0.25$ and $u_{i,-50} = 0$ with the first 50 observations being discarded, so that the unconditional variance is $\E(u_{it}^{2}) = \phi_{0}/(1-\phi_{1}-\phi_{2})$.
+
+\subsection{Results}
+
+\section{Conclusion}
+
+\bibliography{bibliography}
+
+\section{Appendix}
+
+\subsection{reference}
+
 \footnotesize
 
 We get this as,
@@ -506,148 +690,5 @@ We get this as,
 &= P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv}\sigma^{4} \\
 \end{align*}
 \normalsize
-
-Empirical equivalents can be calculated for these terms as, (terms that have $\alpha_{t-s}$ in them...)
-\begin{align*}
-n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}2\sum_{i}P_{ii,tt}+o_{p}(1) = \alpha_{t-s}\bar{\phi_{ts,t-s}}\ \forall t,s \\
-n^{-1}\sum_{i}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &=  \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,ss}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ss}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,tt}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ss}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,ts}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tt}^{2}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}^{2}P_{ii,ss}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tt}P_{ii,ts}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ts}^{2}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,ts}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,ss}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ss}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,tt}P_{ii,ss}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ss}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,ts}P_{ii,ss}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}P_{ii,ss}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,su}P_{ii,sw}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,su}P_{ii,sw} +o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tu}P_{ii,tu}P_{ii,sw}P_{ii,sw}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}^{2}P_{ii,sw}^{2} +o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,sw}P_{ii,su}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,sw}P_{ii,su} +o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tw}P_{ii,tw}P_{ii,su}P_{ii,su}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tw}^{2}P_{ii,su}^{2} +o_{p}(1)
-\end{align*}
-
-(terms that have $\mu_{4}$ in them...)
-
-\begin{align*}
-n^{-1}\sum_{i}P_{ii,ts}P_{ii,ts}\e_{n,is}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,ts}P_{ii,ts} + o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,ts}P_{ii,ts}P_{ii,ss}\e_{n,is}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,ts}P_{ii,ts}P_{ii,ss}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,st}P_{ii,st}\e_{n,it}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,st}P_{ii,st}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tt}P_{ii,st}P_{ii,st}\e_{n,it}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,tt}P_{ii,st}P_{ii,st}\e_{n,it}^{4}+o_{p}(1)\\
-n^{-1}\sum_{i}\sum_{j}P_{ij,tu}^{2}P_{ij,su}^{2}\e_{n,iu}^{4} &= \frac{\mu_{4}}{n}\sum_{i}\sum_{j}P_{ij,tu}^{2}P_{ij,su}^{2} + o_{p}(1)\\
-\end{align*}
-
-(terms that have $\sigma^{4}$ in them...)
-
-\footnotesize
-\begin{align*}
-n^{-1}\sum_{i}\sum_{j}\sum_{u} P_{ij,tu}^{2} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,ss} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,ss}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,ts}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,ts}P_{ij,su}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ii,ts}P_{ik,tw}P_{il,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ii,ts}P_{ik,tw}P_{il,sv}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,su}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,su}P_{ij,su}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,su}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,su}P_{ij,su}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st}+o_{p}(1)\\
-n^{-1}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv}+o_{p}(1)\\
-\end{align*}
-\normalsize
-
-(terms that are asymptotically negligible)
-
-\begin{align*}
-stuff
-\end{align*}
-
-Now, we can write our problem in in the more general form, with $\alpha_{0} = \mu_{4}$,
-
-\begin{align*}
-\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi
-\end{align*}
-
-Lemma \ref{asymnorm} implies $\hat \sigma^{2} \to \sigma^{2}$, and $\psi$ is a function of the data. Now we can set up a system of equations...
-
-$$b = \left[\begin{array}{c} \E(\hat \e_{i1}^{2}\hat \e_{i1}^{2}) \\ \E(\hat \e_{i1}^{2}\hat \e_{i2}^{2}) \\ \vdots
-\\ \E(\hat \e_{i2}^{2}\hat \e_{i1}^{2}) \\ \vdots \\ \E(\hat \e_{iT}^{2}\hat \e_{iT}^{2}) \end{array}\right]$$
-
-Similarly we can then define a matrix
-
-$$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1} \end{array}\right]$$
-
-And finally a matrix
-
-$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi_{11}} & \bar{\phi_{12}} & \dots & \bar{\phi_{1T}}\\
-\bar{\phi_{21}} & \ddots & & \\
-\vdots \\
- \bar{\phi_{T1}} & \dots & \dots & \bar{\phi_{TT}}
-\end{array}\right]$$
-
-With $\bar \phi_{ij}$ as defined above. This matrix contains the linear terms from our expected values. This describes the system of equations and the coefficients we are trying to identify. Thus, we get that,
-
-\begin{equation} \psi \alpha = b \end{equation} 
-
-Note, that our results here depend on $T$, such that a specific solution to this problem does not exist and will vary by implementation. Thus we want to show that we can use echelon form row reduction to find a solution to any problem based around assumption \ref{randomArray}. So define the augmented matrix $A = [\psi\ b]$, and it suffices to show that $\rank(A) = \rank(\psi)$. But we know that the rank of $A$ equals the maximum number of linearly independent column vectors. So first want to show $\rank(\psi) = ...$. But we also know the columns of a matrix $\psi$ are linearly independent if and only if the equation $\psi x = 0$ has only the trivial solution.
-
-Proof provided in Lemma ...
-
-Some contents we (don't) know
-
-\begin{itemize}
-\item the terms in $\phi$ are pulled from a projection matrix with rank $L$ (or, depending on set up, rank $K+L$).
-\item What dimension is $\phi$? Are we setting up each $t,s$ as functions for each individual $i$, or are we setting it up as the average across $i$. In the first case we have $T^{2}$ sets of matrices that are $n \times T$ indexed $\phi_{ts}$, and in the later we have a single matrix that is $T^{2} \times T$. In both cases that are not invertible as long as $T > 1$. This approach seems to lead to the results of Calhoun (2011) through row reduction.
-\end{itemize}
-
-At this point, we can invoke echelon form row reduction to solve this system of equations as it has rank $T$ by construction.
-\end{proof}
-
-\begin{lemma}
-Proof for row echelon reduction form existing for matrix
-\end{lemma}
-
-\begin{proof}
-use proof by induction. Let $T = 1$. In this case we are in the same world as Calhoun (2011) with effective homoskedastic case.
-
-Define $...$ then we get the matrix
-
-$$[ ] \alpha = b$$
-
-Which leads to the row echelon reduced form ....
-
-Giving the answer.
-
-Now assume it holds for $T = T*$. Want to show it also holds for $T = T*+1$.
-
-\end{proof}
-\section{Monte Carlo Study}
-
-The Monte Carlo study investigates the sampling behavior of the statistics covered above for different choices of $\hat{\omega}_{n}$. We generally consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
-
-\begin{equation}
-y_{it} = 1 + z_{it,2}2+z_{it,3}3+u_{it}, u_{it} = \sigma_{it}\e_{it}
-\end{equation}
-
-$z_{it,2}$ is drawn from a uniform distribution on $(1,31)$ independently for $i$ and $t$, an $z_{it,3}$ is generated following Nerlove (1971) such that
-
-$$z_{it,3} = 0.1t+0.5z_{it-1,3}+v_{it}$$
-
-where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. Observe that the regression design is not quardratically balanced. The $i.i.d$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero. We then consider the following five specifications for $\sigma_{it}$.
-
-Homoskedastcitiy
-
-$$\sigma_{it} = \sigma = 1$$
-
-Time Series Conditional Heteroskedasticity GARCH(1,1)
-
-$$u_{it} = \sigma_{it}\e_{it},\quad t = -49,...,T,\ i = 1,...,n$$
-where
-$$\sigma_{it}^{2} = \phi_{0}+\phi_{1}u_{i,t-1}^{2}+\phi_{2}\sigma_{i,t-1}^{2}$$
-
-the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} = 0.25$ and $u_{i,-50} = 0$ with the first 50 observations being discarded, so that the unconditional variance is $\E(u_{it}^{2}) = \phi_{0}/(1-\phi_{1}-\phi_{2})$.
-
-\subsection{Results}
-
-\section{Conclusion}
-
-\bibliography{bibliography}
 
 \end{document}
