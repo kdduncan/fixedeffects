@@ -509,7 +509,7 @@ We get this as,
 
 Empirical equivalents can be calculated for these terms as, (terms that have $\alpha_{t-s}$ in them...)
 \begin{align*}
-n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}2\sum_{i}P_{ii,tt}+o_{p}(1)\ \forall t,s \\
+n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}2\sum_{i}P_{ii,tt}+o_{p}(1) = \alpha_{t-s}\bar{\phi_{ts,t-s}}\ \forall t,s \\
 n^{-1}\sum_{i}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &=  \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}^{2}+o_{p}(1) \\
 n^{-1}\sum_{i}P_{ii,ss}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ss}^{2}+o_{p}(1) \\
 n^{-1}\sum_{i}P_{ii,tt}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ss}+o_{p}(1)\\
@@ -554,11 +554,12 @@ n^{-1}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv} &= \f
 \normalsize
 
 (terms that are asymptotically negligible)
+
 \begin{align*}
 stuff
 \end{align*}
 
-Now, we can write this in the more general form, with $\alpha_{0} = \mu_{4}$,
+Now, we can write our problem in in the more general form, with $\alpha_{0} = \mu_{4}$,
 
 \begin{align*}
 \E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi
@@ -575,17 +576,19 @@ $$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1
 
 And finally a matrix
 
-$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \phi_{11} & \phi_{12} & \dots & \phi_{1T}\\
-\phi_{21} & \ddots & & \\
+$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi_{11}} & \bar{\phi_{12}} & \dots & \bar{\phi_{1T}}\\
+\bar{\phi_{21}} & \ddots & & \\
 \vdots \\
- \phi_{T1} & \dots & \dots & \phi_{TT}
+ \bar{\phi_{T1}} & \dots & \dots & \bar{\phi_{TT}}
 \end{array}\right]$$
 
-That contains the linear terms from our expected values in it. This describes the system of equations and the coefficients we are trying to identify. Thus, we get that,
+With $\bar \phi_{ij}$ as defined above. This matrix contains the linear terms from our expected values. This describes the system of equations and the coefficients we are trying to identify. Thus, we get that,
 
 \begin{equation} \psi \alpha = b \end{equation} 
 
 Note, that our results here depend on $T$, such that a specific solution to this problem does not exist and will vary by implementation. Thus we want to show that we can use echelon form row reduction to find a solution to any problem based around assumption \ref{randomArray}. So define the augmented matrix $A = [\psi\ b]$, and it suffices to show that $\rank(A) = \rank(\psi)$. But we know that the rank of $A$ equals the maximum number of linearly independent column vectors. So first want to show $\rank(\psi) = ...$. But we also know the columns of a matrix $\psi$ are linearly independent if and only if the equation $\psi x = 0$ has only the trivial solution.
+
+Proof provided in Lemma ...
 
 Some contents we (don't) know
 
@@ -594,20 +597,27 @@ Some contents we (don't) know
 \item What dimension is $\phi$? Are we setting up each $t,s$ as functions for each individual $i$, or are we setting it up as the average across $i$. In the first case we have $T^{2}$ sets of matrices that are $n \times T$ indexed $\phi_{ts}$, and in the later we have a single matrix that is $T^{2} \times T$. In both cases that are not invertible as long as $T > 1$. This approach seems to lead to the results of Calhoun (2011) through row reduction.
 \end{itemize}
 
-
-
-
-Then, our results follows from the following limits
-
-\begin{align*}
-n^{-1}\sum_{i}\e_{n,it}^{2}\e_{n,is}^{2} &= \alpha_{t-s}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{t}P_{ii,tt}+o_{p}(1) \\
-n^{-1}\sum_{i}\e_{it}^{2}\e_{is}^{2}P_{ii,tt}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{t}P_{ii,tt}^{2}+o_{p}(1) \\
-\end{align*}
-
+At this point, we can invoke echelon form row reduction to solve this system of equations as it has rank $T$ by construction.
 \end{proof}
 
+\begin{lemma}
+Proof for row echelon reduction form existing for matrix
+\end{lemma}
 
+\begin{proof}
+use proof by induction. Let $T = 1$. In this case we are in the same world as Calhoun (2011) with effective homoskedastic case.
+
+Define $...$ then we get the matrix
+
+$$[ ] \alpha = b$$
+
+Which leads to the row echelon reduced form ....
+
+Giving the answer.
+
+Now assume it holds for $T = T*$. Want to show it also holds for $T = T*+1$.
+
+\end{proof}
 \section{Monte Carlo Study}
 
 The Monte Carlo study investigates the sampling behavior of the statistics covered above for different choices of $\hat{\omega}_{n}$. We generally consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
