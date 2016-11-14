@@ -452,49 +452,52 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 \end{align*}
 \normalsize
 
-Empirical equivalents can be calculated for these terms as, (terms that have $\alpha_{t-s}$ in them...)
+Empirical equivalents can be calculated for these terms as, for every $j \in \{1,...,T-1\}$, (terms that have $\alpha_{t-s}$ in them...)
+
+\small
 \begin{align*}
-n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}2\sum_{i}P_{ii,tt}+o_{p}(1)\ \forall t,s \\
-n^{-1}\sum_{i}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &=  \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,ss}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ss}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,tt}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ss}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,ts}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tt}^{2}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}^{2}P_{ii,ss}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tt}P_{ii,ts}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ts}^{2}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,ts}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,ss}P_{ii,ss}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ss}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,tt}P_{ii,ss}^{2}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tt}P_{ii,ss}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,ts}P_{ii,ss}P_{ii,st}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,ts}^{2}P_{ii,ss}+o_{p}(1) \\
-n^{-1}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,su}P_{ii,sw}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,su}P_{ii,sw} +o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tu}P_{ii,tu}P_{ii,sw}P_{ii,sw}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}^{2}P_{ii,sw}^{2} +o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,sw}P_{ii,su}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tu}P_{ii,tw}P_{ii,sw}P_{ii,su} +o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tw}P_{ii,tw}P_{ii,su}P_{ii,su}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{i}P_{ii,tw}^{2}P_{ii,su}^{2} +o_{p}(1)
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}2\sum_{i}\sum_{t>s}^{T}P_{ii,tt}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &=  \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s)}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tu}P_{ii,(t-s)w}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}^{2}P_{ii,(t-s)w}^{2} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}^{2}P_{ii,(t-s)u}^{2} +o_{p}(1)
 \end{align*}
+\normalsize
 
 (terms that have $\mu_{4}$ in them...)
 
 \begin{align*}
-n^{-1}\sum_{i}P_{ii,ts}P_{ii,ts}\e_{n,is}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,ts}P_{ii,ts} + o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,ts}P_{ii,ts}P_{ii,ss}\e_{n,is}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,ts}P_{ii,ts}P_{ii,ss}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,st}P_{ii,st}\e_{n,it}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,st}P_{ii,st}+o_{p}(1)\\
-n^{-1}\sum_{i}P_{ii,tt}P_{ii,st}P_{ii,st}\e_{n,it}^{4} &= \frac{\mu_{4}}{n}\sum_{i}P_{ii,tt}P_{ii,st}P_{ii,st}\e_{n,it}^{4}+o_{p}(1)\\
-n^{-1}\sum_{i}\sum_{j}P_{ij,tu}^{2}P_{ij,su}^{2}\e_{n,iu}^{4} &= \frac{\mu_{4}}{n}\sum_{i}\sum_{j}P_{ij,tu}^{2}P_{ij,su}^{2} + o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}\e_{n,i(t-s)}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)} + o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}\e_{n,i(t-s)}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)t}P_{ii,(t-s)t}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}P_{ii,tt}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}P_{ij,tu}^{2}P_{ij,(t-s)u}^{2}\e_{n,iu}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}P_{ij,tu}^{2}P_{ij,(t-s)u}^{2} + o_{p}(1)\\
 \end{align*}
 
 (terms that have $\sigma^{4}$ in them...)
 
 \footnotesize
 \begin{align*}
-n^{-1}\sum_{i}\sum_{j}\sum_{u} P_{ij,tu}^{2} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}^{2}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,ss} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,ss}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,ts}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,ts}P_{ij,su}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ii,ts}P_{ik,tw}P_{il,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ii,ts}P_{ik,tw}P_{il,sv}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,su}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,su}P_{ij,su}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,su}P_{ij,su} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,su}P_{ij,su}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,su}P_{ii,st}+o_{p}(1)\\
-n^{-1}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv}+o_{p}(1) \\
-n^{-1}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv} &= \frac{\sigma^{4}}{n}\sum_{i}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u} P_{ij,tu}^{2} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,t(t-s)}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,t(t-s)}P_{ij,(t-s)u}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,t(t-s)}P_{ik,tw}P_{il,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,t(t-s)}P_{ik,tw}P_{il,(t-s)v}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,(t-s)u}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,(t-s)u}P_{ij,(t-s)u}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,(t-s)u}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,(t-s)u}P_{ij,(t-s)u}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,(t-s)v}P_{ik,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,(t-s)v}P_{ik,(t-s)v}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,(t-s)u}P_{ik,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,(t-s)u}P_{ik,(t-s)v}+o_{p}(1)\\
 \end{align*}
 \normalsize
 
@@ -507,7 +510,7 @@ stuff
 This gives arise to natural estimators for these terms by averaging across $i$. Furst we  rewrite our problem in in the more general form, with $\alpha_{0} = \mu_{4}$,
 
 \begin{align*}
-\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi
+\E(\hat \e_{n,it}^{2}\hat \e_{n,is)}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi
 \end{align*}
 
 Lemma \ref{asymnorm} implies $\hat \sigma^{2} \to \sigma^{2}$, and $\psi$ is a function of the data. Now we can set up a system of equations...
