@@ -454,7 +454,7 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 
 Empirical equivalents can be calculated for these terms as, for every $j \in \{1,...,T-1\}$, (terms that have $\alpha_{t-s}$ in them...)
 
-\small
+\scriptsize
 \begin{align*}
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}2\sum_{i}\sum_{t>s}^{T}P_{ii,tt}+o_{p}(1) \\
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &=  \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}+o_{p}(1) \\
@@ -472,7 +472,6 @@ Empirical equivalents can be calculated for these terms as, for every $j \in \{1
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u} +o_{p}(1)\\
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}^{2}P_{ii,(t-s)u}^{2} +o_{p}(1)
 \end{align*}
-\normalsize
 
 (terms that have $\mu_{4}$ in them...)
 
@@ -486,7 +485,7 @@ Empirical equivalents can be calculated for these terms as, for every $j \in \{1
 
 (terms that have $\sigma^{4}$ in them...)
 
-\footnotesize
+
 \begin{align*}
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u} P_{ij,tu}^{2} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}^{2}+o_{p}(1) \\
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
@@ -507,102 +506,41 @@ Empirical equivalents can be calculated for these terms as, for every $j \in \{1
 stuff
 \end{align*}
 
-This gives arise to natural estimators for these terms by averaging across $i$. Furst we  rewrite our problem in in the more general form, with $\alpha_{0} = \mu_{4}$,
+These summations show that we can generate expected values for $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2}\mid \bW_{n})$, and and by stacking these expectations, along with $\E(\hat \e_{n,it}^{2})$, we get a $T+1$ column that can be shown to asymptotically be a $T+1 \times T+1$ matrix of linear coefficients consisting of linear functions of the projection matrix $P_{n}$, i.e.;
+
 
 \begin{align*}
-\E(\hat \e_{n,it}^{2}\hat \e_{n,is)}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi
+\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi_{ts}
 \end{align*}
 
-Lemma \ref{asymnorm} implies $\hat \sigma^{2} \to \sigma^{2}$, and $\psi$ is a function of the data. Now we can set up a system of equations...
+Which gives us a set of unknown $T+1$ variables. Lemma \ref{asymnorm} implies $\hat \sigma^{2} \to \sigma^{2}$. Now we can set up a system of equations...
 
-$$b = \left[\begin{array}{c} \E(\hat \e_{i1}^{2}\hat \e_{i1}^{2}) \\ \E(\hat \e_{i1}^{2}\hat \e_{i2}^{2}) \\ \vdots
-\\ \E(\hat \e_{i2}^{2}\hat \e_{i1}^{2}) \\ \vdots \\ \E(\hat \e_{iT}^{2}\hat \e_{iT}^{2}) \end{array}\right]$$
+$$b = \left[\begin{array}{c} \E(\hat \e_{it}^{2}\hat \e_{it}^{2} \mid \bW_{n}) \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-1)}^{2}\mid \bW_{n}) \\ \vdots
+\\ \E(\hat \e_{it}^{2}\hat \e_{i(t-(t-1)}^{2}\mid \bW_{n}) \\ \end{array}\right]$$
 
 Similarly we can then define a matrix
 
-$$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1} \\ \sigma^{4} \end{array}\right]$$
+$$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1}\end{array}\right]$$
 
 And finally a matrix
 
-$$\boldsymbol{\phi} = \left[\begin{array}{ccccc} \bar{\phi}_{11,1} & \bar{\phi}_{11,2} & \dots & \bar{\phi}_{11,T-1} & \bar{\psi}_{11}\\
-\bar{\phi_{21,1}} & \ddots & & & \bar{\psi}_{21}\\
+$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{tt,1} & \bar{\phi}_{tt,2} & \dots & \bar{\phi}_{tt,T-1} \\
+\bar{\phi_{t(t-1),1}} & \ddots & & \\
 \vdots \\
- \bar{\phi}_{TT,1} & \dots & \dots & \bar{\phi}_{TT,T-1}& \bar{\psi}_{TT}
+ \bar{\phi}_{(t-(t-1))(t-(t-1)),1} & \dots & \dots & \bar{\phi}_{(t-(t-1))(t-(t-1)),T-1}
 \end{array}\right]$$
 
 With $\bar \phi_{ij}$ as defined above. This matrix contains the linear terms from our expected values. This describes the system of equations and the coefficients we are trying to identify. Thus, we get that,
 
-\begin{equation} \psi \alpha = b \end{equation} 
+\begin{equation} \phi \alpha+\hat \sigma^{2}\psi = b \end{equation} 
 
-Note, that our results here depend on $T$, such that a specific solution to this problem does not exist and will vary by implementation. Thus we want to show that we can use echelon form row reduction to find a solution to any problem based around assumption \ref{randomArray}. So define the augmented matrix $A = [\psi\ b]$, and it suffices to show that $\rank(A) = \rank(\psi)$. But we know that the rank of $A$ equals the maximum number of linearly independent column vectors. So first want to show $\rank(\psi) = ...$. But we also know the columns of a matrix $\psi$ are linearly independent if and only if the equation $\psi x = 0$ has only the trivial solution.
+Note, that our results here depend on $T$, such that a specific solution to this problem does not exist and will vary by implementation. However, if $\phi$ is invertible, then the solution exist,
 
-Proof provided in Lemma \ref{rowechelon}
+$$\alpha = \phi^{-1}(b-\hat \sigma^{2}\psi)$$
 
-
-At this point, we can invoke echelon form row reduction to solve this system of equations as it has rank $T$ by construction.
+Now note that $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. Something something ($det(\phi) = \Pi_{t=1}^{T} \lambda_{i}$ ?). Therefore the determinant is non-zero and $\phi^{-1}$ exists and is unique. Combining the summations with the invertible matrix $\phi$ we get our results.
 \end{proof}
 
-\begin{lemma}\label{rowechelon}
-$\rank([A\ b]) = \rank(A)$.
-\end{lemma}
-
-\begin{proof}
-Some contents we (don't) know
-
-\begin{itemize}
-\item the terms in $\phi$ are pulled from a projection matrix with rank $L$ (or, depending on set up, rank $K+L$).
-\item What dimension is $\phi$? Are we setting up each $t,s$ as functions for each individual $i$, or are we setting it up as the average across $i$. In the first case we have $T^{2}$ sets of matrices that are $n \times T$ indexed $\phi_{ts}$, and in the later we have a single matrix that is $T^{2} \times T$. In both cases that are not invertible as long as $T > 1$. This approach seems to lead to the results of Calhoun (2011) through row reduction.
-\end{itemize}
-
-We proceed by using proof by induction. Let $T = 1$. In this case we are in the same world as Calhoun (2011) with the  homoskedastic case.
-
-Define 
-\begin{align*}
-\bar{\phi}_{11,1} &= n^{-1}\sum_{i=1}^{n}(6P_{n,ii}-15P_{n,ii}^{2}+12P_{n,ii}^{3}-3\sum_{j=1}^{n}P_{n,ji}^{2}) \\
-\bar{\phi}_{11,2} &= n^{-1}\sum_{i=1}^{n}(1-4P_{n,ii}+6P_{n,ii}^{2}-4P_{n,ii}^{3}+\sum_{j=1}^{n}P_{n,ji}^{4}) \\
-\alpha &= [\mu_{4}\ \sigma]' \\
-b &= [\E(\hat \e_{n,i}^{4} \mid \bW_{n})\ \E(\hat \e_{n,i}^{2} \mid \bW_{n})]'
-\end{align*}
-then we get the matrix
-
-$$\left[\begin{array}{cc}\phi_{11,1} & \phi_{11,2} \\ 0 & 1 \end{array}\right] \alpha = \left[\begin{array}{c} \E(\hat \e_{n,i}^{4} \mid \bW_{n}) \\ \E(\hat \e_{n,i}^{2} \mid \bW_{n}) \end{array}\right] $$
-
-Which leads to the row echelon reduced form 
-
-$$\left[\begin{array}{cc}1 &  0 \\ 0 & 1 \end{array}\right] \alpha = \left[\begin{array}{c} \frac{\E(\hat \e_{n,i}^{4} \mid \bW_{n})-\phi_{11,2}\E(\hat \e_{n,i}^{2} \mid \bW_{n})}{\phi_{11,1}} \\ \E(\hat \e_{n,i}^{2} \mid \bW_{n}) \end{array}\right] $$
-
-Such that $n^{-1}\sum_{i=1}^{n}(\hat \e_{n,i}^{4}-\hat \sigma^{4}\phi_{11,2})/\phi_{11,1} \to^{p} \mu_{4}$. Now assume it holds for $T = T^{*}$. Want to show it also holds for $T = T^{*}+1$. Then, we gain an additional $T^{*}$ terms for each $s$ of 
-\begin{align*} \E(\e_{n,iT^{*}+1}\e_{n,is} \mid \bW_{n}) &= \alpha_{T^{*}}(1-2P_{ii,(T^{*}+1)(T^{*}+1)}+P_{ii,(T^{*}+1)(T^{*}+1)}^{2}-2P_{ii,ss}+4P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,ss} \\
-&+4P_{ii,(T^{*}+1)s}-2P_{ii,(T^{*}+1)(T^{*}+1)}^{2}P_{ii,ss}-4P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,(T^{*}+1)s}^{2}+P_{ii,ss}^{2} \\
-&-4P_{ii,(T^{*}+1)s}^{2}P_{ii,ss}-2P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,ss}^{2})
-&+\sum_{u}\alpha_{u-s}(P_{ii,(T^{*}+1)u}^{2}-2P_{ii,(T^{*}+1)u}P_{ii,(T^{*}+1)u}P_{ii,ss}-4P_{ii,(T^{*}+1)u}P_{ii,(T^{*}+1)s}P_{ii,su}) \\
-&+\sum_{u}\alpha_{(T^{*}+1)-u}(P_{ii,su}^{2}-4P_{ii,(T^{*}+1)u}P_{ii,su}P_{ii,s(T^{*}+1)}-2P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,su}^{2})\\
-&+\sum_{u,v}\alpha_{u-v}(2P_{ii,(T^{*}+1)u}^{2}P_{ii,sv}^{2}2+P_{ii,(T^{*}+1)u}P_{ii,(T^{*}+1)v}P_{ii,su}P_{ii,sv}) \\
-&+ \mu_{4}(P_{ii,(T^{*}+1)s}^{2}-2P_{ii,(T^{*}+1)1}P_{ii,(T^{*}+1)s}P_{ii,ss}+P_{ii,s(T^{*}+1)}P_{ii,s(T^{*}+1)}-2P_{ii,(T^{*}+1)(T^{*}+1)}P_{ii,s(T^{*}+1)}^{2}+\sum_{u}P_{ii,(T^{*}+1)u}^{2}P_{ii,su}^{2}) \\
-&+ \sigma^{4}\sum_{j,u}(P_{ij,(T^{*}+1)u}-2P_{ij,(T^{*}+1)u}P_{ij,(T^{*}+1)u}P_{ii,ss}-2P_{ij,(T^{*}+1)u}P_{ii,(T^{*}+1)s}P_{ij,su}-2P_{ii,(T^{*}+1)s}P_{ik,(T^{*}+1)w}P_{il,sv} \\
-&-2P_{ij,(T^{*}+1)u}P_{ij,su}P_{ii,s(T^{*}+1)}-2P_{ii,(T^{*}+1)(T^{*}+1)}P_{ij,su}P_{ij,su}-2P_{ij,(T^{*}+1)u}P_{ij,(T^{*}+1)u}P_{ik,sv}P_{ik,sv} \\
-&+\sum_{k \neq j}^{n}\sum_{v}^{T}2P_{ij,(T^{*}+1)u}P_{ij,(T^{*}+1)u}P_{ik,sv}P_{ik,sv}+2P_{ij,(T^{*}+1)u}P_{ik,(T^{*}+1)v}P_{ij,su}P_{ij,sv}))
- \end{align*}
- 
- Further, we gain the column for each other $t,s, t \neq T^{*}+1$ pair as, ...
- 
- Now, it suffices to show that there still exists no linear combination of columns, or rows using these new terms
- 
- $$\bar{\phi}_{ts,T^{*}+1-s} = ... $$
- $$\bar{\phi}_{ts,t-(T^{*}+1)} = $$
- 
- As a result, we can rewrite the matrix as...
- 
- $$\begin{array}{lccccccr} \bar{\phi}_{11,1} &\bar{\phi}_{11,2} & \vdots & \dots & \dots &\dots &\dots & \bar{\phi}_{11,T^{*}} \\
- \bar{\phi}_{12,1} & \ddots & & & & & & \bar{\phi}_{12, T^{*}} \\
- \vdots & \ddots & & & & & & \vdots \\
- \bar{\phi}_{1(T^{*}+1),1} & \bar{\phi}_{1(T^{*}+1),2} & \dots &\dots &\dots &\dots &\dots & \bar{\phi}_{1(T^{*}+1),T^{*}} \\
-\vdots & & & & & & & \vdots \\
-\bar{\phi}_{(T^{*}+1)(T^{*}+1),1} & \vdots & \vdots & \vdots & \vdots & \vdots &\vdots & \bar{\phi}_{(T^{*}+1)(T^{*}+1),T^{*})} 
- \end{array}$$
-
-...Thus the matrix $A$ has rank $T$, and $\rank([A\ b]) = T$, and we can use row reduction to solve for the population parameters.
-\end{proof}
 \section{Monte Carlo Study}
 
 The Monte Carlo study investigates the sampling behavior of the statistics covered above for different choices of $\hat{\omega}_{n}$. We generally consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
