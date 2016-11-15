@@ -450,6 +450,21 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 &-2P_{ij,tu}P_{ij,su}P_{ii,st}-2P_{ii,tt}P_{ij,su}P_{ij,su}-2P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv} \\
 &+\sum_{k \neq j}^{n}\sum_{v}^{T}2P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv}+2P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ij,sv}))
 \end{align*}
+
+Alternatively
+
+\footnotesize
+\begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} 
+\mid \bW_{n}) &= \E\left( (\e_{n,it}-\sum_{j}^{n}\sum_{u=0}^{T-1}P_{ij,t(t-u)}\e_{n,ju})^{2}(\e_{n,i(t-s)}-\sum_{j}^{n}\sum_{u=0}^{T-2}P_{ij,(t-s)(s-u)}\e_{n,j(s-u)})^{2} \mid \bW_{n}\right) \\
+&= \alpha_{s}-2\sum_{j,u}P_{ii,t(t-u)}\E(\e_{j(t-u)}\e_{i(t-s)}^{2}\e_{it} \mid \bW_{n}) \\
+&+\sum_{j,k,u,v}P_{ij,t(t-u)}P_{ik,t(t-v)}\E(\e_{j(t-u)}\e_{k(t-v)}\e_{i(t-s)}^{2} \mid \bW_{n}) \\
+&-2\sum_{j,u}P_{ij,(t-s)(s-u)}\E(\e_{j(s-u)}\e_{i(t-s)}\e_{it}^{2} \mid \bW_{n})\\
+&+4\sum_{j,k,u,v}P_{ij,t(t-u)}P_{ik,(t-s)(s-v)}\E(\e_{j(t-u)}\e_{k(s-v)}\e_{it}\e_{i(t-s)} \mid \bW_{n}) \\
+&-2\sum_{j,k,l,u,v,w}P_{ij,t(t-u)}P_{ik,t(t-v)}P_{il,(t-s)(s-w)}\E(\e_{ju}\e_{k(t-v)}\e_{l(s-w)}\e_{i(t-s)} \mid \bW_{n}) \\
+&+\sum_{j,k,u,v}P_{ij,(t-s)(s-u}P_{ik,(t-s)(s-v}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) \\
+&-2\sum_{j,k,l,u,v,w}P_{ij,t(t-u)}P_{ik,(t-s)(s-v)}P_{il,(t-s)(s-w)}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) \\
+&+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,(t-s)w}P_{im,(t-s)r}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) \\
+\end{align*}
 \normalsize
 
 Empirical equivalents can be calculated for these terms as, for every $j \in \{1,...,T-1\}$, (terms that have $\alpha_{t-s}$ in them...)
@@ -471,6 +486,24 @@ Empirical equivalents can be calculated for these terms as, for every $j \in \{1
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tu}P_{ii,(t-s)w}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}^{2}P_{ii,(t-s)w}^{2} +o_{p}(1)\\
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u} +o_{p}(1)\\
 (n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}^{2}P_{ii,(t-s)u}^{2} +o_{p}(1)
+\end{align*}
+
+(terms that have $\alpha_{t-u}$ in them)
+\begin{align*} (n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,(t-j)u}\e_{n,it}\e_{n,iu} &= \\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tu}P_{ii,(t-j)u}P_{ii,t(t-j)}\e_{n,it}\e_{n,iu} &= \\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tt}P_{n,ii,(t-j)(t-j)}\e_{n,it}\e_{n,iu} &= \\
+ \end{align*}
+
+(terms that have $\alpha_{u-s}$ in them)
+\begin{align*}
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}^{2}\e_{n,i(t-j)}\e_{n,iu} &= \\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}^{2}P_{ii,(t-j)(t-j)}\e_{n,i(t-j)}\e_{n,iu} &= \\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}P_{ii,t(t-j)}P_{ii,(t-j)u}\e_{n,i(t-j)}\e_{n,iu} &= \\
+\end{align*}
+
+(terms that have $\alpha_{u-v}$ in them)
+\begin{align*}
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}...\e_{n,iu}\e_{n,iv} &= ... \\
 \end{align*}
 
 (terms that have $\mu_{4}$ in them...)
