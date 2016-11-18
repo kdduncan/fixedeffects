@@ -213,56 +213,6 @@ Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and th
 \end{proof}
 
 
-\begin{lemma} \label{variance}
-Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))$. Then, for each $n$, we have:
-
-\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
-\end{align*}
-
-
-Alternatively this can be written as
-\begin{align*}
- \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{2}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
-\end{align*}
-
-\end{lemma}
-
-
-\begin{proof}
-
-Since $\E(\e_{n,it} \mid \bW_{n}) = 0$, and $\E(\be_{n}'A\be_{n} \mid \bW_{n}) = 0$,
-
-$$  \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = \E((\be_{n}\p A \be_{n})^{2}\mid \bW_{n}) $$
-
-Then,
-
-\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \mid \bW_{n}\right) \\
-&= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \mid \bW_{n} \right) \\
-&+ \sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i}\mid \bW_{n} \right) \right) \\
-&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\mid \bW_{n}\right)\right) \\
- &+\sum_{i}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,i}\p A_{ij} \be_{n,j}\mid \bW_{n} \right)\right)
-\end{align*}
-
-Since $A$ is symmetric, we have,
-
-\begin{align*}
-\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \mid \bW_{n} \right) \\
-&+ 2\sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \mid \bW_{n}\right) \right) \\
-&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k} \mid \bW_{n}\right)\right) \\
-&= \sum_{i}\sum_{t}\left(\E(\e_{n,it}^{4}\mid \bW_{n})A_{ii,tt}^{2}+\sum_{s \neq t}\E(\e_{n,it}^{2}\e_{n,is}^{2} \mid \bW_{n})A_{ii,tt}A_{ii,ss}\right) \\
-&+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}\mid \bW_{n})A_{ij,ts}A_{ji,st})\right) \\
-&+\sum_{i=1}\left(\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}\mid \bW_{n})A_{ii,tt}A_{kk,ss})\right)
-\end{align*}
-
-Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$ for $j = \pm 1, \pm 2,...$, $\E(\e_{n,it}^{2}\e_{n,js}^{2} \mid \bW_{n}) = \sigma^{4}$ for $j \neq i$ and all $t,s$, and finally that $\E(\e_{n,it}^{4} \mid \bW_{n}) = \mu_{4},\ i = 1,...,n;\ t = 1,...,T$
-
-\begin{align*}
-\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
-&= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{4}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
-\end{align*}
-\end{proof}
 
 Lemma \ref{variance} relates the variance of a quadratic form with a homoskedastic error structure to one with possible serial dependence. We see that our first term two terms relate back to the regular homoskedastic error structure explored in Calhoun (2011), where we then pick up one additional term that accounts for the serial dependence among each individual. In the cases without serial dependence, we have $\alpha_{t-s} = 0$, and we return to the homoskedastic case. In cases with serial dependence, we don't know if $\alpha_{t-s} - \sigma^{4} \lessgtr 0$, and in a more general context if
 
@@ -273,78 +223,6 @@ As a result, the composite term in Theorem \ref{asymnorm},
 $$\omega_{n} \lessgtr 1$$
 
 and the bias of the F-distribution is not in any particular direction, so much as differs as it does in cases where we can account for the serial dependence.
-
-
-\begin{lemma} \label{LemA1}
-Let assumption \ref{randomArray}, \ref{eq}, and \ref{Rn} hold. Then,
-
-\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
-\end{equation}
-
-and
-
-\begin{equation}
-\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-l)-k)\sigma^{2}}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
-\end{equation}
-\end{lemma}
-
-\begin{proof}
-
-In what follows for a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the Frobenius norm of a matrix $C = \{c_{ij}\}$. Further, the two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
-
-\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
-
-We can split this up, and show that each component follows a CLT respectively. We rewrite the first term as,
-
-\begin{equation}\label{eq:lemA1clt} q_{n}^{-1/2}\sum_{i}^{n}\left(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}-\frac{\sigma^{2}}{n}\sum_{t}P_{n,ii,tt}\right)\end{equation}
-
-But each term is independent sequence with mean zero. Then,
-
-$$|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}| \leq ||\be_{n,i}|| ||P_{n,ii}^{*}|| < ||\be_{n,i}||M < ||\be_{n,i}||$$
-
-as, $P_{n,ii}^{*}$ is a sub-matrix of a projection matrix, which has norm 1. Therefore, by Minkowski's inequality, for some $\nu > 0$,
-
-$$\E(|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}|^{2+\nu}) \leq \E |\sum_{t=1}^{T}\e_{n,it}^{2}|^{2+\nu}\E(||P_{n,ii}||) \leq [\sum_{t=1}^{T}\{\E(|\e_{n,it}^{2}|^{2+\nu}\}^{\frac{1}{2+\nu}}]^{2+\nu} = O(1)$$
-
-But as $\e_{n,it}$ has bounded $r$th moments and $q_{n} \to \infty$, the summation satisfies the Lindberg-Feller central limit theory. For the second term, we have 
-
-$$ \sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j} = 2\sum_{i=2}^{n}\left(\be_{n,i}\sum_{j < i}P_{n,ij}\be_{n,j}\right)$$
-
-We set this up as a Martingale Difference Array. Since this is independent across $i$, we have for $\mathbb{F}_{i} = \sigma(\be_{n,1},...,\be_{n,i-1})$
-$$\E(\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j} \mid \mathbb{F}_{i}) = 0$$
-
-Then define,
-
-$$\xi_{n}^{2} = 4\Var(q_{n}^{-1/2}\sum_{i=2}^{n}\sum_{j<i}\be_{n,i}'P_{n,ij}^{*}\be_{n,j} \mid \bW_{n})$$
-
-We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{eq:lemA1clt}) vanishes and the proof is complete. Next, we apply a generalization ofde Jong's central limit theorem (Theorem 5.2 of de Jong, 1987), proved Lemma \ref{deJong}. We must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,
-
-\begin{enumerate}
-\item $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
-\item $\max_{i=1,...,n} \E(||\be_{n,i}||^{2}1\{||\be_{n,i}||^{2} > M_{n}\}) \to 0 $.
-\item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
-\end{enumerate}
-
-But we know $P_{n}^{*}$ is idempotent such that  for each $(i,t)$ pair, we have
-
-$$\sum_{j = 1,...,n; s = 1,...,T; (j,s) \neq (i,t)}P_{n,ij,ts}^{*2} = P_{n,ii,tt}^{*}-P_{n,ii,tt}^{*2}$$
-which is less than one almost surely. However, the relevant symmetric matrix here is missing the $T \times T$ diagonal block's. As a result, we expand this around the individual groupings to show
-
-\begin{align*}
-\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&+\sum_{s\neq t}P_{n,ii,st}^{2} = P_{n,ii,tt}-P_{n,ii,tt}^{2} \\
-\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&= P_{n,ii,tt}-P_{n,ii,tt}^{2}-\sum_{s\neq t}P_{n,ii,st}^{2} = c_{it} < 1 \text{ a.s.}
-\end{align*}
-
-This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{n,ij,st}^{2} > 0,\ \forall i,j,s,t$, then $c_{it}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq n$ we get that
-
-$$\sum_{1 \leq t \leq T} \sum_{j \neq i}^{n}\sum_{1 \leq s \leq T}P_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < N_{i} < \infty$$
-
-Thus the first condition is satisfied for any $M_{n} = o(q_{n}^{1/4})$. The second condition is satisfied automatically because $\e_{n,it}$ has bounded $r$th moments, and $M_{n} \to \infty$, finally,
-
-$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n}| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
-
-by construction, ensuring that the third condition is met.
-\end{proof}
 
 Lemma \ref{asymnorm} points out that the F-statistic does not converge to the usual $\chi^{2}$ statistic as it does on the fixed-$k$ asymptotic framework. Instead, the F-statistic converges to a Normal distribution. A variety of work has tended to show that such normal approximations compare poorly to the real F-test, drawing explicitly from the real F-distribution in homoskedastic cases has traditionally outperformed many of the Normal approximations.
 
@@ -447,8 +325,12 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 &-2\sum_{j,u}P_{ij,su}\E(\e_{ju}\e_{is}\e_{it}^{2} \mid \bW_{n})+4\sum_{j,k,u,v}P_{ij,tu}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}\e_{is} \mid \bW_{n}) \\
 &-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n})+\sum_{j,k,u,v}P_{ij,su}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) \\
 &-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,sv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) \\
-&+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,sw}P_{im,sr}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) \\
-&= \alpha_{t-s}(1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,ss}+4P_{ii,tt}P_{ii,ss}+4P_{ii,ts}^{2}-2P_{ii,tt}^{2}P_{ii,ss}-4P_{ii,tt}P_{ii,ts}^{2} \\
+&+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,sw}P_{im,sr}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) \end{align*}
+
+\begin{align}
+\begin{split}\label{estVar}
+\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
+\mid \bW_{n}) &= \alpha_{t-s}(1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,ss}+4P_{ii,tt}P_{ii,ss}+4P_{ii,ts}^{2}-2P_{ii,tt}^{2}P_{ii,ss}-4P_{ii,tt}P_{ii,ts}^{2} \\
 &+P_{ii,ss}^{2}-4P_{ii,ts}^{2}P_{ii,ss}-2P_{ii,tt}P_{ii,ss}^{2}+\sum_{u}P_{ii,tt}^{2}P_{ii,ss}^{2})\\
 &+\sum_{u}\alpha_{u-s}(P_{ii,tu}^{2}-2P_{ii,tu}P_{ii,tu}P_{ii,ss}-4P_{ii,tu}P_{ii,ts}P_{ii,su}) \\
 &+\sum_{u}\alpha_{t-u}(P_{ii,su}^{2}-4P_{ii,tu}P_{ii,su}P_{ii,st}-2P_{ii,tt}P_{ii,su}^{2})\\
@@ -457,7 +339,8 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 &+ \sigma^{4}\sum_{j,u}(P_{ij,tu}-2P_{ij,tu}P_{ij,tu}P_{ii,ss}-2P_{ij,tu}P_{ii,ts}P_{ij,su}-2P_{ii,ts}P_{ik,tw}P_{il,sv} \\
 &-2P_{ij,tu}P_{ij,su}P_{ii,st}-2P_{ii,tt}P_{ij,su}P_{ij,su}-2P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv} \\
 &+\sum_{k \neq j}^{n}\sum_{v}^{T}2P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv}+2P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ij,sv}))
-\end{align*}
+\end{split}
+\end{align}
 
 Alternatively
 
@@ -475,77 +358,8 @@ Alternatively
 \end{align*}
 \normalsize
 
-Empirical equivalents can be calculated for these terms as, for every $j \in \{1,...,T-1\}$, (terms that have $\alpha_{t-s}$ in them...)
+Then, Lemma ... shows that we can calculate sample means for the terms in equation (\ref{estVar}) through applying law of large numbers. This leads to terms such as...
 
-\scriptsize
-\begin{align*}
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}2\sum_{i}\sum_{t>s}^{T}P_{ii,tt}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &=  \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s)}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w} +o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tu}P_{ii,(t-s)w}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}^{2}P_{ii,(t-s)w}^{2} +o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u} +o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}^{2}P_{ii,(t-s)u}^{2} +o_{p}(1)
-\end{align*}
-
-(terms that have $\alpha_{t-u}$ in them)
-\begin{align*} (n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,(t-j)u}\e_{n,it}\e_{n,iu} &= \\
-(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tu}P_{ii,(t-j)u}P_{ii,t(t-j)}\e_{n,it}\e_{n,iu} &= \\
-(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tt}P_{n,ii,(t-j)(t-j)}\e_{n,it}\e_{n,iu} &= \\
- \end{align*}
-
-(terms that have $\alpha_{u-s}$ in them)
-\begin{align*}
-(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}^{2}\e_{n,i(t-j)}\e_{n,iu} &= \\
-(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}^{2}P_{ii,(t-j)(t-j)}\e_{n,i(t-j)}\e_{n,iu} &= \\
-(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}P_{ii,t(t-j)}P_{ii,(t-j)u}\e_{n,i(t-j)}\e_{n,iu} &= \\
-\end{align*}
-
-(terms that have $\alpha_{u-v}$ in them)
-\begin{align*}
-(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}...\e_{n,iu}\e_{n,iv} &= ... \\
-\end{align*}
-
-(terms that have $\mu_{4}$ in them...)
-
-\begin{align*}
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}\e_{n,i(t-s)}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)} + o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}\e_{n,i(t-s)}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)t}P_{ii,(t-s)t}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}P_{ii,tt}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}P_{ij,tu}^{2}P_{ij,(t-s)u}^{2}\e_{n,iu}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}P_{ij,tu}^{2}P_{ij,(t-s)u}^{2} + o_{p}(1)\\
-\end{align*}
-
-(terms that have $\sigma^{4}$ in them...)
-
-
-\begin{align*}
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u} P_{ij,tu}^{2} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,t(t-s)}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,t(t-s)}P_{ij,(t-s)u}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,t(t-s)}P_{ik,tw}P_{il,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,t(t-s)}P_{ik,tw}P_{il,(t-s)v}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,(t-s)u}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,(t-s)u}P_{ij,(t-s)u}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,(t-s)u}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,(t-s)u}P_{ij,(t-s)u}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,(t-s)v}P_{ik,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,(t-s)v}P_{ik,(t-s)v}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,(t-s)u}P_{ik,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,(t-s)u}P_{ik,(t-s)v}+o_{p}(1)\\
-\end{align*}
-\normalsize
-
-(terms that are asymptotically negligible)
-
-\begin{align*}
-stuff
-\end{align*}
 
 These summations show that we can generate expected values for $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2}\mid \bW_{n})$, and and by stacking these expectations, along with $\E(\hat \e_{n,it}^{2})$, we get a $T+1$ column that can be shown to asymptotically be a $T+1 \times T+1$ matrix of linear coefficients consisting of linear functions of the projection matrix $P_{n}$, i.e.;
 
@@ -648,11 +462,136 @@ This test allows researchers to explore multiple hypotheses in models with a lar
 
 \section{Appendix}
 
-\subsection{reference}
 
-\footnotesize
-\begin{lemma}\label{deJong}
-Generalization of de Jong (1987) for independent vectors.
+\begin{lemma} \label{variance}
+Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))$. Then, for each $n$, we have:
+
+\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\end{align*}
+
+
+Alternatively this can be written as
+\begin{align*}
+ \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{2}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
+\end{align*}
+
+\end{lemma}
+
+
+\begin{proof}
+
+Since $\E(\e_{n,it} \mid \bW_{n}) = 0$, and $\E(\be_{n}'A\be_{n} \mid \bW_{n}) = 0$,
+
+$$  \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = \E((\be_{n}\p A \be_{n})^{2}\mid \bW_{n}) $$
+
+\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \mid \bW_{n}\right) \\
+&= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \mid \bW_{n} \right) \\
+&+ \sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i}\mid \bW_{n} \right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\mid \bW_{n}\right)\right) \\
+ &+\sum_{i}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,i}\p A_{ij} \be_{n,j}\mid \bW_{n} \right)\right)
+\end{align*}
+
+Since $A$ is symmetric, we have,
+
+\begin{align*}
+\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \mid \bW_{n} \right) \\
+&+ 2\sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \mid \bW_{n}\right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k} \mid \bW_{n}\right)\right) \\
+&= \sum_{i}\sum_{t}\left(\E(\e_{n,it}^{4}\mid \bW_{n})A_{ii,tt}^{2}+\sum_{s \neq t}\E(\e_{n,it}^{2}\e_{n,is}^{2} \mid \bW_{n})A_{ii,tt}A_{ii,ss}\right) \\
+&+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}\mid \bW_{n})A_{ij,ts}A_{ji,st})\right) \\
+&+\sum_{i=1}\left(\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}\mid \bW_{n})A_{ii,tt}A_{kk,ss})\right)
+\end{align*}
+
+Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$ for $j = \pm 1, \pm 2,...$, $\E(\e_{n,it}^{2}\e_{n,js}^{2} \mid \bW_{n}) = \sigma^{4}$ for $j \neq i$ and all $t,s$, and finally that $\E(\e_{n,it}^{4} \mid \bW_{n}) = \mu_{4},\ i = 1,...,n;\ t = 1,...,T$
+
+\begin{align*}
+\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
+&= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{4}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
+\end{align*}
+\end{proof}
+
+\begin{lemma} \label{LemA1}
+Let assumption \ref{randomArray}, \ref{eq}, and \ref{Rn} hold. Then,
+
+\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\end{equation}
+
+and
+
+\begin{equation}
+\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-l)-k)\sigma^{2}}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+
+In what follows for a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the Frobenius norm of a matrix $C = \{c_{ij}\}$. Further, the two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
+
+\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
+
+We can split this up, and show that each component follows a CLT respectively. We rewrite the first term as,
+
+\begin{equation}\label{eq:lemA1clt} q_{n}^{-1/2}\sum_{i}^{n}\left(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}-\frac{\sigma^{2}}{n}\sum_{t}P_{n,ii,tt}\right)\end{equation}
+
+But each term is independent sequence with mean zero. Then,
+
+$$|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}| \leq ||\be_{n,i}|| ||P_{n,ii}^{*}|| < ||\be_{n,i}||M < ||\be_{n,i}||$$
+
+as, $P_{n,ii}^{*}$ is a sub-matrix of a projection matrix, which has norm 1. Therefore, by Minkowski's inequality, for some $\nu > 0$,
+
+$$\E(|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}|^{2+\nu}) \leq \E |\sum_{t=1}^{T}\e_{n,it}^{2}|^{2+\nu}\E(||P_{n,ii}||) \leq [\sum_{t=1}^{T}\{\E(|\e_{n,it}^{2}|^{2+\nu}\}^{\frac{1}{2+\nu}}]^{2+\nu} = O(1)$$
+
+But as $\e_{n,it}$ has bounded $r$th moments and $q_{n} \to \infty$, the summation satisfies the Lindberg-Feller central limit theory. For the second term, we have 
+
+$$ \sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j} = 2\sum_{i=2}^{n}\left(\be_{n,i}\sum_{j < i}P_{n,ij}\be_{n,j}\right)$$
+
+We set this up as a Martingale Difference Array. Since this is independent across $i$, we have for $\mathbb{F}_{i} = \sigma(\be_{n,1},...,\be_{n,i-1})$
+$$\E(\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j} \mid \mathbb{F}_{i}) = 0$$
+
+Then define,
+
+$$\xi_{n}^{2} = 4\Var(q_{n}^{-1/2}\sum_{i=2}^{n}\sum_{j<i}\be_{n,i}'P_{n,ij}^{*}\be_{n,j} \mid \bW_{n})$$
+
+We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{eq:lemA1clt}) vanishes and the proof is complete. Next, we apply a generalization ofde Jong's central limit theorem (Theorem 5.2 of de Jong, 1987), proved Lemma \ref{deJong}. We must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,
+
+\begin{enumerate}
+\item $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
+\item $\max_{i=1,...,n} \E(||\be_{n,i}||^{2}1\{||\be_{n,i}||^{2} > M_{n}\}) \to 0 $.
+\item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
+\end{enumerate}
+
+But we know $P_{n}^{*}$ is idempotent such that  for each $(i,t)$ pair, we have
+
+$$\sum_{j = 1,...,n; s = 1,...,T; (j,s) \neq (i,t)}P_{n,ij,ts}^{*2} = P_{n,ii,tt}^{*}-P_{n,ii,tt}^{*2}$$
+which is less than one almost surely. However, the relevant symmetric matrix here is missing the $T \times T$ diagonal block's. As a result, we expand this around the individual groupings to show
+
+\begin{align*}
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&+\sum_{s\neq t}P_{n,ii,st}^{2} = P_{n,ii,tt}-P_{n,ii,tt}^{2} \\
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&= P_{n,ii,tt}-P_{n,ii,tt}^{2}-\sum_{s\neq t}P_{n,ii,st}^{2} = c_{it} < 1 \text{ a.s.}
+\end{align*}
+
+This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{n,ij,st}^{2} > 0,\ \forall i,j,s,t$, then $c_{it}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq n$ we get that
+
+$$\sum_{1 \leq t \leq T} \sum_{j \neq i}^{n}\sum_{1 \leq s \leq T}P_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < N_{i} < \infty$$
+
+Thus the first condition is satisfied for any $M_{n} = o(q_{n}^{1/4})$. The second condition is satisfied automatically because $\e_{n,it}$ has bounded $r$th moments, and $M_{n} \to \infty$, finally,
+
+$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n}| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
+
+by construction, ensuring that the third condition is met.
+\end{proof}
+
+\begin{lemma}\label{deJong} Let $W(n) = \sum_{1 \leq i \neq j \leq n}X_{i}'P_{n,ij}X_{j}$ be a quadratic form of independent random vectors $\{X_{i}\}_{i=1}^{n}$ of length $T$, such that $\E(X_{i}) = 0$ and $\E(X_{i}X_{i}') = 1$, with $\mu_{1},...,\mu_{2}$ be the eigenvalues of the symmetric matrix $P_{n}$ with vanishing diagonal blocks, $P_{ii} = \mathbf{0}$ for all $i$. Suppose there exists a sequence of real numbers $K(n)$ such that...
+
+$$K(n)^{4}\sigma(n)^{-2}\max_{1 \leq i \leq n} \sum_{1 \leq j \leq n} P_{n,ij,ts}^{2} \to 0,\ n \to \infty$$
+$$\max_{1 \leq i \leq n} \E(||X_{i}||_{2}^{2}I_{||X_{i}||_{2}^{2} > K(n)} \to 0,\ n \to \infty$$
+$$ \sigma(n)^{-2}\max_{1 \leq i \leq n}\mu_{i}^{2} \to 0,\ n \to \infty$$
+
+Then,
+
+$$\sigma(n)^{-1}W(n) \to^{d} N(0,1),\ n \to \infty$$
 \end{lemma}
 
 \begin{proof}
@@ -660,11 +599,12 @@ Generalization of de Jong (1987) for independent vectors.
 \end{proof}
 
 \begin{lemma}
-Expected values for equation....
+Expected values for equation \ref{estVar}
 \end{lemma}
 
 \begin{proof}
 We get this as,
+\scriptsize
 \begin{align*}
 -2\sum_{j,u}P_{ii,tu}\E(\e_{ju}\e_{is}^{2}\e_{it} \mid \bW_{n}) &= -2P_{ii,tt}\alpha_{t-s};\ j=i\ u=t \\
 &= 0\ o.w. \\
@@ -672,12 +612,21 @@ We get this as,
 &= P_{n,ii,tu}P_{n,ii,tu}\alpha_{u-s} \\
 &= P_{ii,ts}P_{ii,ts}\mu_{4};\ j,k = i,\ u,v = s \\
 &= P_{ij,tu}^{2}\sigma^{4};\ k = j,\ v = u; \\
-&= 0\ o.w. \\
+&= 0\ o.w.
+\end{align*}
+
+\begin{align*}
 -2\sum_{j,u}P_{ij,su}\E(\e_{ju}\e_{is}\e_{it}^{2} \mid \bW_{n}) &= -2P_{ii,ss}\alpha_{t-s};\ j = i,\ u = s\\
-&= 0\ o.w. \\
+&= 0\ o.w.
+\end{align*}
+
+\begin{align*}
 4\sum_{j,k,u,v}P_{ij,tu}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}\e_{is} \mid \bW_{n}) &= 4P_{ii,tt}P_{ii,ss}\alpha_{t-s};\ j,k = i,\ u = t, v = s \\
 &= 4P_{ii,ts}P_{ii,st}\alpha_{t-s};\ j,k = i,\ u = s, v = t \\
-&= 0\ o.w.\\
+&= 0\ o.w.
+\end{align*}
+
+\begin{align*}
 -2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n}) &= -2P_{ii,tt}P_{ii,tt}P_{ii,ss}\alpha_{t-s};\ j,k,l = i,u = v = t,w = s\\
 &= -2P_{ii,tt}P_{ii,ts}P_{ii,st}\alpha_{t-s};\ j,k,l = i\ u = w = t,\ v = s\\
 &= -2P_{ii,ts}P_{ii,tt}P_{ii,st}\alpha_{t-s};\ j,k,l = i\ v = w = t,\ u = s\\
@@ -688,11 +637,15 @@ We get this as,
 &= -2P_{ij,tu}P_{ij,tu}P_{ii,ss}\sigma^{4}; j = k,\ v = u,\ w = s\\
 &= -2P_{ij,tu}P_{ii,ts}P_{ij,su}\sigma^{4}; j = l,\ w = u,\ v = s \\
 &= -2P_{ii,ts}P_{ik,tw}P_{il,sv}\sigma^{4}; k = l,\ u = s\ w = v \\
+&= 0\ o.w.
+\end{align*}
+
+\begin{align*}
 \sum_{j,k,u,v}P_{ij,su}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) &= P_{ii,st}P_{ii,st}\mu_{4} \\
 &= P_{ii,ss}P_{ii,ss}\alpha_{t-s} \\
 &= P_{ij,su}P_{ij,su}\sigma^{4} \\
 &= P_{ii,su}^{2}\alpha_{t-u}
-&= 0\ o.w.\\
+&= 0\ o.w.
 \end{align*}
 
 \begin{align*}
@@ -706,7 +659,10 @@ We get this as,
 &= -2P_{ij,tu}P_{ij,su}P_{ii,st}\sigma^{4} \\
 &= -2P_{ii,tt}P_{ij,su}P_{ij,su}\sigma^{4} \\
 &= -2P_{ij,tu}P_{ij,su}P_{ii,st}\sigma^{4}\\
-&= 0\ o.w. \\
+&= 0\ o.w.
+\end{align*}
+
+\begin{align*}
 \sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,sw}P_{im,sr}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) &= P_{ij,tu}P_{ij,tu}P_{ij,su}P_{ij,su}\mu_{4};\ j=k=l=m, u = v=w=r\\
 &= P_{ii,tu}P_{ii,tw}P_{ii,su}P_{ii,sw}\alpha_{u-w} \\
 &= P_{ii,tu}P_{ii,tu}P_{ii,sw}P_{ii,sw}\alpha_{u-w}\\
@@ -714,7 +670,85 @@ We get this as,
 &= P_{ii,tw}P_{ii,tw}P_{ii,su}P_{ii,su}\alpha_{u-w}\\
 &= P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv}\sigma^{4} \\
 &= P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv}\sigma^{4} \\
+&= 0\ o.w.
 \end{align*}
 \normalsize
 \end{proof}
+
+\begin{lemma}\ref{convProb}
+Convergence in probability for the sample means over individuals for each of our dependence terms
+\end{lemma}
+
+\begin{proof}
+
+ for every $j \in \{1,...,T-1\}$, (terms that have $\alpha_{t-s}$ in them...)
+
+\scriptsize
+\begin{align*}
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}2\sum_{i}\sum_{t>s}^{T}P_{ii,tt}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &=  \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s)}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tu}P_{ii,(t-s)w}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}^{2}P_{ii,(t-s)w}^{2} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}^{2}P_{ii,(t-s)u}^{2} +o_{p}(1)
+\end{align*}
+
+(terms that have $\alpha_{t-u}$ in them)
+\begin{align*} (n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,(t-j)u}\e_{n,it}\e_{n,iu} &= \\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tu}P_{ii,(t-j)u}P_{ii,t(t-j)}\e_{n,it}\e_{n,iu} &= \\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tt}P_{n,ii,(t-j)(t-j)}\e_{n,it}\e_{n,iu} &= \\
+ \end{align*}
+
+(terms that have $\alpha_{u-s}$ in them)
+\begin{align*}
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}^{2}\e_{n,i(t-j)}\e_{n,iu} &= \\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}^{2}P_{ii,(t-j)(t-j)}\e_{n,i(t-j)}\e_{n,iu} &= \\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{ii,tu}P_{ii,t(t-j)}P_{ii,(t-j)u}\e_{n,i(t-j)}\e_{n,iu} &= \\
+\end{align*}
+
+(terms that have $\alpha_{u-v}$ in them)
+\begin{align*}
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}...\e_{n,iu}\e_{n,iv} &= ... \\
+\end{align*}
+
+(terms that have $\mu_{4}$ in them...)
+
+\begin{align*}
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}\e_{n,i(t-s)}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)} + o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}\e_{n,i(t-s)}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)t}P_{ii,(t-s)t}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}P_{ii,tt}P_{ii,(t-s)t}P_{ii,(t-s)t}\e_{n,it}^{4}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}P_{ij,tu}^{2}P_{ij,(t-s)u}^{2}\e_{n,iu}^{4} &= \frac{\mu_{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}P_{ij,tu}^{2}P_{ij,(t-s)u}^{2} + o_{p}(1)\\
+\end{align*}
+
+(terms that have $\sigma^{4}$ in them...)
+
+
+\begin{align*}
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u} P_{ij,tu}^{2} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,t(t-s)}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ii,t(t-s)}P_{ij,(t-s)u}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,t(t-s)}P_{ik,tw}P_{il,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,t(t-s)}P_{ik,tw}P_{il,(t-s)v}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,(t-s)u}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,(t-s)u}P_{ij,(t-s)u}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,(t-s)u}P_{ij,(t-s)u} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ii,tt}P_{ij,(t-s)u}P_{ij,(t-s)u}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{u}P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,(t-s)v}P_{ik,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ij,tu}P_{ik,(t-s)v}P_{ik,(t-s)v}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,(t-s)u}P_{ik,(t-s)v} &= \frac{\sigma^{4}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{j}\sum_{k}\sum_{u}P_{ij,tu}P_{ik,tv}P_{ij,(t-s)u}P_{ik,(t-s)v}+o_{p}(1)\\
+\end{align*}
+\normalsize
+
+The remaining terms can be shown to be asymptotically negigible through routine algebra and applying a law of large numbers that invokes the bounded summation over the terms in $P_{n}$. Finalizing the proofs for all these summations are to be added, but flavor for the proof can be seen in Calhoun (2011).
+
+\end{proof}
+
 \end{document}
