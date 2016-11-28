@@ -356,6 +356,19 @@ Alternatively
 &-2\sum_{j,k,l,u,v,w}P_{ij,t(t-u)}P_{ik,(t-s)(s-v)}P_{il,(t-s)(s-w)}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) \\
 &+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,(t-s)w}P_{im,(t-s)r}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) \\
 \end{align*}
+
+\begin{align*}
+\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
+\mid \bW_{n}) &= \alpha_{s}(1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,(t-s)(t-s)}+4P_{ii,tt}P_{ii,(t-s)(t-s)}+4P_{ii,t(t-s)}^{2}-2P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}-4P_{ii,tt}P_{ii,ts}^{2} \\
+&+P_{ii,(t-s)(t-s)}^{2}-4P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)}-2P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+\sum_{u}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}^{2})\\
+&+\sum_{u}\alpha_{t-u-s}(P_{ii,tu}^{2}-2P_{ii,tu}P_{ii,tu}P_{ii,(t-s)(t-s)}-4P_{ii,tu}P_{ii,t(t-s)}P_{ii,(t-s)u}) \\
+&+\sum_{u}\alpha_{s-u}(P_{ii,(t-s)u}^{2}-4P_{ii,tu}P_{ii,(t-s)u}P_{ii,(t-s)t}-2P_{ii,tt}P_{ii,(t-s)u}^{2})\\
+&+\sum_{u,v}\alpha_{u-v}(2P_{ii,tu}^{2}P_{ii,(t-s)v}^{2}2+P_{ii,tu}P_{ii,tv}P_{ii,(t-s)u}P_{ii,(t-s)v}) \\
+&+ \mu_{4}(P_{ii,t(t-s)}^{2}-2P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}+P_{ii,(t-s)t}P_{ii,(t-s)t}-2P_{ii,tt}P_{ii,(t-s)t}^{2}+\sum_{u}P_{ii,tu}^{2}P_{ii,(t-s)u}^{2}) \\
+&+ \sigma^{4}\sum_{j,u}(P_{ij,tu}-2P_{ij,tu}P_{ij,tu}P_{ii,(t-s)(t-s)}-2P_{ij,tu}P_{ii,t(t-s)}P_{ij,(t-s)u}-2P_{ii,t(t-s)}P_{ik,tw}P_{il,(t-s)v} \\
+&-2P_{ij,tu}P_{ij,(t-s)u}P_{ii,(t-s)t}-2P_{ii,tt}P_{ij,(t-s)u}P_{ij,(t-s)u}-2P_{ij,tu}P_{ij,tu}P_{ik,(t-s)v}P_{ik,(t-s)v} \\
+&+\sum_{k \neq j}^{n}\sum_{v}^{T}2P_{ij,tu}P_{ij,tu}P_{ik,(t-s)v}P_{ik,(t-s)v}+2P_{ij,tu}P_{ik,tv}P_{ij,(t-s)u}P_{ij,(t-s)v}))
+\end{align*}
 \normalsize
 
 Then, Lemma ... shows that we can calculate sample means for the terms in equation (\ref{estVar}) through applying law of large numbers. This leads to terms such as...
@@ -685,27 +698,27 @@ Convergence in probability for the sample means over individuals for each of our
 
 \scriptsize
 \begin{align*}
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}2\sum_{i}\sum_{t>s}^{T}P_{ii,tt}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &=  \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s)}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w} +o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tu}P_{ii,(t-s)w}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}^{2}P_{ii,(t-s)w}^{2} +o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u} +o_{p}(1)\\
-(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{t-s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tw}^{2}P_{ii,(t-s)u}^{2} +o_{p}(1)
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}2\sum_{i}\sum_{t>s}^{T}P_{ii,tt}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &=  \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s)}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}+o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}P_{ii,(t-s)(t-s)}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}P_{ii,(t-s)t}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)}+o_{p}(1) \\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{u,w}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{u,w}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)w} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{u,w}P_{ii,tu}P_{ii,tu}P_{ii,(t-s)w}P_{ii,(t-s)w}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{u,w}P_{ii,tu}^{2}P_{ii,(t-s)w}^{2} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{u,w}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{u,w}P_{ii,tu}P_{ii,tw}P_{ii,(t-s)w}P_{ii,(t-s)u} +o_{p}(1)\\
+(n(T-s))^{-1}\sum_{i}\sum_{t>s}^{T}\sum_{u,w}P_{ii,tw}P_{ii,tw}P_{ii,(t-s)u}P_{ii,(t-s)u}\e_{n,it}^{2}\e_{n,i(t-s)}^{2} &= \frac{\alpha_{s}}{(n(T-s))}\sum_{i}\sum_{t>s}^{T}\sum_{u,w}P_{ii,tw}^{2}P_{ii,(t-s)u}^{2} +o_{p}(1)
 \end{align*}
 
 (terms that have $\alpha_{t-u}$ in them)
-\begin{align*} (n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,(t-j)u}\e_{n,it}\e_{n,iu} &= \\
-(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tu}P_{ii,(t-j)u}P_{ii,t(t-j)}\e_{n,it}\e_{n,iu} &= \\
-(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tt}P_{n,ii,(t-j)(t-j)}\e_{n,it}\e_{n,iu} &= \\
+\begin{align*} (n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,(t-j)u}\e_{n,it}\e_{n,i(t-(t-u))} &= \frac{\alpha_{t-u}}{n(T-s)}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,(t-j)u}\\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tu}P_{ii,(t-j)u}P_{ii,t(t-j)}\e_{n,it}\e_{n,i(t-(t-u))} &= \frac{\alpha_{t-u}}{n(T-s)}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tu}P_{ii,(t-j)u}P_{ii,t(t-j)}\\
+(n(T-s))^{-1}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tt}P_{n,ii,(t-j)(t-j)}\e_{n,it}\e_{n,i(t-(t-u))} &= \frac{\alpha_{t-u}}{n(T-s)}\sum_{i}^{n}\sum_{t>s}^{T}P_{n,ii,tt}P_{n,ii,(t-j)(t-j)}\\
  \end{align*}
 
 (terms that have $\alpha_{u-s}$ in them)
@@ -751,4 +764,8 @@ The remaining terms can be shown to be asymptotically negigible through routine 
 
 \end{proof}
 
+
+Note that
+
+$$\sum_{i}P_{n,tu}\e_{u} = \sum_{j}P_{n,tj}\e_{t-j}$$
 \end{document}
