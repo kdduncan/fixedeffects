@@ -342,11 +342,11 @@ We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat 
 \end{split}
 \end{align}
 
-Alternatively
+Alternatively, we can rewrite this with respect to the relationship between $t$ and its higher order dependence structure.
 
 \footnotesize
 \begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} 
-\mid \bW_{n}) &= \E\left( (\e_{n,it}-\sum_{j}^{n}\sum_{u=0}^{T-1}P_{ij,t(t-u)}\e_{n,ju})^{2}(\e_{n,i(t-s)}-\sum_{j}^{n}\sum_{u=0}^{T-2}P_{ij,(t-s)(s-u)}\e_{n,j(s-u)})^{2} \mid \bW_{n}\right) \\
+\mid \bW_{n}) &= \E\left( (\e_{n,it}-\sum_{j}^{n}\sum_{u=t-T}^{t}P_{ij,t(t-u)}\e_{n,j(t-u)})^{2}(\e_{n,i(t-s)}-\sum_{j}^{n}\sum_{u=s-T}^{s}P_{ij,(t-s)(s-u)}\e_{n,j(s-u)})^{2} \mid \bW_{n}\right) \\
 &= \alpha_{s}-2\sum_{j,u}P_{ii,t(t-u)}\E(\e_{j(t-u)}\e_{i(t-s)}^{2}\e_{it} \mid \bW_{n}) \\
 &+\sum_{j,k,u,v}P_{ij,t(t-u)}P_{ik,t(t-v)}\E(\e_{j(t-u)}\e_{k(t-v)}\e_{i(t-s)}^{2} \mid \bW_{n}) \\
 &-2\sum_{j,u}P_{ij,(t-s)(s-u)}\E(\e_{j(s-u)}\e_{i(t-s)}\e_{it}^{2} \mid \bW_{n})\\
@@ -356,6 +356,7 @@ Alternatively
 &-2\sum_{j,k,l,u,v,w}P_{ij,t(t-u)}P_{ik,(t-s)(s-v)}P_{il,(t-s)(s-w)}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) \\
 &+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,(t-s)w}P_{im,(t-s)r}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) \\
 \end{align*}
+
 
 \begin{align*}
 \E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
@@ -685,6 +686,22 @@ We get this as,
 &= P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv}\sigma^{4} \\
 &= 0\ o.w.
 \end{align*}
+
+\begin{align*}
+\sum_{j,u}P_{ii,t(t-u)}\E(\e_{j(t-u)}\e_{i(t-s)}^{2}\e_{it} \mid \bW_{n}) &= P_{ii,tt}\alpha_{s} \ u = t-t, j = i\\
+&= 0\ o.w. \\
+\sum_{j,k,u,v}P_{ij,t(t-u)}P_{ik,t(t-v)}\E(\e_{j(t-u)}\e_{k(t-v)}\e_{i(t-s)}^{2} \mid \bW_{n}) &= P_{ii,tt}^{2}\alpha_{s}\ j,k = i, u = t-t, v = s-s\\
+&= P_{ii,t(t-u)}^{2}|\alpha_{|t-u-s|} \\
+&= P_{ii,t(t-s)}^{2}\mu_{4} \\
+&= P_{ij,t(t-u)}\sigma^{4} \\
+\sum_{j,u}P_{ij,(t-s)(s-u)}\E(\e_{j(s-u)}\e_{i(t-s)}\e_{it}^{2} \mid \bW_{n}) &=\\
+\sum_{j,k,u,v}P_{ij,t(t-u)}P_{ik,(t-s)(s-v)}\E(\e_{j(t-u)}\e_{k(s-v)}\e_{it}\e_{i(t-s)} \mid \bW_{n}) &=\\
+\sum_{j,k,l,u,v,w}P_{ij,t(t-u)}P_{ik,t(t-v)}P_{il,(t-s)(s-w)}\E(\e_{ju}\e_{k(t-v)}\e_{l(s-w)}\e_{i(t-s)} \mid \bW_{n}) &=\\
+\sum_{j,k,u,v}P_{ij,(t-s)(s-u}P_{ik,(t-s)(s-v}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) &=\\
+\sum_{j,k,l,u,v,w}P_{ij,t(t-u)}P_{ik,(t-s)(s-v)}P_{il,(t-s)(s-w)}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n})&= \\
+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,(t-s)w}P_{im,(t-s)r}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) &=\\
+\end{align*}
+
 \normalsize
 \end{proof}
 
