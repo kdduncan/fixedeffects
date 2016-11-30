@@ -145,7 +145,7 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 4$ and $B\p > 0$ such that $E(| \e_{n,it}|^{r}) < B\p$ for all $i,t$ and $n$. 
 \item There exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ are less than $B$ and greater than $b$ for all $n$, 
 \item $\rank(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\rank(\E(\bZ_{n}'\bZ_{n})) = L$, $\rank(\bW_{n}'\bW_{n}) = K+L$.
-\item $\E(\e_{n,it}\mid \bW_{n}) = 0$ for all $i,t$ and $n$.
+\item $\E(\e_{n,it}\mid \bW_{n}, \e_{n,i(t-1)}\ \e_{n,i(t-2)}\ ...) = 0$ for all $i,t$ and $n$.
 \item $\E(\be_{n,i}\be_{n,j}\p \mid \bW_{n})  = 0$ and, $\E(\e_{n,it}\e_{n,is} \mid \bW_{n}) = 0$.
 \item $\E(\e_{n,it}^{2} \mid \bW_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, 
 \item $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
@@ -153,7 +153,7 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \end{assumption}
 
 
-Assumption \ref{randomArray} restricts the errors to be strictly exogenous of our regressors and are conditionally serially uncorrelated. However, we allow there to be serial dependence between our variables to be estimated. Our restrictions rule out lagged dependent variables. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$. The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous of our regressors and are conditionally serially uncorrelated. However, we allow there to be serial dependence between our variables to be estimated. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (Hayashi (2000) [g 105)). Our restrictions rule out lagged dependent variables. This set of assumptions also provides consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$ as long as there is only 1 time invariant regressor in the set of individual specific regressors. The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
 
 The null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{0}: R_{n}\theta_{n} = r_{n} \end{equation}
@@ -212,21 +212,17 @@ $$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-\frac{q_{n}}{n(T-L)-K}\be_{n}'(\I-P
 Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof by Slutsky's Theorem (Athreya and Lehiri (2006) pg 290).
 \end{proof}
 
+Lemma \ref{asymnorm} shows that the F-statistic does not converge to the usual $\chi^{2}$ statistic as it does on the fixed-$k$ asymptotic framework. Instead, the F-statistic converges to a Normal distribution. Without weighting the statistic by $\omega_{n}$, the F-test may both over and underreject. Lemma \ref{variance} relates the variance of a quadratic form with a homoskedastic error structure to one with possible serial dependence. We see that our first term two terms relate back to the regular homoskedastic error structure explored in Calhoun (2011), where we then pick up one additional term that accounts for the serial dependence among each individual. In the cases without serial dependence, we have $\alpha_{t-s} = 0$, and we return to the homoskedastic case. In cases with serial dependence, we don't know if $\alpha_{t-s} - \sigma^{4} \lessgtr 0$, and in a more general context if
 
+$$\sigma^{4}2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} + \sigma^{4}\sum_{i,t,s\neq t}A_{ii,tt}A_{ii,ss}\lessgtr 0$$
 
-Lemma \ref{variance} relates the variance of a quadratic form with a homoskedastic error structure to one with possible serial dependence. We see that our first term two terms relate back to the regular homoskedastic error structure explored in Calhoun (2011), where we then pick up one additional term that accounts for the serial dependence among each individual. In the cases without serial dependence, we have $\alpha_{t-s} = 0$, and we return to the homoskedastic case. In cases with serial dependence, we don't know if $\alpha_{t-s} - \sigma^{4} \lessgtr 0$, and in a more general context if
-
-$$\sigma^{4}2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} + \sigma^{4}\sum_{i,t,s\neq t}A_{ii,tt}A_{ii,ss}\lessgtr 0$$
-
-As a result, the composite term in Theorem \ref{asymnorm},
+As a result,
 
 $$\omega_{n} \lessgtr 1$$
 
-and the bias of the F-distribution is not in any particular direction, so much as differs as it does in cases where we can account for the serial dependence.
+This implies that the F-distribution may both over or under reject based around on the direction of dependence. The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (Calhoun (2011)). A number of papers that have relied on normal approximations tend to perform poorly in finite samples.  drawing explicitly from the real F-distribution in homoskedastic cases has traditionally outperformed many of the Normal approximations. This reweights the statistic to be the asymptotic normality of the F-distribution when $n, q_{n} \to \infty$.
 
-Lemma \ref{asymnorm} points out that the F-statistic does not converge to the usual $\chi^{2}$ statistic as it does on the fixed-$k$ asymptotic framework. Instead, the F-statistic converges to a Normal distribution. A variety of work has tended to show that such normal approximations compare poorly to the real F-test, drawing explicitly from the real F-distribution in homoskedastic cases has traditionally outperformed many of the Normal approximations.
-
-The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (Calhoun (2011)). In the cases explored by Orme and Yamagata (2006, 2014), this converges to $T/(T-1)$, but allows for a greater generality in hypothesis tests. Further, this allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
+In the cases explored by Orme and Yamagata (2006, 2014), this converges to $T/(T-1)$, but allows for a greater generality in hypothesis tests. Further, this allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
 
 $$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n})) \approx F(q_{n},n(T-L)-K)$$
 
@@ -255,28 +251,28 @@ and convergence in distribution follows.
 
 \subsection{Estimation}
 
-From earlier, and by the Frisch-Waugh-Lowell theorem, the fixed effect estimator for $\beta,\ \gamma$ can be estimated separately by,
+From Assumption \ref{randomArray} we know that the fixed effect estimator for $\beta$ is asymptotically consistent. By the Frisch-Waugh-Lowell theorem, the fixed effect estimator for $\beta,\ \gamma$ can be estimated separately by,
 
-$$\hat \beta = (\sum_{i=1}^{n}\bX_{i} M_{\bZ_{i}} \bX_{i})^{-1}(\sum_{i}\bX_{i} M_{\bZ_{i}} \by_{i})$$
+$$\hat \beta^{FE} = (\sum_{i=1}^{n}\bX_{i} M_{\bZ_{i}} \bX_{i})^{-1}(\sum_{i}\bX_{i} M_{\bZ_{i}} \by_{i})$$
 
-$$\hat \gamma_{i} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\by_{n,i}$$
+$$\hat \gamma_{i}^{FE} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\by_{n,i}$$
 
-We know $\hat \beta$ estimator is a consistent estimator of $\beta$. Consistency is provided under Assumption \ref{asymnorm}. However the estimator for $\hat \gamma_{i}$ does not improve as $n \to \infty$. This estimator is still unbiased under our assumption set by applying expectations, but with estimation error,
+We know $\hat \beta^{FE}$ estimator is a consistent estimator of $\beta$ under conditions that there are no time invariant regressors. Consistency is provided under Assumption \ref{asymnorm}. However the estimator for $\hat \gamma_{i}$ does not improve as $n \to \infty$. This estimator is still unbiased under our assumption set by applying expectations, but with consistent estimation error,
 
-$$(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}$$
+$$\hat \gamma_{i}^{FE} - \gamma_{i} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}$$
 
 This leads to our estimated errors facing systemic bias. 
 
 \begin{align*}
-\hat \e_{it} &= \e_{it}-x_{it}(\hat \beta- \beta)-z_{it}(\hat \gamma_{i}- \gamma_{i}) \\
-&= \e_{it}-z_{it}(\hat \gamma- \gamma_{i}) \\
+\lim_{n \to \infty} \hat \e_{it} &= \e_{it}-x_{it}(\hat \beta^{FE}- \beta)-z_{it}(\hat \gamma_{i}^{FE}- \gamma_{i}) \\
+&= \e_{it}-z_{it}(\hat \gamma^{FE}- \gamma_{i}) \\
 &= \e_{it} - z_{it}(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}
  \end{align*}
 
 Then,
 
 \begin{align*} \E(\hat e_{n,it} \mid \bW_{n}) &= \e_{n,it} - \bZ_{n,ii,t}(\hat \bg - \bg) \\ 
-&= \e_{n,it} - \bZ_{n,i}(\bZ_{n,i}\p M_{X_{n}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n}}\be_{n,i}
+&= \e_{n,it} - \bZ_{n,i}(\bZ_{n,i}\p M_{X_{n}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n}}\be_{n,i}\ a.s.
 \end{align*}
 
 As a result, estimating our conditional dependence terms with the naive estimators, such as $n^{-1}\sum_{i}\hat \e_{n,it}^{2}\hat \e_{n,i(t-j)}^{2}$, will not behave approproately in the limit due to how the bias interacts. However, we can show that we can, for any given $T$, estimate this bias, and solve a system of equations that allows us to identify our parameter set.
@@ -289,22 +285,36 @@ Suppose the conditions of \ref{asymnorm} hold. Then,
 
 where
 
-\begin{align*} \hat \nu^{2} &= (\hat \mu_{4}-3\hat \sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})+\sum_{t,s \neq t}(\hat \alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
+\begin{align*} \hat \nu^{2} &= (\hat \mu_{4}-3\hat \sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})+\sum_{t,s \neq t}\hat \alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
 \end{align*}
 \end{theorem}
 
 \begin{proof}
-To solve this we need estimators for $\alpha_{j},\ j = 1,...,T-1$, and $\mu_{4}$. Define,
+Lemma \ref{LemA1} implies that $\hat \sigma^{2} \to^{p} \sigma^{2}$. It remains to show that we can estimate $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}$. Lemma \ref{convProb} shows that we can construct sample means for $\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n})$, express it as an invertible linear system of equations that depend on  $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}, \sigma^{4}$, a linear combination of terms from the matrix $P_{n} = \bZ_{n}(\bZ_{n}\p M_{\bX_{n}} \bZ_{n})^{-1}\bZ_{n}\p M_{\bX_{n}}$. We can rewrite this set of equations as
 
-$$b = ...$$
+$$b = \left[\begin{array}{c} \E(\hat \e_{it}^{2}\hat \e_{it}^{2} \mid \bW_{n}) \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-1)}^{2}\mid \bW_{n}) \\ \vdots
+\\ \E(\hat \e_{it}^{2}\hat \e_{i(t-(t-1)}^{2}\mid \bW_{n}) \\ \end{array}\right]$$
 
-$$\phi = ...$$
-$$\psi = ... $$
-$$\alpha = ...$$
+Similarly we can then define a column vector
 
-Then note that \ref{LemA1} implies that $\hat \sigma^{2} \to^{p} \sigma^{2}$. Then, lemma \ref{auto} shows that we can rewrite this problem as
+$$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1}\end{array}\right]$$
 
-$$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha$$
+
+And finally a matrix
+
+$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{tt,1} & \bar{\phi}_{tt,2} & \dots & \bar{\phi}_{tt,T-1} \\
+\bar{\phi_{t(t-1),1}} & \ddots & & \\
+\vdots \\
+ \bar{\phi}_{(t-(t-1))(t-(t-1)),1} & \dots & \dots & \bar{\phi}_{(t-(t-1))(t-(t-1)),T-1}
+\end{array}\right]$$
+
+then
+
+$$b = \boldsymbol{\phi}\alpha+\sigma^{4}\psi$$
+
+Where conditions on the orthogonal projection matrix shows $\boldsymbol{\phi}$ is a square invertible matrix, leading to a solution of the form.
+
+$$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 
 which will converge to our parameters in probability.
 \end{proof}
@@ -316,7 +326,7 @@ $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 \end{lemma}
 
 \begin{proof}
-We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n})$ for each individual. Then we show we can create a system of equations that has a unique solution for any given set of time periods $T$ that can be consistently solved.
+%enWe pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n})$ for each individual. Then we show we can create a system of equations that has a unique solution for any given set of time periods $T$ that can be consistently solved.
 
 \footnotesize
 \begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
@@ -372,17 +382,9 @@ Alternatively, we can rewrite this with respect to the relationship between $t$ 
 \end{align*}
 \normalsize
 
-Then, Lemma ... shows that we can calculate sample means for the terms in equation (\ref{estVar}) through applying law of large numbers. This leads to terms such as...
+Then, Lemma \ref{convProb} shows that we can calculate sample means for the terms in equation (\ref{estVar}) through applying law of large numbers. These summations show that we can generate expected values for $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2}\mid \bW_{n})$, and and by stacking these expectations, we get a $T$ column that can be shown to asymptotically be a $T \times T$ matrix of linear coefficients consisting of linear functions from a projection matrix.
 
-
-These summations show that we can generate expected values for $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2}\mid \bW_{n})$, and and by stacking these expectations, along with $\E(\hat \e_{n,it}^{2})$, we get a $T+1$ column that can be shown to asymptotically be a $T+1 \times T+1$ matrix of linear coefficients consisting of linear functions of the projection matrix $P_{n}$, i.e.;
-
-
-\begin{align*}
-\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi_{ts}
-\end{align*}
-
-Which gives us a set of unknown $T+1$ variables. Lemma \ref{asymnorm} implies $\hat \sigma^{2} \to \sigma^{2}$. Now we can set up a system of equations...
+Therefore, we set up a system of equations,
 
 $$b = \left[\begin{array}{c} \E(\hat \e_{it}^{2}\hat \e_{it}^{2} \mid \bW_{n}) \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-1)}^{2}\mid \bW_{n}) \\ \vdots
 \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-(t-1)}^{2}\mid \bW_{n}) \\ \end{array}\right]$$
@@ -440,14 +442,39 @@ the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} =
 
 In this section I provide results for the misperformance of the regular F-test. This is because the baseline model fails to account for the new variance structure, and as in the previous sections have shown, as we have a positive symmetric ARCH process, has a higher rejection rate than the preferred 5\% level.
 
-Implementing my estimator for a general $T$ case requires some care. Since the method requires being able to handle estimating all the means, the moments for the matrix, and the inversion process. This makes programming it and running large scale monte carlo annoying given the ultimate time constraints this version of the paper came up against. Below I write out how this should be carried out.
+\begin{table}
+\begin{center}
+\caption{Size of Naive F-Test}
+\begin{tabular}{cl|r|r|r|r }
+ \\&& \multicolumn{1}{c}{$t(5)$} & \multicolumn{1}{c}{$t(30)$} & \multicolumn{1}{c}{Exponential} \\
+ $T$ & $n$ & $\hat F$ (t dist, 5 df) & $\hat F$ (t dist, 10 df) & $\hat F$ (Expn) \\
+\hline\hline $5$ & $100$ & 13 & 7 & 13 \\
+$5$ & $200$ & 12 & 7 & 14 \\
+$5$ & $600$ & 16 & 6 & 14 \\
+$10$ & $100$ & 11 & 6 & 11 \\
+$10$ & $200$ & 12 & 7 & 13 \\
+$10$ & $600$ & 13 & 8 & 15 \\
+$20$ & $100$ & 8 & 6 & 10 \\
+$20$ & $200$ & 9 & 6 & 9 \\
+$20$ & $600$ & 11 & 5 & 8  \\\hline
+\end{tabular}
+\end{center}
+\end{table}
 
+We see from this that when $T$ and $n$ are both small, the size of the overrejection can be quite high. as $n$ and $T$ grow as a sample, this bias tends to decrease, but still stays around a 10\% rejection rate.
+
+Implementing my estimator for a general $T$ case requires some care, and is currently omitted from this draft of the paper. The method requires being able to handle estimating all the means, the moments for the matrix, and the inversion process. Below I write out how this should be carried out.
+
+\begin{table}
+\begin{center}
+\caption{Process for Empirical Estimator}
 \begin{itemize}
 \item For a given T, identify and estimate the moments imposed by the equations .... (this is the most difficult step to program up)
 \item Input those moments into the $T \times T$ matrix
 \item Invert this matrix to generate the estimates for the higher order autocorrelation terms
 \end{itemize}
-
+\end{center}
+\end{table}
 
 \section{Conclusion}
 
@@ -456,6 +483,8 @@ Often researchers estimate reduced form models for panel data where they differe
 This paper proves the asymptotic requirements for estimating these previously unaccounted for biases, and introduces but does not implement monte carlo estimates for this parameter. Instead showing the failure of the regular F-test under a positively dependent higher order serial correlation.
 
 This test allows researchers to explore multiple hypotheses in models with a large number of fixed effects, including both shared and individual specific paramters. Particular applications of this statistic might be on testing the hypotheses of individuals all share the same coefficients for a set of parameters, or if the coefficients are the same for individuals assigned to be part of some group.
+
+This research moves fluidly into a case where we have groups of individuals and want to perform multiple hypothesis tests over group specific parameters. Further research might include trying to estimate a specific serially correlated time series heteroskedastic structure in the form of a Wald Test, though recent research casts doubt on its asymptotic performance (Cattaneo, Jansson, Newey (2016), which strictly rules out estimating of White standard errors when $k/n \not \to 0$, casting doubt on the ability to identify non-symmetric Correlation Covariate matrices in these panel settings. Alternatively, extending it to interactive fixed effects, where there exist interactive time and individual specific fixed effects e.g. Bai (2009) might also prove a fruitful extension. Finally, fixing $n$ and expanding around $T$ might allow estimation of cross sectional heteroskedasticity for general linear hypothesis.
 
 \nocite{Bathke2004}
 \nocite{Hansen2007b}
