@@ -60,7 +60,7 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH models, as the number of individuals tends to infinity. Due to the growing number of incidental parameters, the ratio of regressors to the number of observations remains positive in the limit, and F-statistic no longer converges to a chi-squared distribution. This test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to preserve and perform statistical inference over.
+This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH models. Due to a growing number of incidental parameters, the ratio of regressors to the number of observations remains positive in the limit, and F-statistic no longer converges to a chi-squared distribution. Additionally the regular F-test variance is incorrect under heteroskedasticity. We propose an alternative test that corrects both of these problems. This test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to preserve and perform statistical inference over.
 \end{abstract}
 
 \section{Introduction}
@@ -197,7 +197,7 @@ c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T
 
 Lemma \ref{asymnorm} shows that the F-statistic has the wrong variance under our assumptions. Without weighting the statistic by $\omega_{n}$, the F-test may either over and under-reject. Lemma \ref{variance} relates the variance of a quadratic form with a homoskedastic error structure to one with possible serial dependence. We see that our first term two terms relate back to the regular homoskedastic error structure explored in Calhoun (2011), where we then pick up one additional term that accounts for the serial dependence among each individual. In the cases without serial dependence, we have $\alpha_{t-s} = 0$, and we return to the homoskedastic case. With serial dependence, we don't know if $\alpha_{t-s} - \sigma^{4}$ is less than or greater than zero, such that the term $\omega_{n}$ is less than or greater than 1, implying that the variance of serially dependent processes may be larger or less than the regular F-statistics' variance.
 
-$$\sigma^{4}2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} + \sigma^{4}\sum_{i,t,s\neq t}A_{ii,tt}A_{ii,ss}\lessgtr 0$$
+$$\sigma^{4}2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} \lessgtr 0$$
 
 As a result,
 
@@ -246,7 +246,7 @@ As a result, estimating our conditional dependence terms with the naive estimato
 \begin{theorem}\label{estVarThrm}
 Suppose the conditions of \ref{asymnorm} hold. Then, for any $T$, there exist estimators for $\mu_{4}, \alpha_{1},...,\alpha_{T-1}, \sigma^{4}$ such that,
 
-\begin{align*} \hat \nu^{2} &= (\hat \mu_{4}-3\hat \sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})+\sum_{t,s \neq t}\hat \alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} = \nu^{2}+o_{p}(1
+\begin{align*} \hat \nu^{2} &=(\hat \mu_{4}-3\hat \sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})+\sum_{t,s\neq t}(\hat \alpha_{t-s}-\hat \sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} = \nu^{2}+o_{p}(1)
 \end{align*}
 \end{theorem}
 
@@ -261,7 +261,7 @@ As a result of Theorem \ref{estVarThrm} we get the simple corollary;
 \begin{corollary}\label{testStat}
 Suppose that the conditions of Theorem \ref{estVarThrm} are satisfied. Let $\hat \nu_{n}$ be a consistent estimator of $\nu_{n}$ and define
 
-$$\hat G_{N} = \hat \nu_{n} \hat F_{n}+(1-\hat \nu_{N})$$
+$$\hat G_{N} = \hat \omega_{n} \hat F_{n}+(1-\hat \omega_{N})$$
 
 If (\ref{eq:null}) holds $P[\hat G_{n} > z_{n,\alpha}] \to \alpha$.
 \end{corollary}
@@ -353,15 +353,9 @@ Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and th
 \begin{lemma} \label{variance}
 Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))$. Then, for each $n$, we have:
 
-\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
-&+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
-\end{align*}
-
-
-Alternatively this can be written as
 \begin{align*}
- \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{2}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
-\end{align*}
+ \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &=(\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{4}2(1+c_{n})+\sum_{t,s\neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss}
+ \end{align*}
 
 \end{lemma}
 
@@ -395,7 +389,14 @@ Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
 \begin{align*}
 \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
 &+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
-&= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{4}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
+&= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sum_{t,s\neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss}+\sigma^{4}\sum_{t,s,i,j}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
+&= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{4}2(1+c_{n})+\sum_{t,s\neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss}
+\end{align*}
+
+This last equality follows from the fact that $A$ is assumed to be an orthogonal projection matrix such that 
+\begin{align*}
+\sigma^{4}\sum_{t,s,i,j}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) &= \sigma^{4} [\tr(A)^{2}+2\tr(A^{2})] \\
+&= \sigma^{4}2(1+c_{n})
 \end{align*}
 \end{proof}
 
@@ -668,7 +669,6 @@ The remaining terms can be shown to be asymptotically negigible through routine 
 
 \begin{proof}[Proof of Corollary \ref{testStat}]
 Under our asymptotic framework, q$_{n} \to \infty$, and the result follows directly from Theorem's \ref{theoryTestStat} and \ref{estVarThrm}.
-
 \end{proof}
 
 \end{document}
