@@ -91,31 +91,27 @@ Which implies the null hypothesis is,
 
 \begin{equation} H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i \end{equation}
 
-As $n \to \infty$ the number of restrictions on the null grows at the same rate. Our paper extends this example into models with both fixed intercepts and slopes, as well as a generalized linear hypothesis.
+As $n \to \infty$ the number of restrictions on the null grows at the same rate. As a result, the limiting behavior of the F-test changes, and variance estimation has to account for possible serial dependence in the error structure. Our paper extends this example into models with both fixed intercepts and slopes, as well as a generalized linear hypothesis.
 
 In Section 2 we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. Finally, that the proposed test statistic is feasible for a given sample. In Section 3 we provide Monte Carlo evidence that the F-test does not perform well with serial correlation in finite samples for a variety of panel sizes. Section 4 concludes.
 
 \section{Limit Theory}
 
-Let us assume our model follows equation (\ref{eq:indv}), then,
+Let us assume our model follows equation (\ref{eq:indv}), then, we can stack each individual's equation across time periods,
 
-$$y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T$$
-
-We can stack this for each individual as,
-
-$$Y_{i} = X_{i}\p \beta + Z_{i}\gamma_{i}+\e_{i},\quad i = 1,...,n$$
+$$\bY_{n,i} = \bX_{n,i}\p \beta + \bZ_{ni}\gamma_{i}+\be_{n,i},\quad i = 1,...,n$$
 
 Then, stacking the individual equations we are given,
 
-\begin{align*} \bY_{n} &= \bX_{n}\p \beta + \bZ_{n} \bg_{n} + \be_{n} \\
-&= (\bX_{n}\ \bZ_{n} \begin{array}{c} \beta \\ \bg_{n} \end{array} \\
-&= \bW_{n} \theta_{n}+\be_{n} \end{align*}
+\begin{align}\begin{split}\label{eq:data} 
+\bY_{n} &= \bX_{n}\p \beta + \bZ_{n} \bg_{n} + \be_{n} \\
+&= [\bX_{n}\ \bZ_{n} ]\left[\begin{array}{c} \beta \\ \bg_{n} \end{array}\right] + \be_{n} \\
+&= \bW_{n} \theta_{n}+\be_{n} 
+\end{split}
+\end{align}
 
-This section derives the asymptotic distribution of the F-test of the null hypothesis $R \theta_{n} = r$, for the equation,
 
-$$\bY_{n} = \bW_{n}\theta_{n}+\be_{n}$$
-
-Where
+This section derives the asymptotic distribution of the F-test of the null hypothesis $R \theta_{n} = r$, when the data is assumed to come from the stacked model. Where
 \begin{align*}
 \bX_{n,i} &= (x_{n,i1},\ldots,x_{n,iT})\p \\
 \bX_{n} &= (\bX_{n,1},\ldots,\bX_{n,n})\p \\
@@ -131,27 +127,17 @@ Where
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
- Let $q$ denote the number of restrictions imposed by our hypothesis. Then as $n \to \infty$, $q \to \infty$, and $q/nT$ remains uniformly positive. We first show this asymptotic framework means the F-test no longer has the proper size in both finite samples and asymptotically. We then present an alternative statistic, $\hat G$, that has proper size given our assumptions. Finally, we show that we can estimate $\hat G$. Section 2.1 discusses the paper's notation and assumptions, Section 2.2 presents asymptotic theory and the new test statistic. Section 2.3 shows how to estimate $\hat G$.
+ Let $q$ denote the number of restrictions imposed by our hypothesis. Then as $n \to \infty$, $q \to \infty$, and $q/nT$ remains uniformly positive. We first show this asymptotic framework means the F-test no longer has the proper size asymptotically, and may over or under reject. We then present an alternative statistic, $\hat G$, that has proper size given our assumptions. Finally, we show that we can estimate $\hat G$ from a given sample. Section 2.1 discusses the paper's notation and assumptions, Section 2.2 presents asymptotic theory and the new test statistic, Section 2.3 shows how to estimate $\hat G$.
 
 \subsection{Asymptotic Theory}
 
-Define the projection matrices, $P_{B} = B(B\p B)^{-1}B\p$ and the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the general fixed effect estimator for $\beta$ is by the Frisch-Waugh-Lowell theorem,
-
-\begin{align*}
-\hat \beta &= (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n} \\
-&= (\tilde \bX_{n}'\tilde \bX_{n})^{-1}\tilde \bX_{n}\tilde \by_{n} \end{align*}
-
-and the corresponding estimator of $\bg$ is,
-
-$$\hat{\bg} = (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n} M_{\bX_{n}} \by_{n}$$
-
-As $n \to \infty$, the total sample size $nT \to \infty$ as well for any fixed $T$. Further, we are given some $L < T$ individual specific effects. Therefore, the number of hypotheses, $q_{n}$, grows at rate $L/T < 1$ such that $\lim_{n} q_{n}/nT < 1$.
+Our first assumption describes conditions for our regressors to be independent of the error term, the conditional time series heteroskedasticity of our error process, and conditions for identification.
 
 \begin{assumption} \label{randomArray}
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$.
 
 \begin{itemize}
-\item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 4$ and $B\p > 0$ such that $E(| \e_{n,it}|^{r}) < B\p$ for all $i,t$ and $n$. 
+\item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. $\bX_{n,i}$ is $T \times K$, $\bZ_{n,i}$ is $T \times L$, with $L < T$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 4$ and $B\p > 0$ such that $E(| \e_{n,it}|^{r}) < B\p$ for all $i,t$ and $n$. 
 \item There exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ are less than $B$ and greater than $b$ for all $n$, 
 \item $\rank(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\rank(\E(\bZ_{n}'\bZ_{n})) = L$, $\rank(\bW_{n}'\bW_{n}) = K+L$.
 \item $\E(\e_{n,it}\mid \bW_{n}, \e_{n,i(t-1)},\ \e_{n,i(t-2)},\ ...) = 0$ for all $i,t$ and $n$.
@@ -161,8 +147,7 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \end{itemize}
 \end{assumption}
 
-
-Assumption \ref{randomArray} imposes that the errors are strictly exogenous to the regressors and are conditionally serially uncorrelated. Moreover, similar to \cite{Cal:11} and \cite{OnY:14}, we rule out lagged dependent variables. However, we allow there to be serial dependence between our variables. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (Hayashi (2000) [g 105)). This set of assumptions also provides consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$ as long as there is only 1 time invariant regressor in the set of individual specific regressors.
+Embedded within the conditions of Assumption \ref{randomArray} is that we cannot include lagged dependent variables. Further, we can only have one time invariant regressor across $\bX_{n}\ \bZ_{n}$. However, we allow there to be serial dependence between our errors. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (Hayashi (2000) [pg 105)). This set of assumptions also provides consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$ as long as there is only 1 time invariant regressor in the set of individual specific regressors.
 
 The null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{0}: R_{n}\theta_{n} = r_{n} \end{equation}
@@ -175,15 +160,13 @@ $\{R_{n}\}$ is a sequence of $q_{n} \times K+nL$ matrices of deterministic restr
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
-When the total number of regressors is fixed, as $n \to \infty$, the F-statistic converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution.
-
-Define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $i(n-1)+1$ row and $j(n-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$.
+When the total number of regressors is fixed, as $n \to \infty$, the F-statistic converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution. First, define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $i(n-1)+1$ row and $j(n-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$.
 
 \begin{theorem}\label{asymnorm}
 
 Suppose the null hypothesis (\ref{eq:null}) holds. Then,
 
-\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0, \lim_{n \to \infty} 2(\frac{q_{n}+n(T-L)}{n(T-L)})) \end{equation}
+\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,  2(1+\lim_{n} c_{n})) \end{equation}
 
 with
 
@@ -195,15 +178,15 @@ c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T
 \end{align*}
 \end{theorem}
 
-Lemma \ref{asymnorm} shows that the F-statistic has the wrong variance under our assumptions. Without weighting the statistic by $\omega_{n}$, the F-test may either over and under-reject. Lemma \ref{variance} relates the variance of a quadratic form with a homoskedastic error structure to one with possible serial dependence. We see that our first term two terms relate back to the regular homoskedastic error structure explored in Calhoun (2011), where we then pick up one additional term that accounts for the serial dependence among each individual. In the cases without serial dependence, we have $\alpha_{t-s} = 0$, and we return to the homoskedastic case. With serial dependence, we don't know if $\alpha_{t-s} - \sigma^{4}$ is less than or greater than zero, such that the term $\omega_{n}$ is less than or greater than 1, implying that the variance of serially dependent processes may be larger or less than the regular F-statistics' variance.
+Lemma \ref{asymnorm} shows that the basic F-test has the wrong variance under our assumptions. The traditional F test assumes normal errors, implying $\mu_{4} = 0$ and $\alpha_{t-s}-\sigma^{4} = 0$ (Hayashi (2000) pg 40). This implies that as $n, q_{n} \to \infty$, $q_{n}^{1/2}\hat F_{n} \to N(0,2(1+\lim c_{n}))$. Moreover, without re-weighting the statistic by $\omega_{n}$, the F-test may either over and under-reject. We can see this explicitly by writing out the variance.
 
-$$\sigma^{4}2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}P_{n,ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}P_{n,ii,tt}P_{n,ii,ss} \lessgtr 0$$
+$$\Var(\be_{n}P_{n}^{*}\be_{n} \mid \bW_{n}) = \sigma^{4}2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}P_{n,ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}P_{n,ii,tt}P_{n,ii,ss} $$
 
-As a result,
+Under serial dependence $\alpha_{t-s} - \sigma^{4}$ may be less than or greater than zero, such that the term $\omega_{n}$ is less than or greater than 1, implying that the variance of serially dependent processes may be larger or less than the regular F-statistics' variance. As a result,
 
 $$\omega_{n} \lessgtr 1$$
 
-This implies that the F-distribution may both over or under reject based around on the direction of dependence. The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (Calhoun (2011)). A number of papers that have relied on normal approximations tend to perform poorly in finite samples. Instead $\omega_{n}$ re-weights the statistic to have the asymptotic distribution of the F-distribution when $n, q_{n} \to \infty$. Re-weighting in such a fashion allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
+This implies that the F-distribution may either over or under reject based on the direction of dependence. The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (Calhoun (2011)). A number of papers that have relied on normal approximations tend to perform poorly in finite samples. Instead $\omega_{n}$ re-weights the statistic to have the asymptotic distribution of the F-distribution when $n, q_{n} \to \infty$. Re-weighting in such a fashion allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
 
 $$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n})) \approx F(q_{n},n(T-L)-K)$$
 
@@ -217,7 +200,7 @@ Under (\ref{Rn}), $P(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is t
 
 \subsection{Estimation}
 
-Assumption \ref{randomArray} provides conditions for the fixed effect estimator for $\beta$ to be asymptotically consistent as long as there are no time invariant regressors. (\cite{Wol:10} pg 300). Comparably the estimates for individual specific regressors are unbiased but inconsistent for fixed-T asymptotics for linear models. By the Frisch-Waugh-Lowell theorem, we can estimate $\beta,\ \gamma$  separately with fixed effect estimation.
+In this section we show that we can create a feasible test statistic $\hat G_{n}$ using sample data. Assumption \ref{randomArray} provides conditions for the fixed effect estimator for $\beta$ to be asymptotically consistent as long as there are no time invariant regressors. (\cite{Wol:10} pg 300). Comparably the estimates for individual specific regressors are unbiased but inconsistent for fixed-T asymptotics for linear models. By the Frisch-Waugh-Lowell theorem, we can estimate $\beta,\ \gamma$  separately with fixed effect estimation.
 
 $$\hat \beta^{FE} = (\sum_{i=1}^{n}\bX_{i} M_{\bZ_{i}} \bX_{i})^{-1}(\sum_{i}\bX_{i} M_{\bZ_{i}} \by_{i})$$
 
