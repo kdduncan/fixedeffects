@@ -60,7 +60,7 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH models. Due to the growing number of incidental parameters, the ratio of regressors to the number of observations remains positive in the limit, and F-statistic no longer converges to a chi-squared distribution. Additionally the regular F-test variance is incorrect under heteroskedasticity. We propose an alternative test that corrects both of these problems. This test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to preserve and perform statistical inference over.
+This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH models. The regular F-test variance as the number of observations and restrictions goes to infinity is incorrect when the error process is heteroskedastic. We propose an alternative test that corrects this problem. The test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to perform statistical inference over.
 \end{abstract}
 
 \section{Introduction}
@@ -69,11 +69,11 @@ Consider the basic linear panel data model with $n$ individuals and a fixed numb
 
 \begin{equation} \label{eq:indv} y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T \end{equation}
 
-When individual specific regressors are identifiable, researchers may want to perform statistical tests for alternative hypotheses. Motivating examples include testing if each individual specific coefficient are equal across all individuals, or if policies impact individuals the identically. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}) when there is conditional time series heteroskedasticity. This is useful when researchers may believe there is serial dependence in the error structure of their data, such as symmetric GARCH processes.
+When individual specific regressors are identifiable, researchers may want to perform statistical tests for alternative hypotheses. Motivating examples include testing if each individual specific coefficient are equal across all individuals, or if policies impact individuals the identically. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}) when there is conditional time series heteroskedasticity. This is useful when researchers may believe there is serial dependence in the error structure of their data.
 
 We first show that the traditional F-test no longer performs well asymptotically as the presence of time series heteroskedasticity is not accounted in the traditional F-test's variance. We then propose an alternative test statistic that accounts for this problem, and show that there exists a feasible test statistic that can be estimated for any sample. We show Monte Carlo evidence that the naive F-test over-performs when there is positive serial dependence in the data as predicted by our theory, and outline an algorithm to implement our proposed test statistic.
 
-This paper builds on a growing literature exploring asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. \cite{BoB:95} study the asymptotic behavior of the F-test for one-way ANOVA models when the number of levels and the number of observations are positive in the limit. They show that with a balanced design, the F-test converges to a Normal distribution rather than the traditional chi-squared distribution. Within the ANOVA literature, similar approximations have been solved for heteroskedastic data (\cite{AnP:04}; \cite{Bat:04}; \cite{WnA:04}). Several papers also explore the F-test for regression models under these dynamics. \cite{Cal:11} derives a modified F-test that behaved asymptotically well under both increasing and fixed number of regressors asymptotics for homoskedastic data. \cite{Ana:12} studies the behavior of the F, LM, and LR tests with homoskedastic error structures, showing the asymptotic behavior of each. \cite{OnY:06} \cite{OnY:14} created tests for fixed effects under both homoskedastic and heteroskedastic data structures, but for the specific hypothesis of individual fixed effects jointly being the pooled OLS constant. This research shows that the standard F-test will behave poorly in finite samples unless the number of predictors is quite small.
+This paper builds on a growing literature exploring asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. \cite{BoB:95} study the asymptotic behavior of the F-test for one-way ANOVA models when the number of levels and the number of observations are positive in the limit. They show that with a balanced design, the F-test converges to a Normal distribution rather than the traditional Chi-squared distribution. Within the ANOVA literature, similar approximations have been solved for heteroskedastic data (\cite{AnP:04}; \cite{Bat:04}; \cite{WnA:04}). Several papers also explore the F-test for regression models under these dynamics. \cite{Cal:11} derives a modified F-test that behaved asymptotically well under both increasing and fixed number of regressors asymptotics for homoskedastic data. \cite{Ana:12} studies the behavior of the F, LM, and LR tests with homoskedastic error structures, showing the asymptotic behavior of each. \cite{OnY:06} \cite{OnY:14} created tests for fixed effects under both homoskedastic and heteroskedastic data structures, but for the specific hypothesis of individual fixed effects jointly being the pooled OLS constant. This research shows that the standard F-test will behave poorly in finite samples unless the number of predictors is quite small.
 
 A simple example of our test is the linear model with a fixed intercept for each individual left as a dummy variable (\cite{Wol:10} pg. 304). This is a special case of the more general model presented in equation \ref{eq:indv}. In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
 
@@ -87,13 +87,9 @@ Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
 \begin{equation} \by = \beta_{0}+\bX\p\beta+\be \end{equation}
 
-Which implies the null hypothesis is,
+This implies the null hypothesis $H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i$. As $n \to \infty$ the number of restrictions on the null grows at the same rate. As a result, the limiting behavior of the F-test changes, and variance estimation has to account for non-normality of the error structure and serial dependence that arises in panel data settings. Our paper extends this example into models with both fixed intercepts and slopes and more generalized linear hypothesis.
 
-\begin{equation} H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i \end{equation}
-
-As $n \to \infty$ the number of restrictions on the null grows at the same rate. As a result, the limiting behavior of the F-test changes, and variance estimation has to account for possible serial dependence in the error structure. Our paper extends this example into models with both fixed intercepts and slopes, as well as a generalized linear hypothesis.
-
-In Section 2 we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. Finally, that the proposed test statistic is feasible for a given sample. In Section 3 we provide Monte Carlo evidence that the F-test does not perform well with serial correlation in finite samples for a variety of panel sizes. Section 4 concludes.
+In Section 2 we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. Finally that there exists a feasible test statistic that can be estimated from sample data. In Section 3 we provide Monte Carlo evidence that the F-test performs poorly with positive serial dependence in finite samples for a variety of panel sizes. Section 4 concludes.
 
 \section{Limit Theory}
 
@@ -164,7 +160,7 @@ When the total number of regressors is fixed, as $n \to \infty$, the F-statistic
 
 \begin{theorem}\label{asymnorm}
 
-Suppose the null hypothesis (\ref{eq:null}) holds. Then,
+Suppose the data is drawn from equation (\ref{eq:data}) and that assumptions \ref{randomArray} and \ref{Rn} are met, and the null hypothesis (\ref{eq:null}) holds. Then,
 
 \begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,  2(1+\lim_{n} c_{n})) \end{equation}
 
@@ -182,9 +178,7 @@ Lemma \ref{asymnorm} shows that the basic F-test has the wrong variance under ou
 
 $$\Var(\be_{n}P_{n}^{*}\be_{n} \mid \bW_{n}) = \sigma^{4}2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}P_{n,ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}P_{n,ii,tt}P_{n,ii,ss} $$
 
-Under serial dependence $\alpha_{t-s} - \sigma^{4}$ may be less than or greater than zero, such that the term $\omega_{n}$ may be less than or greater than 1, implying that the variance of serially dependent processes may be larger or less than the regular F-statistics' variance. As a result,
-
-$$\omega_{n} \lessgtr 1$$
+Under serial dependence $\alpha_{t-s} - \sigma^{4}$ may be less than or greater than zero, such that the term $\omega_{n}$ may be less than or greater than 1, implying that the variance of serially dependent processes may be larger or less than the regular F-statistics' variance. As a result, when there is positive serial dependence, the F-test will over reject. When there is large negative serial dependence, it will under reject.
 
 This implies that the F-distribution may either over or under reject based on the direction of dependence. The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (\cite{Cal:11}). A number of papers that have relied on normal approximations tend to perform poorly in finite samples. Instead $\omega_{n}$ re-weights the statistic to have the asymptotic distribution of the F-distribution when $n, q_{n} \to \infty$. Re-weighting in such a fashion allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
 
@@ -200,7 +194,7 @@ Under (\ref{Rn}), $P(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is t
 
 \subsection{Estimation}
 
-In this section we show that there exists a feasible test statistic $\hat G_{n}$ using sample data. Assumption \ref{randomArray} provides conditions for the fixed effect estimator for $\beta$ to be asymptotically consistent as long as there are no time invariant regressors (\cite{Wol:10} pg 300). Comparably the estimates for individual specific regressors are unbiased but inconsistent for fixed-T asymptotics for linear models. We explicitly show how this estimation error enters into our estimated errors. By the Frisch-Waugh-Lowell theorem, rather than estimating $\beta$ and $\gamma$ directly with Ordinary Least Squares, we can estimate estimate each separately by taking the within transformation subject to the other regressors. Define the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the estimators for $\beta$ and $\bg$ can be written as,
+In this section we show that there exists a feasible test statistic $\hat G_{n}$ using sample data. Assumption \ref{randomArray} provides conditions for the fixed effect estimator for $\beta$ to be asymptotically consistent as long as there are no time invariant regressors (\cite{Wol:10} pg 300). Comparably the estimates for individual specific regressors are unbiased but inconsistent for fixed-T asymptotics for linear models. We explicitly show how this estimation error enters into our estimated errors. By the Frisch-Waugh-Lovell theorem, rather than estimating $\beta$ and $\gamma$ directly with Ordinary Least Squares, we can estimate estimate each separately by taking the within transformation subject to the other regressors. Define the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the estimators for $\beta$ and $\bg$ can be written as,
 
 \begin{align*}
 \hat \beta &= (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n} \\
@@ -274,7 +268,7 @@ We carried out 5000 Monte Carlo simulations testing the performance of the tradi
 \caption{Size of Naive F-Test}
 \begin{tabular}{cl|r|r|r|r }
  \\&& \multicolumn{1}{c}{$t(5)$} & \multicolumn{1}{c}{$t(30)$} & \multicolumn{1}{c}{Exponential} \\
- $T$ & $n$ & $\hat F$ (t dist, 5 df) & $\hat F$ (t dist, 10 df) & $\hat F$ (Expn) \\
+ $T$ & $n$ & $\hat F$ (t dist, 5 df) & $\hat F$ (t dist, 10 df) & $\hat F$ (Exponential) \\
 \hline\hline $5$ & $100$ & 13 & 7 & 13 \\
 $5$ & $200$ & 12 & 7 & 14 \\
 $5$ & $600$ & 16 & 6 & 14 \\
@@ -397,7 +391,7 @@ and
 
 \begin{proof}
 
-In what follows for a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the Frobenius norm of a matrix $C = \{c_{ij}\}$. Further, the two proofs are nearly identical, so we only show the asymptotic normality of the first equation.
+In what follows for a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the norm of a matrix $C = \{c_{ij}\}$. Further, the two proofs are nearly identical, so we only show the asymptotic normality of the first equation.
 
 \begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
 
@@ -424,7 +418,7 @@ Then define,
 
 $$\xi_{n}^{2} = 4\Var(q_{n}^{-1/2}\sum_{i=2}^{n}\sum_{j<i}\be_{n,i}'P_{n,ij}^{*}\be_{n,j} \mid \bW_{n})$$
 
-We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{eq:lemA1clt}) vanishes and the proof is complete. Next, we apply a generalization of de Jong's central limit theorem (Theorem 5.2 of de Jong, 1987), proved Lemma \ref{deJong}. We must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,
+We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{eq:lemA1clt}) vanishes and the proof is complete. Next, we apply a generalization of de Jong's central limit theorem (Theorem 5.2 of \cite{deJ:87}), proved Lemma \ref{deJong}. We must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,
 
 \begin{enumerate}
 \item $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
@@ -506,13 +500,17 @@ which will converge to our parameters in probability.
 
 
 \begin{lemma}\label{auto}
-Given fixed $T$ and large $n$, and that assumptions \ref{randomArray}-\ref{Rn} hold, then there exists a system of equations such that
+Given fixed $T$ and large $n$, and that assumptions \ref{randomArray}-\ref{Rn} hold, then there exists an invertible $T \times T$ matrix $\phi$, and a $1 \times T$ column vector $\psi$ such that for
+
+$$b = \left[\begin{array}{c} (nT)^{-1}\sum_{i,t}\hat \e_{n,it}^{4} \\ (n(T-1)^{-1}\sum_{i,t>1}\hat \e_{n,it}^{2}\hat \e_{n,i(t-1)}^{2} \\ \vdots \\ n\sum_{i, t \geq T}\hat \e_{it}^{2}\hat \e_{n,i(t-(T-1)}^{2}\end{array}\right]$$
 
 $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
+
+where $\alpha = (\mu_{4}\ \alpha_{1}\ \dots\ \alpha_{T-1})'$
 \end{lemma}
 
 \begin{proof}
-We pick $t = 1,...,T$ and $s = t-T,..,t$, and calculate $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} \mid \bW_{n})$ for each individual. We then show that the sample means for each $t, s$ pair can be written system of equations that depends on our population parameters and that has a unique solution for any given set of time periods $T$. 
+First pick $t = 1,...,T$ and $s = t-T,..,t$, and calculate $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} \mid \bW_{n})$ for each individual. We then show that the sample means for each $t, s$ pair can be written system of equations that depends on our population parameters and that has a unique solution for any given set of time periods $T$. 
 
 \footnotesize
 \begin{align*}\E(\hat \e_{n,it}^{2}&\hat \e_{n,i(t-s)}^{2} 
