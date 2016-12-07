@@ -60,7 +60,7 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH models. The regular F-test variance as the number of observations and restrictions goes to infinity is incorrect when the error process is heteroskedastic. We propose an alternative test that corrects this problem. The test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to perform statistical inference over.
+This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH models. The regular F-test variance as the number of observations and restrictions jointly increase is incorrect when the error process is heteroskedastic. This proposes a problem in panel data settings where errors may be serially dependent over time. We propose an alternative test that corrects accounts for this heteroskedasticity. The test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to perform statistical inference over.
 \end{abstract}
 
 \section{Introduction}
@@ -97,7 +97,7 @@ Let us assume our model follows equation (\ref{eq:indv}), then, we can stack eac
 
 $$\bY_{n,i} = \bX_{n,i}\p \beta + \bZ_{ni}\gamma_{i}+\be_{n,i},\quad i = 1,...,n$$
 
-Then, stacking the individual equations we are given,
+Then, stacking the individual equations we get,
 
 \begin{align}\begin{split}\label{eq:data} 
 \bY_{n} &= \bX_{n}\p \beta + \bZ_{n} \bg_{n} + \be_{n} \\
@@ -208,7 +208,7 @@ However, as the sample size grows, the performance of $\hat{\bg}$ does not impro
 
 $$\lim_{n \to \infty} \hat \gamma_{i}^{FE} - \gamma_{i} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}$$
 
-As a result our estimated errors face estimation bias that needs to be account for when creating a testable statistic for $G_{n}$. We can rewrite this estimation error in the following way,
+As a result our estimated errors faces estimation bias that needs to be account for when creating a testable statistic for $G_{n}$. We can rewrite this estimation error in the following way,
 
 \begin{align*}
 \lim_{n \to \infty} \hat \e_{it} &= \e_{it}-x_{it}(\hat \beta^{FE}- \beta)-z_{it}(\hat \gamma_{i}^{FE}- \gamma_{i}) \\
@@ -282,7 +282,7 @@ $20$ & $600$ & 11 & 5 & 8  \\\hline
 \end{center}
 \end{table}
 
-We see from this that when $T$ and $n$ are both small, the size of the over rejection can be quite high. as $n$ and $T$ grow as a sample, this bias tends to decrease, but still stays around a 10\% rejection rate.
+We see from this that when $T$ and $n$ are both small, the size of the over rejection can be quite high. as $n$ and $T$ grow as a sample, this bias tends to decrease, but still stays around a 10\% rejection rate. As the error process becomes more normal, we see the F-test perform comparably better to fatter tailed distributions. As serial dependence becomes stronger, we would further expect the behavior of the naive F-test to perform worse.
 
 Implementing my estimator for a general $T$ case requires some care, and is currently omitted from this draft of the paper. The method requires being able to handle estimating all the means, the moments for the matrix, and the inversion process. Below I write out how this should be carried out.
 
@@ -335,7 +335,7 @@ Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-\f
 \end{lemma}
 
 
-\begin{proof}
+\begin{proof}[Proof of Lemma \ref{variance}]
 
 Since $\E(\e_{n,it} \mid \bW_{n}) = 0$, and $\E(\be_{n}'A\be_{n} \mid \bW_{n}) = 0$,
 
@@ -369,7 +369,7 @@ Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
 &= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{4}2(1+c_{n})+\sum_{t,s\neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss}
 \end{align*}
 
-This last equality follows from the fact that $A$ is assumed to be an orthogonal projection matrix such that 
+This last equality follows from the fact that $A$ is assumed to be an matrix with $\tr(A) = 0$, such that 
 \begin{align*}
 \sigma^{4}\sum_{t,s,i,j}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) &= \sigma^{4} [\tr(A)^{2}+2\tr(A^{2})] \\
 &= \sigma^{4}2(1+c_{n})
@@ -389,21 +389,21 @@ and
 \end{equation}
 \end{lemma}
 
-\begin{proof}
+\begin{proof}[Proof of Lemma \ref{LemA1}]
 
-In what follows for a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the norm of a matrix $C = \{c_{ij}\}$. Further, the two proofs are nearly identical, so we only show the asymptotic normality of the first equation.
+For a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the norm of a matrix $C = \{c_{ij}\}$. Further, the two proofs are nearly identical, so we only show the asymptotic normality of the first equation.
 
 \begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
 
-We can split this up, and show that each component follows a CLT respectively. We rewrite the first term as,
+Since the errors are mean zero and independent across individuals, we can show that the two sums are uncorrelated. As a result we only have show that each component follows a CLT respectively. We rewrite the first term as,
 
 \begin{equation}\label{eq:lemA1clt} q_{n}^{-1/2}\sum_{i}^{n}\left(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}-\frac{\sigma^{2}}{n}\sum_{t}P_{n,ii,tt}\right)\end{equation}
 
-But each term is independent sequence with mean zero. Then,
+Each term is independent with mean zero. Further,
 
 $$|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}| \leq ||\be_{n,i}|| ||P_{n,ii}^{*}|| < ||\be_{n,i}||M < ||\be_{n,i}||$$
 
-as, $P_{n,ii}^{*}$ is a sub-matrix of a projection matrix, which has norm 1. Therefore, by Minkowski's inequality, for some $\nu > 0$,
+as, $P_{n,ii}^{*}$ is a sub-matrix of an orthogonal projection matrix, whose norm is 1. Therefore, by Minkowski's inequality, for some $\nu > 0$,
 
 $$\E(|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}|^{2+\nu}) \leq \E |\sum_{t=1}^{T}\e_{n,it}^{2}|^{2+\nu}\E(||P_{n,ii}||) \leq [\sum_{t=1}^{T}\{\E(|\e_{n,it}^{2}|^{2+\nu}\}^{\frac{1}{2+\nu}}]^{2+\nu} = O(1)$$
 
@@ -418,7 +418,7 @@ Then define,
 
 $$\xi_{n}^{2} = 4\Var(q_{n}^{-1/2}\sum_{i=2}^{n}\sum_{j<i}\be_{n,i}'P_{n,ij}^{*}\be_{n,j} \mid \bW_{n})$$
 
-We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{eq:lemA1clt}) vanishes and the proof is complete. Next, we apply a generalization of de Jong's central limit theorem (Theorem 5.2 of \cite{deJ:87}), proved Lemma \ref{deJong}. We must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,
+We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{eq:lemA1clt}) vanishes and the proof is complete. Next, \ref{deJong} generalizes\cite{deJ:87}) theorem 5.2 to independent random vectors. This Lemma states we must show the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,
 
 \begin{enumerate}
 \item $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
@@ -426,7 +426,7 @@ We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term
 \item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
 \end{enumerate}
 
-But we know $P_{n}^{*}$ is idempotent such that  for each $(i,t)$ pair, we have
+But we know $P_{n}^{*}$ is idempotent such that for each $(i,t)$ pair, we have
 
 $$\sum_{j = 1,...,n; s = 1,...,T; (j,s) \neq (i,t)}P_{n,ij,ts}^{*2} = P_{n,ii,tt}^{*}-P_{n,ii,tt}^{*2}$$
 which is less than one almost surely. However, the relevant symmetric matrix here is missing the $T \times T$ diagonal block's. As a result, we expand this around the individual groupings to show
@@ -458,8 +458,8 @@ Then,
 $$\sigma(n)^{-1}W(n) \to^{d} N(0,1),\ n \to \infty$$
 \end{lemma}
 
-\begin{proof}
-This proof is a straightforward extension of extending \cite{deJ:87} to independent random vectors when the weighting function of vectors $w(X_{i},X_{j})$ retains the same properties it does under independent random variables. This proof is to be added later.
+\begin{proof}[Proof of Lemma \ref{deJong}]
+This proof is a straightforward extension of extending \cite{deJ:87} to independent random vectors. We first show that the random vector quadratic sum satisfies the clean assumption. Namely, $\E(X_{i}'P_{ij}X_{j} \mid \bX_{i}) = 0\ a.s.\ \forall i,j \leq n$. This immediately provides equivalent conditions for the paper up through Lemma 5.1 and Theorem 5.1, which provides criteria for Theorem 5.2. A full proof is to be added later.
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{estVarThrm}]
@@ -468,8 +468,7 @@ This proof is the same as \cite{Cal:11} and is omitted
 
 \begin{proof}[Proof of Theorem \ref{estVarThrm}]
 
-We want to create an estimate for $\omega_{n} = \frac{\sqrt{(2(1+c_{n})}\sigma^{2}}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})}}$. 
-Lemma \ref{LemA1} implies that $\hat \sigma^{2} \to^{p} \sigma^{2}$, and $\sqrt{2(1+c_{n})}$ can be calculated directly from the data. From Lemma \ref{variance} it remains to show that we can estimate $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}$. Lemma \ref{convProb} shows that we can construct sample means for $\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n})$, express it as an invertible linear system of equations that depend on  $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}, \sigma^{4}$, a linear combination of terms from the matrix $P_{n} = \bZ_{n}(\bZ_{n}\p M_{\bX_{n}} \bZ_{n})^{-1}\bZ_{n}\p M_{\bX_{n}}$. We can rewrite this set of equations as
+Lemma \ref{LemA1} implies that $\hat \sigma^{2} \to^{p} \sigma^{2}$, and $\sqrt{2(1+c_{n})}$ can be calculated directly from the data. From Lemma \ref{variance} it remains to show that we can estimate $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}$. Lemma \ref{convProb} shows that sample means for $\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n})$ generate an invertible linear system of equations that depend on  $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}, \sigma^{4}$ and a linear combination of terms from the matrix $P_{n} = \bZ_{n}(\bZ_{n}\p M_{\bX_{n}} \bZ_{n})^{-1}\bZ_{n}\p M_{\bX_{n}}$. We can rewrite this set of equations as
 
 $$b = \left[\begin{array}{c} \E(\hat \e_{it}^{2}\hat \e_{it}^{2} \mid \bW_{n}) \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-1)}^{2}\mid \bW_{n}) \\ \vdots
 \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-(t-1)}^{2}\mid \bW_{n}) \\ \end{array}\right]$$
@@ -509,7 +508,7 @@ $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 where $\alpha = (\mu_{4}\ \alpha_{1}\ \dots\ \alpha_{T-1})'$
 \end{lemma}
 
-\begin{proof}
+\begin{proof}[Proof of Lemma \ref{auto}]
 First pick $t = 1,...,T$ and $s = t-T,..,t$, and calculate $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} \mid \bW_{n})$ for each individual. We then show that the sample means for each $t, s$ pair can be written system of equations that depends on our population parameters and that has a unique solution for any given set of time periods $T$. 
 
 \footnotesize
@@ -582,7 +581,7 @@ Given $t \in \{1,\dots,T\}$, and $s \in \{t-T,\dots,T\}$, then,
 $$(n(T-s))^{-1}\sum_{i}\sum_{t > s}\hat \e_{n,it}\hat \e_{n,i(t-s)} = \sum_{j = 0}^{T-1}\alpha_{j}\bar \phi_{ts,j}+\sigma^{4}\bar \psi_{ts}$$
 \end{lemma}
 
-\begin{proof}
+\begin{proof}[Proof of Lemma \ref{convProb}]
 First for every $t \in \{1,...,T\}$ and for a given $t$, $s \in \{t-T,...,T\}$, we have
 \scriptsize  
 \begin{align*}
