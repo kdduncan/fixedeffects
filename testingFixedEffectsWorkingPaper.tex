@@ -60,7 +60,7 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH processes. The regular F-test variance is incorrect when the error process is heteroskedastic. This poses a problem in panel data settings where errors may be serially dependent. We propose an alternate feasible test that accounts for this heteroskedasticity. The test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to perform statistical inference over.
+This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH processes. The regular F-test variance is incorrect when the error process has heteroskedastic components. This poses a problem in panel data settings where errors may be serially dependent. We propose an alternate feasible test that accounts for this heteroskedasticity. The test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to perform statistical inference over.
 \end{abstract}
 
 \section{Introduction}
@@ -69,9 +69,9 @@ Consider the basic linear panel data model with $n$ individuals and a fixed numb
 
 \begin{equation} \label{eq:indv} y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T \end{equation}
 
-When individual specific regressors are identifiable, researchers may want to perform statistical tests for alternative hypotheses. Motivating examples include testing if each individual specific coefficient are equal across all individuals, or if policies impact individuals the identically. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}) when there is conditional time series heteroskedasticity. This is useful when researchers may believe there is serial dependence in the error structure of their data.
+When individual specific regressors are identifiable, researchers may want to perform statistical tests for alternative hypotheses over individual fixed effects. Motivating examples include testing if policies impact individuals the identically, or if individual coefficients might relate to an underlying group assignment. However, fixed effects suffer from a long run incidental parameter problem as they are inconsistent estimators that may bias common parameters (\cite{Lan:00}), and error structures in panel data often exhibit various forms of heteroskedasticity researchers need to control for. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}) when there is conditional time series heteroskedasticity.
 
-We first show that the traditional F-test no longer performs well asymptotically as the presence of time series heteroskedasticity is not accounted in the traditional F-test's variance. We then propose an alternative test statistic that accounts for this problem, and show that there exists a feasible test statistic that can be estimated for any sample. We show Monte Carlo evidence that the naive F-test over-performs when there is positive serial dependence in the data as predicted by our theory, and outline an algorithm to implement our proposed test statistic.
+We first show that the traditional F-test no longer performs well asymptotically, as the presence of time series heteroskedasticity is not accounted in the traditional F-test's variance. We then propose an alternative test statistic that accounts for this problem, and show that there exists a feasible test statistic that can be estimated for any sample that jointly accounts for bias from the incidental parameters. We provide Monte Carlo evidence that the naive F-test over-performs when there is positive serial dependence in the data as predicted by our theory, and outline an algorithm to implement our proposed test statistic.
 
 This paper builds on a growing literature exploring asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. \cite{BoB:95} study the asymptotic behavior of the F-test for one-way ANOVA models when the number of levels and the number of observations are positive in the limit. They show that with a balanced design, the F-test converges to a Normal distribution rather than the traditional Chi-squared distribution. Within the ANOVA literature, similar approximations have been solved for heteroskedastic data (\cite{AnP:04}; \cite{Bat:04}; \cite{WnA:04}). Several papers also explore the F-test for regression models under these dynamics. \cite{Cal:11} derives a modified F-test that behaved asymptotically well under both increasing and fixed number of regressors asymptotics for homoskedastic data. \cite{Ana:12} studies the behavior of the F, LM, and LR tests with homoskedastic error structures, showing the asymptotic behavior of each. \cite{OnY:06} \cite{OnY:14} created tests for fixed effects under both homoskedastic and heteroskedastic data structures, but for the specific hypothesis of individual fixed effects jointly being the pooled OLS constant. This research shows that the standard F-test will behave poorly in finite samples unless the number of predictors is quite small.
 
@@ -87,17 +87,17 @@ Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
 \begin{equation} \by = \beta_{0}+\bX\p\beta+\be \end{equation}
 
-This implies the null hypothesis $H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i$. As $n \to \infty$ the number of restrictions on the null grows at the same rate. As a result, the limiting behavior of the F-test changes, and variance estimation has to account for non-normality of the error structure and serial dependence that arises in panel data settings. Our paper extends this example into models with both fixed intercepts and slopes and more generalized linear hypothesis.
+This implies the null hypothesis $H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i$. As $n \to \infty$ the number of fixed effects being testing in the null grows at the same rate. However, researchers may not want to assume that their error process is Normally distributed, and may also believe errors are serially dependent. In these cases existing test statistics will not have proper nominal size.
 
 In Section 2 we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. Finally that there exists a feasible test statistic that can be estimated from sample data. In Section 3 we provide Monte Carlo evidence that the F-test performs poorly with positive serial dependence in finite samples for a variety of panel sizes. Section 4 concludes.
 
 \section{Limit Theory}
 
-Let us assume our model follows equation (\ref{eq:indv}), then, we can stack each individual's equation across time periods,
+Assume our data is related by the equation (\ref{eq:indv}), then, we can stack each individual's equation across time periods,
 
 $$\bY_{n,i} = \bX_{n,i}\p \beta + \bZ_{ni}\gamma_{i}+\be_{n,i},\quad i = 1,...,n$$
 
-Then, stacking the individual equations we get,
+And stacking individual equations we get,
 
 \begin{align}\begin{split}\label{eq:data} 
 \bY_{n} &= \bX_{n}\p \beta + \bZ_{n} \bg_{n} + \be_{n} \\
@@ -106,8 +106,7 @@ Then, stacking the individual equations we get,
 \end{split}
 \end{align}
 
-
-This section derives the asymptotic distribution of the F-test of the null hypothesis $R \theta_{n} = r$, when the data is assumed to come from the stacked model. Where
+Where,
 \begin{align*}
 \bX_{n,i} &= (x_{n,i1},\ldots,x_{n,iT})\p \\
 \bX_{n} &= (\bX_{n,1},\ldots,\bX_{n,n})\p \\
@@ -123,11 +122,11 @@ This section derives the asymptotic distribution of the F-test of the null hypot
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
- Let $q$ denote the number of restrictions imposed by our hypothesis. Then as $n \to \infty$, $q \to \infty$, and $q/nT$ remains uniformly positive. We first show this asymptotic framework means the F-test no longer has the proper size asymptotically, and may over or under reject. We then present an alternative statistic, $\hat G$, that has proper size given our assumptions. Finally, we show that we can estimate $\hat G$ from a given sample. Section 2.1 discusses the paper's notation and assumptions, Section 2.2 presents asymptotic theory and the new test statistic, Section 2.3 shows how to estimate $\hat G$.
+This section derives the asymptotic distribution of the F-test for linear hypotheses over $\theta_{n}$, when the data is assumed to come from the stacked model. Let $q$ denote the number of restrictions imposed by our hypothesis, then as $n \to \infty$, $q \to \infty$, and $q/nT$ remains uniformly positive. We first show under this asymptotic framework the F-test may have higher or lower nominal size. We then present an alternative statistic, $\hat G$, that has proper size given our assumptions. Finally, we show that there exists a feasible test statistic $\hat G$. Section 2.1 presents the required assumptions, Section 2.2 presents asymptotic theory and the new test statistic, Section 2.3 proposes a feasible test.
 
 \subsection{Asymptotic Theory}
 
-Our first assumption describes conditions for our regressors to be independent of the error term, the conditional time series heteroskedasticity of our error process, and conditions for identification.
+Our first assumption describes conditions for our regressors to be independent of the error term, the conditional time series heteroskedasticity of our error process, and conditions for consistent estimation of $\beta$ and unbiased estimation of $\bg$.
 
 \begin{assumption} \label{randomArray}
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$.
@@ -143,12 +142,12 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \end{itemize}
 \end{assumption}
 
-Assumption \ref{randomArray} rules out lagged dependent variables. Further, we can only have one time invariant regressor across $\bX_{n}\ \bZ_{n}$. However, we allow there to be serial dependence between our errors. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (\cite{Hay:00} pg 105). This set of assumptions also provides consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$ as long as there is only 1 time invariant regressor in the set of individual specific regressors.
+Assumption \ref{randomArray} rules out lagged dependent variables. Further, we can only have one time invariant regressor across $\bX_{n}\ \bZ_{n}$, else we are not able to estimate all parameters. However, we allow there to be serially dependent errors as long as error terms are serially uncorrelated. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (\cite{Hay:00} pg 105).
 
-The null hypothesis of interest is
+For a given sample $n$, the null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{0}: R_{n}\theta_{n} = r_{n} \end{equation}
 
-To remove additional uncertainty from the model, we need to be able to have our hypothesis be non-random as $q_{n} \to \infty$. In practice this means that if we are testing a null hypothesis where coefficients are differing across a group structure, we need to be able to assign individuals to the proper group in the limit. This requirement is encompassed in the last assumption, which is identical to \cite{Cal:11}.
+To remove additional uncertainty from the model, we need to be able to have our hypothesis be non-stochastic as $q_{n} \to \infty$. In practice this means that if we are testing a null hypothesis where coefficients are differing across a group structure, we need to be able to assign individuals to the proper group in the limit. This requirement is encompassed in the last assumption, which is identical to \cite{Cal:11}.
 
 \begin{assumption}\label{Rn}
 $\{R_{n}\}$ is a sequence of $q_{n} \times K+nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
@@ -156,13 +155,13 @@ $\{R_{n}\}$ is a sequence of $q_{n} \times K+nL$ matrices of deterministic restr
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
-When the total number of regressors is fixed, as $n \to \infty$, the F-statistic converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution. First, define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $i(n-1)+1$ row and $j(n-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$.
+When the total number of regressors is fixed, as $n \to \infty$, the F-statistic converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution. First, define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $T(i-1)+1$ row and $T(j-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(i-1)T+t,(j-1)T+s}$.
 
 \begin{theorem}\label{asymnorm}
 
 Suppose the data is drawn from equation (\ref{eq:data}) and that assumptions \ref{randomArray} and \ref{Rn} are met, and the null hypothesis (\ref{eq:null}) holds. Then,
 
-\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,  2(1+\lim_{n} c_{n})) \end{equation}
+\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,  2(1+\lim c_{n})) \end{equation}
 
 with
 
