@@ -143,7 +143,7 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \end{itemize}
 \end{assumption}
 
-Embedded within the conditions of Assumption \ref{randomArray} is that we cannot include lagged dependent variables. Further, we can only have one time invariant regressor across $\bX_{n}\ \bZ_{n}$. However, we allow there to be serial dependence between our errors. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (\cite{Hay:00} pg 105). This set of assumptions also provides consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$ as long as there is only 1 time invariant regressor in the set of individual specific regressors.
+Assumption \ref{randomArray} rules out lagged dependent variables. Further, we can only have one time invariant regressor across $\bX_{n}\ \bZ_{n}$. However, we allow there to be serial dependence between our errors. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (\cite{Hay:00} pg 105). This set of assumptions also provides consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$ as long as there is only 1 time invariant regressor in the set of individual specific regressors.
 
 The null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{0}: R_{n}\theta_{n} = r_{n} \end{equation}
@@ -468,14 +468,16 @@ This proof is the same as \cite{Cal:11} and is omitted
 
 \begin{proof}[Proof of Theorem \ref{estVarThrm}]
 
-Lemma \ref{LemA1} implies that $\hat \sigma^{2} \to^{p} \sigma^{2}$, and $\sqrt{2(1+c_{n})}$ can be calculated directly from the data. From Lemma \ref{variance} it remains to show that we can estimate $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}$ from the data. Define,
+Lemma \ref{LemA1} implies that $\hat \sigma^{2} \to^{p} \sigma^{2}$, and $\sqrt{2(1+c_{n})}$ can be calculated directly from the data. From Lemma \ref{variance} we need to estimate $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}$ from the data. We define a column vector of sample means for $\E(\hat \e_{n,it}\hat \e_{n,i(t-s)}\mid \bW_{n})$ for all $t,s$ pairs,
 
-$$b = \left[\begin{array}{c} \E(\hat \e_{it}^{2}\hat \e_{it}^{2} \mid \bW_{n}) \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-1)}^{2}\mid \bW_{n}) \\ \vdots
-\\ \E(\hat \e_{it}^{2}\hat \e_{i(t-(t-1)}^{2}\mid \bW_{n}) \\ \end{array}\right]$$
+$$b = \left[\begin{array}{c} (nT)^{-1}\sum_{i,t}\hat \e_{n,it}^{4} \\ (n(T-1)^{-1}\sum_{i,t>1}\hat \e_{n,it}^{2}\hat \e_{n,i(t-1)}^{2} \\ \vdots \\ n\sum_{i, t \geq T}\hat \e_{it}^{2}\hat \e_{n,i(t-(T-1)}^{2}\end{array}\right]$$
+
+Lemma \ref{convProb} shows that these sample means generate a linear system of equations that depend on $\mu_{4},\ \alpha_{1},\ \dots,\ \alpha_{T-1},\ \sigma^{4}$ multiplied by linear combination of terms from the matrix $\bZ_{n}(\bZ_{n}\p M_{\bX_{n}} \bZ_{n})^{-1}\bZ_{n}\p M_{\bX_{n}}$. Therefore, we define,
 
 $$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1}\end{array}\right]$$
 
-Lemma \ref{convProb} shows that sample means for $\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n})$ generate an invertible linear system of equations that depend on  $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}, \sigma^{4}$ and a linear combination of terms from the matrix $P_{n} = \bZ_{n}(\bZ_{n}\p M_{\bX_{n}} \bZ_{n})^{-1}\bZ_{n}\p M_{\bX_{n}}$. Then, define the matrix
+And the resulting matrix of linear combinations as,
+
 
 $$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{tt,1} & \bar{\phi}_{tt,2} & \dots & \bar{\phi}_{tt,T-1} \\
 \bar{\phi_{t(t-1),1}} & \ddots & & \\
@@ -483,11 +485,11 @@ $$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{tt,1} & \bar{\phi}_{
  \bar{\phi}_{(t-(t-1))(t-(t-1)),1} & \dots & \dots & \bar{\phi}_{(t-(t-1))(t-(t-1)),T-1}
 \end{array}\right]$$
 
-Where, Lemma \ref{convProb} shows,
+Then,
 
 $$b = \boldsymbol{\phi}\alpha+\sigma^{4}\psi$$
 
- Now note that $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the summations with the invertible matrix $\phi$ we get our results.
+Now note that $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the summations with the invertible matrix $\phi$ we get our results.
 
 $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 
@@ -497,7 +499,7 @@ $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 \begin{lemma}\label{auto}
 Given fixed $T$ and large $n$, and that assumptions \ref{randomArray}-\ref{Rn} hold, then there exists an invertible $T \times T$ matrix $\phi$, and a $1 \times T$ column vector $\psi$ such that for
 
-$$b = \left[\begin{array}{c} (nT)^{-1}\sum_{i,t}\hat \e_{n,it}^{4} \\ (n(T-1)^{-1}\sum_{i,t>1}\hat \e_{n,it}^{2}\hat \e_{n,i(t-1)}^{2} \\ \vdots \\ n\sum_{i, t \geq T}\hat \e_{it}^{2}\hat \e_{n,i(t-(T-1)}^{2}\end{array}\right]$$
+$$b = \left[\begin{array}{c} (nT)^{-1}\sum_{i,t}\hat \e_{n,it}^{4} \\ (n(T-1)^{-1}\sum_{i,t>1}\hat \e_{n,it}^{2}\hat \e_{n,i(t-1)}^{2} \\ \vdots \\ n\sum_{i, t \geq T}\hat \e_{it}^{2}\hat \e_{n,i(t-(T-1))}^{2}\end{array}\right]$$
 
 $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 
