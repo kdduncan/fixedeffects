@@ -468,17 +468,14 @@ This proof is the same as \cite{Cal:11} and is omitted
 
 \begin{proof}[Proof of Theorem \ref{estVarThrm}]
 
-Lemma \ref{LemA1} implies that $\hat \sigma^{2} \to^{p} \sigma^{2}$, and $\sqrt{2(1+c_{n})}$ can be calculated directly from the data. From Lemma \ref{variance} it remains to show that we can estimate $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}$. Lemma \ref{convProb} shows that sample means for $\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n})$ generate an invertible linear system of equations that depend on  $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}, \sigma^{4}$ and a linear combination of terms from the matrix $P_{n} = \bZ_{n}(\bZ_{n}\p M_{\bX_{n}} \bZ_{n})^{-1}\bZ_{n}\p M_{\bX_{n}}$. We can rewrite this set of equations as
+Lemma \ref{LemA1} implies that $\hat \sigma^{2} \to^{p} \sigma^{2}$, and $\sqrt{2(1+c_{n})}$ can be calculated directly from the data. From Lemma \ref{variance} it remains to show that we can estimate $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}$ from the data. Define,
 
 $$b = \left[\begin{array}{c} \E(\hat \e_{it}^{2}\hat \e_{it}^{2} \mid \bW_{n}) \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-1)}^{2}\mid \bW_{n}) \\ \vdots
 \\ \E(\hat \e_{it}^{2}\hat \e_{i(t-(t-1)}^{2}\mid \bW_{n}) \\ \end{array}\right]$$
 
-Similarly we can then define a column vector
-
 $$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1}\end{array}\right]$$
 
-
-And finally a matrix
+Lemma \ref{convProb} shows that sample means for $\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n})$ generate an invertible linear system of equations that depend on  $\mu_{4}, \alpha_{1}, \alpha_{2},...,\alpha_{T-1}, \sigma^{4}$ and a linear combination of terms from the matrix $P_{n} = \bZ_{n}(\bZ_{n}\p M_{\bX_{n}} \bZ_{n})^{-1}\bZ_{n}\p M_{\bX_{n}}$. Then, define the matrix
 
 $$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{tt,1} & \bar{\phi}_{tt,2} & \dots & \bar{\phi}_{tt,T-1} \\
 \bar{\phi_{t(t-1),1}} & \ddots & & \\
@@ -486,15 +483,14 @@ $$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{tt,1} & \bar{\phi}_{
  \bar{\phi}_{(t-(t-1))(t-(t-1)),1} & \dots & \dots & \bar{\phi}_{(t-(t-1))(t-(t-1)),T-1}
 \end{array}\right]$$
 
-then
+Where, Lemma \ref{convProb} shows,
 
 $$b = \boldsymbol{\phi}\alpha+\sigma^{4}\psi$$
 
-Where conditions on the orthogonal projection matrix shows $\boldsymbol{\phi}$ is a square invertible matrix, leading to a solution of the form.
+ Now note that $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the summations with the invertible matrix $\phi$ we get our results.
 
 $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 
-which will converge to our parameters in probability.
 \end{proof}
 
 
@@ -568,10 +564,7 @@ $$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{tt,1} & \bar{\phi}_{
  \bar{\phi}_{(t-(t-1))(t-(t-1)),1} & \dots & \dots & \bar{\phi}_{(t-(t-1))(t-(t-1)),T-1}
 \end{array}\right]$$
 
-With $\bar \phi_{ij}$ as the mean of the parameters defined above. This describes the system of equations and the coefficients we are trying to identify. Note, that our results here depend on $T$, such that a specific solution to this problem does not exist and will vary by implementation. Now note that $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From ... we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$. Therefore $\phi^{-1}$ exists and is unique. Combining the summations with the invertible matrix $\phi$ we get our results.
-
-$$\alpha+o_{p}(1) = \boldsymbol{\phi}^{-1}(b-\hat \sigma^{2}\psi)$$
-
+With $\bar \phi_{ij}$ as the mean of the parameters defined above.
 \end{proof}
 
 
