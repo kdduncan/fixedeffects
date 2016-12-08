@@ -60,20 +60,18 @@
 \maketitle
 
 \begin{abstract}
-This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH processes. The regular F-test variance is incorrect when the error process has heteroskedastic components. This poses a problem in panel data settings where errors may be serially dependent. We propose an alternate feasible test that accounts for this heteroskedasticity. The test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to perform statistical inference over.
+This paper develops a multiple hypothesis test for fixed effects in panel data models with conditional time series heteroskedasticity, such as symmetric GARCH processes. The naive F-test variance is incorrect when the error process is heteroskedastic. This poses a problem in panel data settings where errors may be serially dependent. We propose an alternative feasible test that accounts for this heteroskedasticity. The test is useful for linear hypothesis over fixed effects when those coefficients retain economic significant researchers wish to perform statistical inference over.
 \end{abstract}
 
 \section{Introduction}
 
-Consider the basic linear panel data model with $n$ individuals and a fixed number of time periods, $T$. In many applications researchers believe that a subset of coefficients varies across individuals. Then the model for each individual is,
+Consider the basic linear panel data model with $n$ individuals and a fixed number of time periods, $T$, when a subset of coefficients varies across individuals,
 
 \begin{equation} \label{eq:indv} y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T \end{equation}
 
-When individual specific regressors are identifiable, researchers may want to perform statistical tests for alternative hypotheses over individual fixed effects. Motivating examples include testing if policies impact individuals the identically, or if individual coefficients might relate to an underlying group assignment. However, fixed effects suffer from a long run incidental parameter problem as they are inconsistent estimators that may bias common parameters (\cite{Lan:00}), and error structures in panel data often exhibit various forms of heteroskedasticity researchers need to control for. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}) when there is conditional time series heteroskedasticity.
+Performing hypothesis tests over individual specific regressors can provide economic insight when fixed effects obtain meaningful insight into underlying research questions. Examples include when estimated fixed effects are used as generated regressors in second stage estimation to assess teacher value added (\cite{CFR:14}) or testing if policy impacts are the same across states (\cite{DLR:10}). However, fixed effects pose an incidental parameter problem. Estimators for individual effects are inconsistent and bias common parameters (\cite{Lan:00}), and in panel settings, error structures often exhibit serial dependence. By estimating fixed effects directly, the number of parameters in the model grows with the sample size. This paper shows that the regular F-test no longer performs well under this asymptotic framework. We then propose an alternative test statistic that accounts for these problems. We provide Monte Carlo evidence that the naive F-test over-rejects when there is positive serial dependence in the data as predicted by our theory, and outline an algorithm to implement our proposed test statistic.
 
-We first show that the traditional F-test no longer performs well asymptotically, as the presence of time series heteroskedasticity is not accounted in the traditional F-test's variance. We then propose an alternative test statistic that accounts for this problem, and show that there exists a feasible test statistic that can be estimated for any sample that jointly accounts for bias from the incidental parameters. We provide Monte Carlo evidence that the naive F-test over-performs when there is positive serial dependence in the data as predicted by our theory, and outline an algorithm to implement our proposed test statistic.
-
-This paper builds on a growing literature exploring asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. \cite{BoB:95} study the asymptotic behavior of the F-test for one-way ANOVA models when the number of levels and the number of observations are positive in the limit. They show that with a balanced design, the F-test converges to a Normal distribution rather than the traditional Chi-squared distribution. Within the ANOVA literature, similar approximations have been solved for heteroskedastic data (\cite{AnP:04}; \cite{Bat:04}; \cite{WnA:04}). Several papers also explore the F-test for regression models under these dynamics. \cite{Cal:11} derives a modified F-test that behaved asymptotically well under both increasing and fixed number of regressors asymptotics for homoskedastic data. \cite{Ana:12} studies the behavior of the F, LM, and LR tests with homoskedastic error structures, showing the asymptotic behavior of each. \cite{OnY:06} \cite{OnY:14} created tests for fixed effects under both homoskedastic and heteroskedastic data structures, but for the specific hypothesis of individual fixed effects jointly being the pooled OLS constant. This research shows that the standard F-test will behave poorly in finite samples unless the number of predictors is quite small.
+This paper builds on a growing literature exploring asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. \cite{BoB:95} study the asymptotic behavior of the F-test for one-way ANOVA models when the number of levels and the number of observations are positive in the limit. They show under this framework he F-test converges to a Normal distribution rather than the traditional Chi-squared distribution. Within the ANOVA literature, similar approximations have been solved for heteroskedastic data (\cite{AnP:04}; \cite{Bat:04}; \cite{WnA:04}). Several papers also explore the F-test for regression models under these dynamics. \cite{Cal:11} derives a modified F-test that behaves asymptotically well under both increasing and fixed number of regressors asymptotics for homoskedastic data. \cite{Ana:12} studies the behavior of the F, LM, and LR tests with homoskedastic error structures, showing the asymptotic behavior of each. \cite{OnY:06} \cite{OnY:14} created tests for fixed effects under both homoskedastic and heteroskedastic data structures, but for the specific hypothesis of individual fixed effects jointly being the pooled OLS constant.
 
 A simple example of our test is the linear model with a fixed intercept for each individual left as a dummy variable (\cite{Wol:10} pg. 304). This is a special case of the more general model presented in equation \ref{eq:indv}. In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
 
@@ -89,11 +87,11 @@ Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
 This implies the null hypothesis $H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i$. As $n \to \infty$ the number of fixed effects being testing in the null grows at the same rate. However, researchers may not want to assume that their error process is Normally distributed, and may also believe errors are serially dependent. In these cases existing test statistics will not have proper nominal size.
 
-In Section 2 we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. Finally that there exists a feasible test statistic that can be estimated from sample data. In Section 3 we provide Monte Carlo evidence that the F-test performs poorly with positive serial dependence in finite samples for a variety of panel sizes. Section 4 concludes.
+In Section 2 we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. In Section 3 we provide Monte Carlo evidence that the F-test performs poorly with positive serial dependence in finite samples for a variety of panel sizes. Section 4 concludes.
 
 \section{Limit Theory}
 
-Assume our data is related by the equation (\ref{eq:indv}), then, we can stack each individual's equation across time periods,
+This section derives the asymptotic distribution of the F-test for linear hypotheses over $\theta_{n}$, when the data is assumed to come from equation (\ref{eq:indv}). Then, we can stack each individual's equation across time periods,
 
 $$\bY_{n,i} = \bX_{n,i}\p \beta + \bZ_{ni}\gamma_{i}+\be_{n,i},\quad i = 1,...,n$$
 
@@ -122,11 +120,11 @@ Where,
 \be_{n} &= (\be_{n,1},...,\be_{n,n})\p
 \end{align*}
 
-This section derives the asymptotic distribution of the F-test for linear hypotheses over $\theta_{n}$, when the data is assumed to come from the stacked model. Let $q$ denote the number of restrictions imposed by our hypothesis, then as $n \to \infty$, $q \to \infty$, and $q/nT$ remains uniformly positive. We first show under this asymptotic framework the F-test may have higher or lower nominal size. We then present an alternative statistic, $\hat G$, that has proper size given our assumptions. Finally, we show that there exists a feasible test statistic $\hat G$. Section 2.1 presents the required assumptions, Section 2.2 presents asymptotic theory and the new test statistic, Section 2.3 proposes a feasible test.
+Under our framework we want to test hypothesis of the form $H_{0}: R\theta = r$ for equation (\ref{eq:data}), where $q$ denote the number of restrictions imposed by our hypothesis, such that as $n \to \infty$, $q \to \infty$, and $q/nT$ remains uniformly positive. We first show under this asymptotic framework the F-test may have higher or lower nominal size. We then present an alternative statistic, $\hat G$, that has proper size given our assumptions. Finally, we show that there exists a feasible test statistic $\hat G$. Section 2.1 presents the required assumptions, Section 2.2 presents asymptotic theory and the new test statistic, Section 2.3 proposes a feasible test.
 
 \subsection{Asymptotic Theory}
 
-Our first assumption describes conditions for our regressors to be independent of the error term, the conditional time series heteroskedasticity of our error process, and conditions for consistent estimation of $\beta$ and unbiased estimation of $\bg$.
+Our first assumption describes conditions such that regressors are independent of the error term, the conditional time series heteroskedasticity of our error process, and conditions for consistent estimation of $\beta$ and unbiased estimation of $\bg$.
 
 \begin{assumption} \label{randomArray}
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$.
@@ -142,12 +140,12 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 \end{itemize}
 \end{assumption}
 
-Assumption \ref{randomArray} rules out lagged dependent variables. Further, we can only have one time invariant regressor across $\bX_{n}\ \bZ_{n}$, else we are not able to estimate all parameters. However, we allow there to be serially dependent errors as long as error terms are serially uncorrelated. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (\cite{Hay:00} pg 105).
+Assumption rules out lagged dependent variables, and its rank conditions imply we can only have one time invariant regressor across $\bW_{n}$. We further impose that errors are serially uncorrelated, but allow for other forms of serial dependence. This assumption enables all symmetric GARCH processes, and is equivalent to a martingale difference assumption (\cite{Hay:00} pg 105).
 
 For a given sample $n$, the null hypothesis of interest is
 \begin{equation}\label{eq:null} H_{0}: R_{n}\theta_{n} = r_{n} \end{equation}
 
-To remove additional uncertainty from the model, we need to be able to have our hypothesis be non-stochastic as $q_{n} \to \infty$. In practice this means that if we are testing a null hypothesis where coefficients are differing across a group structure, we need to be able to assign individuals to the proper group in the limit. This requirement is encompassed in the last assumption, which is identical to \cite{Cal:11}.
+To remove uncertainty from our hypothesis tests, we need $H_{0}$ to be non-stochastic as $q_{n} \to \infty$. In practice this means that if we are testing a null hypothesis where coefficients are differing across a group structure, individuals group assignment needs to be known almost surely. This requirement is encompassed in the last assumption, which is identical to \cite{Cal:11}.
 
 \begin{assumption}\label{Rn}
 $\{R_{n}\}$ is a sequence of $q_{n} \times K+nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
@@ -155,7 +153,7 @@ $\{R_{n}\}$ is a sequence of $q_{n} \times K+nL$ matrices of deterministic restr
 
 \subsection{Distribution of $\hat F$ and Asymptotic Correction}
 
-When the total number of regressors is fixed, as $n \to \infty$, the F-statistic converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution. First, define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $T(i-1)+1$ row and $T(j-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(i-1)T+t,(j-1)T+s}$.
+When the total number of regressors is fixed, as $n \to \infty$, the F-statistic converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we show that the F-statistic convergences to a Normal distribution. First, define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $T(i-1)+1$ row and $T(j-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(i-1)T+t,(j-1)T+s}$.
 
 \begin{theorem}\label{asymnorm}
 
@@ -173,13 +171,13 @@ c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T
 \end{align*}
 \end{theorem}
 
-Lemma \ref{asymnorm} shows that the basic F-test has the wrong variance under our assumptions. The traditional F test assumes normal errors, implying $\mu_{4} = 0$ and $\alpha_{t-s}-\sigma^{4} = 0$ (\cite{Hay:00} pg 40). This implies that as $n, q_{n} \to \infty$, $q_{n}^{1/2}\hat F_{n} \to N(0,2(1+\lim c_{n}))$. Moreover, without re-weighting the statistic by $\omega_{n}$, the F-test may either over and under-reject. We can see this explicitly by writing out the variance.
+Theorem \ref{asymnorm} shows that the basic F-test has the wrong variance under our assumptions. The traditional F test assumes normal errors, implying $\mu_{4} = 0$ and $\alpha_{t-s}-\sigma^{4} = 0$ (\cite{Hay:00} pg 40). This implies that as $n, q_{n} \to \infty$, $q_{n}^{1/2}\hat F_{n} \to N(0,2(1+\lim c_{n}))$. Moreover, without re-weighting the statistic by $\omega_{n}$, the F-test may either over and under-reject. We can see this explicitly by writing out the variance from Lemma \ref{variance}.
 
 $$\Var(\be_{n}P_{n}^{*}\be_{n} \mid \bW_{n}) = \sigma^{4}2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}P_{n,ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}P_{n,ii,tt}P_{n,ii,ss} $$
 
-Under serial dependence $\alpha_{t-s} - \sigma^{4}$ may be less than or greater than zero, such that the term $\omega_{n}$ may be less than or greater than 1, implying that the variance of serially dependent processes may be larger or less than the regular F-statistics' variance. As a result, when there is positive serial dependence, the F-test will over reject. When there is large negative serial dependence, it will under reject.
+Due to serial dependence, $\alpha_{t-s} - \sigma^{4}$ may be less than or greater than zero, such that the term $\omega_{n}$ may be less than or greater than 1. As the limiting variance of the traditional F-test is $2(1+\lim c_{m})$ this implies it may be under or over sized. As a result, when there is positive serial dependence, the F-test will over reject. When there is large negative serial dependence to offset the excess kurtosis, it will under reject.
 
-This implies that the F-distribution may either over or under reject based on the direction of dependence. The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (\cite{Cal:11}). A number of papers that have relied on normal approximations tend to perform poorly in finite samples. Instead $\omega_{n}$ re-weights the statistic to have the asymptotic distribution of the F-distribution when $n, q_{n} \to \infty$. Re-weighting in such a fashion allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
+The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (\cite{Cal:11}). A number of papers that have relied on normal approximations tend to perform poorly in finite samples. Instead $\omega_{n}$ re-weights the statistic to have the asymptotic distribution of the F-distribution when $n, q_{n} \to \infty$. Re-weighting in such a fashion allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
 
 $$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n})) \approx F(q_{n},n(T-L)-K)$$
 
@@ -193,7 +191,7 @@ Under (\ref{Rn}), $P(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is t
 
 \subsection{Estimation}
 
-In this section we show that there exists a feasible test statistic $\hat G_{n}$ using sample data. Assumption \ref{randomArray} provides conditions for the fixed effect estimator for $\beta$ to be asymptotically consistent as long as there are no time invariant regressors (\cite{Wol:10} pg 300). Comparably the estimates for individual specific regressors are unbiased but inconsistent for fixed-T asymptotics for linear models. We explicitly show how this estimation error enters into our estimated errors. By the Frisch-Waugh-Lovell theorem, rather than estimating $\beta$ and $\gamma$ directly with Ordinary Least Squares, we can estimate estimate each separately by taking the within transformation subject to the other regressors. Define the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the estimators for $\beta$ and $\bg$ can be written as,
+In this section we show that there exists a feasible test statistic $\hat G_{n}$ using sample data. Assumption \ref{randomArray} provides conditions for the fixed effect estimator for $\beta$ to be asymptotically consistent (\cite{Wol:10} pg 300). However the estimates for individual specific regressors are unbiased but inconsistent for fixed-T asymptotics for linear models. We can explicitly show this estimation error. By the Frisch-Waugh-Lovell theorem, rather than estimating $\beta$ and $\gamma$ directly with Ordinary Least Squares, we can estimate each set of parameters separately by taking the within transformation subject to the other regressors. Define the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the estimators for $\beta$ and $\bg$ can be written as,
 
 \begin{align*}
 \hat \beta &= (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n} \\
@@ -203,11 +201,11 @@ and the corresponding estimator of $\bg$ is,
 
 $$\hat{\bg} = (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n} M_{\bX_{n}} \by_{n}$$
 W
-However, as the sample size grows, the performance of $\hat{\bg}$ does not improve, and we get estimation error equal to,
+However, as the sample size grows, the performance of $\hat{\bg}$ does not improve, and we get persistent estimation error,
 
 $$\lim_{n \to \infty} \hat \gamma_{i}^{FE} - \gamma_{i} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}$$
 
-As a result our estimated errors faces estimation bias that needs to be account for when creating a testable statistic for $G_{n}$. We can rewrite this estimation error in the following way,
+As a result the expected values of our residuals do not have the same expected values as those from the sample. We can rewrite this estimation error in the following way,
 
 \begin{align*}
 \lim_{n \to \infty} \hat \e_{it} &= \e_{it}-x_{it}(\hat \beta^{FE}- \beta)-z_{it}(\hat \gamma_{i}^{FE}- \gamma_{i}) \\
@@ -221,19 +219,19 @@ Then,
 &= \e_{n,it} - \bZ_{n,i}(\bZ_{n,i}\p M_{X_{n}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n}}\be_{n,i}\ a.s.
 \end{align*}
 
-As a result, estimating our conditional dependence terms with the naive estimators, such as $n^{-1}\sum_{i}\hat \e_{n,it}^{2}\hat \e_{n,i(t-j)}^{2}$, will not behave appropriately in the limit due this estimation error.
+This complicates creating estimators for $\mu_{4},\ \alpha_{1},\ \alpha_{T_1}$ from residual errors.
 
 \begin{theorem}\label{estVarThrm}
-Suppose the conditions of \ref{asymnorm} hold. Then, for any $T$, there exist estimators for $\mu_{4}, \alpha_{1},...,\alpha_{T-1}, \sigma^{4}$ such that,
+Suppose data is drawn from Equation (\ref{eq:data}) and the conditions of Assumptions \ref{asymnorm} and \ref{Rn} hold. Then, for any $T$, there exist estimators for $\mu_{4}, \alpha_{1},...,\alpha_{T-1}, \sigma^{4}$ such that,
 
 \begin{align*} \frac{\hat \sigma^{2}}{\sqrt{(\hat \mu_{4}-3\hat \sigma^{4})\sum_{i,t}P_{n,ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})+\sum_{t,s\neq t}(\hat \alpha_{t-s}-\hat \sigma^{4})\sum_{i}P_{ii,tt}P_{ii,ss}}} = \omega_{n}+o_{p}(1)
 \end{align*}
 \end{theorem}
 
-As a result of Theorem \ref{estVarThrm} we get the simple corollary;
+As a result of Theorem \ref{estVarThrm} we get the corollary;
 
 \begin{corollary}\label{testStat}
-Suppose that the conditions of Theorem \ref{estVarThrm} are satisfied. Let $\hat \nu_{n}$ be a consistent estimator of $\nu_{n}$ and define
+Suppose that the conditions of Theorem \ref{estVarThrm} are satisfied. Let $\hat \omega_{n}$ be a consistent estimator of $\omega_{n}$ and define
 
 $$\hat G_{N} = \hat \omega_{n} \hat F_{n}+(1-\hat \omega_{N})$$
 
@@ -242,17 +240,17 @@ If (\ref{eq:null}) holds $P[\hat G_{n} > z_{n,\alpha}] \to \alpha$.
  
 \section{Monte Carlo Simulations}
 
-Our Monte Carlo simulations show the sampling behavior of the regular F-test over rejects with serial dependence. The methods employ follow \cite{OnY:06}, and are based around ensuring non-normality of both the regressors and the error structures while imposing a positive serial dependence on the errors. The setup is designed to ensure that the data generating process is non-normal for the regressors as well as the error process. We consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
+Our Monte Carlo simulations show the sampling behavior of the regular F-test over rejects with serial dependence. The methods employ follow \cite{OnY:06} and \cite{Ner:71}. The aim is to ensure non-normality of both the regressors and the error structures while imposing positive serial dependence. The setup is designed to ensure that the data generating process is non-normal for the regressors as well as the error process. We consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
 
 \begin{equation}
 y_{it} = 1 + z_{it,2}2+z_{it,3}3+u_{it}, u_{it} = \sigma_{it}\e_{it}
 \end{equation}
 
-$z_{it,2}$ is drawn from a uniform distribution on $(1,31)$ independently for $i$ and $t$, an $z_{it,3}$ is generated following \cite{Ner:71} such that
+$z_{it,2}$ is drawn from a uniform distribution on $(1,31)$ independently for $i$ and $t$, an $z_{it,3}$ is generated such that
 
 $$z_{it,3} = 0.1t+0.5z_{it-1,3}+v_{it}$$
 
-where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. Observe that the regression design is not quadratically balanced. The $i.i.d$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero. We then consider the following specification for time series conditional heteroskedasticity, that follows a GARCH(1,1) process.
+where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. Observe that the regression design is not quadratically balanced. The $iid$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero. We then consider the following specification for time series conditional heteroskedasticity, that follows a GARCH(1,1) process.
 
 $$u_{it} = \sigma_{it}\e_{it},\quad t = -49,...,T,\ i = 1,...,n$$
 where
@@ -281,7 +279,7 @@ $20$ & $600$ & 11 & 5 & 8  \\\hline
 \end{center}
 \end{table}
 
-We see from this that when $T$ and $n$ are both small, the size of the over rejection can be quite high. as $n$ and $T$ grow as a sample, this bias tends to decrease, but still stays around a 10\% rejection rate. As the error process becomes more normal, we see the F-test perform comparably better to fatter tailed distributions. As serial dependence becomes stronger, we would further expect the behavior of the naive F-test to perform worse.
+We see from this that when $T$ and $n$ are both small, the size of the over rejection can be quite high. as $n$ and $T$ grow as a sample, this bias tends to decrease, but still stays around a 10\% rejection rate. As we increase the degrees of freedom such that the error process is more Normal, the F-test perform comparably better. As serial dependence becomes stronger, we would expect the behavior of the naive F-test to perform worse.
 
 Implementing my estimator for a general $T$ case requires some care, and is currently omitted from this draft of the paper. The method requires being able to handle estimating all the means, the moments for the matrix, and the inversion process. Below I write out how this should be carried out.
 
@@ -458,7 +456,7 @@ $$\sigma(n)^{-1}W(n) \to^{d} N(0,1),\ n \to \infty$$
 \end{lemma}
 
 \begin{proof}[Proof of Lemma \ref{deJong}]
-This proof is a straightforward extension of extending \cite{deJ:87} to independent random vectors. We first show that the random vector quadratic sum satisfies the clean assumption. Namely, $\E(X_{i}'P_{ij}X_{j} \mid \bX_{i}) = 0\ a.s.\ \forall i,j \leq n$. This immediately provides equivalent conditions for the paper up through Lemma 5.1 and Theorem 5.1, which provides criteria for Theorem 5.2. A full proof is to be added later.
+This proof is a straightforward extension of extending \cite{deJ:87} to independent random vectors. We first note that $\E(X_{i}'P_{ij}X_{j} \mid \bX_{i}) = 0\ a.s.\ \forall i,j \leq n$, such that our quadratic function is clean for each of its independent parts, and therefore has a free index subject to individual vectors. At this point we can simply rewrite Lemma's and Theorems with respect to this clean condition for vector equivalent proofs throughout the paper. A full proof is to be added later.
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{estVarThrm}]
@@ -480,7 +478,7 @@ where $\alpha = (\mu_{4}\ \alpha_{1}\ \dots\ \alpha_{T-1})'$. Therefore, let $(\
 
 
 \begin{lemma}\label{auto}
-Given fixed $T$ and large $n$, and that Assumptions \ref{randomArray}-\ref{Rn} hold, then there exists an invertible $T \times T$ matrix $\phi$, and a $1 \times T$ column vector $\psi$ such that for
+Given fixed $T$ and large $n$, and that Assumptions \ref{randomArray}-\ref{Rn} hold, then there exists an invertible $T \times T$ matrix $\phi$, and a $T \times 1$ column vector $\psi$ such that for
 
 $$b = \left[\begin{array}{c} (nT)^{-1}\sum_{i,t}\hat \e_{n,it}^{4} \\ (n(T-1)^{-1}\sum_{i,t>1}\hat \e_{n,it}^{2}\hat \e_{n,i(t-1)}^{2} \\ \vdots \\ n\sum_{i, t \geq T}\hat \e_{it}^{2}\hat \e_{n,i(t-(T-1))}^{2}\end{array}\right]$$
 
@@ -490,7 +488,7 @@ where $\alpha = (\mu_{4}\ \alpha_{1}\ \dots\ \alpha_{T-1})'$
 \end{lemma}
 
 \begin{proof}[Proof of Lemma \ref{auto}]
-First pick $t = 1,...,T$ and $s = t-T,..,t$, and calculate $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} \mid \bW_{n})$ for each individual. We then show that the sample means for each $t, s$ pair can be written system of equations that depends on our population parameters and that has a unique solution for any given set of time periods $T$. 
+We first calculate $\E(\hat \e_{n,it}^{2}\hat \e_{n,i(t-s)}^{2} \mid \bW_{n})$. We then show that the sample analogues for each $t, (t-s)$ pair converges in probability to a system of equations that depends on our population parameters and linear combinations of our estimation projection matrix. Finally we show this generates an invertible series of equations that generates estimators for $\mu_{4},\ \alpha_{1},\ \dots, \alpha_{T-1}$. 
 
 \footnotesize
 \begin{align*}\E(\hat \e_{n,it}^{2}&\hat \e_{n,i(t-s)}^{2} 
@@ -511,53 +509,57 @@ Straightforward, but careful, application of expectations and Assumption \ref{ra
 
 \begin{align}
 \begin{split}\label{estVar}
-&= \alpha_{s}\phi_{ts,s}+\sum_{u}\alpha_{|t-u-s+v|}\phi_{ts,|t-u-s+v|} +\sum_{u}\alpha_{|s-u|}\phi_{ts,|s-u|}+\sum_{u,v}\alpha_{|u-v|}\phi_{|u-v|}+ \mu_{4}\phi_{ts,0}+ \sigma^{4}\psi_{ts}
+&= \alpha_{s}\phi_{is,s}+\sum_{u}\alpha_{|t-u-s+v|}\phi_{is,|t-u-s+v|} +\sum_{u}\alpha_{|s-u|}\phi_{is,|s-u|}+\sum_{u,v}\alpha_{|u-v|}\phi_{is,|u-v|}+ \mu_{4}\phi_{s,0}+ \sigma^{4}\psi_{is}
 \end{split}
 \end{align}
 
 Where
 
 \begin{align*}
-\phi_{ts,s} &= (1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,(t-s)(t-s)}+4P_{ii,tt}P_{ii,(t-s)(t-s)}+4P_{ii,t(t-s)}^{2} \\
+\phi_{is,s} &= (1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,(t-s)(t-s)}+4P_{ii,tt}P_{ii,(t-s)(t-s)}+4P_{ii,t(t-s)}^{2} \\
 &\quad-2P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}-4P_{ii,tt}P_{ii,t(t-s)}^{2}+P_{ii,(t-s)(t-s)}^{2}-4P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)} \\
 &\quad-2P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+\sum_{u}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}^{2})\\
-\phi_{ts,|t-u-s+v|}  &= (P_{ii,t(t-u)}^{2}-2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-s)}-4P_{ii,t(t-u)}P_{ii,t(t-s)}P_{ii,(t-s)(t-u)}) \\
-\phi_{ts,|s-u|} &= (P_{ii,(t-s)(t-u)}^{2}-4P_{ii,t(t-u)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)t}-2P_{ii,tt}P_{ii,(t-s)(t-u)}^{2})\\
-\phi_{|u-v|} &= (2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-v)}^{2}+2P_{ii,t(t-u)}P_{ii,t(t-v)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)(t-v)}) \\
-\phi_{ts,0} &= (P_{ii,t(t-s)}^{2}-2P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}+P_{ii,(t-s)t}P_{ii,(t-s)t} \\
+\phi_{is,|t-u-s+v|}  &= (P_{ii,t(t-u)}^{2}-2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-s)}-4P_{ii,t(t-u)}P_{ii,t(t-s)}P_{ii,(t-s)(t-u)}) \\
+\phi_{is,|s-u|} &= (P_{ii,(t-s)(t-u)}^{2}-4P_{ii,t(t-u)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)t}-2P_{ii,tt}P_{ii,(t-s)(t-u)}^{2})\\
+\phi_{is,|u-v|} &= (2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-v)}^{2}+2P_{ii,t(t-u)}P_{ii,t(t-v)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)(t-v)}) \\
+\phi_{is,0} &= (P_{ii,t(t-s)}^{2}-2P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}+P_{ii,(t-s)t}P_{ii,(t-s)t} \\
 &\quad-2P_{ii,tt}P_{ii,(t-s)t}^{2}+\sum_{u}P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-u)}^{2}) \\
-\psi_{ts} &= \sum_{j,u}(P_{ij,t(t-u)}-2P_{ij,t(t-u)}P_{ij,t(t-u)}P_{ii,(t-s)(t-s)}-2P_{ij,t(t-u)}P_{ii,t(t-s)}P_{ij,(t-s)(t-u)} \\
+\psi_{is} &= \sum_{j,u}(P_{ij,t(t-u)}-2P_{ij,t(t-u)}P_{ij,t(t-u)}P_{ii,(t-s)(t-s)}-2P_{ij,t(t-u)}P_{ii,t(t-s)}P_{ij,(t-s)(t-u)} \\
 &\quad-2P_{ii,t(t-s)}P_{ik,t(t-w)}P_{il,(t-s)(t-v)}-2P_{ij,tu}P_{ij,(t-s)(t-u)}P_{ii,(t-s)t} \\
 &\quad-2P_{ii,tt}P_{ij,(t-s)(t-u)}P_{ij,(t-s)(t-u)}-2P_{ij,t(t-u)}P_{ij,t(t-u)}P_{ik,(t-s)(s-v)}P_{ik,(t-s)(s-v)} \\
 &\quad+\sum_{k \neq j}^{n}\sum_{v}^{T}2P_{ij,t(t-u)}^{2}P_{ik,(t-s)(t-v)}^{2}+2P_{ij,t(t-u)}P_{ik,t(t-v)}P_{ij,(t-s)(t-u)}P_{ij,(t-s)(t-v)}))
 \end{align*}
 \normalsize
 
-Then, Lemma \ref{convProb} shows that the sample means consistently estimates our population parameters $\mu_{4},\alpha_{1},....,\sigma^{2}$ as a linear function that is seperable in parameters. We then have $T$ equations and $T$ unknowns. Therefore, we set up a system of equations,
+Then, Lemma \ref{convProb} shows that the sample means consistently estimates our population parameters $\mu_{4},\alpha_{1},....,\sigma^{2}$ as a linear function that is separable in parameters. We then have $T$ equations and $T$ unknowns. Therefore, we set up a system of equations,
 
 \begin{align*} b &=
 &= \left[\begin{array}{c} (nT)^{-1}\sum_{i,t}\hat \e_{n,it}^{4} \\ (n(T-1)^{-1}\sum_{i,t>1}\hat \e_{n,it}^{2}\hat \e_{n,i(t-1)}^{2} \\ \vdots \\ n\sum_{i, t \geq T}\hat \e_{it}^{2}\hat \e_{n,i(t-(T-1)}^{2}\end{array}\right] \end{align*} 
 
 $$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1}\end{array}\right]$$
 
-And finally a matrix
 
-$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{tt,1} & \bar{\phi}_{tt,2} & \dots & \bar{\phi}_{tt,T-1} \\
-\bar{\phi_{t(t-1),1}} & \ddots & & \\
+$$\phi = \left[\begin{array}{c} \bar{\phi}_{0} \\ \bar{\phi}_{1} \\ \vdots \\ \bar{\phi}_{T-1}\end{array}\right]$$
+
+And finally the matrix
+
+$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{1,1} & \bar{\phi}_{1,2} & \dots & \bar{\phi}_{1,T-1} \\
+\bar{\phi}_{2,1} & \ddots & & \\
 \vdots \\
- \bar{\phi}_{(t-(T-1))(t-(T-1)),1} & \dots & \dots & \bar{\phi}_{(t-(T-1))(t-(T-1)),T-1}
+ \bar{\phi}_{T-1,1} & \dots & \dots & \bar{\phi}_{T-1,T-1}
 \end{array}\right]$$
 
-With $\bar \phi_{ij}$ as the mean by summing over all $i, t > s$ in equation \ref{estVar}. Now note that $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the summations with the invertible matrix $\phi$ we get our results.
+With $\bar{\phi}_{i,j}$ is the mean by summing over all $i, t > s$ in equation \ref{estVar}. Now as $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the Lemma \ref{convProb} with the invertible matrix $\phi$ we get our results.
 
 $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 \end{proof}
 
 
 \begin{lemma}\label{convProb}
-Given $t \in \{1,\dots,T\}$, and $s \in \{t-T,\dots,T\}$, then,
+Let the data come from equation (\ref{eq:data}) and assumptions \ref{randomArray} and \ref{Rn} hold. Then we can express the residual estimators
+$$(n(T-s))^{-1}\sum_{i}\sum_{t > s}\hat \e_{n,it}\hat \e_{n,i(t-s)} = \sum_{j = 0}^{T-1}\alpha_{j}\bar{\phi}_{s,j}+\sigma^{4}\bar{\psi}_{s}$$
 
-$$(n(T-s))^{-1}\sum_{i}\sum_{t > s}\hat \e_{n,it}\hat \e_{n,i(t-s)} = \sum_{j = 0}^{T-1}\alpha_{j}\bar \phi_{ts,j}+\sigma^{4}\bar \psi_{ts}$$
+For any given $t,(t-s)$ pair.
 \end{lemma}
 
 \begin{proof}[Proof of Lemma \ref{convProb}]
