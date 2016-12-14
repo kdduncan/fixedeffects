@@ -52,6 +52,28 @@
 \DeclareMathOperator{\M}{M_{g}}
 \DeclareMathOperator{\bA}{\mathbf{A}}
 
+% Add version information to headers
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\renewcommand{\sectionmark}[1]{\markboth{}{\footnotesize{\thesection. #1}}}
+\renewcommand{\subsectionmark}[1]{\markboth{}{\footnotesize{\thesubsection. #1}}}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\fancyhead[LE,LO]{\textit{\footnotesize{\nouppercase{\rightmark}}}}
+\rhead{\footnotesize{\textit{\VERSION}}}
+
+% Check if shell commands can be executed
+\ifnum\pdfshellescape=1
+% Yes, enabled
+\usepackage{bashful}
+\newcommand{\VERSION}{\splice{echo `git log -1 --date=short --format=\%cd`},
+  version\splice{echo `git describe --tags`}}
+\else
+% No, disabled
+\newcommand{\VERSION}{\today}
+\fi
+\date{\VERSION}
+
 
 \begin{document}
 
@@ -151,20 +173,20 @@ Finally we nest this hypothesis in a sequence of asymptotically well behaved hyp
 $\{R_{n}\}$ is a sequence of $q_{n} \times K+nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
 \end{assumption}
 
-\subsection{Distribution of $\hat F$ and Asymptotic Correction}
+\subsection{Asymptotic Behavior of  $\hat F$ and Asymptotic Correction}
 
-Theorem \ref{asymnorm} shows under our asymptotic framework that the F-statistic convergences to a Normal distribution that is asymptotically invalid. Under our asymptotic framework $lim_{n} q_{n}/n \to \rho$. Further, define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $T(i-1)+1$ row and $T(j-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(i-1)T+t,(j-1)T+s}$. The F-test we wish to test follows from \cite{Hay:00}, where $SSR_{n,x}$ denotes the sum of square residuals for either the unrestricted or restricted models.
+Theorem \ref{asymnorm} shows under our asymptotic framework that the F-statistic convergences to a Normal distribution that is asymptotically invalid. Under our asymptotic framework $lim_{n} q_{n}/n \to \rho$. Further, define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $T(i-1)+1$ row and $T(j-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(i-1)T+t,(j-1)T+s}$. The F-test we wish to test follows from \cite{Hay:00}, where $SSR_{n,ur}$ denotes the sum of square residuals for the unrestricted model, and $SSR_{n,r}$ the sum of square residuals for the restricted model.
 
 \begin{align*} \hat F_{n} &=  \frac{(SSR_{nr}-SSR_{n,ur})/q_{n}}{SSR_{n,ur}/(n(T-L)-K)}\\
-&= \frac{(R_{n}\hat \theta_{n} -r_{n})'[R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}']^{-1}(R_{n}\hat \theta_{n}-r_{n})/q_{n}}{\be_{n}'\be_{n}/(n(T-L)-K)} \end{align*}
+&= \frac{(R_{n}\hat \theta_{n} -r_{n})'[R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}']^{-1}(R_{n}\hat \theta_{n}-r_{n})/q_{n}}{\be_{n}'(\I-\bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}')\be_{n}/(n(T-L)-K)} \end{align*}
 
-\cite{Cal:11} and \cite{Ana:12} show that when errors are Normally distributed and the number of restrictions grows with the number of observations that $q_{n}^{1/2}(\hat F_{n}-1) \to^{d} N(0,2(1+q_{n}/(n-k)))$, where $k$ here denotes the total number of regressors in the model. We show that by including conditional time series heteroskedasticity, that the F-test is no longer asymptotically valid.
+\cite{Cal:11} and \cite{Ana:12} show that when errors are Normally distributed and the number of restrictions grows with the number of observations such that $\lim q_{n}/n \to \rho$, that $q_{n}^{1/2}(\hat F_{n}-1) \Rightarrow N(0,2(1+\rho))$. We show that by including conditional time series heteroskedasticity, that this limiting distribution is no longer asymptotically valid.
 
 \begin{theorem}\label{asymnorm}
 
 Suppose the data is drawn from equation (\ref{eq:data}) and that assumptions \ref{randomArray} and \ref{Rn} are met, and the null hypothesis (\ref{eq:null}) holds. Then,
 
-\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,  2(1+\rho/(T-L))) \end{equation}
+\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \Rightarrow N(0,  2(1+\rho/(T-L))) \end{equation}
 
 with
 
@@ -185,38 +207,40 @@ Due to serial dependence, $\alpha_{t-s} - \sigma^{4}$ may be less than or greate
 
 The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (\cite{Cal:11}). A number of papers that have relied on normal approximations tend to perform poorly in finite samples. Instead $\omega_{n}$ re-weights the statistic to have the asymptotic distribution of the F-distribution when $n, q_{n} \to \infty$. Re-weighting in such a fashion allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution under the modified statistic. The resulting test statistic is nearly identical to the one proposed in \cite{Cal:11} with a variance term that additionally controls for possible serial dependence in the error structure.
 
-$$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n})) \approx F(q_{n},n(T-L)-K)$$
+$$\omega_{n}[\hat F_{n} - 1]+1 \Rightarrow N(1,2(1+c_{n})) \approx F(q_{n},n(T-L)-K)$$
 
 \begin{theorem} \label{theoryTestStat}
-Suppose the assumptions hold. Then, under(\ref{eq:null}),
+Suppose the assumptions hold. If (\ref{eq:null}) holds, define the random variable
 
-$$G_{n} = \omega_{n}\hat F_{n}+(1-\omega_{n}) \to^{d} N(1,2(1+\rho/(T-L))$$
+$$G_{n} = \omega_{n}\hat F_{n}+(1-\omega_{n})$$
 
-then $P(G_{n} > z_{n,\alpha}) \to \alpha$ where $z_{n,\alpha}$ is the $(1-\alpha)$ critical value of the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
+Then,
+
+$$G_{n} \Rightarrow  N(1,2(1+\rho/(T-L)) $$
+
+And, by Theorem \ref{asymnorm}, $P(G_{n} > z_{n,\alpha}) \to \alpha$ with $z_{n,\alpha}$ being the $(1-\alpha)$ critical value of the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
 \end{theorem}
 
 \subsection{Estimation}
 
-In this section we show that there exists a feasible test statistic $\hat G_{n}$ using sample data. Assumption \ref{randomArray} provides conditions for the fixed effect estimator for $\beta$ to be asymptotically consistent (\cite{Wol:10} pg 300). However the estimates for individual specific regressors are unbiased but inconsistent for fixed-T asymptotics for linear models. We can explicitly show this estimation error. By the Frisch-Waugh-Lovell theorem, rather than estimating $\beta$ and $\gamma$ directly with Ordinary Least Squares, we can estimate each set of parameters separately by taking the within transformation subject to the other regressors. Define the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the estimators for $\beta$ and $\bg$ can be written as,
+In this section we show that there exists a feasible test statistic $\hat G_{n}$ using sample data. Assumption \ref{randomArray} provides conditions for the fixed effect estimator for $\beta$ to be asymptotically consistent (\cite{Wol:10} pg 300). However the estimates for individual specific regressors are unbiased but inconsistent for fixed-T asymptotics for linear models. We can explicitly show this estimation errors. Define the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. By the Frisch-Waugh-Lovell Theorem, we can estimate $\beta$ and $\gamma$ separately, where
 
 \begin{align*}
-\hat \beta &= (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n} \\
-&= (\tilde \bX_{n}'\tilde \bX_{n})^{-1}\tilde \bX_{n}\tilde \by_{n} \end{align*}
+\hat \beta^{FE} &= (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n} \\
+           &= (\tilde \bX_{n}'\tilde \bX_{n})^{-1}\tilde \bX_{n}\tilde \by_{n} \\
+\hat{\bg}^{FE} &= (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n} M_{\bX_{n}} \by_{n} \end{align*}
 
-and the corresponding estimator of $\bg$ is,
-
-$$\hat{\bg} = (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n} M_{\bX_{n}} \by_{n}$$
-
-However, as the sample size grows, the performance of $\hat{\bg}$ does not improve, and we get persistent estimation error,
+Also as the sample size grows, the performance of $\hat{\bg}$ does not improve, and we get persistent estimation error,
 
 $$\lim_{n \to \infty} \hat \gamma_{i}^{FE} - \gamma_{i} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}$$
 
-As a result the expected values of our residuals do not have the same expected values as those from the sample. We can rewrite this estimation error in the following way,
+As a result the expected values of our residuals do not have the same expected values as those from the sample. Further, this estimation is the same as the estimator $\hat \theta = [\hat \beta \hat \gamma] = (\bW_{n}'\bW_{n})^{-1}\bW_{n}\by_{n}$. Therefore,
 
 \begin{align*}
-\lim_{n \to \infty} \hat \e_{it} &= \e_{it}-x_{it}(\hat \beta^{FE}- \beta)-z_{it}(\hat \gamma_{i}^{FE}- \gamma_{i}) \\
-&= \e_{it}-z_{it}(\hat \gamma^{FE}- \gamma_{i}) \\
-&= \e_{it} - z_{it}(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}
+  \lim_{n \to \infty} \hat \e_{it} &= e_{it} - w_{it}(\theta - \hat theta) \\
+                                   &= e_{it} - x_{it}(\beta - \hat \beta^{FE})-z_{it}(\gamma - \hat \gamma_{i}^{FE}) \\
+                                   &= \e_{it}-z_{it}(\hat \gamma^{FE}- \gamma_{i}) \\
+                                   &= \e_{it} - z_{it}(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}                        
  \end{align*}
 
 Then,
@@ -364,18 +388,18 @@ This last equality follows from the fact that $A$ is designed to be an matrix wi
 \begin{lemma} \label{LemA1}
 Let the assumptions hold. Then,
 
-\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \Rightarrow N(0,1)
 \end{equation}
 
 and
 
 \begin{equation}
-\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-L)-K)\sigma^{2}}{\Var(\be_{n}\p(\I-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-L)-K)\sigma^{2}}{\Var(\be_{n}\p(\I-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \Rightarrow N(0,1)
 \end{equation}
 \end{lemma}
 
 \begin{proof}[Proof of Lemma \ref{LemA1}]
-The proof of Lemma \ref{LemA1} is nearly identical to that in \cite{Cal:11}. Further, the two proofs are nearly identical, so we only show the asymptotic normality of the first equation. For a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the norm of a matrix $C = \{c_{ij}\}$. 
+The proof of Lemma \ref{LemA1} is nearly identical to that in \cite{Cal:11}. We show the asymptotic normality of the first equation as the arguments are identical between both equations. For a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the norm of a matrix $C = \{c_{ij}\}$. 
 
 \begin{equation}\label{eq:lemA1clt}  q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\left(\e_{n,i}\p P_{n,ii}^{*}e_{n,i}-\frac{\sigma^{2}}{n}\sum_{t}P_{n,ii,tt}\right) +\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}\end{equation}
 
@@ -404,7 +428,7 @@ Then define,
 
 $$\xi_{n}^{2} = 4\Var(q_{n}^{-1/2}\sum_{i=2}^{n}\sum_{j<i}\be_{n,i}'P_{n,ij}^{*}\be_{n,j} \mid \bW_{n})$$
 
-We assume that $\xi_{n}^{2}$ remains is positive, if not, the second term in equation (\ref{eq:lemA1clt}) is zero almost surely and disappears and the proof is complete. We next invoke Lemma \ref{deJong}, which generalizes \cite{deJ:87}) Theorem 5.2 to independent random vectors. Under this Lemma, $q_{n}^{1/2} 2\sum_{i=2}^{n}\left(\be_{n,i}\sum_{j < i}P_{n,ij}\be_{n,j}\right) \to N(0,1)$ as long as there exists a sequence $\{M_{n}\}_{n=1}^{\infty}$ such that $M_{n} \to \infty$ and the following three conditions hold,
+We assume that $\xi_{n}^{2}$ remains positive, if not, the second term in equation (\ref{eq:lemA1clt}) is zero almost surely and disappears and the proof is complete. Now, by  Lemma \ref{deJong}, which generalizes \cite{deJ:87}) Theorem 5.2 to independent random vectors, we show that this equation follows a central limit theorem. Under this Lemma, $q_{n}^{1/2} 2\sum_{i=2}^{n}\left(\be_{n,i}\sum_{j < i}P_{n,ij}\be_{n,j}\right) \to N(0,1)$ as long as there exists a sequence $\{M_{n}\}_{n=1}^{\infty}$ such that $M_{n} \to \infty$ and the following three conditions hold,
 
 \begin{enumerate}
 \item $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
@@ -442,7 +466,7 @@ $$ \sigma(n)^{-2}\max_{1 \leq i \leq n}\mu_{i}^{2} \to 0,\ n \to \infty$$
 
 Then,
 
-$$\sigma(n)^{-1}W(n) \to^{d} N(0,1),\ n \to \infty$$
+$$\sigma(n)^{-1}W(n) \Rightarrow N(0,1),\ n \to \infty$$
 \end{lemma}
 
 \begin{proof}[Proof of Lemma \ref{deJong}]
@@ -515,7 +539,7 @@ Straightforward, but careful, application of expectations and Assumption \ref{ra
 
 \begin{align}
 \begin{split}\label{estVar}
-&= \alpha_{s}\phi_{is,s}+\sum_{u}\alpha_{|t-u-s+v|}\phi_{is,|t-u-s+v|} +\sum_{u}\alpha_{|s-u|}\phi_{is,|s-u|}+\sum_{u,v}\alpha_{|u-v|}\phi_{is,|u-v|}+ \mu_{4}\phi_{s,0}+ \sigma^{4}\psi_{is}
+&= \alpha_{s}\phi_{its,s}+\sum_{u}\alpha_{|t-u-s+v|}\phi_{its,|t-u-s+v|} +\sum_{u}\alpha_{|s-u|}\phi_{its,|s-u|}+\sum_{u,v}\alpha_{|u-v|}\phi_{its,|u-v|}+ \mu_{4}\phi_{s,0}+ \sigma^{4}\psi_{its}
 \end{split}
 \end{align}
 
@@ -523,7 +547,7 @@ Where
 
 \begin{align*}
 \phi_{is,s} &= (1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,(t-s)(t-s)}+4P_{ii,tt}P_{ii,(t-s)(t-s)}+4P_{ii,t(t-s)}^{2} \\
-&\quad-2P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}-4P_{ii,tt}P_{ii,t(t-s)}^{2}+P_{ii,(t-s)(t-s)}^{2}-4P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)} \\
+&\quad-2P_{ii,tt}^{2}P_{ii,(-s)(t-s)}-4P_{ii,tt}P_{ii,t(t-s)}^{2}+P_{ii,(t-s)(t-s)}^{2}-4P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)} \\
 &\quad-2P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+\sum_{u}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}^{2})\\
 \phi_{is,|t-u-s+v|}  &= (P_{ii,t(t-u)}^{2}-2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-s)}-4P_{ii,t(t-u)}P_{ii,t(t-s)}P_{ii,(t-s)(t-u)}) \\
 \phi_{is,|s-u|} &= (P_{ii,(t-s)(t-u)}^{2}-4P_{ii,t(t-u)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)t}-2P_{ii,tt}P_{ii,(t-s)(t-u)}^{2})\\
@@ -537,6 +561,10 @@ Where
 \end{align*}
 \normalsize
 
+Define $\phi'_{is,k} = \sum_{j, |j| = k} \phi_{is,j}$, then equation (\ref{estVar}) can be rewritten,
+
+$$\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n}) = \sum_{j}\alpha_{j}\phi_{is,j}'$$
+
 Then, Lemma \ref{convProb} shows that the sample means consistently estimates our population parameters $\mu_{4},\alpha_{1},....,\sigma^{2}$ as a linear function that is separable in parameters. We then have $T$ equations and $T$ unknowns. Therefore, we set up a system of equations,
 
 \begin{align*} b &= \left[\begin{array}{c} (nT)^{-1}\sum_{i,t}\hat \e_{n,it}^{4} \\ (n(T-1)^{-1}\sum_{i,t>1}\hat \e_{n,it}^{2}\hat \e_{n,i(t-1)}^{2} \\ \vdots \\ n\sum_{i, t \geq T}\hat \e_{it}^{2}\hat \e_{n,i(t-(T-1)}^{2}\end{array}\right] \end{align*} 
@@ -544,7 +572,7 @@ Then, Lemma \ref{convProb} shows that the sample means consistently estimates ou
 $$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1}\end{array}\right]$$
 
 
-$$\phi = \left[\begin{array}{c} \bar{\phi}_{0} \\ \bar{\phi}_{1} \\ \vdots \\ \bar{\phi}_{T-1}\end{array}\right]$$
+$$\psi = \left[\begin{array}{c} \bar{\psi}_{0} \\ \bar{\psi}_{1} \\ \vdots \\ \bar{\psi}_{T-1}\end{array}\right] = \left[ \begin{array}{c} n^{-1}\sum_{i} \psi_{i1} \\ n^{-1}\sum_{i} \psi_{i2} \\ \vdots \\ n^{-1}\sum_{i} \psi_{i(T-1)} \end{array} \right]$$
 
 And finally the matrix
 
@@ -554,7 +582,11 @@ $$\boldsymbol{\phi} = \left[\begin{array}{cccc} \bar{\phi}_{1,1} & \bar{\phi}_{1
  \bar{\phi}_{T-1,1} & \dots & \dots & \bar{\phi}_{T-1,T-1}
 \end{array}\right]$$
 
-With $\bar{\phi}_{i,j}$ is the mean by summing over all $i, t > s$ in equation \ref{estVar}. Now as $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the Lemma \ref{convProb} with the invertible matrix $\phi$ we get our results.
+With 
+
+$$\bar{\phi}_{s,j} = (n(T-s))^{-1}\sum_{i}\sum_{t > s} \phi_{its,j}'$$ 
+
+is the mean by summing over all $i, t > s$ in equation \ref{estVar}. Now as $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the Lemma \ref{convProb} with the invertible matrix $\phi$ we get our results.
 
 $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 \end{proof}
