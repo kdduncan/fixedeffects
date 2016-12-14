@@ -91,7 +91,9 @@ Consider the basic linear panel data model with $n$ individuals and a fixed numb
 
 \begin{equation} \label{eq:indv} y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T \end{equation}
 
-Performing hypothesis tests over individual specific regressors can be useful when fixed effects carry meaningful insight into underlying research questions. However, estimators for individual effects are inconsistent and bias common parameters (\cite{Lan:00}), and in panel settings, error structures often exhibit serial dependence (\cite{Han:07}). Moreover, when estimating fixed effects directly the number of parameters in the model grows with the sample size such that common multiple hypothesis tests may no longer be asymptotically valid (\cite{Ana:12} \cite{Cal:11} \cite{OnY:14}). This paper shows that the regular F-test for linear hypotheses are no longer asymptotically valid under this framework. We then propose an alternative test statistic that accounts for these problems and generates an asymptotically valid test. We provide Monte Carlo evidence that the naive F-test over-rejects when there is positive serial dependence in the data as predicted by our theory.
+Performing hypothesis tests over individual specific regressors can be useful when fixed effects carry meaningful insight into underlying research questions. However, estimators for individual effects are inconsistent and bias common parameters (\cite{Lan:00}), and in panel settings error structures may exhibit serial dependence. Moreover, when estimating fixed effects directly the number of parameters in the model grows with the sample size such that common multiple hypothesis tests may no longer be asymptotically valid (\cite{Ana:12} \cite{Cal:11} \cite{OnY:14}). This paper provides a test statistic that accounts for these problems and generates an asymptotically valid test. We provide Monte Carlo evidence that the naive F-test over-rejects when there is positive serial dependence in the data as predicted by our theory.
+
+
 
 A simple example of our test is the linear model with a fixed intercept for each individual left as a dummy variable (\cite{Wol:10} pg. 304). This is a special case of the more general model presented in equation (\ref{eq:indv}). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
 
@@ -105,7 +107,9 @@ Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
 \begin{equation} \by = \beta_{0}+\bX\p\beta+\be \end{equation}
 
-This implies the null hypothesis $H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i$. As $n \to \infty$ the number of restrictions being tested increases at the same rate. Creating tests robust to non-normality and possible serial dependence of errors enables better application of F-tests to panel data settings. This paper is a minor extension of \cite{Cal:11} to panel data settings with conditional time series heteroskedasticity. Many of the proofs and methods employed are very similar. We show that the F-test converges to a standard normal distribution when the number of restrictions in the null hypothesis increases with the number of observations. Due to not imposing normality in the errors, there appears a non-negligible excess kurtosis term that needs to be accounted for, along with new terms that control for serial dependence between errors for each individual. Equivalently to \cite{Cal:11}, \cite{Ana:12}, and \cite{OnY:14}, this motivates a re-weighted statistic that converges to the F-distribution as the number of restrictions and observations is positive in the limit. As shown by \cite{BoB:95}, this distribution is asymptotically valid for the same critical values as the F-distribution. We then show using similar methods as \cite{Cal:11} that the bias imposed in our residual errors can be controlled for when constructing a feasible version of our proposed test. In Section \ref{theory} we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. In Section \ref{simulations} we provide Monte Carlo evidence that the F-test performs poorly with positive serial dependence in finite samples for a variety of panel sizes. Section \ref{conclusion} concludes. 
+This implies the null hypothesis $H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i$. As $n \to \infty$ the number of restrictions being tested increases at the same rate. Creating tests robust to non-normality and possible serial dependence of errors enables better application of F-tests to panel data settings. 
+
+This paper is a minor extension of \cite{Cal:11} and \cite{OnY:14} to panel data settings with conditional time series heteroskedasticity and generalized linear hypotheses for model \ref{eq:indv}. Many of the proofs and methods employed are very similar, or come directly from \cite{Cal:11}. Equivalently, in Section \ref{theory} we show that the F-test converges to a standard Normal distribution when the number of restrictions in the null hypothesis increases with the number of observations. Without imposing normality of errors excess kurtosis and serial dependence within individuals imply that the naive F-test may be either over or undersized as shown in \cite{OnY:14}. As employed in \cite{Cal:11}, \cite{Ana:12}, and \cite{OnY:14}, this motivates a re-weighted statistic that converges to the F-distribution as the number of restrictions and observations is positive in the limit. As shown by \cite{BoB:95}, this distribution is asymptotically valid for the same critical values as the F-distribution. We then use similar methods as \cite{Cal:11} to estimate and remove bias imposed in our residual errors for estimation of a feasible test statistic. In Section \ref{simulations} we provide Monte Carlo evidence that the F-test performs poorly with positive serial dependence in finite samples for a variety of panel sizes. Section \ref{conclusion} concludes. 
 
 \section{Limit Theory}\label{theory}
 
@@ -148,7 +152,7 @@ Our first assumption describes conditions such that regressors are independent o
 Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$.
 
 \begin{itemize}
-\item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. $\bX_{n,i}$ is $T \times K$, $\bZ_{n,i}$ is $T \times L$, with $L < T$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 4$ and $B\p > 0$ such that $E(| \e_{n,it}|^{r}) < B\p$ for all $i,t$ and $n$. 
+\item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. $\bX_{n,i}$ is $T \times K$, $\bZ_{n,i}$ is $T \times L$, with $L < T$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 0$ and $B\p > 0$ such that $E(| \e_{n,it}|^{4+r}) < B\p$ for all $i,t$ and $n$. 
 \item There exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ are less than $B$ and greater than $b$ for all $n$, 
 \item $\rank(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\rank(\E(\bZ_{n}'\bZ_{n})) = L$, $\rank(\bW_{n}'\bW_{n}) = K+L$.
 \item $\E(\e_{n,it}\mid \bW_{n}, \e_{n,i(t-1)},\ \e_{n,i(t-2)},\ ...) = 0$ for all $i,t$ and $n$.
@@ -209,8 +213,7 @@ $$\omega_{n}[\hat F_{n} - 1]+1 \Rightarrow N(1,2(1+c_{n})) \approx F(q_{n},n(T-L
 
 $$G_{n} = \omega_{n}(\hat F_{n}+(1-\omega_{n})$$
 
-Then, $G_{n} \Rightarrow N(1,1)$
-and $F_{n}(q_{n}, n(T-L)-K) \Rightarrow N(1,1)$
+Then, $G_{n} \Rightarrow N(1,2(1+\rho/(T-L)))$ and $F_{n}(q_{n}, n(T-L)-K) \Rightarrow N(1,2(1+\rho/(T-L)))$
 Therefore $P(G_{n} > z_{n\alpha}) \to \alpha$, with $z_{n,\alpha}$ being the $(1-\alpha)$ critical values of the F-distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
 \end{theorem}
 
@@ -327,6 +330,9 @@ The proposed test allows researchers to explore multiple hypotheses in models wi
 
 \section{Appendix}\label{appendix}
 
+As noted at the end of the Introduction. This paper is very similar to \cite{Cal:11}, and uses many of the same arguments they do throughout. Our Lemma's \ref{LemA1}, Theorem \ref{asymnorm}, Theorem \ref{theoryTestStat}, and Theorem \ref{estVarThrm} follow either similar general arguments or are pulled directly from \cite{Cal:11} Lemma's 2.A, Lemma 2.1, Theorem 2.2, and Lemma 2.3 respectively. \cite{Cal:11} relies in independence across observations, which we relax to independence across individuals. As a result, we provide new results for the variance structure that arises out of Assumption \ref{randomArray} in Lemma \ref{variance}, a generalization of \cite{deJ:87} to generate a central limit theorem for panel data in Lemma \ref{deJong}, and a feasible statistic that holds for general $T$ in Lemma's \ref{auto} that generalizes the method employed in \cite{Cal:11}.
+
+
 \begin{lemma} \label{variance}
 Let the assumptions hold. Next, define $\bA = (P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))$. Then, for each $n$, we have:
 
@@ -379,16 +385,21 @@ This last equality follows from the fact that $A$ is designed to be an matrix wi
 \end{proof}
 
 \begin{lemma} \label{LemA1}
-Let the assumptions hold. Then,
+Let the assumptions hold.  Define,
 
-\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \Rightarrow N(0,1)
-\end{equation}
+\begin{align*}
+ &P_{n}^{*} =  \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}'\\
+&P_{n} =\bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
+\end{align*}
 
-and
+Then,
 
-\begin{equation}
-\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-L)-K)\sigma^{2}}{\Var(\be_{n}\p(\I-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \Rightarrow N(0,1)
-\end{equation}
+\begin{align*} &\frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \Rightarrow N(0,1) \\
+\\
+&\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-L)-K)\sigma^{2}}{\Var(\be_{n}\p(\I-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \Rightarrow N(0,1)
+\end{align*}
+
+for fixed $T$ and $n \to \infty$
 \end{lemma}
 
 \begin{proof}[Proof of Lemma \ref{LemA1}]
@@ -404,7 +415,7 @@ Each term is independent with mean zero. Further,
 
 $$|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}| \leq ||\be_{n,i}||^{2} ||P_{n,ii}^{*}|| \leq ||\be_{n,i}||^{2}$$
 
-as, $P_{n,ii}^{*}$ is a sub-matrix of an orthogonal projection matrix which have norm equal to 1. Therefore, as $\e_{n,it}$ has bounded $r$th moments, by Minkowski's inequality, for some $\nu > 0$,
+as, $P_{n,ii}^{*}$ is a sub-matrix of an orthogonal projection matrix which have norm equal to 1. Therefore, as $\e_{n,it}$ has bounded $4$th moments, by Minkowski's inequality, for some $r > \nu > 0$,
 $$ \left(\E\left(\big| \sum_{t}^{T}\e_{it}^{2}\big|^{2+\nu}\right)\right)^{\frac{1}{2+\nu}} \leq \sum_{t=1}^{T}\{\E(|\e_{n,it}^{2}|^{2+\nu}\}^{\frac{1}{2+\nu}}$$
 
 then,
@@ -444,7 +455,7 @@ Thus
 
 $$\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \leq \xi_{n}^{-2}M_{n}$$
 
-and the first condition is satisfied for any $M_{n}$ such that $\xi_{n}^{-2}M_{n} \to 0$. By assumption \ref{randomArray} $\e_{n,it}$ has bounded $r$th moments and $M_{n} \to \infty$, and the condition is met by construction. For the last criteria, we know $P_{n}^{*}$ has eigenvalues of 1 and 0 only. Further, as $P_{n}^{*}$ is a is a block triangular matrix, we know that the eigenvalues of $P_{n}^{*}$ are the combined eigenvalues of its blocks, which in turn are either 1 or 0. Therefore,
+and the first condition is satisfied for any $M_{n}$ such that $\xi_{n}^{-2}M_{n} \to 0$. By assumption \ref{randomArray} $\e_{n,it}$ has bounded $4+r$th moments and $M_{n} \to \infty$, and the condition is met by construction. For the last criteria, we know $P_{n}^{*}$ has eigenvalues of 1 and 0 only. Further, as $P_{n}^{*}$ is a is a block triangular matrix, we know that the eigenvalues of $P_{n}^{*}$ are the combined eigenvalues of its blocks, which in turn are either 1 or 0. Therefore,
 
 $$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n})| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
 
