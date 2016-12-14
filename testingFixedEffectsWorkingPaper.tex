@@ -105,11 +105,7 @@ Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
 
 \begin{equation} \by = \beta_{0}+\bX\p\beta+\be \end{equation}
 
-This implies the null hypothesis $H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i$. As $n \to \infty$ the number of restrictions being tested increases at the same rate. Creating tests robust to non-normality and possible serial dependence of errors enables better application of F-tests to panel data settings. This paper builds on the literature exploring the F-test for ANOVA models. \cite{BoB:95} show that when the number of regressors to the number of observations is positive in the limit and the errors are homoskedastic the F-test converges to a Normal distribution over the traditional Chi-squared limiting distribution, but that the exact F-distribution critical values still yields an asymptotically valid test. \cite{Bat:04} study the F-test for heteroskedasticity across multi-factor fixed effects but without additional covariates. \cite{AnP:04} develop a test statistic for ANOVA models with covariates and either balanced or unbalanced design matrices under observation level heteroskedasticity. \cite{WnA:04}) develop rank alternatives for ANOVA tests under both homoskedastic and heteroskedastic error structures.
-
-\cite{Cal:11} derive a modified F-test for regression models that behaves asymptotically well under both increasing and fixed number of regressors asymptotics for homoskedastic data. \cite{Ana:12} show that the "exact" F-test is asymptotically valid, but that both the LM and Wald test require linear transformations to have asymptotically valid performance. \cite{OnY:06} \cite{OnY:14} create a test for individual fixed effects in panel data models with additional covariates under both homoskedastic and heteroskedastic data structures, but restrict their test to the specific hypothesis of individual fixed effects jointly being the pooled OLS constant. \cite{CJN:16} show that Eicker-White style heteroskedastic standard errors are inconsistent unless the number of covariates is a decreasing fraction of the number of observations.
-
-This paper extends the literature by allowing both time series heteroskedasticity and general linear hypotheses in testing models with fixed effects. We use symmetry in the error process across individuals to generate a feasible test statistic in the presence of heteroskedasticity. In Section \ref{theory} we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. In Section \ref{simulations} we provide Monte Carlo evidence that the F-test performs poorly with positive serial dependence in finite samples for a variety of panel sizes. Section \ref{conclusion} concludes.
+This implies the null hypothesis $H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i$. As $n \to \infty$ the number of restrictions being tested increases at the same rate. Creating tests robust to non-normality and possible serial dependence of errors enables better application of F-tests to panel data settings. This paper is a minor extension of \cite{Cal:11} to panel data settings with conditional time series heteroskedasticity. Many of the proofs and methods employed are very similar. We show that the F-test converges to a standard normal distribution when the number of restrictions in the null hypothesis increases with the number of observations. Due to not imposing normality in the errors, there appears a non-negligible excess kurtosis term that needs to be accounted for, along with new terms that control for serial dependence between errors for each individual. Equivalently to \cite{Cal:11}, \cite{Ana:12}, and \cite{OnY:14}, this motivates a re-weighted statistic that converges to the F-distribution as the number of restrictions and observations is positive in the limit. As shown by \cite{BoB:95}, this distribution is asymptotically valid for the same critical values as the F-distribution. We then show using similar methods as \cite{Cal:11} that the bias imposed in our residual errors can be controlled for when constructing a feasible version of our proposed test. In Section \ref{theory} we develop limit theory showing that the F-test will not have the proper size under conditional time series heteroskedasticity. We then propose an alternative test statistic that performs asymptotically well. In Section \ref{simulations} we provide Monte Carlo evidence that the F-test performs poorly with positive serial dependence in finite samples for a variety of panel sizes. Section \ref{conclusion} concludes. 
 
 \section{Limit Theory}\label{theory}
 
@@ -209,16 +205,13 @@ The term $c_{n}$ here is designed in such a way to mirror the asymptotic varianc
 
 $$\omega_{n}[\hat F_{n} - 1]+1 \Rightarrow N(1,2(1+c_{n})) \approx F(q_{n},n(T-L)-K)$$
 
-\begin{theorem} \label{theoryTestStat}
-Suppose the assumptions hold. If (\ref{eq:null}) holds, define the random variable
+\begin{theorem} \label{theoryTestStat}Suppose the assumptions hold. Then, define the random variable as
 
-$$G_{n} = \omega_{n}\hat F_{n}+(1-\omega_{n})$$
+$$G_{n} = \omega_{n}(\hat F_{n}+(1-\omega_{n})$$
 
-Then,
-
-$$G_{n} \Rightarrow  N(1,2(1+\rho/(T-L)) $$
-
-And, by Theorem \ref{asymnorm}, $P(G_{n} > z_{n,\alpha}) \to \alpha$ with $z_{n,\alpha}$ being the $(1-\alpha)$ critical value of the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
+Then, $G_{n} \Rightarrow N(1,1)$
+and $F_{n}(q_{n}, n(T-L)-K) \Rightarrow N(1,1)$
+Therefore $P(G_{n} > z_{n\alpha}) \to \alpha$, with $z_{n,\alpha}$ being the $(1-\alpha)$ critical values of the F-distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
 \end{theorem}
 
 \subsection{Estimation}
@@ -546,24 +539,24 @@ Straightforward, but careful, application of expectations and Assumption \ref{ra
 Where
 
 \begin{align*}
-\phi_{is,s} &= (1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,(t-s)(t-s)}+4P_{ii,tt}P_{ii,(t-s)(t-s)}+4P_{ii,t(t-s)}^{2} \\
+\phi_{its,s} &= (1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,(t-s)(t-s)}+4P_{ii,tt}P_{ii,(t-s)(t-s)}+4P_{ii,t(t-s)}^{2} \\
 &\quad-2P_{ii,tt}^{2}P_{ii,(-s)(t-s)}-4P_{ii,tt}P_{ii,t(t-s)}^{2}+P_{ii,(t-s)(t-s)}^{2}-4P_{ii,t(t-s)}^{2}P_{ii,(t-s)(t-s)} \\
 &\quad-2P_{ii,tt}P_{ii,(t-s)(t-s)}^{2}+\sum_{u}P_{ii,tt}^{2}P_{ii,(t-s)(t-s)}^{2})\\
-\phi_{is,|t-u-s+v|}  &= (P_{ii,t(t-u)}^{2}-2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-s)}-4P_{ii,t(t-u)}P_{ii,t(t-s)}P_{ii,(t-s)(t-u)}) \\
-\phi_{is,|s-u|} &= (P_{ii,(t-s)(t-u)}^{2}-4P_{ii,t(t-u)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)t}-2P_{ii,tt}P_{ii,(t-s)(t-u)}^{2})\\
-\phi_{is,|u-v|} &= (2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-v)}^{2}+2P_{ii,t(t-u)}P_{ii,t(t-v)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)(t-v)}) \\
-\phi_{is,0} &= (P_{ii,t(t-s)}^{2}-2P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}+P_{ii,(t-s)t}P_{ii,(t-s)t} \\
+\phi_{its,|t-u-s+v|}  &= (P_{ii,t(t-u)}^{2}-2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-s)}-4P_{ii,t(t-u)}P_{ii,t(t-s)}P_{ii,(t-s)(t-u)}) \\
+\phi_{its,|s-u|} &= (P_{ii,(t-s)(t-u)}^{2}-4P_{ii,t(t-u)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)t}-2P_{ii,tt}P_{ii,(t-s)(t-u)}^{2})\\
+\phi_{its,|u-v|} &= (2P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-v)}^{2}+2P_{ii,t(t-u)}P_{ii,t(t-v)}P_{ii,(t-s)(t-u)}P_{ii,(t-s)(t-v)}) \\
+\phi_{its,0} &= (P_{ii,t(t-s)}^{2}-2P_{ii,t(t-s)}P_{ii,t(t-s)}P_{ii,(t-s)(t-s)}+P_{ii,(t-s)t}P_{ii,(t-s)t} \\
 &\quad-2P_{ii,tt}P_{ii,(t-s)t}^{2}+\sum_{u}P_{ii,t(t-u)}^{2}P_{ii,(t-s)(t-u)}^{2}) \\
-\psi_{is} &= \sum_{j,u}(P_{ij,t(t-u)}-2P_{ij,t(t-u)}P_{ij,t(t-u)}P_{ii,(t-s)(t-s)}-2P_{ij,t(t-u)}P_{ii,t(t-s)}P_{ij,(t-s)(t-u)} \\
+\psi_{its} &= \sum_{j,u}(P_{ij,t(t-u)}-2P_{ij,t(t-u)}P_{ij,t(t-u)}P_{ii,(t-s)(t-s)}-2P_{ij,t(t-u)}P_{ii,t(t-s)}P_{ij,(t-s)(t-u)} \\
 &\quad-2P_{ii,t(t-s)}P_{ik,t(t-w)}P_{il,(t-s)(t-v)}-2P_{ij,tu}P_{ij,(t-s)(t-u)}P_{ii,(t-s)t} \\
 &\quad-2P_{ii,tt}P_{ij,(t-s)(t-u)}P_{ij,(t-s)(t-u)}-2P_{ij,t(t-u)}P_{ij,t(t-u)}P_{ik,(t-s)(s-v)}P_{ik,(t-s)(s-v)} \\
 &\quad+\sum_{k \neq j}^{n}\sum_{v}^{T}2P_{ij,t(t-u)}^{2}P_{ik,(t-s)(t-v)}^{2}+2P_{ij,t(t-u)}P_{ik,t(t-v)}P_{ij,(t-s)(t-u)}P_{ij,(t-s)(t-v)}))
 \end{align*}
 \normalsize
 
-Define $\phi'_{is,k} = \sum_{j, |j| = k} \phi_{is,j}$, then equation (\ref{estVar}) can be rewritten,
+Define $\phi'_{its,k} = \sum_{j, |j| = k} \phi_{its,j}$, then equation (\ref{estVar}) can be rewritten,
 
-$$\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n}) = \sum_{j}\alpha_{j}\phi_{is,j}'$$
+$$\E(\hat \e_{n,it}\hat \e_{n,i(t-s)} \mid \bW_{n}) = \sum_{j}\alpha_{j}\phi_{its,j}'+\sigma^{4}\phi_{it,j}$$
 
 Then, Lemma \ref{convProb} shows that the sample means consistently estimates our population parameters $\mu_{4},\alpha_{1},....,\sigma^{2}$ as a linear function that is separable in parameters. We then have $T$ equations and $T$ unknowns. Therefore, we set up a system of equations,
 
@@ -572,7 +565,7 @@ Then, Lemma \ref{convProb} shows that the sample means consistently estimates ou
 $$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1}\end{array}\right]$$
 
 
-$$\psi = \left[\begin{array}{c} \bar{\psi}_{0} \\ \bar{\psi}_{1} \\ \vdots \\ \bar{\psi}_{T-1}\end{array}\right] = \left[ \begin{array}{c} n^{-1}\sum_{i} \psi_{i1} \\ n^{-1}\sum_{i} \psi_{i2} \\ \vdots \\ n^{-1}\sum_{i} \psi_{i(T-1)} \end{array} \right]$$
+$$\psi = \left[\begin{array}{c} \bar{\psi}_{0} \\ \bar{\psi}_{1} \\ \vdots \\ \bar{\psi}_{T-1}\end{array}\right] = \left[ \begin{array}{c} nT^{-1}\sum_{i}\sum_{t} \psi_{it0} \\ (n(T-1))^{-1}\sum_{i}\sum_{t>1} \psi_{it1} \\ \vdots \\ n^{-1}\sum_{i}\sum_{t > T-1} \psi_{it(T-1)} \end{array} \right]$$
 
 And finally the matrix
 
@@ -586,7 +579,7 @@ With
 
 $$\bar{\phi}_{s,j} = (n(T-s))^{-1}\sum_{i}\sum_{t > s} \phi_{its,j}'$$ 
 
-is the mean by summing over all $i, t > s$ in equation \ref{estVar}. Now as $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the Lemma \ref{convProb} with the invertible matrix $\phi$ we get our results.
+$\bar{\phi}_{s,h}$ is the mean by summing over all $i, t > s$ in equation \ref{estVar}. Now as $\phi$ is a function of the data, and its terms are pulled from a matrix with full rank. From equation (\ref{estVar}) we see that the matrix has full column rank, as $P_{n}$ has full column rank, and the entries along each column are linear combinations from $P_{n}$ that differ across $t,(t-s)$ pairs. Therefore $\phi^{-1}$ exists and is unique. Combining the Lemma \ref{convProb} with the invertible matrix $\phi$ we get our results.
 
 $$\phi^{-1}(b-\hat \sigma^{2}\psi) = \alpha+o_{p}(1)$$
 \end{proof}
