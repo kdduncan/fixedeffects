@@ -1,0 +1,577 @@
+\documentclass{article}
+
+
+\usepackage{amsfonts}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[small]{caption}
+\usepackage{setspace}
+
+\usepackage[nottoc,notlot,notlof]{tocbibind}
+
+\bibliographystyle{apalike}
+
+\newtheorem{example}{Example}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\onehalfspacing
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{Rank}
+
+\newcommand{\Ps}{P^{*}}
+\newcommand{\I}{I_{nT}}
+\newcommand{\bs}{\bar{\sigma}_{n}^{2}}
+\newcommand{\e}{\epsilon_{it}}
+\newcommand{\ej}{\epsilon_{i(t-j)}}
+\newcommand{\hef}{\hat \epsilon_{it}^{*}\hat \epsilon_{is}^{*}\hat \epsilon_{iu}^{*}\hat \epsilon_{iv}^{*}}
+\newcommand{\ef}{\epsilon_{it}^{*}\epsilon_{is}^{*}\epsilon_{iu}^{*}\epsilon_{iv}^{*}}
+\newcommand{\he}{\hat \epsilon_{it}}
+\newcommand{\hej}{\hat \epsilon_{i(t-j)}}
+\newcommand{\be}{\boldsymbol{\epsilon}_{i}}
+\newcommand{\bejp}{\boldsymbol{\epsilon}_{j}^{\prime}}
+\newcommand{\ben}{\boldsymbol{\epsilon}_{n}}
+\newcommand{\es}{\boldsymbol{\epsilon}_{n}^{*}}
+\newcommand{\esp}{\boldsymbol{\epsilon}_{n}^{*\prime}}
+\newcommand{\esi}{\boldsymbol{\epsilon}_{i}^{*}}
+\newcommand{\esit}{\epsilon_{it}^{*}}
+\newcommand{\esis}{\epsilon_{is}^{*}}
+\newcommand{\esip}{\boldsymbol{\epsilon}_{i}^{*\prime}}
+\newcommand{\esj}{\boldsymbol{\epsilon}_{j}^{*}}
+\newcommand{\esjs}{\epsilon_{js}^{*}}
+\newcommand{\esjp}{\boldsymbol{\epsilon}_{j}^{*\prime}}
+
+\newcommand{\bep}{\epsilon_{i}\prime}
+
+\newcommand{\y}{y_{it}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bY}{\mathbf{Y}_{i}}
+\newcommand{\bYn}{\mathbf{Y}_{n}}
+
+\newcommand{\xp}{x_{it}^{\prime}}
+\newcommand{\x}{x_{it}}
+\newcommand{\xh}{x_{ith}}
+\newcommand{\dx}{\ddot{x}_{it}}
+\newcommand{\dX}{\ddot{\mathbf{x}}_{i}}
+\newcommand{\bX}{\mathbf{X}_{i}}
+\newcommand{\bXn}{\mathbf{X}_{n}}
+
+\newcommand{\zp}{z_{it}^{\prime}}
+\newcommand{\z}{z_{it}}
+\newcommand{\zh}{z_{ith}}
+\newcommand{\bZ}{\mathbf{Z}_{i}}
+\newcommand{\bZp}{\mathbf{Z}_{i}^{\prime}}
+\newcommand{\bPZ}{z_{it}(\mathbf{Z}_{i}^{\prime} \mathbf{Z}_{i})^{-1}\mathbf{Z}_{i}^{\prime}}
+\newcommand{\bZn}{\mathbf{Z}_{n}}
+
+\newcommand{\bWn}{\mathbf{W}_{n}}
+\newcommand{\bWnp}{\mathbf{W}_{n}^{\prime}}
+\newcommand{\PSW}{\bWnp(\bWnp\SnInv\bWn)^{-1}\bWn}
+
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma_{i}}
+\newcommand{\bg}{\boldsymbol{\gamma}_{n}}
+
+\newcommand{\Hnull}{ H_{0}:\ R_{n}\tn = r_{n}}
+\newcommand{\A}{\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp}
+\newcommand{\B}{I_{nT}-\Cn\PSW\Cn}
+\newcommand{\dn}{\left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1}
+\newcommand{\aj}{\alpha_{|j|}}
+\newcommand{\tn}{\theta_{n}}
+\newcommand{\Sn}{\Sigma_{n}}
+\newcommand{\SnInv}{\Sigma_{n}^{-1}}
+\newcommand{\C}{C_{n}}
+\newcommand{\Cnp}{C_{n}^{-1\prime}}
+\newcommand{\Cn}{C_{n}^{-1}}
+\newcommand{\q}{q_{n}}
+
+\newcommand{\Fn}{\frac{\esp\A\es/\q}{\esp(\B)\es/(n(T-L)-K)}}
+
+\newcommand{\FAn}{\frac{\esp A_{n} \es/\q}{\esp B_{n}\es/(n(T-L)-K)}}
+
+\begin{document}
+
+\title{Linear hypothesis tests for fixed effects with serially correlated panels}
+\author{Kevin D. Duncan}
+\maketitle
+
+\section{Introduction}
+
+[who am I writing for: econometricians/applied economists]
+
+Recent advances in econometrics have led to new methods in estimating understanding latent panel data structures, such as unobserved group assignment or coefficients that vary across the sample. Empowered with the development of large $n,T$ asymptotics developed by \cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16} show how to jointly estimate group assignment and group-specific fixed slopes. However, many researchers still do not have the large $T$ data sets required to make these methods feasible. Instead, with small $T$ panels, individual fixed effects cannot be consistently estimated but can hold desirable economic intuition. For examples, as outlined in \cite{MetAl:03} and \cite{CFR:14}, teacher value added is often estimated as a fixed effect, and inference over whether or not individual teacher value added is homogeneous across different groups may impact optimal hiring and funding practices.  Alternatively, researchers may break their data into subsamples and estimate the desired model on each subsample. This practice amounts to running the initial model on the entire sample with individual coefficients for each strata. In both cases the resulting total number of coefficients may end up to be a significant share of the overall sample. \cite{Hsi:14} Chapter 6 shows increasingly that studies are finding slope heterogeneity in panel data models.
+
+In both of these cases linear hypotheses offer an approach to perform tests on underlying grouping structure in panel structure, such as imposing restrictions on fixed effects to jointly be equal to a constant.\footnote{[in general, are step down multiple hypothesis approaches feasible here? I.e. nested multiple hypotheses leading to repeated F-tests with step down methods. However, the number of hypotheses here is really large]}  But, as the number of fixed effects grows with the sample size, the number of restrictions imposed by the hypothesis remains a positive share of the total sample size. In such cases, these tests no longer converge to the usual $\chi^{2}$ distribution (\cite{Ana:12}). This paper develops a new F-test for large $n$ fixed $T$ panel data models of the form,
+
+\begin{align}\label{eq:data} \y &= \xp\bb+\zp\g+\e \\ 
+\E(\e \ej) &= \alpha_{|j|} \quad \forall i; \quad \E(\e \epsilon_{k(t-j)})\quad  \forall k \neq i \forall j
+\end{align}
+
+Where $\zp$ is a set of regressors whose coefficient values vary across individuals, and $\xp$ are a set of regressors whose coefficients are shared across individuals, and hypotheses of the form,
+
+\begin{equation} R_{n}[\bb\ \gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]^{\prime} = r_{n} \end{equation}
+
+The resulting test statistic provides researchers a method of performing asymptotically valid inference on fixed effects and errors within individuals are serially correlated. Starting with the work of \cite{Hub:73}, there has been continued interest in developing test statistics for when the number of regressors to the number of observations remains positive in the limit. \cite{Cal:11} shows that when errors are homoskedastic, there exists modified F-tests that are asymptotically valid. By relaxing normality of errors, the variance is no longer that of the exact F-distribution, and then that the bias induced by estimation error can be estimated and controlled for. Similar work by \cite{OnY:06} and \cite{OnY:14} has bridged these methods to explicit panel data considerations. These papers work out hypothesis tests for the linear fixed effect model with additive individual heterogeneous constants testing the hypothesis that they are all equal to the pooled OLS constant. Orme and Yamagata work out these conditions for both homoskedastic errors, as well as conditionally heteroskedastic but serially uncorrelated errors.
+
+The second literature this relates back to is the estimation of generalized least squares panel estimators with fixed effects. \cite{Han:07} develops bias correction methods for FGLS estimation when errors follow a stationary AR(p) process under both fixed and increasing $T$ panels. Under this framework, first stage OLS estimation provides errors that using linear projection methods converge to a stable matrix when $T$ is fixed. This requires that $T > p/2$, and that the process is stationary. \cite{HaK:08} similarly show consistent estimation of GLS the variance covariance matrix for panels with unobserved heterogeneity by estimating a purposefully misspecified linear regression leaving out intercept terms for every individual, and then applying the usual annihilator matrix to the residuals. This leads to cleaned residuals, but only allowing consistent estimation of a $T-1 \times T-1$ variance covariance matrix.
+
+[more here]
+%In general, these results are limited. A more general study done by \cite{CJN:16} shows that broadly a \cite{whi:80}, or \cite{NaW:87} style heteroskedastic robust variance covariance matrix cannot be estimated when the number of regressors is not asymptotically negligible compared to the number of observations. Instead, our method rely on pooling information across individuals that are independent of each other. This motivates, for large $n$ small $T$, estimation of autocovariances by sample analog, such as in \cite{BnD:91}.
+
+\section{Asymptotic Theory}
+
+We assume the model for each individual is described by Equation \ref{eq:data}, where $\xp$ is a $1 \times K$ vector of variables whose coefficients do not vary across individuals, $\xp$ is a $1 \times L$ vector of variables whose coefficients differ across individuals.  Many papers treat the fixed effect regressors as non-random, for example \cite{Han:07} and \cite{Wool:05}, and include terms like intercepts and a time trend. We relax this assumption to be more general to carry over any exogenous regressor. We can stack this model for each individuals as,
+
+\begin{equation}\label{eq:stack} \bY = \bX\bb + \bZ\g +\be \end{equation}
+
+Where $\bY$ is a $T \times 1$ column vector, $\bX = \left[ \begin{array}{c} x_{i1}^{\prime} \\ x_{i2}^{\prime} \\ \vdots \\ x_{iT}^{\prime} \end{array}\right]$ is $T \times K$, etc. Define $\dx = (\x-\bPZ\bX)$. Next, we impose the following set of assumptions.]
+
+\begin{assumption}\label{asmp:dat}
+Let the data be generated by Equation (\ref{eq:data}).
+
+\begin{enumerate}
+\item $\e$ is a serially correlated process within each $i$, such that $\E(\e\ej \mid \bWn) = \aj$, and there exists an $r > 0$ such that $\E(\e^{4+r}) < \infty$ for all $i,t$
+\item $\{(\bX,\bZ), \be\}$ are i.i.d. across $i$.
+\item  $\rank(\sum_{t=1}^{T}\E[\dx\dx'] = \rank(\E[\dX\dX']) = K$ and $\rank(\E(\bZp\bZ)) = L, \forall i$. $\E(\bZp\bZ)$ is the same for all $i$.
+\item $\E(\e \mid \bWn ) = 0$, $\E(\be\bep \mid \bWn) = \Omega\quad \forall i$, $\E(\be\bejp \mid \bWn) = \mathbf{0} \quad \forall j \neq i$, $\Sn = I_{n} \otimes \Omega$ is positive definite.
+\item $\E[\xh^{4}] \leq \Delta < \infty$, $\E[\zh^{4}] \leq \Delta < \infty$.
+\end{enumerate}
+\end{assumption}
+
+These assumptions are relatively standard. The first imposes that errors are symmetrically serially correlated within each individual, but independent across them. It also imposes a higher order requirement on the error process. The second allows for general correlation between the two regressor sets (and thus, their coefficients). This setup includes common fixed effects and correlated random effect frameworks. The assumptions rule out lagged dependent variables. Compared to other papers, these assumptions allow for the error process to be non-stationary, and it doesn't impose that errors are multivariate normal. Condition \ref{asmp:dat}(3) implies that there can only be one time invariant regressor in the entire model specification. Finally,  condition \ref{asmp:dat}(5) implies that the cross product fourth moments exist, in particular by repeated Cauchy-Schwarz
+
+\begin{align*} \E(\ef) &\leq \E(|\ef|) \leq \left(\E(\epsilon_{it}^{4})\E(\epsilon_{is}^{4})\E(\epsilon_{iu}^{4})\E(\epsilon_{iv}^{4})\right)^{1/4} < \infty \end{align*}
+
+By stacking Equation (\ref{eq:data}) we generate the estimated model, where $\gamma_{n} = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$ and,
+
+$$\bZn =  \left[ \begin{array}{cccc}
+\mathbf{Z}_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & \mathbf{Z}_{2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & \mathbf{Z}_{n} \end{array} \right]$$
+
+\begin{align}\begin{split}\label{eq:model}  \bYn &= \bXn\bb + \bZn\bg+\ben \end{split} \\
+&= [\bXn\ \bZn][\bb\ \bg]^{\prime}+\ben \\
+&= \bWn \tn + \ben\end{align}
+
+Before getting into the nuts and bolts, we can outline the final procedure to motivate the following technical treatment.
+
+\begin{itemize}
+\item Estimate Equation \ref{eq:stack} with OLS.
+\item Estimate a positive definite matrix $\hat \Sigma_{n}$ using the residuals $\hat \epsilon_{it}$.
+\item Estimate Equation \ref{eq:gls} by FGLS by generating $\hat \Sigma_{n} = \hat C_{n}\hat C_{n}^{\prime}$.
+\item Calculate cross product fourth moments, $\E(\hef \mid \bWn)$ by the residuals $\hat \epsilon_{it}^{*}$.
+\item Calculate the F-test \ref{eq:Ftest} using the plug in variance estimator to pull from the relevant critical values from a $N(0,1)$ table.
+\end{itemize}
+
+Due to the presence of serial correlation the usual OLS estimator is no long the best linear unbiased estimator, and traditional F and t tests are invalid. Instead we propose a FGLS test statistic for large $n$, fixed $T$ panels. Since $\Sn$ is symmetric and positive definite, it can be decomposed into two symmetric sub-matrices,
+
+$$\Sn = \C^{\prime}\C$$
+
+Then we augment equation (\ref{eq:model}) by pre-multiplying by $\Cn$
+
+\begin{equation}\label{eq:gls} \Cn\bYn = \Cn\bWn\tn + \Cn\ben \end{equation}
+
+As a result, the GLS estimator is
+
+$$\hat \tn_{GLS} = (\bWnp\SnInv \bWn)^{-1}\bWnp \SnInv \bYn $$
+
+Based on this estimator, we aim to test hypotheses of the form,
+
+\begin{equation} \Hnull \end{equation}
+
+In practice, the most common hypotheses are in testing alternative grouping assignment. Recent work in large $n,T$ panels have looked to estimate both group assignment and group parameters jointly (Lin and Ng (2012), Su, Shi, and Phillips (2016)). However, under small $T$ asymptotics we cannot get consistent estimation of individual parameters, and, it may be that the number of groups is increasing with the sample size as well, such that even group parameters may not be estimated. As a result, our test statistic is a secondary hypothesis test to estimate 
+There are two cases. The first is that we are imposing hypotheses across a subset of parameters, and that as $n$ goes to infinity the number of restrictions imposed by $H_{0}$, $q_{n}$, remains fixed. The second is that we are imposing restrictions over all the fixed effects in the model for each $n$, in which case that as $n \to \infty, q_{n} \to \infty$. The asymptotic theory for the first case is well understood that the usual F-test converges to a $\chi_{q_{n}}^{2}$ distribution. So, we first develop GLS motivated F-tests as $n, q_{n} \to \infty$ with $T$ fixed. We then show that for large $n$, a feasible test exists. Let $\es = \Cn\ben$, the resulting infeasible F-statistic is
+
+\begin{align} \begin{split}\label{eq:Ftest} F_{n}^{infeas} &= \frac{(R_{n}\hat \tn_{GLS}-r_{n})^{\prime}(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}^{\prime})^{-1}(R_{n}\hat \tn_{GLS}-r_{n}) / q_{n}}{(\Cn\bYn - \Cn\bWn\hat \tn_{FGLS})^{\prime}(\Cn\bYn - \Cn\bWn\hat \tn_{FGLS})/ (n(T-L)-K)} \end{split} \\
+&= \Fn \end{align}
+
+Under $H_{0}$, we know that as $n, q_{n}$ jointly go to infinity, that the F-test becomes centered around $1$.
+
+\begin{proposition}\label{prop:mean1} For our infeasible F-statistic $F_{n}^{infeas}$, 
+$$\E(F_{n} \mid \bWn) = 1$$
+\end{proposition}
+
+As a result of Proposition \ref{prop:mean1}, we want to explore the behavior of the demeaned infeasible F-test to get a statistic centered at 0. Previous research has shown that under normality of errors, as $(n, \q) \to \infty$, that the F-test converges to a normal distribution with variance equivalent to the exact F-distribution, $\dn$. \cite{Cal:11} shows that by relaxing normality, this usual variance is wrong, and only holds under more general conditions when the fourth moments are zero. Under our framework we use GLS to normalize the variance to 1, and to remove correlation between off diagonal error terms. However, similar to \cite{Cal:11} we now retain a large number of cross product fourth moments in the asymptotic variance of $F_{n}^{infeas}$. We cement this with the following lemma.
+
+\begin{lemma}\label{lem:Fvar}
+
+Let Assumptions \ref{asmp:dat} hold. Define 
+\begin{align*} A_{n}^{*} &=  (A_{n} - d_{n} B_{n}) \\
+A_{n} &= \A \\
+B_{n} &= \B \\
+d_{n} &= \dn \\
+K_{n,stiv} &= \E(\ef \mid \bWn)\sum_{i}A_{ii,ts}^{*}A_{ii,uv}^{*}\end{align*}
+ Then, for a balanced panel with $n$ individuals observed $T$ time periods,
+
+\begin{align*}
+\Var(&\q^{-1/2}\esp A_{n}^{*}\es \mid \bWn) = \q^{-1}\sum_{s,t,u,v}K_{stiv}-3\q^{-1}\sum_{i}\sum_{t}A_{n,ii,tt} + 2(1+d_{n})
+\end{align*}
+\end{lemma}
+
+Due to Proposition \ref{prop:mean1} and \ref{lem:Fvar}, we now show convergence of distribution of the centered test statistic, $F_{n}^{infeas}-1$ when $(n, \q) \to \infty$.
+
+\begin{theorem}\label{thrm:Fnorm}
+Let Assumptions \ref{asmp:dat} hold. Then,
+
+\begin{equation}\label{eq:asmpnorm} \frac{\q^{1/2}}{\eta_{n}}\left(\FAn - 1\right) \Rightarrow N(0,1) \end{equation}
+
+With
+\begin{align*}
+\eta_{n}^{2} &= \sum_{s,t,u,v}K_{n,stuv} + 2(1+d_{n}) \\
+A_{n} &= \A \\
+B_{n} &= \B \\
+d_{n} &= \left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1\\
+\es &= \Cn\ben \\
+\end{align*}
+
+\end{theorem}
+
+
+\section{Estimation}
+
+we propose a FGLS method. this requires us to have a consistent estimator of $\Sn$. to accomplish this we estimate \ref{eq:model} with OLS, and use the residual errors to estimate the set of auto covariances and fourth moments. This procedure is similar to Calhoun (2011) in doing asymptotic expansions to carry out a large sample analytic correction.
+
+by OLS. From Greene (2012) p. 32-33, the OLS estimator for $\tn= (\bWnp\bWn)^{-1}\bWnp\bYn$ is equivalent to the partitioned regression,
+$$\hat \bb = (\bXn'M_{z}\bXn)^{-1}(\bXn'M_{z}\bYn)$$
+$$\g^{i} = (\bZp\bZ)^{-1}(\bZp(\bY-\bXn\hat \bb))$$ 
+
+Then the estimated errors
+
+\begin{align*}
+\he &= \y - \x\hat\bb-\z\hat \g^{i} \\
+&= (\x-\z(\bZp\bZ)^{-1}\bZp\bX)(\bb-\hat \bb)+\e-\z(\bZp\bZ)^{-1}\bZp\be
+\end{align*}
+
+As a result, for each $j = 0,...,T-1$ we get,
+
+\begin{lemma}\label{lem:errconv}
+As $n \to \infty$, and $T$ fixed, let $\hat \bb$ be the OLS estimate of $\bb$, and have the Assumptions hold. Then, $\hat \bb \to^{p} \bb$
+
+\end{lemma}
+(Log parsing issues. Disregard unless something else is wrong.)
+
+Now, we want to generate consistent estimators for our auto covariance terms $\alpha_{0},\dots,\alpha_{T-1}$. To do this we want to show that the sample auto covariances converge in probability to a function of our true auto covariance terms that can be expressed as an invertible series of equations. From Lemma \ref{lem:errconv},
+\begin{align*}
+\E(\he \hej \mid \bWn) &= \E\left((\e-\z(\bZp\bZ)^{-1}\bZp\be)(\e-\z(\bZp\bZ)^{-1}\bZp\be)\mid \bWn\right) \\
+&= \alpha_{|j|} - z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}bZ^{\prime}\alpha_{t-} - \z(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\alpha_{t-j-}-z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\
+\end{align*}
+
+Where $\alpha_{t-} = [\alpha_{|t-1|},...,\alpha_{|t-T|}]^{\prime}$. Then the sample analog is,
+
+
+\begin{align*}
+(nT)^{-1}\sum_{i}\sum_{t > j}\he \hej &= (nT)^{-1}\sum_{i}\sum_{t > j}\e \ej - (nT)^{-1}\sum_{i}\sum_{t > j}z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e \\
+&\quad- (nT)^{-1}\sum_{i}\sum_{t > j}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej + (nT)^{-1}\sum_{i}\sum_{t > j}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{i(t-j)} \\
+&= (nT)^{-1}\sum_{i}\sum_{t > j}\e \ej - (nT)^{-1}\sum_{i}\mathbf{Z}_{i,t-j}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e- \\
+&\quad (nT)^{-1}\sum_{i}\mathbf{Z}_{i,t}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej + (nT)^{-1}\sum_{i}\sum_{t > j}\mathbf{Z}_{i,t}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}\mathbf{Z}_{i,t-j} 
+\end{align*}
+
+Next we show that these terms converge to underlying parameters in probability.
+
+\begin{align}
+ \begin{split}\label{eq:ac1} &(nT)^{-1}\sum_{i}\sum_{t > j}\e \ej = \alpha_{j}+o_{p}(1) \end{split} \\
+ \begin{split}\label{eq:ac2} &(nT)^{-1}\sum_{i}\mathbf{Z}_{i,t-j}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e = \left(\frac{\sum_{i}\sum_{t > j}\mathbf{Z}_{i,t-j}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{nT}\right)\left(\frac{\sum_{t}\alpha_{t-}}{T}\right) + o_{p}(1) \end{split}\\
+ &(nT)^{-1}\sum_{i}\mathbf{Z}_{i,t}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej = \left(\frac{\sum_{i}\sum_{t > j}\mathbf{Z}_{i,t}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{nT}\right)\left(\frac{\sum_{t}\alpha_{t-j-}}{T}\right) + o_{p}(1)\\
+ &(nT)^{-1}\sum_{i}\sum_{t > j}\mathbf{Z}_{i,t}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}\mathbf{Z}_{i,t-j} = 
+\end{align}
+
+[notes: Handling this is weird, as I try to flush out a bit above, if my application of the LLN is correct. A less natural estimator, but that might have more desirable properties, is just to fix $t = 1$ and then take sums of the form
+
+$$n^{-1}\sum_{i=1}^{n}\hat \epsilon_{it}\hat \epsilon_{i(t-j)}$$
+
+Given the expected value calculated above, but this throws out an incredibly large amount of data for all the sample auto covariances besides for $\alpha_{|T-1|}$
+]
+
+The proof of \ref{eq:ac1} is immediate by weak law of large numbers. Define $\psi_{i} = \sum_{t} \e \ej $. Then, $\E(\psi_{i}) = \sum_{t} \E(\e \ej) = \sum_{t} \E(\E(\e \ej \mid \bWn)) = T\alpha_{|j|}$ by total law of expectation. Moreover, $\Var(\psi_{i}) = \E(\sum_{t} \e \ej)(\sum_{t} \e \ej) = \sum_{s,t,u,v} ..... < \infty$. 
+
+From this framework we see that the sample moments converge in probability to a linear equation that is a function of $\alpha$. That is,
+
+$$n^{-1}\sum_{i}\sum_{t > j}\he \hej = \sum_{p=0}^{T-1}\phi_{p,j}\alpha_{p}$$
+
+\begin{equation} a = \left( \begin{array}{c} (nT)^{-1}\sum_{i}\sum_{t > j}\he \he \\ (nT)^{-1}\sum_{i}\sum_{t > 1}\he \hej \\ \vdots \\ (nT) ^{-1}\sum_{i}\sum_{t = T}\he \hej \end{array}\right) \end{equation}
+
+\begin{equation} b = \left( \begin{array}{cccc} \phi_{0,0} & \phi_{1,0} & \dots & \phi_{T-1,0} \\ \phi_{0,1} & \phi_{1,1} & \dots & \phi_{T-1,1} \\ \dots & \ddots & & \\ \phi_{0,T-1} & \phi_{1,T-1} & \dots & \phi_{T-1,T-1} \end{array} \right) \end{equation}
+
+Then, we have
+
+$$ a = b \alpha$$
+
+As long as $b$ is invertible, then $b^{-1}a = \alpha$ generates consistent estimators of $\alpha$.
+
+\begin{itemize}
+\item Can we compare this to Hansen (2007)'s invertibility condition?
+\item Do basic example, e.g. individual fixed intercepts to check invertibility condition. Then $z_{it}$ is non-stochastic as well.
+\end{itemize}
+
+From Lemma \ref{lem:Fvar} to generate a feasible test statistic from Theorem $\ref{thrm:Fnorm},$ we next need to calculate $K_{n,stuv}$. The process we use is similar to our auto covariance terms, but is drawn from the GLS residuals. Note that $\esi = C_{n,it}\ben$, where $C_{n,it}$ is the $n(t-1)+t$ row of $\Cn$.
+
+\begin{align*}
+\E(\hef \mid \bWn) &= \E((\epsilon_{it}^{*} - z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\esi)(\epsilon_{i(t-j)}^{*} - z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\esi))^{\prime} \times \\
+&\quad (\epsilon_{i(t-k)}^{*} - z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\esi)(\epsilon_{i(t-l)}^{*} - z_{i(t-l)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\esi))^{\prime}  \mid \bWn) \\
+&= \E(\epsilon_{it}\epsilon_{i(t-j)}\epsilon_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn) \\
+& - \E(\epsilon_{it}\epsilon_{i(t-j)}\epsilon_{i(t-k)}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
+&- \E(\epsilon_{it}\epsilon_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(t-l)} \mid \bWn) \\
+&- \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}\epsilon_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn) \\
+&-\E(\z(\bZp\bZ)^{-1}\bZp\be\epsilon_{i(t-j)}\epsilon_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn) \\
+&+ \E(\epsilon_{it}\epsilon_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn)  \\
+&+ \E(\epsilon_{it}z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn) \\
+&+ \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}\epsilon_{i(t-k)}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}\epsilon_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn)  \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{i(t-l)} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{i(t-j)}\epsilon_{i(t-k)}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
+& - \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}\epsilon_{i(t-k)}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(t-l)} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn)
+\end{align*}
+
+Where again, this motivates the sample analog
+
+\begin{align*}
+stuff
+\end{align*}
+
+\section{Simulations}
+
+\bibliography{bibliography}
+
+\section{Technical Appendix}
+
+
+\begin{proof}[Proof of Proposition]
+We know $\E(\es) = 0$, and by usual expectations of a quadratic form (\cite{SnL:03}), we have
+
+\begin{align*} \E(&\esp\Cn\bWn(\bWnp\SnInv \bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp\es/q_{n} \mid \bWn) \\
+&= \tr(\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp\Sn)/q_{n} \\
+&= \tr((R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}')/q_{n} \\
+&= \tr((R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')/q_{n} = 1
+\end{align*}
+
+Similarly,
+\begin{align*}
+\E(\esp B_{n}\es/(n(T-L)-K) \mid \bWn) &= \tr(\B\es\esp)/(n(T-L)-K) \\
+&= \tr((\B)\Sn)/(n(T-L)-K) \\
+&= 1
+\end{align*}
+\end{proof}
+
+
+\begin{proof}[Proof of Lemma \ref{lem:Fvar}]
+
+A useful outcome of our parameterization is that the resulting error structure is equivalent to the identity matrix, $\E(\es\esp) = \Cn\Sn\Cnp = I_{nT}$, moreover,
+$$\Var(\esp A_{n}^{*}\es \mid \bWn) = \E\left((\esp A_{n}^{*} \es)^{2} \mid \bWn \right)-\E\left(\es A_{n}^{*} \esp \mid \bWn \right)^{2}$$
+
+Since $d_{n} \approx \q / (n(T-L)-K) $,
+\begin{align*} \E\left(\esp A_{n}^{*} \es \mid \bWn \right) &= \tr(A_{n}^{*} I_{nT}) \\
+&= \tr(A_{n}^{*}) = \tr(A_{n}-d_{n}B_{n}) \\
+&= \tr(A_{n})-d_{n}\tr(B_{n}) = q_{n}-d_{n}(n(T-L)-K) = q_{n} - q_{n} = 0 \end{align*}
+
+And, by symmetry of the errors across individuals,
+\begin{align*} \E\left((\esp A_{n}^{*} \es)^{2} \mid \bWn \right) &= \sum_{i}\E(\esip A_{n,ii}^{*}\esi\esip A_{n,ii}^{*}\esi  \mid \bWn) + 2\sum_{i=2}^{n}\sum_{j < i}\E(\esi A_{n,ij}^{*}\esjp \esi A_{n,ij}^{*}\esjp \mid \bWn) \\ 
+&= \sum_{t,s,u,v}\E(\ef \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}+\sum_{i, j < i}\left(\sum_{t,s}A_{n,ij,tt}^{*}A_{n,ij,ss}^{*}+2\sum_{t,s}A_{n,ij,ts}^{2*}\right) \\
+&= \sum_{t,s,u,v}\E(\ef \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}-3\sum_{i}\sum_{t}A_{n,ii,tt}^{*}+\tr(A_{n}^{*})^{2}+2\tr(A_{n}^{2*}) \\
+ &= \sum_{t,s,u,v}\E(\ef \mid \bWn)\sum_{i}A_{n,ii,ts}A_{n,ii,uv}-3\sum_{i}\sum_{t}A_{n,ii,tt}+2(q_{n}+d_{n}q_{n}) \end{align*}
+Dividing by $\q^{-1}$ gives the result.
+\end{proof}
+
+The following supplementary lemma provides the meat of the main theorem. It shows that the numerator converges to a standard normal, and the denominator converges to a degenerate distribution centered at 1.
+
+\begin{lemma}\label{lem:asymnorm} Let assumptions \ref{asmp:dat} hold, then as $n, q_{n} \to \infty$, $T$ fixed, then,
+
+$$\frac{\esp A_{n} \es-\q}{\sqrt{\Var(\esp A_{n} \es \mid \bWn)}} \Rightarrow N(0,1)$$
+
+$$\esp B_{n} \es/(n(T-L)-K) \to^{p} 1 $$
+
+\end{lemma}
+
+Before formalizing, the proofs work by writing out the numerator with respect to the cross product of each individual, and then the product of each individual multiplied against every other individual. The first part is shown to be asymptotically normal by the Lindeberg-Feller CLT, and a second part that is shown to be a martingale difference series (MDS). We then show this later part satisfies \cite{HnB:70}, which requires for an MDS $\{U_{in}\}$,
+
+
+\begin{equation}\label{eq:I} \sum_{1 \leq i \leq n} \E | U_{in} |^{4} \to 0, n \to \infty\end{equation}
+
+\begin{equation}\label{eq:II} \E( | \sum_{i \leq i \leq n} U_{in}^{2} -1|) \to 0,\ n \to \infty \end{equation}
+
+To accomplish this define a martingale difference series,
+
+\begin{equation*} W(n) = \sum_{i \leq n}\sum_{j \leq n}\esi A_{n,ij} \esj\end{equation*}
+and
+\begin{equation*} W_{ij} = 2\esip A_{n,ij} \esj \end{equation*}
+
+With $A_{n,ii} = 0*I_{T}$ for every $i$. Then define $U_{in} = \sigma(n)^{-1}\sum_{1 \leq j < i} W_{ij}$, such that $U_{in}$ is $\boldsymbol{\epsilon}_{1}^{*},...,\boldsymbol{\epsilon}_{i}^{*}$ measurable, Then,
+
+\begin{definition}\label{dj:def2.1}
+$W(n)$ is called clean if the conditional expectations of $W_{ij}$ vanish; $\E(W_{ij} \mid \esi ) = 0\ a.s.$ for all $i,j \leq n$.
+\end{definition}
+
+This is the major departure we make from \cite{deJ:87}, where rather than conditioning on a random variable, we condition on the random vector. This gives us,
+
+$$\E(W_{ij} \mid \esi) = \sum_{t,s}\E(\esit A_{n,ij,ts} \esjs \mid \esj) = \sum_{t,s}\E(\esit A_{n,ij,ts} \esjs \mid \esjs) = 0$$
+ and since $W(n)$ is clean we have
+
+\begin{equation*} \E(U_{kn} \mid \boldsymbol{\epsilon}_{1}^{*},...,\boldsymbol{\epsilon}_{i-1}^{*}) = \sigma(n)^{-1}\sum_{1 \leq j < i} E(W_{ij} \mid \esj) = 0\ a.s. \end{equation*}
+
+The following results come directly from \cite{deJ:87}. We are now applying them to the block independent $W_{ij}$'s, viewed as a random variable with conditional mean zero and finite conditional variance. In particular, we have $\E(\esit\esis) = 1$ if $t = s$ and $0$ otherwise, such that
+
+\begin{align*} \Var(\esip A_{n,ij} \esj \mid \bWn) &= \E(\esip A_{n,ij} \esj\esip A_{n,ij} \esj\mid \bWn) \\
+&= \sum_{t,s}A_{n,ij,ts}^{2} < \infty \end{align*}
+  (Helle: I believe I can cut these and largely just connect Lemma \ref{dj:lem5.1} to Theorem 5.1 in De Jong's criteria and show how this MDS satisfies those conditions)
+
+
+
+\begin{lemma}\label{dj:lem2.1}
+Let $W(n)$ be clean. Then (under the assumption that the appropriate moments are finite),
+
+\begin{equation*} \E(W_{i_{1}j_{1}}W_{i_{2}j_{2}}\dots W_{i_{k}j_{k}}) = 0 \end{equation*}
+
+if at least one index has value occurring only once among $i_{1}, j_{1}, i_{2},\dots, i_{k}, j_{k}$. Such an index will be called free.
+\end{lemma}
+
+\begin{lemma}\label{dj:lemma2.2}
+If $\E(Z \mid \esi) = 0\ a.s. i = 1,...,n$  then $Z_{ij} = \E(Z \mid \esi, \esj)$ for all $i,j \leq n$. In particular, $Z^{*} = \sum_{i \leq i < j \leq n} Z_{ij}$ and $Z-Z^{*}$ are orthogonal and $\E Z^{*2} \leq \E Z^{2}$.
+\end{lemma}
+
+Now, define the following terms,
+
+\begin{align*}
+\pi &= \sum_{1 \leq i < j \leq n} W_{ij}^{2} \\
+\psi &= \sum_{1 \leq i < j \leq n}\sum_{i \leq k \leq n} W_{ki}W_{kj} \\
+\rho &= \sum_{1 \leq i < j < k < l \leq n}(W_{ij}W_{kl}+W)_{ik}W_{jl}+W_{il}W_{jk})
+\end{align*}
+
+Since we have an explicit functional form, we can write these out as
+
+\begin{align*}
+\pi &= \sum_{1 \leq i < j \leq n} \esi A_{n,ii}\esjp\esi A_{n,ii}\esjp \\
+\psi &= \sum_{1 \leq i < j \leq n}\sum_{i \leq k \leq n} W_{ki}W_{kj} \\
+\rho &= \sum_{1 \leq i < j < k < l \leq n}(W_{ij}W_{kl}+W)_{ik}W_{jl}+W_{il}W_{jk})
+\end{align*}
+
+
+\begin{proposition}
+
+Let $W(n)$ be clean. Then the following identities hold.
+
+\begin{center}
+\begin{tabular}{c c c c c c }
+  & $G_{I}$ & $G_{II}$ & $G_{III}$ & $G_{IV}$ & $G_{V}$ \\
+ $\E \phi^{2}$ & 1 & 2 & 0 & 0 & 2 \\
+ $\E \pi \psi $ & 0 & 0 & 1 & 0 & 0 \\
+ $\E \psi^{2}$ & 0 & 1 & 2 & 4 & 0 \\
+ $\E \rho^{2}$ & 0 & 0 & 0 & 2 & 1 \\
+ $\E W(n)^{4}$  & 1 & 6 &12 &24& 6 \\
+\end{tabular}
+\end{center}
+\end{proposition}
+
+The table should be read as
+$\E \pi^{2} = G_{I} + 2G_{II}+ 2G_{V}$, etc, with
+
+\begin{align*}
+G_{I} &= \sum_{1 \leq i < j \leq n}\E W_{ij}^{4} \\
+G_{II} &= \sum_{1 \leq i < j < k \leq n} (\E W_{ij}^{2}W_{ik}^{2}+\E W_{jl}^{2}W_{jk}^{2}+E W_{kl}^{2}W_{jk}^{2})  \\
+G_{III} &= \sum_{1 \leq i < j < k \leq n} \E(W_{ij}^{2}W_{ki}W_{kj})+\E(W_{ik}^{2}W_{ji}W_{jk}) + \E(W_{kj}^{2}W_{ij}W_{ik})\\
+G_{IV} &=  \sum_{1 \leq i < k < j < l \leq n} E(W_{ij}W_{ik}W_{lj}W_{lk})+\E(W_{ij}W_{il}W_{kj}W_{kl})+E(W_{ik}W_{il}) \\
+G_{V} &= \sum_{1 \leq i < j < k < l \leq n} \E(W_{ij}^{2}W_{kl}^{2}) + \E(W_{ik}^{2}W_{jl}^{2}) + \E(W_{il}^{2}W_{jk}^{2}) \\
+\end{align*}
+
+\begin{proposition}\label{dj:prop3.2}
+Let $W(n)$ be clean and let $G_{I}, G_{II}$ and $G_{IV}$ be of lower order than $\sigma(n)^{-4}$, then,
+
+\begin{equation*} \sigma_{n}^{-1}W(n) \Rightarrow N(0,1),\ \text{as}\ n \to \infty, T\ \text{fixed}\end{equation*}
+
+\end{proposition}
+
+\begin{lemma}\label{dj:lem5.1}
+For the symmetric matrix $A_{n}$ with eigenvalues $\mu_{1},\dots, \mu_{n}$ and $\sum_{1 \leq i \leq nT}\mu_{i}^{2} = 1$, the following two statements are equivalent.
+
+\begin{align*} &\max_{1 \leq i \leq nT} \mu_{i}^{2} \to 0,\ n \to \infty, T \ \text{fixed} \\
+&\max_{1 \leq i \leq nT} \sum_{1 \leq j \leq nT} a_{ij}^{2} \to 0\text{ and }G_{IV} \to 0,\ n \to \infty \end{align*}
+\end{lemma}
+
+Finally, we return to the proof at hand,
+
+\begin{proof}[Proof of Lemma \ref{lem:asymnorm}]
+
+By symmetry of the orthogonal projection matrix we have,
+
+\begin{equation} \q^{-1/2}(\es A_{n} \esp-\q) = \q^{-1/2}\sum_{i}(\esi A_{n} \esip-\sum_{t}A_{n,ii,tt}) + 2\q^{-1/2}\sum_{i=2}^{n}\sum_{j < i-1}\esip A_{n} \esj \end{equation}
+
+The first and second summation are mean zero processes, and by independence of individuals, the two are uncorrelated. Therefore, we show each part follows a central limit theorem separately. The first term is a mean zero process as,
+$$ \q^{-1/2}\sum_{i}\E(\esip A_{n,ii} \esi-\sum_{t}A_{n,ii,tt}) = \tr(A_{n,ii}) - \tr(A_{n,ii}) = 0$$
+Define the Frobenious Norm of a $nT \times nT$ matrix $A$ to be $||A|| = \sqrt{\tr(AA^{\prime})}$. Therefore, by applying Cauchy-Schwarz and definition of the Frobenious Norm we have,
+
+\begin{align*}
+|\esip A_{n,ii} \esi| &\leq ||\esi || ||A_{n,ii} \esi || \\
+ &\leq ||\esi || ||A_{n,ii}|| ||\esi|| = ||\esi||^{2} ||A_{n,ii} ||
+\end{align*}
+ Then $|\esip A_{n,ii} \esi| \leq ||\es ||^{2}$ as $A_{n,ii}$ is a sub-matrix of $A_{n}$, which is an orthogonal projection matrix, and has Frobenious norm $1$. The Frobenious norm is also weakly increasing in the number of cell blocks, such that $||A_{n,ii}|| \leq 1$, and $|\esip A_{n,ii} \esi| \leq ||\es ||^{2}$.
+
+Then by Minkowski's Inequality and Assumption \ref{asmp:dat}
+
+$$\E|\esip A_{n,ii} \esi|^{2+r} \leq [\sum_{t} \{\E(|\boldsymbol{\epsilon}_{it}^{*2}|^{2+r}\}^{\frac{1}{2+r}}]^{2+r} < \infty$$
+
+Then the first term converges by the Lindeberg-Feller CLT. The second summation acts as a martingale difference series, and we augment Theorem 5.1 from De Jong (1987) to specifically apply to this summation. De Jong (1987) requires there exist a sequence of real numbers $M(n)$ such that
+
+$$M(n)^{2}\sigma(n)^{2}\max_{1 \leq i \leq n}\sum_{1 \leq j \leq n}\Var(\esip A_{n,ij}\esj \mid \bWn) \to 0$$
+$$\max_{1 \leq i < j \leq n}\sigma_{ij}^{2}\E((\esip A_{n,ij}\esj)^{2}I\{|\esip A_{n,ij}\esj| > M(n)\Var(\esip A_{n,ij}\esj \mid \bWn)\})$$
+$$\sigma(n)^{-1}\max_{1 \leq i \leq n}\sum_{1 \leq j \leq n}\sum_{t,s}A_{n,ij,ts}^{2}\ and\ G_{IV} \to 0$$
+
+Now, $\Var(\esip A_{n,ij}\esj \mid \bWn) = \sum_{t,s}A_{n,ij,ts}^{2}$
+
+$$M(n)\sigma(n)^{-2}\max_{1 \leq i \leq n} \sum_{q \leq j \leq n}\sum_{t,s} a_{ij,ts}^{2} \to 0 \text{ as } n \to \infty$$
+
+This first criteria requires that by picking a block $i = 1,...,n$ that the sum of the off diagonal block terms in the adjacent blocks is asymptotically negligible relative to $\xi_{n}^{-2}M(n)$. Each each row in the matrix $P_{n}^{*}$ is identified by $(i,t)$ pair. Then, as $P_{n}^{*}$ is idempotent,
+
+\begin{align*}
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}A_{n,ij,ts}^{2}&+\sum_{s\neq t}A_{n,ii,st}^{2} = A_{n,ii,tt}-A_{n,ii,tt}^{2} < 1 \\
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}A_{n,ij,ts}^{2}&= A_{n,ii,tt}-A_{n,ii,tt}^{2}-\sum_{s\neq t}A_{n,ii,st}^{2} = c_{it} < 1
+\end{align*}
+
+As a result
+,
+$$\sum_{j \neq i}^{n}\sum_{1 \leq t \leq T}\sum_{1 \leq s \leq T}A_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < T < \infty$$
+
+As a result the first condition is satisfied for any $M_{n}$ such that $\xi_{n}^{-2}M_{n}T \to 0$. The second criteria requires that $\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\E || 2\esip A_{n,ij}\esj ||^{2} I_{|2\esip A_{n,ij}\esj | > K_{n}\sigma_{ij}} \to 0$ as $n \to \infty$, which, as above, is satisfied by the fact that $\esit$ has bounded $4+r$ moments. Finally, again by Lemma 5.1, we require the eigenvalues of the matrix $A_{n}$ to be negligible,
+
+$$\sigma(n)^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0$$
+
+Denote$\Lambda_{n}$ to be a block diagonal matrix with the $T \times T$ sub-matrices along $P_{n}^{*}$'s diagonal. As $P_{n}^{*}$ has eigenvalues of 1 and 0 only, and as $P_{n}^{*}$ is a is a block triangular matrix under our representation the eigenvalues of $P_{n}^{*}$ are the combined eigenvalues of its blocks. Equivalently, the matrix $\Lambda_{n}$ is a block diagonal matrix whose eigenvalues are the sums of is blocks. Therefore
+
+$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n})| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
+
+ensuring that the third condition is met.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thrm:Fnorm}]
+
+From \ref{lem:Fvar} we know that the numerator is conditionally mean zero, with variance $\eta^{2}$. Lemma \ref{lem:asymnorm} shows that the numerator is asymptotically normal, and that the numerator converges in probability to $1$, completing the proof.
+\end{proof}
+
+
+\begin{proof}[Proof of \ref{lem:errconv}]
+\begin{align*} \E || \ddot{\bX}^{\prime} \ddot{\bX}|| &\leq \E ||\ddot{\bX}|| || \ddot{\bX} || = \E ||\ddot{\bX}||^{2} \\
+&= \E(\tr(\bX^{\prime}\bX-\bX^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\bZ)) \\
+&\leq \tr(\E(\bX^{\prime}\bX)) = \tr(\sum_{t=1}^{T}\E(\x \x^{\prime})) < \infty
+\end{align*}
+
+Next, define $\ddot{\be} = \be - \bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be$. Then, $||\ddot{\bX}^{\prime} \ddot{\be}|| \leq (\E(||\ddot{\bX}||^{2})\E(\ddot{\be})^{2})^{1/2}$,and the same arguments as before hold. By the weak law of large numbers,
+
+$$\frac{1}{nT}\sum_{i}\ddot{\bX}^{\prime}\ddot{\bX} \to^{p} \E(\ddot{\bX}^{\prime} \ddot{\bX})$$
+and
+$$\frac{1}{nT}\sum_{i}\ddot{\bX}^{\prime}\ddot{\be} \to^{p} 0$$
+
+Then $\hat \bb - \bb \to^{p} 0$.
+\end{proof}
+
+\end{document}

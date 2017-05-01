@@ -1,0 +1,603 @@
+\documentclass[12pt]{article}
+
+\usepackage{amsfonts}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[small]{caption}
+\usepackage{setspace}
+
+\usepackage[nottoc]{tocbibind}
+
+\bibliographystyle{abbrvnat}
+
+\newtheorem{example}{Example}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\onehalfspacing
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{Rank}
+
+\DeclareMathOperator{\Ps}{P^{*}}
+\DeclareMathOperator{\I}{I_{nT}}
+\DeclareMathOperator{\bs}{\bar{\sigma}_{n}^{2}}
+\DeclareMathOperator{\e}{\epsilon}
+\DeclareMathOperator{\bW}{\mathbf{W}}
+\DeclareMathOperator{\kP}{k^{\prime}}
+\DeclareMathOperator{\bu}{\mathbf{u}}
+\DeclareMathOperator{\by}{\mathbf{y}}
+\DeclareMathOperator{\bz}{\mathbf{z}}
+\DeclareMathOperator{\bx}{\mathbf{x}}
+\DeclareMathOperator{\bZ}{\mathbf{Z}}
+\DeclareMathOperator{\bX}{\mathbf{X}}
+\DeclareMathOperator{\bD}{\mathbf{D}}
+\DeclareMathOperator{\bc}{\mathbf{c}}
+\DeclareMathOperator{\bM}{\mathbf{M}}
+\DeclareMathOperator{\bV}{\mathbf{V}}
+\DeclareMathOperator{\bg}{\boldsymbol{\gamma}}
+\DeclareMathOperator{\be}{\boldsymbol{\epsilon}}
+\DeclareMathOperator{\p}{^{\prime}}
+\DeclareMathOperator{\M}{M_{g}}
+\DeclareMathOperator{\bA}{\mathbf{A}}
+
+
+\begin{document}
+
+\title{Multiple Hypothesis Tests for Fixed Effect with Conditional Time Series Heteroskedasticity}
+\author{Kevin D. Duncan}
+\maketitle
+
+\begin{abstract}
+This paper develops a multiple hypothesis test for fixed effects in panel data models as the number of individuals tends to infinity. Ini this situation the ratio of regressors to the number of observations remains positive in the limit, and the usual limiting behavior of the F-statistic becomes invalid. This paper develops asymptotic limit theory for any linear hypothesis over fixed effects in cases where there is conditional time series heteroskedasticity. We provide monte carlo simulations comparing the efficiency of our test statistic to alternative procedures.
+\end{abstract}
+
+\section{Introduction}
+
+Consider the basic linear panel data model with $n$ individuals and a fixed number of time periods, $T$. In many applications researchers may believe that a subset of coefficients vary across individuals, in which the model for each individual is,
+
+\begin{equation}\label{eq:indv} y_{it} = x_{it}\p\beta+z_{it}\gamma_{i}+\e_{it},\quad i = 1,...,n; t = 1...,T \end{equation}
+
+Usually estimation of $\beta$ is carried out through fixed effect estimation (Wooldridge (2010) pg. 300). However researchers can gain insight into either further estimation procedures or policy implications by performing multiple hypothesis tests over indidividual specific effects. For example to test if they're equal to the Pooled OLS intercept, or equal across some grouping mechanism. In these cases the number of possible hypotheses grows with the sample size. Existing literature has shown that traditional F-tests over reject in these settings. This paper derives the asymptotic distribution of the panel data F-test for arbitrary linear hypothesis on models of the form of equation (\ref{eq:indv}). As a result, the number of regressors to the number of observations remains positive in the limit. The conventional F-test is asymptotically invalid under this limit theory, as it does not converge to a regular chi squared limit.
+
+This paper is not the first to explore the asymptotics of the F-test as the number of regressors to the number of observations is positive in the limit. Boos and Brownie (1995) find that the usual F-test is asymptotically invalid for ANOVA models when the number of levels and the number of observations are positive in the limit unless the design matrix is balanced. They show an alternative Gaussian approximation for the statistic gives an asymptotically valid test. This test is extended to two-way fixed-effects and mixed models (Akritas and Arnold, 2000), to allow for heteroskedasticity (Akritas and Papadatos, 2004; Bathke, 2004; Wang and Akritas, 2005). Several papers have also explored the F-test for regression models under these dynamics. Calhoun (2011) derived a modified F-test that behaved asymptotically well under both increasing and fixed regressor asymptotics for homoskedastic data.  Anatolyev (2012) studied the behavior of the F, LM, and LR tests, showing that each requires a different correction, but that the F-test does not. Orme and Yamagata (2006, 2014) creates tests for fixed effects under both homoskedastic and mildly heteroskedastic data structures.
+
+This research shows that the standard F-test will behave poorly in finite samples unless the number of predictors is quite small. In practice, this is not often true, particularly in some panel data designs, and ridge regression style estimates may destroy desirable economic intuition over parameters.
+
+A motivating example is the linear model with a fixed intercept for each individual left as a dummy variable (Wooldridge (2010) pg. 304). In particular, researchers may want to test the null hypothesis where each individual fixed effect is equal to the constant intercept estimated by pooled OLS. In this case, the data is explained by the linear model for each individual as,
+
+\begin{equation} \label{eq:example}\by_{i} = \bX_{i}^{\prime}\beta +c_{i}\iota_{T}+\be_{i} \end{equation}
+
+Where $\iota_{T}$ is a $T \times 1$ vector of ones. By stacking the equation gives rise to linear equation,
+
+\begin{equation} \label{eq:examplept2} \by = \bX^{\prime}\beta+\bD\bc + e_{i} \end{equation}
+
+Where $D = [\mathbf{I}_{n} \otimes \iota_{T}]$. Then, the null model is
+
+\begin{equation} \by = \beta_{0}+\bX\p\beta+\be \end{equation}
+
+Which implies the null hypothesis is,
+
+\begin{equation} H_{0}: c_{1} = c_{2} = \dots = \beta_{0}:\quad \forall i \end{equation}
+
+As $n \to \infty$ the number of restrictions on the null grows at the same rate. Orme and Yamagata (2006, 2014) show that researchers can still derive tests for this specific problem using a modified F-test. Our paper extends this work into models with both fixed intercepts and slopes, and a more generalized linear hypothesis. As a downside, we restrict the error process to be restricted to have conditional time series heteroskedasticity.
+
+A good application of this test is for research on teacher value added. Chetty, Friedman, and Rockoff (2011) examines the value added of teachers through enabling a single fixed effect constant on the future earnings equations of students. Throughout, there are a number of individual teacher and time specific estimates, and a plethora of unexplored hypothesis to test on the stability or relationship between teachers over time, within the same school, etc. They then use these estimates to calculate impacts of teacher value added on student outcomes. Doing multiple hypothesis tests on the teacher value added, can help improve second stage estimation procedures and inform policy.
+
+\section{Limit Theory}
+
+This section derives the asymptotic distribution of the F-test of the null hypothesis $R \bg = r$, as $q \to \infty$, $n \to \infty$, and $q/nT$ remains uniformly positive. $q$ is the number of restrictions imposed by the null hypothesis. We first show that limiting distribution implies that the F-test is not valid. We then present an alternative statistic, $\hat G$, that should be used instead of the F-statistic. We show that $\hat G$ is an asymptotically valid test. Finally, we show that we can estimate $\hat G$. Section 2.1 discusses the paper's notation and assumptions, Section 2.2 presents asymptotic theory and the new test statistic, and Section 2.3 studies the differences between the uncorrected and corrected statistics in more detail.
+
+\subsection{Asymptotic Theory}
+
+Define the projection matrices, $P_{B} = B(B\p B)^{-1}B\p$ and the annihilator matrix $M_{B} = \I - P_{B}$ for any $nT \times S$ matrix $B$ of full column rank. Further, define $\tilde B = M_{\bZ_{n}}B$ being the residual matrix from a multivariate least-squares regression of $B$ on $\bZ_{n}$ which is the within transformation. Then, the general fixed effect estimator for $\beta$ is by the Frisch-Waugh-Lowell theorem,
+
+\begin{align*}
+\hat \beta &= (\bX_{n}' M_{\bZ_{n}} \bX_{n})^{-1}\bX_{n}' M_{\bZ_{n}}\by_{n} \\
+&= (\tilde \bX_{n}'\tilde \bX_{n})^{-1}\tilde \bX_{n}\tilde \by_{n} \end{align*}
+
+and the corresponding estimator of $\bg$ is,
+
+$$\hat{\bg} = (\bZ_{n}'M_{\bX_{n}}\bZ_{n})^{-1}\bZ_{n} M_{\bX_{n}} \by_{n}$$
+
+As $n \to \infty$, the total sample size $nT \to \infty$ as well for any fixed $T$. Further, we are given some $L < T$ individual specific effects. Therefore, the number of hypotheses, $q_{n}$, grows at rate $L/T < 1$ such that $\lim_{n} q_{n}/nT < 1$.
+
+\begin{assumption} \label{eq}
+For each individual, the dependent and independent variables are related through the equations
+$$y_{n,it} = x_{n,it}^{\prime}\beta+z_{n,it}^{\prime}\gamma_{i}+e_{n,it}$$
+
+Moreover, we can stack these equations as the estimable equation,
+
+\begin{align*} \by_{n} &= \bX_{n}\p\beta+\bZ_{n}\p\bg+\e_{n} \\
+&=  \bW_{n} \theta_{n} + \be_{n} \end{align*}
+\end{assumption}
+
+Where
+\begin{align*}
+\bX_{n,i} &= (x_{n,i1},\ldots,x_{n,iT})\p \\
+\bX_{n} &= (\bX_{n,1},\ldots,\bX_{n,n})\p \\
+\bZ_{n,i} &= (z_{n,i1},\ldots,z_{n,iT})\p \\
+\bZ_{n} &= \left[ \begin{array}{cccc}
+\bZ_{n,1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & \bZ_{n,2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & \bZ_{n,n} \end{array} \right] \\
+\bW_{n} &= [\bX_{n}\ \bZ_{n}] \\
+\theta_{n} &= [\beta\ \bg_{n}] \\
+\be_{n,i} &= (\e_{n,i1},...,\e_{n,iT})\p \\
+\be_{n} &= (\be_{n,1},...,\be_{n,n})\p
+\end{align*}
+
+\begin{assumption} \label{randomArray}
+Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\}$ and the data are generated by Assumption \ref{eq}.
+
+\begin{itemize}
+\item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 4$ and $B\p > 0$ such that $E(| \e_{n,it}|^{r}) < B\p$ for all $i,t$ and $n$. 
+\item There exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ are less than $B$ and greater than $b$ for all $n$, 
+\item $\rank(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\rank(\E(\bZ_{n}'\bZ_{n})) = L$, $\rank(\bW_{n}'\bW_{n}) = K+L$.
+\item $\E(\e_{n,it}\mid \bW_{n}) = 0$ for all $i,t$ and $n$.
+\item $\E(\be_{n,i}\be_{n,j}\p \mid \bW_{n})  = 0$ and, $\E(\e_{n,it}\e_{n,is} \mid \bW_{n}) = 0$.
+\item $\E(\e_{n,it}^{2} \mid \bW_{n}) = \sigma^{2}\ \forall i = 1,...,n;\ t = 1,...,T$, 
+\item $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
+\end{itemize}
+\end{assumption}
+
+
+Assumption \ref{randomArray} restricts the errors to be strictly exogenous of our regressors and are conditionally serially uncorrelated. However, we allow there to be serial dependence between our variables to be estimated. Our restrictions rule out lagged dependent variables. This set of assumptions also allows for us to obtain consistency and asymptotic normality of both the pooled and fixed effect least squares regression estimator for $\beta$. The next assumption defines the relationship between our different components, where the operator $|\cdot |_{2}$ denotes the Euclidean norm of an arbitrary vector in $\mathbb{R}^{2}$.
+
+The null hypothesis of interest is
+\begin{equation}\label{eq:null} H_{0}: R_{n}\theta_{n} = r_{n} \end{equation}
+
+But we can generalize and nest this within a sequence of asymptotically well behaved hypotheses. The main purpose of this is to generalize the hypotheses as non-random even in the limit, and that believe that there is a true non-random underlying structure.
+
+\begin{assumption}\label{Rn}
+$\{R_{n}\}$ is a sequence of $q_{n} \times K+nL$ matrices of deterministic restrictions, each with full rank, and $\{r_{n}\}$ is a sequence of $q_{n} \times 1$ deterministic vectors.
+\end{assumption}
+
+In our notation, the standard F-test is based on the statistic
+
+\begin{equation}\hat F_{n} = \frac{\sum_{i=1}^{n}\sum_{t =1}^{T}(\e_{n,it}^{2}-\e_{n,it,\null}^{2})/q_{n}}{(\sum_{i=1}^{n}\sum_{t=1}^{T}\e_{n,it}^{2}/(n(T-l)-k)} \end{equation}
+
+With $\e_{it,\null}$ denoting the residuals from the restricted model. We can alternatively write this with respect to the Risidual Sum of Squares for the restricted and unrestricted model. This takes the form;
+
+\begin{equation}\hat F_{n} = \frac{(RSS_{R}-RSS_{U})/q_{n}}{RSS_{U}/(n(T-l)-k)} \end{equation}
+
+
+
+\subsection{Distribution of $\hat F$ and Asymptotic Correction}
+
+Under the fixed-$k$ asymptotic framework, as $n \to \infty$, the F-statistic converges to a $\chi_{q_{n}}^{2}$ distribution. However, in our asymptotic framework this limiting distribution breaks down. Instead, we first show that the F-statistic convergences to a Normal distribution.
+
+Define $\mathbf{B}_{n}$ be a $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $i(n-1)+1$ row and $j(n-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the submatrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(n-1)i+t,(n-1)j+s}$.
+
+\begin{theorem}\label{asymnorm}
+
+Suppose the null hypothesis (\ref{eq:null}) holds. Then,
+
+\begin{equation} \omega_{n} \sqrt{q_{n}}(\hat F_{n} - 1) \to^{d} N(0,(2(1+c_{n})) \end{equation}
+
+with
+
+\begin{align*}
+&P_{n}^{*} =  \bW_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}'(R_{n}(\bW_{n}'\bW_{n})^{-1}R_{n}')^{-1}R_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}'\\
+&P_{n} =\bW_{n}(\bW_{n}'\bW_{n})^{-1}\bW_{n}' \\
+c_{n} &= \left(\frac{n(T-L)-K}{n(T-L)-K-2}\right)^{2}\frac{q_{n}+n(T-L)-K-2}{n(T-L)-K-4}-1\\
+\omega_{n} &= \frac{\sqrt{(2(1+c_{n})}\sigma^{2}}{\sqrt{\Var(\be_{n}(P_{n}^{*}+c_{n}P_{n}-c_{n}I_{nT})\be_{n} \mid \bW_{n})}}
+\end{align*}
+\end{theorem}
+
+
+\begin{proof}
+We first show that the numerator is mean zero. Note through definition of a projection matrix, $\tr(P_{n}^{*}) = \frac{q_{n}}{nT}$ and $\tr(P_{n}) = \frac{K+nL}{nT}$. Then,
+
+
+\begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))\be_{n} \mid  \bW_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma^{2}\E(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-L)-K}(1-P_{n,ii,tt}))  \\
+&= \sigma^{2}\E\left(\sum_{i=1}^{n}\sum_{t=1}^{T}(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-L)-K}(1-P_{n,ii,tt}))\right) \\&= \sigma^{2}\tr\left(P_{n}^{*}-\frac{q_{n}}{n(T-L)-K}(\I-P_{n})\right) = 0\ a.s. \\
+\end{align*}
+
+Then, by Lemma \ref{variance}, we know that,
+
+$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-\frac{q_{n}}{n(T-L)-K}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
+
+Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof by Slutsky's Theorem (Athreya and Lehiri (2006) pg 290).
+\end{proof}
+
+
+\begin{lemma} \label{variance}
+Let assumption's \ref{asymnorm}-\ref{Rn} hold. Next, define $\bA = (P_{n}^{*}-\frac{q_{n}}{n(T-l)-k}(\I-P_{n}))$. Then, for each $n$, we have:
+
+\begin{align*} \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss})
+\end{align*}
+
+
+Alternatively this can be written as
+\begin{align*}
+ \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) &= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{2}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
+\end{align*}
+
+\end{lemma}
+
+
+\begin{proof}
+
+Since $\E(\e_{n,it} \mid \bW_{n}) = 0$, and $\E(\be_{n}'A\be_{n} \mid \bW_{n}) = 0$,
+
+$$  \Var(\be_{n}\p A \be_{n} \mid \bW_{n}) = \E((\be_{n}\p A \be_{n})^{2}\mid \bW_{n}) $$
+
+Then,
+
+\begin{align*} \E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n}\right) &= \E\left(\sum_{i}\sum_{j}\sum_{k}\sum_{l}\be_{i}\p A_{ij}\be_{j}\be_{k}\p A_{kl} \be_{l} \mid \bW_{n}\right) \\
+&= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \mid \bW_{n} \right) \\
+&+ \sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i}\mid \bW_{n} \right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k}\mid \bW_{n}\right)\right) \\
+ &+\sum_{i}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,i}\p A_{ij} \be_{n,j}\mid \bW_{n} \right)\right)
+\end{align*}
+
+Since $A$ is symmetric, we have,
+
+\begin{align*}
+\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \sum_{i}\E\left(\be_{n,i}\p A_{ii}\be_{n,i} \be_{n,i}\p A_{ii} \be_{n,i} \mid \bW_{n} \right) \\
+&+ 2\sum_{i=1}\left(\sum_{j \neq i}\E\left(\be_{n,i}\p A_{ij} \be_{n,j} \be_{n,j}\p A_{ji} \be_{n,i} \mid \bW_{n}\right) \right) \\
+&+\sum_{i}\left(\sum_{k \neq i}\E\left(\be_{n,i}\p A_{ii} \be_{n,i} \be_{n,k}\p A_{kk} \be_{n,k} \mid \bW_{n}\right)\right) \\
+&= \sum_{i}\sum_{t}\left(\E(\e_{n,it}^{4}\mid \bW_{n})A_{ii,tt}^{2}+\sum_{s \neq t}\E(\e_{n,it}^{2}\e_{n,is}^{2} \mid \bW_{n})A_{ii,tt}A_{ii,ss}\right) \\
+&+\sum_{i=1}\left(2\sum_{j\neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,js}^{2}\mid \bW_{n})A_{ij,ts}A_{ji,st})\right) \\
+&+\sum_{i=1}\left(\sum_{k \neq i}\sum_{t}\sum_{s}\E(\e_{n,it}^{2}\e_{n,ks}^{2}\mid \bW_{n})A_{ii,tt}A_{kk,ss})\right)
+\end{align*}
+
+Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$ for $j = \pm 1, \pm 2,...$, $\E(\e_{n,it}^{2}\e_{n,js}^{2} \mid \bW_{n}) = \sigma^{4}$ for $j \neq i$ and all $t,s$, and finally that $\E(\e_{n,it}^{4} \mid \bW_{n}) = \mu_{4},\ i = 1,...,n;\ t = 1,...,T$
+
+\begin{align*}
+\E\left((\be_{n}\p A \be_{n})^{2} \mid \bW_{n} \right) &= \mu_{4}\sum_{t,i}A_{ii,tt}^{2}+\sum_{t,s \neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss} \\
+&+ \sum_{t,s,i,j \neq i}\sigma^{4}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) \\
+&= (\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sigma^{4}(1+c_{n})+\sum_{t,s\neq t}\alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
+\end{align*}
+\end{proof}
+
+Lemma \ref{variance} relates the variance of a quadratic form with a homoskedastic error structure to one with possible serial dependence. We see that our first term two terms relate back to the regular homoskedastic error structure explored in Calhoun (2011), where we then pick up one additional term that accounts for the serial dependence among each individual. In the cases without serial dependence, we have $\alpha_{t-s} = 0$, and we return to the homoskedastic case. In cases with serial dependence, we don't know if $\alpha_{t-s} - \sigma^{4} \lessgtr 0$, and in a more general context if
+
+$$2(1+c_{n})+(\mu_{4}-3\sigma^{4})\sum_{i,t}A_{ii,tt}^{2}+\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}A_{ii,tt}A_{ii,ss} + \sigma^{4}\sum_{i,t,s\neq t}A_{ii,tt}A_{ii,ss}\lessgtr 0$$
+
+As a result, the composite term in Theorem \ref{asymnorm},
+
+$$\omega_{n} \lessgtr 1$$
+
+and the bias of the F-distribution is not in any particular direction, so much as differs as it does in cases where we can account for the serial dependence.
+
+
+\begin{lemma} \label{LemA1}
+Let assumption \ref{randomArray}, \ref{eq}, and \ref{Rn} hold. Then,
+
+\begin{equation} \frac{\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}}{\Var(\be_{n}\p P_{n}^{*}\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\end{equation}
+
+and
+
+\begin{equation}
+\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-l)-k)\sigma^{2}}{\Var(\be_{n}\p(\mathbf{I}_{n}-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to^{d} N(0,1)
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+
+In what follows for a $m \times n$ matrix $C$, $||C|| = \sqrt{\tr(C'C)} = \sqrt{\sum_{i}\sum_{j}c_{ij}^{2}}$ denotes the Frobenius norm of a matrix $C = \{c_{ij}\}$. Further, the two proofs are nearly identical, so we only show the asymptotic nomrality of the first equation.
+
+\begin{equation} q_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) = q_{n}^{-1/2}\sum_{i=1}^{n}\e_{n,i}\p P_{n,ii}^{*}e_{n,i}+\sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j}-q_{n}\sigma^{2} \end{equation}
+
+We can split this up, and show that each component follows a CLT respectively. We rewrite the first term as,
+
+\begin{equation}\label{eq:lemA1clt} q_{n}^{-1/2}\sum_{i}^{n}\left(\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}-\frac{\sigma^{2}}{n}\sum_{t}P_{n,ii,tt}\right)\end{equation}
+
+But each term is independent sequence with mean zero. Then, by the Cauchy-Schwarz Inequality,
+
+$$|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}| \leq ||\be_{n,i}|| ||P_{n,ii}^{*}|| < ||\be_{n,i}||M < ||\be_{n,i}||$$
+
+as, $P_{n,ii}^{*}$ is a sub-matrix of a projection matrix, which has Euclidian norm 1. Therefore, by Minkowski's inequality, for some $\nu > 0$,
+
+$$\E(|\be_{n,i}\p P_{n,ii}^{*}\be_{n,i}|^{2+\nu}) \leq \E |\sum_{t=1}^{T}\e_{n,it}^{2}|^{2+\nu}\E(||P_{n,ii}||) \leq [\sum_{t=1}^{T}\{\E(|\e_{n,it}^{2}|^{2+\nu}\}^{\frac{1}{2+\nu}}]^{2+\nu} = O(1)$$
+
+But as $\e_{n,it}$ has bounded $r$th moments and $q_{n} \to \infty$, the summation satisfies the Lindberg-Feller central limit theory. For the second term, we have 
+
+$$ \sum_{i}\sum_{j\neq i}\e_{n,i}\p P_{n,ij}e_{n,j} = 2\sum_{i=2}^{n}\left(\be_{n,i}\sum_{j < i}P_{n,ij}\be_{n,j}\right)$$
+
+We set this up as a Martingale Difference Array,
+
+Since this is independent across $i$, we have for $\mathbb{F}_{i} = \sigma(\be_{n,1},...,\be_{n,i-1})$
+$$\E(\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j} \mid \mathbb{F}_{i}) = 0$$
+
+Then, need to show...
+
+$$\sum_{i}^{n}\E((\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j})^{2} \mid \mathbb{F}_{i})  \to^{p} \sigma^{2}$$
+
+and for all $\delta > 0$,
+
+$$\Delta_{n}(\delta) = \sum_{i=1}^{n}\E((\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j})I(|\be_{n,i}\sum_{j < i}P_{n,ij}b\e_{n,j}| > \delta) \mid \mathbb{F}_{i}) \to^{p} 0$$
+
+CLT Athreya and Lehiri pg 510.
+
+Alternatively, define,
+
+$$\xi_{n}^{2} = 4\Var(q_{n}^{-1/2}\sum_{i=2}^{n}\sum_{j<i}\be_{n,i}'P_{n,ij}^{*}\be_{n,j} \mid \bW_{n})$$
+
+We assume that $\xi_{n}^{2}$ remains uniformly positive, if not, the second term in equation (\ref{eq:lemA1clt}) vanishes and the proof is complete. To apply de Jong's central limit theorem (Theorem 5.2 of de Jong, 1987), we must prove the existence of a sequence of numbers $M_{n}$ such that $M_{n} \to \infty$ and the following three conditions hold,
+
+\begin{enumerate}
+\item $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
+\item $\max_{i=1,...,n} \E(||\be_{n,i}||^{2}1\{||\be_{n,i}||^{2} > M_{n}\}) \to 0 $.
+\item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
+\end{enumerate}
+
+But we know $P_{n}^{*}$ is idempotent such that  for each $(i,t)$ pair, we have
+
+$$\sum_{j = 1,...,n; s = 1,...,T; (j,s) \neq (i,t)}P_{n,ij,ts}^{*2} = P_{n,ii,tt}^{*}-P_{n,ii,tt}^{*2}$$
+which is less than one almost surely. However, the relevant symmetric matrix here is missing the $T \times T$ diagonal block's. As a result, we expand this around the individual groupings to show
+
+\begin{align*}
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&+\sum_{s\neq t}P_{n,ii,st}^{2} = P_{n,ii,tt}-P_{n,ii,tt}^{2} \\
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&= P_{n,ii,tt}-P_{n,ii,tt}^{2}-\sum_{s\neq t}P_{n,ii,st}^{2} = c_{it} < 1 \text{ a.s.}
+\end{align*}
+
+This term relates the sum of rows not in the blocks along the diagonal to the sums of rows in such blocks. Since we know that the sum of the off diagonal elements is less than one, and that $P_{n,ij,st}^{2} > 0,\ \forall i,j,s,t$, then $c_{it}$ is less than 1 almost surely. Then, for each block $1 \leq i \leq n$ we get that
+
+$$\sum_{1 \leq t \leq T} \sum_{j \neq i}^{n}\sum_{1 \leq s \leq T}P_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < N_{i} < \infty$$
+
+Thus the first condition is satisfied for any $M_{n} = o(q_{n}^{1/4})$. The second condition is satisfied automatically because $\e_{n,it}$ has bounded $r$th moments, and $M_{n} \to \infty$, finally,
+
+$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n}| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
+
+by construction, ensuring that the third condition is met.
+\end{proof}
+
+Lemma \ref{asymnorm} points out that the F-statistic does not converge to the usual $\chi^{2}$ statistic as it does on the fixed-$k$ asymptotic framework. Instead, the F-statistic converges to a Normal distribution. A variety of work has tended to show that such normal approximations compare poorly to the real F-test, drawing explicitly from the real F-distribution in homoskedastic cases has traditionally outperformed many of the Normal approximations.
+
+The term $c_{n}$ here is designed in such a way to mirror the asymptotic variance of the regular F-statistic as $q_{n}$ and $n$ both tend to infinity (Calhoun (2011)). In the cases explored by Orme and Yamagata (2006, 2014), this converges to their asymptotic variance, but allows for a greater generality in hypothesis tests. Further, this allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution, under a modified statistic, as
+
+$$\omega_{n}[\hat F_{n} - 1]+1 \to^{d} N(1,2(1+c_{n})) \approx F(q_{n},n(T-L)-K)$$
+
+\begin{theorem}
+Suppose the conditions of Theorem \ref{asymnorm} hold. Define the random variable
+
+$$G_{n} = \eta_{n}\hat F_{n}+(1-\eta_{n}),\quad \eta_{n} = \frac{\sqrt{2(1+c_{n})}}{\nu_{n}}$$
+
+Under (\ref{Rn}), $P(G_{n} > z_{n,\alpha}) \to \alpha$; each $z_{n,\alpha}$ is the $(1-\alpha)$ critical value of the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
+\end{theorem}
+
+\begin{proof}
+Define a sequence of random variables $\{F_{n}^{*}\}$ such that for each $n$, $F_{n}^{*} \sim F(q_{n},n-k_{n})$. Lemma 2.1 implies that
+
+$$\frac{\sqrt{q_{n}}}{2(1+c_{n})}(F_{n}^{*}-1) \to^{d} N(0,1)$$
+
+and
+
+$$\frac{\sqrt{2(1+c_{n})q_{n}}}{\omega_{n}}(\hat F_{n} -1) \to^{d} N(0,1)$$
+as $q_{n} \to \infty$. As a result,
+
+$$\frac{\sqrt{2(1+c_{n})q_{n}}}{\omega_{n}}(\hat F_{n} -1) =^{d} \frac{\sqrt{q_{n}}}{2(1+c_{n})}(F_{n}^{*}-1) + o(1)$$
+
+and convergence in distribution follows.
+\end{proof}
+
+\subsection{Estimation}
+
+From earlier, the fixed effect estimator for $\beta,\ \gamma$ can be estimated separately by,
+
+$$\hat \beta = (\sum_{i=1}^{n}\bX_{i} M_{\bZ_{i}} \bX_{i})^{-1}(\sum_{i}\bX_{i} M_{\bZ_{i}} \by_{i})$$
+
+$$\hat \gamma_{i} = (\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\by_{n,i}$$
+
+We know $\hat \beta$ estimator is still a consistent estimator of $\beta$. Consistency is provided under Assumption \ref{asymnorm}. However the estimator for $\hat \gamma_{i}$ does not improve as $n \to \infty$. This estimator is still unbiased under our assumption set by applying expectations, but with estimation error,
+
+$$(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}$$
+
+Note that our estimated errors are equal to
+
+\begin{align*}
+\hat \e_{it} &= \e_{it}-x_{it}(\hat \beta- \beta)-z_{it}(\hat \gamma_{i}- \gamma_{i}) \\
+&= \e_{it}-z_{it}(\hat \gamma- \gamma_{i}) \\
+&= \e_{it} - z_{it}(\bZ_{n,i}\p M_{\bX_{i}} \bZ_{n,i})^{-1}\bZ_{n,i}\p M_{\bX_{i}}\be_{n,i}
+ \end{align*}
+
+Then,
+
+\begin{align*} \E(\hat e_{n,it} \mid \bW_{n}) &= \e_{n,it} - \bZ_{n,ii,t}(\hat \bg - \bg) \\ 
+&= \e_{n,it} - \bZ_{n,i}(\bZ_{n,i}\p M_{X_{n}}\bZ_{n,i})^{-1}\bZ_{n,i}\p M_{X_{n}}\be_{n,i}
+\end{align*}
+
+\begin{theorem}
+Suppose the conditions of \ref{asymnorm} hold. Then,
+
+
+\begin{equation} \label{eq:est} \hat \nu^{2} = \nu^{2}+o_{p}(1) \end{equation}
+
+where
+
+\begin{align*} \hat \nu^{2} &= (\hat \mu_{4}-3\hat \sigma^{4})\sum_{t,i}A_{ii,tt}^{2}+\hat \sigma^{4}2(1+c_{n})+\sum_{t,s \neq t}(\hat \alpha_{t-s}\sum_{i}A_{ii,tt}A_{ii,ss}
+\end{align*}
+\end{theorem}
+
+\begin{proof}
+To solve this we need estimators for $\alpha_{j},\ j = 0,...,T-1$, and $\mu_{4}$. Lemma \ref{auto} shows that $n^{-1}\sum_{i=1}^{n}(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2}-\omega_{ts,1}/\omega_{ts,2}) \to \alpha_{t-s}$ for all $t,s$. Finally, $c_{n}$, and the elements of our matrix are given condition on $\bW_{n}$.
+\end{proof}
+
+\begin{lemma}\label{auto}
+Proof for estimating $\alpha_{j}$ "higher order autocovariances"
+\end{lemma}
+\begin{proof}
+We pick $t = 1,...,T$ and $s = 1,..,T$, and estimate $\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n})$ for each individual. Then we show we can create a system of equations that has a unique solution for any given set of time periods $T$ that can be consistently solved.
+
+\footnotesize
+\begin{align*}\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} 
+\mid \bW_{n}) &= \E\left( (\e_{n,it}-\sum_{j}^{n}\sum_{u}^{T}P_{ij,tu}\e_{n,ju})^{2}(\e_{n,is}-\sum_{j}^{n}\sum_{u}^{T}P_{ij,su}\e_{n,ju})^{2} \mid \bW_{n}\right) \\
+&= \alpha_{t-s}-2\sum_{j,u}P_{ii,tu}\E(\e_{ju}\e_{is}^{2}\e_{it} \mid \bW_{n})+\sum_{j,k,u,v}P_{ij,tu}P_{ik,tv}\E(\e_{ju}\e_{kv}\e_{is}^{2} \mid \bW_{n}) \\
+&-2\sum_{j,u}P_{ij,su}\E(\e_{ju}\e_{is}\e_{it}^{2} \mid \bW_{n})+4\sum_{j,k,u,v}P_{ij,tu}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}\e_{is} \mid \bW_{n}) \\
+&-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n})+\sum_{j,k,u,v}P_{ij,su}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) \\
+&-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,sv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) \\
+&+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,sw}P_{im,sr}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) \\
+&= \alpha_{t-s}(1-2P_{ii,tt}+P_{ii,tt}^{2}-2P_{ii,ss}+4P_{ii,tt}P_{ii,ss}+4P_{ii,ts}^{2}-2P_{ii,tt}^{2}P_{ii,ss}-4P_{ii,tt}P_{ii,ts}^{2} \\
+&+P_{ii,ss}^{2}-4P_{ii,ts}^{2}P_{ii,ss}-2P_{ii,tt}P_{ii,ss}^{2}+\sum_{u}P_{ii,tt}^{2}P_{ii,ss}^{2})\\
+&+\sum_{u}\alpha_{u-s}(P_{ii,tu}^{2}-2P_{ii,tu}P_{ii,tu}P_{ii,ss}-2P_{ii,tu}P_{ii,ts}P_{ii,su}-2P_{ii,ts}P_{ii,tu}P_{ii,su}) \\
+&+\sum_{u}\alpha_{t-u}(P_{ii,su}^{2}-2P_{ii,tu}P_{ii,su}P_{ii,st}-2P_{ii,tu}P_{ii,st}P_{ii,su}-2P_{ii,tt}P_{ii,su}^{2})\\
+&+\sum_{u,v}\alpha_{u-v}(P_{ii,tu}^{2}P_{ii,sv}^{2}+P_{ii,tu}P_{ii,tv}P_{ii,su}P_{ii,sv}+P_{ii,tv}P_{ii,tu}P_{ii,su}P_{ii,sv}+P_{ii,tv}^{2}P_{ii,su}^{2}) \\
+&+ \mu_{4}(P_{ii,ts}^{2}-2P_{ii,ts}P_{ii,ts}P_{ii,ss}+P_{ii,st}P_{ii,st}-2P_{ii,tt}P_{ii,st}^{2}+\sum_{u}P_{ii,tu}^{2}P_{ii,su}^{2}) \\
+&+ \sigma^{4}\sum_{j,u}(P_{ij,tu}+P_{ij,su}^{2}-2P_{ij,tu}P_{ij,tu}P_{ii,ss}-2P_{ij,tu}P_{ii,tu}P_{ij,ss}-2P_{ii,tu}P_{ij,tu}P_{ij,ss} \\
+&-2P_{ij,tu}P_{ij,ts}P_{ii,su}-2P_{ij,tu}P_{ii,ts}P_{ij,su}-2P_{ii,tu}P_{ij,ts}P_{ij,su}\\
+&-2P_{ij,ts}P_{ij,tu}P_{ii,su}-2P_{ij,ts}P_{ii,tu}P_{ij,su}-2P_{ii,ts}P_{ij,tu}P_{ij,su} \\
+&-2P_{ij,tu}P_{ij,su}P_{ii,ss}-2P_{ij,tu}P_{ii,su}P_{ij,ss}-2P_{ii,tu}P_{ij,su}P_{ij,ss} \\
+&-2P_{ij,tu}P_{ij,ss}P_{ii,su}-2P_{ij,tu}P_{ii,ss}P_{ij,su}-2P_{ii,tu}P_{ij,ss}P_{ij,su}\\
+&-2P_{ij,ts}P_{ij,su}P_{ii,su}-2P_{ij,ts}P_{ii,su}P_{ij,su}-2P_{ii,ts}P_{ij,su}P_{ij,su} \\
+&+\sum_{v,k}(P_{ij,tu}^{2}P_{ik,sv}^{2}+P_{ij,tu}P_{ik,tu}P_{ij,sv}P_{ik,sv}+P_{ik,tu}P_{ij,tu}P_{ij,sv}P_{ik,sv}+P_{ij,tu}^{2}P_{ik,sv}^{2} \\
+&+P_{ij,tu}P_{ij,tv}P_{ik,su}P_{ik,sv}+P_{ij,tu}P_{ik,tv}P_{ij,su}P_{ik,sv}+P_{ik,tu}P_{ij,tv}P_{ij,su}P_{ik,sv}+P_{ij,tu}P_{ij,tv}P_{ik,su}P_{ik,sv} \\
+&+P_{ij,tu}P_{ij,tv}P_{ik,sv}P_{ik,su}+P_{ij,tu}P_{ik,tv}P_{ij,sv}P_{ik,su}+P_{ik,tu}P_{ij,tv}P_{ij,sv}P_{ik,su}+P_{ij,tu}P_{ij,tv}P_{ik,sv}P_{ik,su}\\
+&+P_{ij,tv}P_{ij,tu}P_{ik,su}P_{ik,sv}+P_{ij,tv}P_{ik,tu}P_{ij,su}P_{ik,sv}+P_{ik,tv}P_{ij,tu}P_{ij,su}P_{ik,sv}+P_{ij,tv}P_{ij,tu}P_{ik,su}P_{ik,sv}\\
+&+P_{ij,tv}P_{ij,tu}P_{ik,sv}P_{ik,su}+P_{ij,tv}P_{ik,tu}P_{ij,sv}P_{ik,su}+P_{ik,tv}P_{ij,tu}P_{ij,sv}P_{ik,su}+P_{ij,tv}P_{ij,tu}P_{ik,sv}P_{ik,su}\\
+&+P_{ij,tv}P_{ij,tv}P_{ik,su}P_{ik,su}+P_{ij,tv}P_{ik,tv}P_{ij,su}P_{ik,su}+P_{ik,tv}P_{ij,tv}P_{ij,su}P_{ik,su}+P_{ij,tv}P_{ij,tv}P_{ik,su}P_{ik,su}))
+\end{align*}
+\normalsize
+
+\footnotesize
+
+We get this as,
+\begin{align*}
+-2\sum_{j,u}P_{ii,tu}\E(\e_{ju}\e_{is}^{2}\e_{it} \mid \bW_{n}) &= -2P_{ii,tt}\alpha_{t-s};\ j=i\ u=t \\
+&= 0\ o.w. \\
+\sum_{j,k,u,v}P_{ij,tu}P_{ik,tv}\E(\e_{ju}\e_{kv}\e_{is}^{2} \mid \bW_{n}) &= P_{n,ii,tt}P_{n,ii,tt}\alpha_{t-s};\ j,k = i,\ u,v = t \\
+&= P_{n,ii,tu}P_{n,ii,tu}\alpha_{u-s} \\
+&= P_{ii,ts}P_{ii,ts}\mu_{4};\ j,k = i,\ u,v = s \\
+&= P_{ij,tu}^{2}\sigma^{4};\ k = j,\ v = u; \\
+&= 0\ o.w. \\
+-2\sum_{j,u}P_{ij,su}\E(\e_{ju}\e_{is}\e_{it}^{2} \mid \bW_{n}) &= -2P_{ii,ss}\alpha_{t-s};\ j = i,\ u = s\\
+&= 0\ o.w. \\
+4\sum_{j,k,u,v}P_{ij,tu}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}\e_{is} \mid \bW_{n}) &= 4P_{ii,tt}P_{ii,ss}\alpha_{t-s};\ j,k = i,\ u = t, v = s \\
+&= 4P_{ii,ts}P_{ii,st}\alpha_{t-s};\ j,k = i,\ u = s, v = t \\
+&= 0\ o.w.\\
+-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,tv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{is} \mid \bW_{n}) &= -2P_{ii,tt}P_{ii,tt}P_{ii,ss}\alpha_{t-s};\ j,k,l = i,u = v = t,w = s\\
+&= -2P_{ii,tt}P_{ii,ts}P_{ii,st}\alpha_{t-s};\ j,k,l = i\ u = w = t,\ v = s\\
+&= -2P_{ii,ts}P_{ii,tt}P_{ii,st}\alpha_{t-s};\ j,k,l = i\ v = w = t,\ u = s\\
+&= -2P_{ii,ts}P_{ii,tu}P_{ii,su}\alpha_{u-s}; \\
+&= -2P_{ii,tu}P_{ii,tu}P_{ii,ss}\alpha_{u-s}; \\
+&= -2P_{ii,tu}P_{ii,ts}P_{ii,su}\alpha_{u-s}; \\
+&= -2P_{ii,ts}P_{ii,ts}P_{ii,ss}\mu_{4}; j=k=l = i,\ u = v = w = s \\
+&= -2P_{ij,tu}P_{ij,tu}P_{ii,ss}\sigma^{4}; j = k,\ v = u,\ w = s\text{ each has 3 iterations}\\
+&= -2P_{ij,tu}P_{ii,ts}P_{ij,su}\sigma^{4}; j = l,\ w = u,\ v = s \\
+&= -2P_{ii,ts}P_{ik,tw}P_{il,sv}\sigma^{4}; k = l,\ u = s\ w = v \\
+\sum_{j,k,u,v}P_{ij,su}P_{ik,sv}\E(\e_{ju}\e_{kv}\e_{it}^{2} \mid \bW_{n}) &= P_{ii,st}P_{ii,st}\mu_{4} \\
+&= P_{ii,ss}P_{ii,ss}\alpha_{t-s} \\
+&= P_{ij,su}P_{ij,su}\sigma^{4} \\
+&= P_{ii,su}^{2}\alpha_{t-u}
+&= 0\ o.w.\\
+\end{align*}
+
+\begin{align*}
+-2\sum_{j,k,l,u,v,w}P_{ij,tu}P_{ik,sv}P_{il,sw}\E(\e_{ju}\e_{kv}\e_{lw}\e_{it}\mid\bW_{n}) &= -2P_{ii,tt}P_{ii,ss}P_{ii,ss}\alpha_{t-s} \\
+&= -2P_{ii,ts}P_{ii,ss}P_{ii,st}\alpha_{t-s} \\
+&= -2P_{ii,ts}P_{ii,st}P_{ii,ss}\alpha_{t-s} \\
+&= -2P_{ii,tu}P_{ii,su}P_{ii,st}\alpha_{t-u} \\
+&= -2P_{ii,tu}P_{ii,st}P_{ii,su}\alpha_{t-u} \\
+&= -2P_{ii,tt}P_{ii,su}P_{ii,su}\alpha_{t-u} \\
+&= -2P_{ii,tt}P_{ii,st}P_{ii,st}\mu_{4}\\
+&= -2P_{ij,tu}P_{ij,su}P_{ii,st}\sigma^{4} \text{ 3 iterations for each}\\
+&= -2P_{ii,tt}P_{ij,su}P_{ij,su}\sigma^{4} \\
+&= -2P_{ij,tu}P_{ij,su}P_{ii,st}\sigma^{4}\\
+&= 0\ o.w. \\
+\sum_{j,k,l,m,u,v,w,r}P_{ij,tu}P_{ik,tv}P_{il,sw}P_{im,sr}\E(\e_{ju}\e_{kv}\e_{lw}\e_{mr}\mid \bW_{n}) &= P_{ij,tu}P_{ij,tu}P_{ij,su}P_{ij,su}\mu_{4};\ j=k=l=m, u = v=w=r\\
+&= P_{ij,tu}P_{ij,tw}P_{ij,su}P_{ij,sw}\alpha_{u-w} \\
+&= P_{ij,tu}P_{ij,tu}P_{ij,sw}P_{ij,sw}\alpha_{u-w}\\
+&= P_{ij,tu}P_{ij,tw}P_{ij,sw}P_{ij,su}\alpha_{u-w}\\
+&= P_{ij,tw}P_{ij,tw}P_{ij,su}P_{ij,su}\alpha_{u-w}\\
+&= P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv}\sigma^{4} \text{ for each we get 4 iterations as  above}\\
+&= P_{ij,tu}P_{ik,tu}P_{ij,sv}P_{ik,sv}\sigma^{4} \\
+&= P_{ik,tu}P_{ij,tu}P_{ij,sv}P_{ik,sv}\sigma^{4} \\
+&= P_{ij,tu}P_{ij,tu}P_{ik,sv}P_{ik,sv}\sigma^{4} \\
+\end{align*}
+\normalsize
+
+Now, we can write this in the more general form, with $\alpha_{0} = \mu_{4}$,
+
+\begin{align*}
+\E(\hat \e_{n,it}^{2}\hat \e_{n,is}^{2} \mid \bW_{n}) &= \sum_{u,v}\alpha_{u-v}\phi_{ts,u-v}+ \sigma^{4}\psi
+\end{align*}
+
+Lemma \ref{asymnorm} implies $\hat \sigma^{2} \to \sigma^{2}$, and $\psi$ is a function of the data. Now we can set up a system of equations...
+
+$$b = \left[\begin{array}{c} \E(\hat \e_{i1}^{2}\hat \e_{i1}^{2}) \\ \E(\hat \e_{i1}^{2}\hat \e_{i2}^{2}) \\ \vdots
+\\ \E(\hat \e_{i2}^{2}\hat \e_{i1}^{2}) \\ \vdots \\ \E(\hat \e_{iT}^{2}\hat \e_{iT}^{2}) \end{array}\right]$$
+
+Similarly we can then define a matrix
+
+$$\alpha = \left[\begin{array}{c} \mu_{4} \\ \alpha_{1} \\ \vdots \\ \alpha_{T-1} \end{array}\right]$$
+
+And finally a matrix
+
+$$\boldsymbol{\phi} = \left[\begin{array}{cccc} \phi_{11} & \phi_{12} & \dots & \phi_{1T}\\
+\phi_{21} & \ddots & & \\
+\vdots \\
+ \phi_{T1} & \dots & \dots & \phi_{TT}
+\end{array}\right]$$
+
+That contains the linear terms from our expected values in it. This describes the system of equations and the coefficients we are trying to identify. Thus, we get that,
+
+\begin{equation} \psi \alpha = b \end{equation} 
+
+Note, that our results here depend on $T$, such that a specific solution to this problem does not exist and will vary by implementation. Thus we want to show that we can use echelon form row reduction to find a solution to any problem based around assumption \ref{randomArray}. So define the augmented matrix $A = [\psi\ b]$, and it suffices to show that $\rank(A) = \rank(\psi)$. But we know that the rank of $A$ equals the maximum number of linearly independent column vectors. So first want to show $\rank(\psi) = ...$. But we also know the columns of a matrix $\psi$ are linearly independent if and only if the equation $\psi x = 0$ has only the trivial solution.
+
+Some contents we (don't) know
+
+\begin{itemize}
+\item the terms in $\phi$ are pulled from a projection matrix with rank $L$ (or, depending on set up, rank $K+L$).
+\item What dimension is $\phi$? Are we setting up each $t,s$ as functions for each individual $i$, or are we setting it up as the average across $i$. In the first case we have $T^{2}$ sets of matrices that are $n \times T$ indexed $\phi_{ts}$, and in the later we have a single matrix that is $T^{2} \times T$. In both cases that are not invertible as long as $T > 1$. This approach seems to lead to the results of Calhoun (2011) through row reduction.
+\end{itemize}
+
+
+
+
+Then, our results follows from the following limits
+
+\begin{align*}
+n^{-1}\sum_{i}\e_{n,it}^{2}\e_{n,is}^{2} &= \alpha_{t-s}+o_{p}(1) \\
+n^{-1}\sum_{i}P_{ii,tt}\e_{n,it}^{2}\e_{n,is}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{t}P_{ii,tt}+o_{p}(1) \\
+n^{-1}\sum_{i}\e_{it}^{2}\e_{is}^{2}P_{ii,tt}^{2} &= \frac{\alpha_{t-s}}{n}\sum_{t}P_{ii,tt}^{2}+o_{p}(1) \\
+\end{align*}
+
+\end{proof}
+
+
+\section{Monte Carlo Study}
+
+The Monte Carlo study investigates the sampling behavior of the statistics covered above for different choices of $\hat{\omega}_{n}$. We generally consider mixes of $N = (20,50,100)$ and $T = (5,10,20)$. The baseline model employed is
+
+\begin{equation}
+y_{it} = 1 + z_{it,2}2+z_{it,3}3+u_{it}, u_{it} = \sigma_{it}\e_{it}
+\end{equation}
+
+$z_{it,2}$ is drawn from a uniform distribution on $(1,31)$ independently for $i$ and $t$, an $z_{it,3}$ is generated following Nerlove (1971) such that
+
+$$z_{it,3} = 0.1t+0.5z_{it-1,3}+v_{it}$$
+
+where $z_{i0,3}$ is chosen as $5+10v_{i0}$ and $v_{it}$ is drawn from the uniform distribution on $(-0.5,0.5)$ independently for $i$ and $t$ in order to avoid any normality in regressors. Observe that the regression design is not quardratically balanced. The $i.i.d$ standardized errors for $\e_{it}$ are drawn from the students $t$ distribution with degrees of freedom $5$ and $30$, and the normalized exponential distribution centered around zero. We then consider the following five specifications for $\sigma_{it}$.
+
+Homoskedastcitiy
+
+$$\sigma_{it} = \sigma = 1$$
+
+Time Series Conditional Heteroskedasticity GARCH(1,1)
+
+$$u_{it} = \sigma_{it}\e_{it},\quad t = -49,...,T,\ i = 1,...,n$$
+where
+$$\sigma_{it}^{2} = \phi_{0}+\phi_{1}u_{i,t-1}^{2}+\phi_{2}\sigma_{i,t-1}^{2}$$
+
+the value of parameters are chosen $\phi_{0} = 0.5, \phi_{1} = 0.25,\ \phi_{2} = 0.25$ and $u_{i,-50} = 0$ with the first 50 observations being discarded, so that the unconditional variance is $\E(u_{it}^{2}) = \phi_{0}/(1-\phi_{1}-\phi_{2})$.
+
+\subsection{Results}
+
+\section{Conclusion}
+
+\bibliography{bibliography}
+
+\end{document}

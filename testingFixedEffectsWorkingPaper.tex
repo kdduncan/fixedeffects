@@ -147,7 +147,7 @@ Define the random array $\{x_{n,it},z_{n,it},\e_{n,it}:i = 1,...,n, t = 1,...,T\
 
 \begin{itemize}
 \item $\{\bX_{n,i}, \bZ_{n,i}, \be_{n,i}\}$ are independent across $i$. $\bX_{n,i}$ is $T \times K$, $\bZ_{n,i}$ is $T \times L$, with $L < T$. The elements $x_{n,it}$, $z_{n,it}$ have bounded second moments. There are constants $r > 0$ and $B\p > 0$ such that $E(| \e_{n,it}|^{4+r}) < B\p$ for all $i,t$ and $n$. 
-\item There exist positive and finite constants $b$ and $B$ such that the eigenvalues of $n^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ are less than $B$ and greater than $b$ for all $n$, 
+\item There exist positive and finite constants $b$ and $B$ such that the eigenvalues of $(nT)^{-1}\E \left(\tilde \bX_{n}\p \tilde \bX_{n}\right)$ and $(nT)^{-1}\left( \tilde \bZ_{n}\p\tilde \bZ_{n} \right)$ are less than $B$ and greater than $b$ for all $n$, 
 \item $\rank(\E(\tilde \bX_{n}'\tilde \bX_{n}) = K$, $\rank(\E(\bZ_{n}'\bZ_{n})) = L$, $\rank(\bW_{n}'\bW_{n}) = K+L$.
 \item $\E(\e_{n,it}\mid \bW_{n}, \e_{n,i(t-1)},\ \e_{n,i(t-2)},\ ...) = 0$ for all $i,t$ and $n$.
 \item $\E(\be_{n,i}\be_{n,j}\p \mid \bW_{n})  = 0$ and, $\E(\e_{n,it}\e_{n,is} \mid \bW_{n}) = 0$.
@@ -172,7 +172,7 @@ For clarity, the F-test we examine is
 \cite{Cal:11} and \cite{Ana:12} show for cross sectional data that when errors are normally distributed and $\lim q_{n}/n \to \rho$, that $q_{n}^{1/2}(\hat F_{n}-1) \Rightarrow N(0,2(1+\rho))$.
 Theorem \ref{asymnorm} shows under our asymptotic framework that the F-test convergences to a normal distribution that is asymptotically invalid. The reason for this is the presence of excess kurtosis as shown by \cite{Cal:11}, and the presence of serial dependence as examined in \cite{OnY:14}. We further show that due to the presence of serial dependence the F-test can be either over or under sized.
 
-To motivate the structure of our variance term, let $\mathbf{B}_{n}$ be any $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, where each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $T(i-1)+1$ row and $T(j-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(i-1)T+t,(j-1)T+s}$. 
+To motivate the structure of our variance term, let $\mathbf{B}_{n}$ be any $nT \times nT$ block symmetric matrix. We then create $n$, $T \times T$ blocks, with each block is denoted $B_{n,ij}$, with $ i,j = 1,...,n$ denoting block matrix that begins its index at the $T(i-1)+1$ row and $T(j-1)+1$ column. Then, $\mathbf{B}_{n,ij,ts}$ denotes a specific entry in the sub matrix, that can be mapped back to the observation in the original matrix, $\mathbf{B}_{n,(i-1)T+t,(j-1)T+s}$. 
 
 \begin{theorem}\label{asymnorm}
 
@@ -193,12 +193,17 @@ with
 
 Theorem \ref{asymnorm} shows that the basic F-test is asymptotically invalid if either $q_{n}^{-1}\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}Q_{n,ii,tt}Q_{n,ii,ss} \not \to 0$ or $q_{n}^{-1}\frac{\mu_{4}-3}{\sigma^{4}}\sum_{i,t}Q_{n,ii,tt} \not \to 0$. As discussed above, the usual limiting distribution for the F-test implies that $\mu_{4}$ and $\alpha_{t-s}$ are zero for all $t,s$ pairs. As a result the F-test may either over or under-reject if $\omega_{n}$ is greater or less than 1. If the errors are positively serially dependent and $q_{n}^{-1}\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}Q_{n,ii,tt}Q_{n,ii,ss} > 0$ then F-test will be over-reject. With large negative dependence $q_{n}^{-1}\sum_{t,s \neq t}(\alpha_{t-s}-\sigma^{4})\sum_{i}Q_{n,ii,tt}Q_{n,ii,ss}+q_{n}^{-1}\frac{\mu_{4}-3}{\sigma^{4}}\sum_{i,t}Q_{n,ii,tt}  < 0$ and may under-reject.
 
-The term $c_{n}$ here is designed in such a way that $(1+c_{n})/q_{n}$ is the asymptotic variance of the F-distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom (\cite{Cal:11}). Then $\omega_{n}$ re-weights the F-test to have the asymptotic distribution of the F-distribution when $n, q_{n} \to \infty$ in Theorem \ref{asymnorm}. Re-weighting in such a fashion allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution under the modified statistic. The resulting test statistic is nearly identical to the one proposed in \cite{Cal:11} with a variance term that additionally accounts for serial dependence.
+The term $c_{n}$ here is designed in such a way that $2(1+c_{n})/q_{n}$ is the asymptotic variance of the F-distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom (\cite{Cal:11}). Then $\omega_{n}$ re-weights the F-test to have the asymptotic distribution of the F-distribution when $n, q_{n} \to \infty$ in Theorem \ref{asymnorm}. Re-weighting in such a fashion allows us to pull from the same critical values table of the $F(q_{n},n(T-L)-k)$ distribution under the modified statistic. The resulting test statistic is nearly identical to the one proposed in \cite{Cal:11} with a variance term that additionally accounts for serial dependence.
 
-\begin{theorem}\label{theoryTestStat} Suppose the assumptions and (\ref{eq:null}) hold. Define $G_{n} = \omega_{n}(F_{n}-1)+\omega_{n}$. Then, $G_{n} \sim F(q_{n},n(T-L)-K)$, which is the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.
+\begin{theorem}\label{theoryTestStat} Suppose the assumptions and (\ref{eq:null}) hold. Define $G_{n} = \omega_{n}(F_{n}-1)+1$. Further let $F_{n} \sim F(q_{n},n(T-L)-K))$ be drawn from the F distribution with $q_{n}$ and $n(T-L)-K$ degrees of freedom.  Then 
+
+$$\frac{q_{n}^{-1/2}}{\sqrt{2(1+c_{n})}}(G_{n}-1) \to N(0,1)$$
+$$\frac{q_{n}^{-1/2}}{\sqrt{2(1+c_{n})}}(F_{n}-1) \to N(0,1)$$
+
+And $G_{n} \sim F(q_{n},n(T-L)-K)$ 
 \end{theorem}
 
-The above theorem states that our proposed test statistic will have the same asymptotic size as the exact F-distribution. This motivates us to use the same critical values as the $q_{n},\ n(T-L)-K$ F-distribution for our statistic.
+The above theorem states that our proposed test statistic and the F-distribution both converge to a standard normal distribution. This motivates us to use the same critical values as the $q_{n},\ n(T-L)-K$ F-distribution for our statistic.
 
 \subsection{Estimation}
 
@@ -279,7 +284,7 @@ The proposed test allows researchers to explore multiple hypotheses in models wi
 
 \section{Appendix}\label{appendix}
 
-As noted at the end of the Introduction, this paper is very similar to \cite{Cal:11}. We are not trying to claim credit for any of the methods used within. Our Lemma \ref{LemA1}, Theorem \ref{asymnorm}, Theorem \ref{theoryTestStat}, and Theorem \ref{estVarThrm} follow either similar arguments or are pulled directly from \cite{Cal:11} Lemma's 2.A, Lemma 2.1, Theorem 2.2, and Lemma 2.3 respectively. \cite{Cal:11} relies on independence across observations, which we relax to independence across individuals with serially uncorrelated errors. We provide new results for the variance structure that arises out of Assumption \ref{randomArray} in Lemma \ref{variance}, a generalization of \cite{deJ:87} to generate a central limit theorem for panel data in Lemma \ref{deJong}, and a feasible statistic that generalizes the method employed in \cite{Cal:11} Lemma 2.3 that holds for large $n$ and any fixed $T$ in Lemma \ref{estVarThrm}.
+As noted at the end of the Introduction, this paper is very similar to \cite{Cal:11}. Our Lemma \ref{LemA1}, Theorem \ref{asymnorm}, Theorem \ref{theoryTestStat}, and Theorem \ref{estVarThrm} follow either similar arguments or are pulled directly from \cite{Cal:11} Lemma's 2.A, Lemma 2.1, Theorem 2.2, and Lemma 2.3 respectively. \cite{Cal:11} relies on independence across observations, which we relax to independence across individuals. We provide new results for the variance structure that arises out of Assumption \ref{randomArray} in Lemma \ref{variance}, a generalization of \cite{deJ:87} to generate a central limit theorem for panel data in Lemma \ref{deJong}, and a feasible statistic that generalizes the method employed in \cite{Cal:11} Lemma 2.3 that holds for large $n$ and any fixed $T$ in Lemma \ref{estVarThrm}.
 
 
 \begin{lemma} \label{variance}
@@ -329,7 +334,7 @@ Now, we impose that $\E(\e_{n,it}^{2}\e_{n,it-j}^{2} \mid \bW_{n}) = \alpha_{j}$
 This last equality follows from the fact that $A$ is designed to be an matrix with $\tr(A) = 0$, such that 
 \begin{align*}
 \sigma^{4}\sum_{t,s,i,j}(2A_{ij,ts}^{2}+A_{ii,tt}A_{jj,ss}) &= \sigma^{4} [\tr(A)^{2}+2\tr(A^{2})] \\
-&= \sigma^{4}2(1+c_{n})
+&= \sigma^{4}2q_{n}(1+c_{n})
 \end{align*}
 \end{proof}
 
@@ -345,7 +350,7 @@ Then,
 
 \begin{align*} &\kappa_{n}^{-1/2}(\be_{n}\p P_{n}^{*}\be_{n}-q_{n}\sigma^{2}) \Rightarrow N(0,1) \\
 \\
-&(n(T-L)-K)^{-1}\be_{n}\p(\I-P_{n})\be_{n} \to^{p} \sigma
+&(n(T-L)-K)^{-1}\be_{n}\p(\I-P_{n})\be_{n} \to^{p} \sigma^{2}
 \end{align*}
 
 for fixed $T$ and $n \to \infty$
@@ -379,15 +384,9 @@ Define
 
 $$\xi_{n}^{2} = 4\Var(q_{n}^{-1/2}\sum_{i=2}^{n}\sum_{j<i}\be_{n,i}'P_{n,ij}^{*}\be_{n,j} \mid \bW_{n})$$
 
-If $\xi_{n}^{2}$ is zero the second term in equation (\ref{eq:lemA1clt}) is zero almost surely and the proof is complete. Let $xi_{n}^{2}$ be positive. Lemma \ref{deJong} which generalizes \cite{deJ:87}) Theorem 5.2 to independent random vectors. Define $\Lambda_{n}$ to be a block diagonal matrix with the $T \times T$ sub-matrices from $P_{n}^{*}$'s diagonal. Under this Lemma, this summand converges to a standard normal as long as there exists a sequence $\{M_{n}\}_{n=1}^{\infty}$ such that $M_{n} \to \infty$ and the following three conditions hold,
+If $\xi_{n}^{2}$ is zero the second term in equation (\ref{eq:lemA1clt}) is zero almost surely and the proof is complete. Let $xi_{n}^{2}$ be positive. Lemma \ref{deJong} which generalizes \cite{deJ:87}) Theorem 5.2 to independent random vectors. We first need to show there exists a sequence $\{M_{n}\}_{n=1}^{\infty}$ such that $M_{n} \to \infty$ and $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
 
-\begin{enumerate}
-\item $\xi_{n}^{-2}M_{n} \max_{i=1,...,n}\sum_{j,t,s}P_{n,ij,ts}^{*2} \to^{p} 0$
-\item $\max_{i=1,...,n} \E(||\be_{n,i}||^{2}1\{||\be_{n,i}||^{2} > M_{n}\}) \to 0 $.
-\item $\xi_{n}^{2}q_{n}^{-1}\lambda_{\max}(P_{n}^{*}-\Lambda_{n})^{2} \to 0$ in probability
-\end{enumerate}
-
-The first criteria requires that by picking a block $i = 1,...,n$ that the sum of the off diagonal block terms in the adjacent blocks is asymptotically negligible relative to $\xi_{n}^{-2}M){n}$. Each each row in the matrix $P_{n}^{*}$ is identified by $(i,t)$ pair. Then, as $P_{n}^{*}$ is idempotent,
+This first criteria requires that by picking a block $i = 1,...,n$ that the sum of the off diagonal block terms in the adjacent blocks is asymptotically negligible relative to $\xi_{n}^{-2}M){n}$. Each each row in the matrix $P_{n}^{*}$ is identified by $(i,t)$ pair. Then, as $P_{n}^{*}$ is idempotent,
 
 \begin{align*}
 \sum_{j \neq i}^{n}\sum_{s=1}^{T}P_{n,ij,ts}^{2}&+\sum_{s\neq t}P_{n,ii,st}^{2} = P_{n,ii,tt}-P_{n,ii,tt}^{2} < 1 \\
@@ -398,7 +397,11 @@ Then sum across $t$ to bind the summation of off diagonal blocks.
 
 $$\sum_{j \neq i}^{n}\sum_{1 \leq t \leq T}\sum_{1 \leq s \leq T}P_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < T < \infty$$
 
-As a result the first condition is satisfied for any $M_{n}$ such that $\xi_{n}^{-2}M_{n}T \to 0$, alternatively written $M_{n} = o(q_{n}^{1/4})$. By assumption \ref{randomArray} $\e_{n,it}$ has bounded $4+r$th moments and $M_{n} \to \infty$, and the condition is met by construction. For the last criteria, we know $P_{n}^{*}$ has eigenvalues of 1 and 0 only, and as $P_{n}^{*}$ is a is a block triangular matrix under our representation, the eigenvalues of $P_{n}^{*}$ are the combined eigenvalues of its blocks, which in turn are either 1 or 0. In turn, the matrix $\Lambda_{n}$ is a block diagonal matrix and has eigenvalues that are either $1$ or $0$. Therefore,
+As a result the first condition is satisfied for any $M_{n}$ such that $\xi_{n}^{-2}M_{n}T \to 0$, alternatively written $M_{n} = o(q_{n}^{1/4})$. 
+
+Lemma \ref{deJong}'s second condition is met automatically as $\e_{n,it}$ has bounded $4+r$th moments by Assumption \ref{randomArray} and $M_{n} \to \infty$
+
+For the final criteria, define $\Lambda_{n}$ to be a block diagonal matrix with the $T \times T$ sub-matrices along $P_{n}^{*}$'s diagonal. As $P_{n}^{*}$ has eigenvalues of 1 and 0 only, and as $P_{n}^{*}$ is a is a block triangular matrix under our representation the eigenvalues of $P_{n}^{*}$ are the combined eigenvalues of its blocks. Equivalently, the matrix $\Lambda_{n}$ is a block diagonal matrix whose eigenvalues are the sums of is blocks. Therefore
 
 $$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n})| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
 
@@ -408,16 +411,16 @@ To prove for the second equation in \ref{LemA1}, we first show
 
 $$\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-L)-K)\sigma^{2}}{\Var(\be_{n}\p(\I-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \Rightarrow N(0,1)$$
 
-With minor notational edits, the same proof hold, and is therefore omitted.
-
-Then, $\frac{1}{n(T-L)-K}\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-L)-K)\sigma^{2}}{\Var(\be_{n}\p(\I-P_{n})\be_{n} \mid \bX_{n})^{1/2}} \to 0$ is degenerate, such that $(n(T-L)-K)^{-1}\be_{n}\p(\I-P_{n})\be_{n} \to^{p} \sigma$.
+With minor notational changes the same proof as above holds and is therefore omitted. Then
+\begin{align*} \frac{1}{n(T-L)-K}\frac{\be_{n}\p(\I-P_{n})\be_{n}-(n(T-L)-K)\sigma^{2}}{\Var(\be_{n}\p(\I-P_{n})\be_{n} \mid \bX_{n})^{1/2}} &\Rightarrow 0 \\
+\implies \frac{\be_{n}\p(\I-P_{n})\be_{n}}{n(T-L)-K} &\to^{p} \sigma^{2} \end{align*}
 
 \end{proof}
 
 \begin{lemma}\label{deJong} Let $W(n) = \sum_{1 \leq i \neq j \leq n}X_{i}'P_{n,ij}X_{j}$ be a quadratic form of independent random vectors $\{X_{i}\}_{i=1}^{n}$ of length $T$, such that $\E(X_{i}) = 0$ and $\E(X_{i}X_{i}') = 1$, with $\mu_{1},...,\mu_{2}$ be the eigenvalues of the symmetric matrix $P_{n}$ with vanishing diagonal blocks, $P_{ii} = \mathbf{0}$ for all $i$. Suppose there exists a sequence of real numbers $M(n)$ such that,
 
 $$M(n)^{4}\sigma(n)^{-2}\max_{1 \leq i \leq n} \sum_{1 \leq j \leq n} P_{n,ij,ts}^{2} \to 0,\ n \to \infty$$
-$$\max_{1 \leq i \leq n} \E(||X_{i}||_{2}^{2}I_{||X_{i}||_{2}^{2} > K(n)} \to 0,\ n \to \infty$$
+$$\max_{1 \leq i \leq n} \E(||X_{i}||_{2}^{2}I_{\{||X_{i}||_{2}^{2} > K(n)\}}) \to 0,\ n \to \infty$$
 $$ \sigma(n)^{-2}\max_{1 \leq i \leq n}\mu_{i}^{2} \to 0,\ n \to \infty$$
 
 Then,
@@ -434,15 +437,15 @@ This proof is a straightforward extension of extending \cite{deJ:87} to independ
 We first show that the numerator is mean zero. Note through definition of a projection matrix, $\tr(P_{n}^{*}) = \frac{q_{n}}{nT}$ and $\tr(P_{n}) = \frac{K+nL}{nT}$. Then,
 
 
-\begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-K}(\I-P_{n}))\be_{n} \mid  \bW_{g}) &= \sum_{i=1}^{n}\sum_{t=1}^{T}\sigma^{2}\E(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-L)-K}(1-P_{n,ii,tt}))  \\
-&= \sigma^{2}\E\left(\sum_{i=1}^{n}\sum_{t=1}^{T}(P_{n,ii,tt}^{*}-\frac{q_{n}}{n(T-L)-K}(1-P_{n,ii,tt}))\right) \\&= \sigma^{2}\tr\left(P_{n}^{*}-\frac{q_{n}}{n(T-L)-K}(\I-P_{n})\right) = 0\ a.s. \\
+\begin{align*} E(\be_{n}'(P_{n}^{*}-\frac{q_{n}}{n(T-l)-K}(\I-P_{n}))\be_{n} \mid  \bW_{g}) &= \sigma^{2}\tr\left(P_{n}^{*}-\frac{q_{n}}{n(T-L)-K}(\I-P_{n})\right) = 0\ a.s. \\
 \end{align*}
 
-Then, by Lemma \ref{variance}, we know that,
+Then by Lemma \ref{variance}
 
-$$\Var(q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-\frac{q_{n}}{n(T-L)-K}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) = \nu_{n}^{2}\ a.s. $$
+\begin{align*} Var(&q_{n}^{-1/2}(\be_{n}'P_{n}^{*}\be_{n}-c_{n}\be_{n}'(\I-P_{n})\be_{n}) \mid  \bW_{n}) \\
+&= 2(1+c_{n})+q_{n}^{-1}\left(\frac{\mu_{4}}{\sigma^{4}}-3\right)\sum_{i,t}Q_{n,ii,tt}^{2}+q_{n}^{-1}\sum_{t,s \neq t}\left(\frac{\alpha_{t-s}}{\sigma^{4}}-1\right)\sum_{i}Q_{n,ii,tt}Q_{n,ii,ss}\ \text{a.s.} \end{align*}
 
-Finally, Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$, completing the proof by Slutsky's Theorem (\cite{AnL:06} pg 290).
+Lemma \ref{LemA1} implies the numerator is asymptotically normal and the denominator converges in probability to $\sigma^{2}$ completing the proof.
 \end{proof}
 
 \begin{proof}[Proof of Theorem \ref{theoryTestStat}]
