@@ -6,6 +6,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage[small]{caption}
 \usepackage{setspace}
+\usepackage{hyperref}
 
 \usepackage[nottoc,notlot,notlof]{tocbibind}
 
@@ -86,7 +87,7 @@
 \newcommand{\A}{\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp}
 \newcommand{\B}{I_{nT}-\Cn\PSW\Cn}
 \newcommand{\dn}{\left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1}
-\newcommand{\aj}{\alpha_{t,s}}
+\newcommand{\aj}{\sigma_{t,s}}
 \newcommand{\tn}{\theta_{n}}
 \newcommand{\Sn}{\Sigma_{n}}
 \newcommand{\SnInv}{\Sigma_{n}^{-1}}
@@ -108,41 +109,42 @@
 
 \begin{enumerate}
 \item Changes to the variance-covariance matrix for individuals to allowed to be strictly non-stationary but symmetric. This seems to bring about two changes. First, the "regular" auto-covariance estimator (e.g. \cite{BnD:91} section 7.2) is no longer ideal, and instead I promote the use of Equation (\ref{eq:altacv}): $n^{-1}\sum_{i}\hat \epsilon_{it}\hat \epsilon_{is}$. The problem with this approach is when we stack these estimators into a column vector it no longer generates an invertible system of equations (see examples section).
-\item Particularly, the problem here is that if we get the actual relationship wrong, particularly if the error process is actually homoskedastic, the resulting matrix is singular. So the question is will the row-reduced echelon form sub-matrix still be an invertible matrix under misspecification?
-\item \cite{Cal:11} and \cite{OnY:14} both show a first stage normal approximation of the centered F-statistic, and then go on to propose a renormalized secondary statistic that makes it converge in distribution to the exact $F(q_{n},n(T-L)-K)$ distribution. What are the reasons for this? Some other normal approximations in the literature perform quite poorly (\cite{AnP:04}) compared to these re-weighted statistics. Why is this?
-\item Local asymptotic normality (section 7.5 van der Vaart pg 103)
+\item The problem here is that if we get the actual relationship wrong, particularly if the error process is actually homoskedastic, the resulting matrix is singular. So the question is will the row-reduced echelon form sub-matrix still be an invertible matrix under misspecification?
+\item Suggested papers: Rivkin et al "Teachers, Schools, and Academic Achievement" Econometrica 2005: data problems, econometrica doesn't have. UTD Texas Schools Project is the source of information.  \url{http://www.utdallas.edu/research/tsp-erc/access.html}; Lafontaine \& Shaw, "Serial Entrepreneurship: Learning by Doing?" Labor Economics, Vol. 34, No. 2, April 2016
 \end{enumerate}
 
 \section{Introduction}
 
 [target audience: econometricians/applied economists]
 
-Recent advances in econometrics have led to new methods in estimating understanding latent panel data structures, such as unobserved group assignment or coefficients that vary across the sample. Empowered with the development of large $n,T$ asymptotics developed by \cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16} show how to jointly estimate group assignment and group-specific fixed slopes. However, many researchers still do not have the large $T$ data sets required to make these methods feasible. Instead, with small $T$ panels individual fixed effects cannot be consistently estimated but can hold desirable economic intuition. For examples, as outlined in \cite{MetAl:03} and \cite{CFR:14}, teacher value added is often estimated as a fixed effect, and inference over whether or not individual teacher value added is homogeneous across different groups may impact optimal hiring and funding practices.  Alternatively, researchers may break their data into subsamples and estimate the desired model on each subsample. This practice amounts to running the initial model on the entire sample with individual coefficients for each strata. In both cases the resulting total number of coefficients may end up to be a significant share of the overall sample. 
+Recent advances in econometrics have led to new methods in estimating latent panel data structures, such as unobserved group assignment or coefficients that vary across the sample. Empowered with the development of large $n,T$ asymptotics developed by \cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16} show how to jointly estimate group assignment and group-specific fixed slopes. However, many researchers still do not have the large $T$ data sets required to make these methods feasible. Instead, with small $T$ panels individual fixed effects cannot be consistently estimated but may hold desirable economic intuition. Instead imposing a joint hypothesis on the data allows researchers a method of testing underlying panel data structure. This paper develops a new test statistic for hypotheses over increasingly many parameters in large $n$ fixed $T$ panels with serial correlation.
 
-These concerns are driven by underlying panel heterogeneity. \cite{Hsi:14} Chapter 6 shows increasingly that studies are finding slope heterogeneity in panel data models. Usually there is no reason to assume that returns to education are the same across individuals, or that the unobserved components that connect taxes and growth are uniform between states. Under this framework the single coefficient model is misspecified, and a variable coefficient model properly models the true economic behavior.
+This test is useful when there are large numbers of fixed effects or where in finite samples the number of regressors is large relative to the number of observations. For example, teacher value added is often estimated as a fixed effect (\cite{MetAl:03}, \cite{CFR:14}), and inference over whether or not individual teacher value added is homogeneous across different groups may impact optimal hiring and funding practices.  Alternatively, researchers may break their data into subsamples and estimate the desired model on each subsample. This practice amounts to running the initial model on the entire sample with individual coefficients for each strata. In both cases the resulting total number of coefficients may end up to be a significant share of the overall sample.
 
-When parameter heterogeneity holds, linear hypotheses offer an approach to perform tests on underlying grouping structure in panel structure, such as imposing restrictions on fixed effects to jointly be equal to a constant.\footnote{[in general, are step down multiple hypothesis approaches feasible here? I.e. nested multiple hypotheses leading to repeated F-tests with step down methods. However, the number of hypotheses here is really large]}  But, as the number of fixed effects grows with the sample size, the number of restrictions imposed by the hypothesis remains a positive share of the total sample size. In such cases, these tests no longer converge to the usual $\chi^{2}$ distribution (\cite{Ana:12}). This paper develops a new F-test for large $n$ fixed $T$ panel data models of the form,
+\cite{Hsi:14} Chapter 6 reviews studies that find slope heterogeneity in panel data models. Theory often provides no reason to assume that returns to education are the same across individuals, or that the unobserved components that connect taxes and growth are uniform between states. Under this framework the single coefficient model is misspecified, and a variable coefficient model properly models the true economic behavior. But, as the number of fixed effects grows with the sample size, the number of restrictions imposed by the hypothesis remains a positive share of the total sample size. In such cases, these tests no longer converge to the usual $\chi^{2}$ distribution (\cite{Ana:12}). This paper develops a new F-test for large $n$ fixed $T$ panel data models of the form,
 
-\begin{align}\label{eq:data} \y &= \xp\bb+\zp\g+\e \\ 
-\E(\e \ej) &= \alpha_{t,s} \quad \forall i; \quad \E(\e \epsilon_{js}) = 0 \quad  \forall j \neq i; \forall s
+\begin{align}\label{eq:data} \y &= \xp\bb+\zp\g+\e;\quad i = 1,...,n;\ t = 1,...,T \\ 
+\E(\e \ej) &= \sigma_{t,s} \quad \forall i; \quad \E(\e \epsilon_{js}) = 0 \quad  \forall j \neq i; \forall s
 \end{align}
 
-Where $\zp$ is a set of regressors whose coefficient values vary across individuals, and $\xp$ are a set of regressors whose coefficients are shared across individuals. This setup includes both common fixed effects, and correlated random coefficient settings. In many situations, researchers may be interested in testing hypotheses of the form,
+Where $\z$ is a set of regressors whose coefficient values vary across individuals, and $\x$ are a set of regressors whose coefficients are shared across individuals. This setup includes both common fixed effects, and correlated random coefficient settings. In many situations, researchers may be interested in testing hypotheses of the form,
 
 \begin{equation} R_{n}[\bb\ \gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]^{\prime} = r_{n} \end{equation}
 
-Hypothesis that take this form include joint tests that all fixed effects are equivalent to the pooled OLS constant, or finite sample tests where the number of restrictions/coefficients present in the model is not negligible compared to the sample size. These may be of importance for difference-in-difference designs, where the actual degrees of freedom may be much lower than perceived by researchers (\cite{DnL:07}). In practice the number of regressors for these models remains relatively large [examples]. 
+When parameter heterogeneity holds, linear hypotheses offer an approach to perform tests on underlying grouping structure in panel structure, such as imposing restrictions on fixed effects to jointly be equal to a constant, or, given a deterministic grouping, if the coefficients for each individual in that group are actually shared. This tests generalizes to finite sample tests where the number of restrictions present in the model is not negligible compared to the sample size. These may be of importance for difference-in-difference designs, where the actual degrees of freedom may be much lower than perceived by researchers (\cite{DnL:07}). In practice the number of regressors for these models remains relatively large [examples].
 
-This paper provides a new test statistic that is asymptotically valid for panel data models with symmetric serial correlation within each individual. This test statistic provides researchers a method of performing asymptotically valid inference on fixed effects and errors within individuals are serially correlated. Starting with the work of \cite{Hub:73}, there has been continued interest in developing test statistics for when the number of regressors to the number of observations remains positive in the limit. \cite{Cal:11} shows that when errors are homoskedastic, there exists modified F-tests that are asymptotically valid. By relaxing normality of errors, the variance is no longer that of the exact F-distribution, and then that the bias induced by estimation error can be estimated and controlled for. Similar work by \cite{OnY:06} and \cite{OnY:14} has bridged these methods to explicit panel data considerations. These papers work out hypothesis tests for the linear fixed effect model with additive individual heterogeneous constants testing the hypothesis that they are all equal to the pooled OLS constant. Orme and Yamagata work out these conditions for both homoskedastic errors, as well as conditionally heteroskedastic but serially uncorrelated errors.
+This is not the first test developed for when the number of restrictions is non-negligible compared to the sample size. \cite{BoB:95} study the behavior of ANOVA tests when the number of levels increases with the sample size. This has been extended to heteroskedasticity (\cite{AnP:04}), non-normality with fixed effects (\cite{Bat:04})), and rank tests \cite{WnA:04}. For regression models, \cite{Cal:11} develops an F test for non-normal but homoskedastic data under this asymptotic framework. Equivalently, \cite{Ana:12} assumes normality, but explores the behavior of the F, LM, and LR tests. \cite{OnY:06} develop a test for the hypothesis that all fixed effects are equal to the POLS constant in panel data models.  \cite{OnY:14} extend this test for conditionally heteroskedastic but serially uncorrelated errors.
 
-The second literature this relates back to is the estimation of generalized least squares panel estimators with fixed effects. \cite{Han:07} develops bias correction methods for FGLS estimation when errors follow a stationary AR(p) process under both fixed and increasing $T$ panels. Under this framework, first stage OLS estimation provides errors that using linear projection methods converge to a stable matrix when $T$ is fixed. This requires that $T > p/2$, and that the process is stationary. \cite{HaK:08} similarly show consistent estimation of GLS the variance covariance matrix for panels with unobserved heterogeneity by estimating a purposefully misspecified linear regression leaving out intercept terms for every individual, and then applying the usual annihilator matrix to the residuals. This leads to cleaned residuals, but only allowing consistent estimation of a $T-1 \times T-1$ variance covariance matrix. Our method allows for valid inference for linear hypothesis when the number of restrictions to the number of observations is quite large, when errors are serially correlated, and may not even be stationary.
+Our proposed test utilizes a feasible GLS method. A variety of papers have explored bias corrected estimates for fixed effect models. \cite{Han:07} develops bias correction methods for FGLS estimation when errors follow a stationary AR(p) process under both fixed and increasing $T$ panels. \cite{HaK:08} show consistent estimation of a non-stationary variance covariance matrix for panels with unobserved heterogeneity by estimating a purposefully misspecified linear regression and applying an annihilator matrix to the residuals. This leads only allows for unbiased estimation of a $T-1 \times T-1$ variance covariance matrix. Our method allows for valid inference for linear hypothesis when the number of restrictions to the number of observations is quite large, when errors are serially correlated, and may not be stationary.
+
+This paper provides a new test statistic that is asymptotically valid for panel data models with symmetric serial correlation within each individual. This test statistic provides researchers a method of performing asymptotically valid inference on fixed effects and errors within individuals are serially correlated. 
 
 [more here]
 %In general, these results are limited. A more general study done by \cite{CJN:16} shows that broadly a \cite{whi:80}, or \cite{NaW:87} style heteroskedastic robust variance covariance matrix cannot be estimated when the number of regressors is not asymptotically negligible compared to the number of observations. Instead, our method rely on pooling information across individuals that are independent of each other. This motivates, for large $n$ small $T$, estimation of autocovariances by sample analog, such as in \cite{BnD:91}.
 
 \section{Asymptotic Theory}
 
-We assume the model for each individual is described by Equation \ref{eq:data}, where $\xp$ is a $1 \times K$ vector of variables whose coefficients do not vary across individuals, $\xp$ is a $1 \times L$ vector of variables whose coefficients differ across individuals.  Many papers treat the fixed effect regressors as non-random, for example \cite{Han:07} and \cite{Wool:05}, and include terms like intercepts and a time trend. We relax this assumption to be more general to carry over any exogenous regressor and impose moment restrictions on their expectations to be the same across individuals. We can stack this model for each individuals as,
+We assume the model for each individual is described by Equation \ref{eq:data}, where $\xp$ is a $1 \times K$ vector of variables whose coefficients do not vary across individuals, $\zp$ is a $1 \times L$ vector of variables whose coefficients differ across individuals.  Many papers treat the fixed effect regressors as non-random, for example \cite{Han:07} and \cite{Wool:05}, and include terms like intercepts and a time trend. We relax this assumption to be more general to carry over any exogenous regressor and impose moment restrictions on their expectations to be the same across individuals. We can stack this model for each individuals as,
 
 \begin{equation}\label{eq:stack} \bY = \bX\bb + \bZ\g +\be \end{equation}
 
@@ -158,7 +160,7 @@ Then, a more concise way of representing the model is in the form,
 
 \begin{align}\begin{split}\label{eq:model}  \bYn &= \bXn\bb + \bZn\bg+\ben \end{split} \\
 &= [\bXn\ \bZn][\bb\ \bg]^{\prime}+\ben \\
-&= \bWn \tn + \ben\end{align}
+&= \begin{split}\label{eq:stacked} \bWn \tn + \ben \end{split}\end{align}
 
 Then we impose the following set of assumptions.
 
@@ -166,7 +168,7 @@ Then we impose the following set of assumptions.
 Let the data be generated by Equation (\ref{eq:data}).
 
 \begin{enumerate}
-\item $\E(\e \mid \bWn ) = 0$, $\E(\be\bep \mid \bWn) = \Omega\quad \forall i$, $\E(\be\bejp \mid \bWn) = \mathbf{0} \quad \forall j \neq i$, $\E(\ben \ben^{\prime} \mid \bWn) = \Sn = I_{n} \otimes \Omega$ is positive definite., there exists an $r > 0$ such that $\E(\e^{4+r}) < \infty$ for all $i,t$.\footnote{\cite{Ham:94} Proposition 7.10 points out that if $\e$ is an $AR(p)$, this requires that the idiosyncratic errors have fourth moments and the $AR(p)$ representations to have modulus less than 1 as in \cite{Han:07}. In general, for non-stationary processes, what processes meet these moment conditions is less clear.}
+\item $\E(\e \mid \bWn ) = 0$, $\E(\be\bep \mid \bWn) = \Omega\quad \forall i$, $\E(\be\bejp \mid \bWn) = \mathbf{0} \quad \forall j \neq i$, $\E(\ben \ben^{\prime} \mid \bWn) = \Sn = I_{n} \otimes \Omega$ is positive definite., there exists an $r > 0$ such that $\E(|\e|^{4+r}) < \infty$ for all $i,t$.\footnote{\cite{Ham:94} Proposition 7.10 points out that if $\e$ is an $AR(p)$, this requires that the idiosyncratic errors have fourth moments and the $AR(p)$ representations to have modulus less than 1 as in \cite{Han:07}. In general, for non-stationary processes, what processes meet these moment conditions is less clear.}
 \item $\{(\bX,\bZ), \be\}$ are i.i.d. across $i$.\footnote{Throughout the paper we treat both $\bX$ and $\bZ$ as "fixed" by conditioning on the set of regressors. }
 \item  $\rank(\sum_{t=1}^{T}\E[\dx\dx'] = \rank(\E[\dX\dX']) = K$ and $\rank(\E(\bZp\bZ)) = L, \forall i$.
 \item $\E[\xh^{4}] \leq \Delta < \infty$, $\E[\zh^{4}] \leq \Delta < \infty$.
@@ -252,11 +254,11 @@ d_{n} &= \left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-
 
 \end{theorem}
 
-The results of the above theorem show that the centered $F_{n}^{infeas}$ converges to a standard normal distribution. However, as noted in \cite{Cal:11}, often these normal approximations can perform quite poorly. As a result, it is common for researchers to re-normalize the test to one that emulates the asymptotic properties of the F-distribution (see \cite{BoB:95} for a treatment on the asymptotic distribution of the F-test for ANOVA). This process is increasingly common, see \cite{Cal:11}, \cite{OnY:06}, \cite{OnY:14}, \cite{Ana:12}. Moreover, similar to these papers,  under Theorem \ref{thrm:Fnorm}, we have
+The results of the above theorem show that the centered $F_{n}^{infeas}$ converges to a standard normal distribution. However, as noted in \cite{Cal:11}, often these normal approximations can perform quite poorly compared to the using the exact F-distribution. \cite{OnY:06} and \cite{Ana:12} show the relationship between the normal approximation to the exact F-distribution. Moreover, the asymptotic theory isn't clear when to use a $\chi^{2}$ limiting distribution versus the normal approximation. Comparably, rescaling the statistic to mirror the $F(\q,n(T-L)-K)$ distribution allows researchers to use the statistic in a single unified framework. Under Theorem \ref{thrm:Fnorm}, we have
 
-$$G_{n}^{infeas} = \frac{\sqrt{2(1+d_{n})}}{\eta_{n}}(F_{n}^{\infeas}-1)+1 \sim F(\q,n(T-L)-K)$$
+$$G_{n}^{infeas} = \frac{\sqrt{2(1+d_{n})}}{\eta_{n}}(F_{n}^{ qinfeas}-1)+1 \sim F(\q,n(T-L)-K)$$
 
-Proofs of this are immediate, but for explicit dviations see \cite{Cal:11} and \cite{OnY:06}.
+Proofs of this are immediate, but for explicit deviations see \cite{Cal:11} and \cite{OnY:06}.
 
 \subsection{Local asymptotic normality}
 
