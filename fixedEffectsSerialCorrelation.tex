@@ -119,11 +119,11 @@
 
 [target audience: econometricians/applied economists]
 
-Recent advances in econometrics have led to new methods in estimating latent panel data structures, such as unobserved group assignment or coefficients that vary across the sample. Empowered with the development of large $n,T$ asymptotics developed by \cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16} show how to jointly estimate group assignment and group-specific fixed slopes. However, many researchers still do not have the large $T$ data sets required to make these methods feasible. Instead, with small $T$ panels individual fixed effects cannot be consistently estimated but may hold desirable economic intuition. Instead imposing a joint hypothesis on the data allows researchers a method of testing underlying panel data structure. This paper develops a new test statistic for hypotheses over increasingly many parameters in large $n$ fixed $T$ panels with serial correlation.
+Recent advances in econometrics have led to new methods in estimating latent panel data structures, such as unobserved group assignment or coefficients that vary across the sample. Empowered with the development of large $n,T$ asymptotics developed by \cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16} show how to jointly estimate group assignment and group-specific fixed slopes. However, many researchers still do not have the large $T$ data sets required to make these methods feasible. Instead, with small $T$ panels individual fixed effects cannot be consistently estimated but may hold desirable economic intuition. Imposing a joint hypothesis on the data allows researchers a method of testing underlying panel data structure. 
 
-This test is useful when there are large numbers of fixed effects or where in finite samples the number of regressors is large relative to the number of observations. For example, teacher value added is often estimated as a fixed effect (\cite{MetAl:03}, \cite{CFR:14}), and inference over whether or not individual teacher value added is homogeneous across different groups may impact optimal hiring and funding practices.  Alternatively, researchers may break their data into subsamples and estimate the desired model on each subsample. This practice amounts to running the initial model on the entire sample with individual coefficients for each strata. In both cases the resulting total number of coefficients may end up to be a significant share of the overall sample.
+Tests of this nature lead to a non-negligible number of regressors relative to the number of observations both in finite or asymptotically large samples. For example, teacher value added is often estimated as a fixed effect (\cite{MetAl:03}, \cite{CFR:14}), and inference over whether or not individual teacher value added is homogeneous across different groups may impact optimal hiring and funding practices.  Alternatively, researchers may break their data into subsamples and estimate the desired model on each subsample. This practice amounts to running the initial model on the entire sample with individual coefficients for each strata. In both cases the resulting total number of coefficients may end up to be a significant share of the overall sample. This paper develops a new test statistic for hypotheses over increasingly many parameters in large $n$ fixed $T$ panels with serial correlation.
 
-\cite{Hsi:14} Chapter 6 reviews studies that find slope heterogeneity in panel data models. Theory often provides no reason to assume that returns to education are the same across individuals, or that the unobserved components that connect taxes and growth are uniform between states. Under this framework the single coefficient model is misspecified, and a variable coefficient model properly models the true economic behavior. But, as the number of fixed effects grows with the sample size, the number of restrictions imposed by the hypothesis remains a positive share of the total sample size. In such cases, these tests no longer converge to the usual $\chi^{2}$ distribution (\cite{Ana:12}). This paper develops a new F-test for large $n$ fixed $T$ panel data models of the form,
+\cite{Hsi:14} Chapter 6 notes that theory often provides no reason to assume that returns to education are the same across individuals, or that the unobserved components that connect taxes and growth are uniform between states. They further review studies that find slope heterogeneity in panel data models. Under this framework single coefficient models are misspecified, and, as in the correlated random coefficient models, may not even recover the population average (citations). Estimating variable coefficient models properly model the true underlying economic behavior. But, as the number of fixed effects grows with the sample size, the number of restrictions imposed by the hypothesis remains a positive share of the total sample size. In such cases, traditional F-tests no longer converge to the usual $\chi^{2}$ distribution (\cite{Ana:12}). This paper develops a new Feasible GLS F-test for large $n$ fixed $T$ panel data models when the number of regressors is asymptotically non-negligible compared to the same size. Consider the data generating process,
 
 \begin{align}\label{eq:data} \y &= \xp\bb+\zp\g+\e;\quad i = 1,...,n;\ t = 1,...,T \\ 
 \E(\e \ej) &= \sigma_{t,s} \quad \forall i; \quad \E(\e \epsilon_{js}) = 0 \quad  \forall j \neq i; \forall s
@@ -135,11 +135,11 @@ Where $\z$ is a set of regressors whose coefficient values vary across individua
 
 When parameter heterogeneity holds, linear hypotheses offer an approach to perform tests on underlying grouping structure in panel structure, such as imposing restrictions on fixed effects to jointly be equal to a constant, or, given a deterministic grouping, if the coefficients for each individual in that group are actually shared. This tests generalizes to finite sample tests where the number of restrictions present in the model is not negligible compared to the sample size. These may be of importance for difference-in-difference designs, where the actual degrees of freedom may be much lower than perceived by researchers (\cite{DnL:07}). In practice the number of regressors for these models remains relatively large [examples].
 
-This is not the first test developed for when the number of restrictions is non-negligible compared to the sample size. \cite{BoB:95} study the behavior of ANOVA tests when the number of levels increases with the sample size. This has been extended to heteroskedasticity (\cite{AnP:04}), non-normality with fixed effects (\cite{Bat:04})), and rank tests \cite{WnA:04}. For regression models, \cite{Cal:11} develops an F test for non-normal but homoskedastic data under this asymptotic framework. Equivalently, \cite{Ana:12} assumes normality, but explores the behavior of the F, LM, and LR tests. \cite{OnY:06} develop a test for the hypothesis that all fixed effects are equal to the POLS constant in panel data models.  \cite{OnY:14} extend this test for conditionally heteroskedastic but serially uncorrelated errors.
+This is not the first test developed for when the number of restrictions is non-negligible compared to the sample size. \cite{BoB:95} study the behavior of ANOVA tests when the number of levels increases with the sample size. This has been extended to heteroskedasticity (\cite{AnP:04}), non-normality with fixed effects (\cite{Bat:04})), and rank tests \cite{WnA:04}. For regression models, \cite{Cal:11} develops an F test for non-normal but homoskedastic data under this asymptotic framework. Equivalently, \cite{Ana:12} explores the behavior of the F, LM, and LR tests with Gaussian errors. \cite{OnY:06} develop a test for the hypothesis that all fixed effects are equal to the POLS constant in panel data models.  \cite{OnY:14} extend this test for conditionally heteroskedastic but serially uncorrelated errors.
 
-As in \cite{Cal:11} there are two cases. The first is that we are imposing hypotheses across a subset of parameters, and that as $n$ goes to infinity the number of restrictions imposed by $H_{0}$, $\q$, remains fixed. The second is that we are imposing restrictions over all the fixed effects in the model for each $n$, in which case that as $n \to \infty,\ \q \to \infty$. The asymptotic theory for the first case an FGLS F-test  will converge to a $\chi_{q_{n}}^{2}$ distribution. So, we first develop GLS motivated F-tests as $n,\ \q \to \infty$ with $T$ fixed. We then show that for large $n$, a feasible test exists.
+A variety of papers have explored bias corrected estimates for fixed effect GLS models. \cite{Han:07} develops bias correction methods for FGLS estimation when errors follow a stationary AR(p) process under both fixed and increasing $T$ panels. \cite{HaK:08} show consistent estimation of a non-stationary variance covariance matrix for panels with unobserved heterogeneity by estimating a purposefully misspecified linear regression and applying an annihilator matrix to the residuals. This leads only allows for unbiased estimation of a $T-1 \times T-1$ variance covariance matrix. Our method allows for valid inference for linear hypothesis when the number of restrictions to the number of observations is quite large, when errors are serially correlated, and may not be stationary.
 
-Our proposed test utilizes a feasible GLS method. A variety of papers have explored bias corrected estimates for fixed effect models. \cite{Han:07} develops bias correction methods for FGLS estimation when errors follow a stationary AR(p) process under both fixed and increasing $T$ panels. \cite{HaK:08} show consistent estimation of a non-stationary variance covariance matrix for panels with unobserved heterogeneity by estimating a purposefully misspecified linear regression and applying an annihilator matrix to the residuals. This leads only allows for unbiased estimation of a $T-1 \times T-1$ variance covariance matrix. Our method allows for valid inference for linear hypothesis when the number of restrictions to the number of observations is quite large, when errors are serially correlated, and may not be stationary.
+As noted in \cite{Cal:11}, many of these tests require researchers to choose between traditional methods when there are a fixed number of restrictions, versus tests that are robust to increasing many restrictions. With a fixed number of restrictions, F-tests converge to a $\chi_{q_{n}}^{2}$ distribution, but when the number of restrictions is asymptotically non-negligible compared to the number of observations the F-test converges to Normal distributions. As a result, we develop asymptotic theory for  GLS motivated F-tests as $n,\ \q \to \infty$ with $T$ fixed, then show we can re-weight this statistic to converge to the exact F-distribution. We then show that for large $n$, a feasible test exists.
 
 This paper provides a new test statistic that is asymptotically valid for panel data models with symmetric serial correlation within each individual. This test statistic provides researchers a method of performing asymptotically valid inference on fixed effects and errors within individuals are serially correlated. 
 
@@ -230,7 +230,7 @@ Let Assumptions \ref{asmp:dat} hold. Define
 A_{n} &= \A \\
 B_{n} &= \B \\
 d_{n} &= \dn \\
-K_{n,stiv} &= \E(\esf \mid \bWn)\sum_{i}A_{ii,ts}^{*}A_{ii,uv}^{*}\end{align*}
+K_{n,stuv} &= \E(\esf \mid \bWn)\sum_{i}A_{ii,ts}^{*}A_{ii,uv}^{*}\end{align*}
 
 Then, for a balanced panel with $n$ individuals observed $T$ time periods,
 
@@ -257,13 +257,25 @@ d_{n} &= \left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-
 
 \end{theorem}
 
-The results of the above theorem show that the centered $F_{n}^{infeas}$ converges to a standard normal distribution. However, as noted in \cite{Cal:11}, often these normal approximations can perform quite poorly compared to the using the exact F-distribution. \cite{OnY:06} and \cite{Ana:12} show the relationship between the normal approximation to the exact F-distribution. Moreover, the asymptotic theory isn't clear when to use a $\chi^{2}$ limiting distribution versus the normal approximation. Comparably, rescaling the statistic to mirror the $F(\q,n(T-L)-K)$ distribution allows researchers to use the statistic in a single unified framework. Under Theorem \ref{thrm:Fnorm}, we have
+The results of the above theorem show that the centered $F_{n}^{infeas}$ converges to a standard normal distribution. As mentioned in the introduction, researchers are often unclear about when   we propose rescaling our previous result to mirror the $F(\q,n(T-L)-K)$ distribution allows researchers to use the statistic in a single unified framework. Under Theorem \ref{thrm:Fnorm}, we have
 
 $$G_{n}^{infeas} = \frac{\sqrt{2(1+d_{n})}}{\eta_{n}}(F_{n}^{ qinfeas}-1)+1 \sim F(\q,n(T-L)-K)$$
 
-Proofs of this are immediate, but for explicit deviations see \cite{Cal:11} and \cite{OnY:06}.
+\begin{lemma}\label{lem:Gn}
+Let the assumptions hold, but $\ben \sim N(0,\sigma \otimes I_{nT})$, then
 
-\subsection{Local asymptotic normality}
+$$\q^{1/2}\left(F_{n}^{infeas} - 1\right) \Rightarrow N(0,2(1+\lim_{n} d_{n})) $$
+
+As a result, from Theorem \ref{thrm:Fnorm} we know that,
+
+$\lim_{n} P[G_{n}^{infeas} > z_{n,\alpha}$, where $z_{n,\alpha}$ is the $1-\alpha$ critical value of the $F(q_{n},n(T-L)-K)$ distribution.
+
+\end{lemma}
+
+\begin{proof}[Proof of Theorem \ref{thrm:Fnorm}]
+[Proofs of this are immediate, but for explicit deviations see \cite{Cal:11} and \cite{OnY:06}.]
+\end{proof}
+
 
 The previous section defines the the asymptotic normality for $\sqrt{\q}F_{n}^{infeas}$ when we know the null hypothesis exactly. To motivate asymptotic power of the final proposed test, we explore asymptotic normality under local alternatives to our hypothesis of the form,
 
@@ -278,13 +290,19 @@ When the null hypothesis (\ref{eq:lan}) holds, and the assumptions hold, with $\
 \end{align*}
 \end{lemma}
 
+\begin{proof}[Proof of Lemma \ref{lem:lan}]
+
+\end{proof}
+
 \section{Estimation}
 
-Ultimately our process relies on generating consistent estimators of $\Sn$ to implement FGLS. To accomplish this we estimate \ref{eq:model} with OLS, and use the residual errors to estimate the variance covariance terms, and fourth moments. This procedure is similar to Calhoun (2011) in doing asymptotic expansions to carry out a large sample analytic correction. From Greene (2012) p. 32-33, the OLS estimator for $\tn= (\bWnp\bWn)^{-1}\bWnp\bYn$ is equivalent to the partitioned regression,
-$$\hat \bb = (\bXn'M_{z}\bXn)^{-1}(\bXn'M_{z}\bYn)$$
-$$\g^{i} = (\bZp\bZ)^{-1}(\bZp(\bY-\bXn\hat \bb))$$ 
+To implement a feasible test statistic we first need a consistent estimator for $\Sn$ and $K_{n,stuv}$. To accomplish this we estimate \ref{eq:model} with OLS, and use the residual errors to estimate $\Sn$. We then use this estimator to pull out terms and estimate $K_{n,stuv}$ for each time combination. The ultimate procedure at each step mirrors the process in Calhoun (2011). We first establish the large sample estimation error on our residuals. We then calculate the expected value of our residual's moments. Finally, we prove the convergence of sample moment analogs to generate an invertible series of equations.
 
-Then the estimated errors
+From Greene (2012) p. 32-33, the OLS estimator for $\tn= (\bWnp\bWn)^{-1}\bWnp\bYn$ is equivalent to the partitioned regression,
+$$\hat \bb = (\bXn'M_{z}\bXn)^{-1}(\bXn'M_{z}\bYn)$$
+$$\hat \g^{i} = (\bZp\bZ)^{-1}(\bZp(\bY-\bXn\hat \bb))$$ 
+
+Then for fixed $n, T$ we have the estimation errors,
 
 \begin{align*}
 \he &= \y - \x\hat\bb-\z\hat \g^{i} \\
@@ -296,81 +314,81 @@ The following Lemma allows us to explore the impact of estimation error on calcu
 \begin{lemma}\label{lem:errconv}
 As $n \to \infty$, and $T$ fixed, let $\hat \bb$ be the OLS estimate of $\bb$, and have the Assumptions hold. Then, $\hat \bb \to^{p} \bb$
 \end{lemma}
-(Log parsing issues. Disregard unless something else is wrong. ??)
 
-As a product of Lemma \ref{lem:errconv} we have,
-\begin{align*}\begin{split}\label{eq:errExpVal}
-\E(\he \hej \mid \bWn) &= \E\left((\e-\z(\bZp\bZ)^{-1}\bZp\be)(\e-\z(\bZp\bZ)^{-1}\bZp\be)\mid \bWn\right) \\
-&= \alpha_{t,j} - z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\alpha_{t-} - \z(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\alpha_{t-j-}-z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime})\end{split}
-\end{align*}
-
-Where $\alpha_{t-} = [\alpha_{t,t-1},...,\alpha_{t,t-T}]^{\prime}$. Now we consider the sample analog,
-
+ Under our assumptions we do not impose stationarity. This means that the variance-covariance matrix $\Omega$ for each individual is left unconstrained, requiring the estimation of $T(T+1)/2$ terms. Usual auto-covariance estimators that rely on stationarity imply the existence of $O((nT)^{-1})$ convergence by pooling symmetric terms. However, addition of $\sigma_{t-}$ and $\sigma_{s-}$ complicates this, as we wish to generate an invertible series of equations as well as the additional terms of interest. Compared to \cite{HaK:08}, we want to be able to back out a full $T \times T$ matrix for each individual. As a result, we estimate each term individually, where for each $t$ and $j = 1,...,T$,
 
 \begin{equation}\label{eq:altacv} n^{-1}\sum_{i}\hat \epsilon_{it}\hat \epsilon_{i(t+j_{t})} \end{equation}
 
+\begin{lemma}\label{lem:sampleConv}
+Let the assumptions hold, then for fixed $T$, as $n \to \infty$, for any $t,s = 1,\dots,T$ pair we have,
 
-This estimator compared to the classical one has several different treatments. First, in finite samples it is still a biased estimator, but leads to positive-definite matrices for $\hat \Sn^{-1}$ (\cite{Ham:94}). Secondly, it throws out a large amount of data present to the researcher. Law of large numbers apply quickly to the terms, we have independence across $i$ and bounded variance through Cauchy-Schwarz. Moreover, defining $P_{Z_{i}} = \bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}$, with $P_{Z_{i},ts} = z_{it}(\bZ^{\prime}\bZ)^{-1}z_{is}$, and, as the matrix is idempotent we know that... As a result, we get,
+\begin{align}n^{-1}\sum_{i}\he \hej &=  \sigma_{t,s}-\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{1-} \\
+&\quad -\frac{\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{s-}+(n)^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}\end{align}
+\end{lemma}
 
-\begin{align*}
-(nT)^{-1}\sum_{i}\sum_{t > j}\he \hej &= (n)^{-1}\sum_{i}\epsilon_{i1}\epsilon_{i(1+j)}- (n)^{-1}\sum_{i}z_{i(t+j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i1} \\
-&\quad- (n)^{-1}\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(1+j)} + (n)^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{i(t+j)} \\
-&= \alpha_{j}-\frac{\sum_{i}z_{i(t+j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\alpha_{1-} \\
-&\quad -\frac{\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\alpha_{1+j-}+(n)^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime} \bZ)^{-1}z_{i(t+j)}
-\end{align*}
+\begin{proof}[Proof of Lemma \ref{lem:sampleConv}]
 
-
-
-\begin{align*}
-(nT)^{-1}\sum_{i}\sum_{t > j}\he \hej &= (nT)^{-1}\sum_{i}\sum_{t > j}\e \ej - (nT)^{-1}\sum_{i}\sum_{t > j}z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e \\
-&\quad- (nT)^{-1}\sum_{i}\sum_{t > j}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej + (nT)^{-1}\sum_{i}\sum_{t > j}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{i(t-j)} \\
-&= (nT)^{-1}\sum_{i}\sum_{t > j}\e \ej - (nT)^{-1}\sum_{i}\mathbf{Z}_{i,t-j}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e- \\
-&\quad (nT)^{-1}\sum_{i}\mathbf{Z}_{i,t}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej + (nT)^{-1}\sum_{i}\sum_{t > j}\mathbf{Z}_{i,t}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}\mathbf{Z}_{i,t-j} 
-\end{align*}
-
-Next we show that these terms converge to underlying parameters in probability. Note that $\sum_{j}\z(\bZ^{\prime}\bZ)^{-1}\zj$ and $\sum_{j}(\z(\bZ^{\prime}\bZ)^{-1}\zj)^{2}$ are both absolutely summable  
-
-\begin{align}
- \begin{split}\label{eq:ac1} &(nT)^{-1}\sum_{i}\sum_{t > j}\e \ej = \alpha_{j}+o_{p}(1) \end{split} \\
- \begin{split}\label{eq:ac2} &(nT)^{-1}\sum_{i}\mathbf{Z}_{i,t-j}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e = \left(\frac{\sum_{i}\sum_{t > j}\mathbf{Z}_{i,t-j}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{nT}\right)\sum_{t}\alpha_{t-} + o_{p}(1) \end{split}\\
- &(nT)^{-1}\sum_{i}\mathbf{Z}_{i,t}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej = \left(\frac{\sum_{i}\sum_{t > j}\mathbf{Z}_{i,t}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{nT}\right)\left(\frac{\sum_{t}\alpha_{t-j-}}{T}\right) + o_{p}(1)\\
- &(nT)^{-1}\sum_{i}\sum_{t > j}\mathbf{Z}_{i,t}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}\mathbf{Z}_{i,t-j} = 
+As a product of Lemma \ref{lem:errconv} we have,
+\begin{align}\begin{split}\label{eq:errExpVal}
+\E(\he \hej \mid \bWn) &= \E\left((\e-\z(\bZp\bZ)^{-1}\bZp\be)(e_{is}-z_{is}(\bZp\bZ)^{-1}\bZp\be)\mid \bWn\right) \\
+&= \sigma_{t,s} - z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\sigma_{t-} - \z(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\sigma_{s-}-z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime})z_{is}\end{split}
 \end{align}
 
-[notes: Handling this is weird, as I try to flush out a bit above, if my application of the LLN is correct. A less natural estimator, but that might have more desirable properties, is just to fix $t = 1$ and then take sums of the form
+Where $\sigma_{t-} = [\sigma_{t,1},...,\sigma_{t,T}]^{\prime}$. Define $P_{Z_{i}} = \bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}$, with $P_{Z_{i},ts} = z_{it}(\bZ^{\prime}\bZ)^{-1}z_{is}$, and, as the matrix is idempotent we know that... As a result, we get,
 
-$$n^{-1}\sum_{i=1}^{n}\hat \epsilon_{it}\hat \epsilon_{i(t-j)}$$
+\begin{align*}
+n^{-1}\sum_{i}\he \hej &= n^{-1}\sum_{i}\epsilon_{i1}\epsilon_{i(1+j)}- n^{-1}\sum_{i}z_{i(t+j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i1} \\
+&\quad- n^{-1}\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(1+j)} + n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{is} \\
+&= \sigma_{t,s}-\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{1-} \\
+&\quad -\frac{\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{s-}+(n)^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}
+\end{align*}
 
-Given the expected value calculated above, but this throws out an incredibly large amount of data for all the sample auto covariances besides for $\alpha_{|T-1|}$
-]
+This holds as, $\sum_{j}\z(\bZ^{\prime}\bZ)^{-1}\zj$ and $\sum_{j}(\z(\bZ^{\prime}\bZ)^{-1}\zj)^{2}$ are both absolutely summable , and 
 
+\begin{align}
+ \begin{split}\label{eq:ac1} &n^{-1}\sum_{i}\e \ej = \sigma_{t,j}+o_{p}(1) \end{split} \\
+ \begin{split}\label{eq:ac2} &n^{-1}\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e = \left(\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\right)\sigma_{t-} + o_{p}(1) \end{split}\\
+ &n^{-1}\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej = \left(\frac{\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\right)\sigma_{s-} + o_{p}(1)\\
+ &n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{is} = 
+\end{align}
+
+[full proof required]
 
 The proof of \ref{eq:ac1} is immediate by weak law of large numbers. Define $\psi_{i} = \sum_{t} \e \ej $. Then, $\E(\psi_{i}) = \sum_{t} \E(\e \ej) = \sum_{t} \E(\E(\e \ej \mid \bWn)) = T\alpha_{|j|}$ by total law of expectation. Moreover, $\Var(\psi_{i}) = \E(\sum_{t} \e \ej)(\sum_{t} \e \ej) = \sum_{s,t,u,v} ..... < \infty$. 
 
+\end{proof}
+
+
 From this framework we see that the sample moments converge in probability to a linear equation that is a function of $\alpha$. That is,
 
-$$(nT)^{-1}\sum_{i}\sum_{t > j}\he \hej = \sum_{p=0}^{T-1}\phi_{p,j}\alpha_{p}$$
+$$n^{-1}\sum_{i}\he \hej = \sum_{p=1}^{T(T+1)/2}\phi_{ts,p}\sigma_{t,s}$$
 
-\begin{equation} a = \left( \begin{array}{c} (nT)^{-1}\sum_{i}\sum_{t > j}\he \he \\ (nT)^{-1}\sum_{i}\sum_{t > 1}\he \hej \\ \vdots \\ (nT) ^{-1}\sum_{i}\sum_{t = T}\he \hej \end{array}\right) \end{equation}
+
+\begin{lemma}\label{lem:matrixInv}
+Let the assumptions hold. Then define the matrices,
+
+\begin{equation} a = \left( \begin{array}{c} n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i1} \\ n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i2} \\ \vdots \\ n^{-1}\sum_{i}\hat \epsilon_{i2}\hat \epsilon_{i2} \\ n^{-1}\sum_{i}\epsilon_{i2}\epsilon_{i3} \\ \vdots \\ n^{-1}\sum_{i}\hat \epsilon_{iT}\hat \epsilon_{iT} \end{array}\right) \end{equation}
+
+is a $T(T+1)/2$ column vector.
 
 \begin{equation} b = \left( \begin{array}{cccc} \phi_{0,0} & \phi_{1,0} & \dots & \phi_{T-1,0} \\ \phi_{0,1} & \phi_{1,1} & \dots & \phi_{T-1,1} \\ \dots & \ddots & & \\ \phi_{0,T-1} & \phi_{1,T-1} & \dots & \phi_{T-1,T-1} \end{array} \right) \end{equation}
 
-Then, we have
+is a $T(T+1)/2 \times T(T+1)/2$ matrix. Then, we have,
 
 $$ a = b \alpha$$
 
-As long as $b$ is invertible, then $b^{-1}a = \alpha$ generates consistent estimators of $\alpha$.
+As long as $b$ is invertible, then $b^{-1}a = \sigma$ is a consistent estimator for $\sigma$.
+
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem:matrixInv}]
+stuff
+\end{proof}
 
 \begin{itemize}
 \item Can we compare this to Hansen (2007)'s invertibility condition?
 \item Do basic example, e.g. individual fixed intercepts to check invertibility condition. Then $z_{it}$ is non-stochastic as well.
 \end{itemize}
-
-
-Under our assumptions we do not impose stationarity. This means that the variance-covariance matrix $\Omega$ for each individual is left unconstrained, requiring the estimation of $T^{2}$ terms. Usual auto-covariance estimators that rely on stationarity imply the existence of $O((nT)^{-1})$ convergence by pooling symmetric terms. Instead, we propose the alternative estimator, where for each $t$ and $j_{t} = t-1,...,t-T+1$
-
- 
-
 
 \section{Continued}
 From Lemma \ref{lem:Fvar} to generate a feasible test statistic from Theorem $\ref{thrm:Fnorm},$ we next need to calculate $K_{n,stuv}$. The process we use is similar to our auto covariance terms, but is drawn from the GLS residuals. Note that $\esi = C_{n,it}\ben$, where $C_{n,it}$ is the $n(t-1)+t$ row of $\Cn$.
@@ -408,9 +426,9 @@ stuff
 Let us have $T < \infty$ and the errors be homoskedastic. Then, we have $z_{it} = 1$, such that they are non-stochastic. Moreover, we have $\bZ^{\prime}\bZ = 1/T$, from above, we have,
 
 \begin{align*}
-(nT)^{-1}\sum_{i}\sum_{t > j}\he \hej &= (nT)^{-1}\sum_{i}\sum_{t > j}\e \ej - (nT)^{-1}\sum_{i}\sum_{t > j}1/T \be\e \\
-&\quad- (nT)^{-1}\sum_{i}\sum_{t > j}1/T \be\ej + (nT)^{-1}\sum_{i}\sum_{t > j}1/T^{2}\be\bep\\
-&= \alpha_{|j|}-2/T \sigma^{2}+1/T^{2}*T*\sigma^{2}
+n^{-1}\sum_{i}\sum_{t > j}\he \hej &= n^{-1}\sum_{i}\e \ej - n^{-1}\sum_{i}1/T \be\e \\
+&\quad- n^{-1}\sum_{i}1/T \be\ej + n^{-1}\sum_{i}1/T^{2}\be\bep\\
+&= \sigma_{t,s}-2/T \sigma^{2}+1/T^{2}*T*\sigma^{2}
 \end{align*}
 
 \end{example}
@@ -423,17 +441,17 @@ Let us have $T < \infty$ and the errors be homoskedastic. Then, we have $z_{it} 
 
 
 \begin{proof}[Proof of Proposition \ref{prop:mean1}]
-We know $\E(\es) = 0$, and by usual expectations of a quadratic form (\cite{SnL:03}), we have
+We know $\E(\es) = 0$, by our GLS parameterization the resulting error structure is equivalent to the identity matrix, $\E(\es\esp) = \Cn\Sn\Cnp = I_{nT}$, and by usual expectations of a quadratic form (\cite{SnL:03}), we have
 
 \begin{align*} \E(&\esp\Cn\bWn(\bWnp\SnInv \bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp\es/q_{n} \mid \bWn) \\
-&= \tr(\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp\Sn)/q_{n} \\
+&= \tr(\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp)/q_{n} \\
 &= \tr((R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}')/q_{n} \\
 &= \tr((R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')/q_{n} = 1
 \end{align*}
 
 Similarly,
 \begin{align*}
-\E(\esp B_{n}\es/(n(T-L)-K) \mid \bWn) &= \tr(\B\es\esp)/(n(T-L)-K) \\
+\E(\esp B_{n}\es/(n(T-L)-K) \mid \bWn) &= \tr(\B)/(n(T-L)-K) \\
 &= \tr((\B)\Sn)/(n(T-L)-K) \\
 &= 1
 \end{align*}
@@ -441,7 +459,7 @@ Similarly,
 
 
 \begin{proof}[Proof of Lemma \ref{lem:Fvar}]
-A useful outcome of our parameterization is that the resulting error structure is equivalent to the identity matrix, $\E(\es\esp) = \Cn\Sn\Cnp = I_{nT}$, moreover,
+The usual variance formula is,
 $$\Var(\esp A_{n}^{*}\es \mid \bWn) = \E\left((\esp A_{n}^{*} \es)^{2} \mid \bWn \right)-\E\left(\es A_{n}^{*} \esp \mid \bWn \right)^{2}$$
 
 Since $d_{n} \approx \q / (n(T-L)-K) $,
