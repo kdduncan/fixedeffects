@@ -210,7 +210,7 @@ $$\hat \tn_{GLS} = (\bWnp\SnInv \bWn)^{-1}\bWnp \SnInv \bYn $$
 
 Based on this estimator, we aim to test hypotheses of the form,
 
-\begin{equation} \Hnull \end{equation}
+\begin{equation}\label{eq:null} \Hnull \end{equation}
 
 Assume $\Sn$ is known, and define $\es = \Cn\ben$, the resulting infeasible F-statistic is
 
@@ -259,23 +259,38 @@ d_{n} &= \left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-
 
 \end{theorem}
 
-The results of the above theorem show that the centered $F_{n}^{infeas}$ converges to a standard normal distribution. As mentioned in the introduction, researchers are often unclear about when   we propose rescaling our previous result to mirror the $F(\q,n(T-L)-K)$ distribution allows researchers to use the statistic in a single unified framework. Under Theorem \ref{thrm:Fnorm}, we have
+The results of the above theorem show that the centered $F_{n}^{infeas}$ converges to a Normal distribution. As mentioned in the introduction, researchers are often unclear about when they are in a situation where the number of restrictions is "large" relative to the sample size, thus picking between test statistics based around critical values from the $\chi^{2}_{\q}$ distribution in the fixed $\q$ framework, or the $N(0,1)$ distribution if $\lim \q / n > 0$. As a result, we mirror \cite{Cal:11} in rescaling our previous result to mirror the $F(\q,n(T-L)-K)$ distribution allows researchers to use the statistic in a single unified framework.
+
+We know that the traditional F-test will converge to the F-distribution when $\q^{-1}\sum_{s,t,u,v}K_{stiv}-3\q^{-1}\sum_{i}\sum_{t}A_{n,ii,tt} = 0$, such as the errors being multivariate normal with variance $\sigma^{2}I_{nT}$. In this situation $\q^{1/2}F_{n}^{infeas} \to N(1,2(1+\lim_{n} d_{n})$
+ Under Theorem \ref{thrm:Fnorm}, we have
 
 $$G_{n}^{infeas} = \frac{\sqrt{2(1+d_{n})}}{\eta_{n}}(F_{n}^{ qinfeas}-1)+1 \sim F(\q,n(T-L)-K)$$
 
 \begin{lemma}\label{lem:Gn}
-Let the assumptions hold, but $\ben \sim N(0,\sigma \otimes I_{nT})$, then
+Suppose the conditions of Theorem \ref{thrm:Fnorm} hold but $q_{n}$ may be bounded. Let $\zeta_{n} \sim F(\q,n(T-L)-K)$, then under the null (\ref{eq:null}), for any $c_{n} \in \mathbb{R}$,
 
-$$\q^{1/2}\left(F_{n}^{infeas} - 1\right) \Rightarrow N(0,2(1+\lim_{n} d_{n})) $$
-
-As a result, from Theorem \ref{thrm:Fnorm} we know that,
-
-$\lim_{n} P[G_{n}^{infeas} > z_{n,\alpha}$, where $z_{n,\alpha}$ is the $1-\alpha$ critical value of the $F(q_{n},n(T-L)-K)$ distribution.
-
+$$\lim_{n} P(G_{n}^{infeas} \leq c_{n}) - P(\eta_{n} \leq c_{n}) \to 0$$
 \end{lemma}
 
-\begin{proof}[Proof of Theorem \ref{thrm:Fnorm}]
-[Proofs of this are immediate, but for explicit deviations see \cite{Cal:11} and \cite{OnY:06}.]
+\begin{proof}[Proof of Lemma \ref{lem:Gn}]
+Let the assumptions hold. From Theorem \ref{thrm:Fnorm} we know that 
+
+$$\frac{\q}{2(1+d_{n})}(\zeta_{n} - 1) \to N(0,1)$$
+
+and that
+
+$$\frac{\q}{\eta_{n}}(\hat F_{n}^{infeas}-1) \to N(0,1)$$
+
+Then,
+
+\begin{align*} P(F_{n}^{infeas} \leq \zeta_{n}) - P(\eta_{n} \leq \zeta_{n}) &\leq |P(G_{n}^{infeas} \leq \zeta_{n}) - P(\eta_{n} \leq \zeta_{n})| \\
+&\leq \sup_{z} |P(F_{n}^{infeas} \leq z) - P(\eta_{n} \leq z)| \\
+&\leq \sup_{z} |P(F_{n}^{infeas} \leq z) - \Phi(z)| + \sup_{z}|P(\eta_{n} \leq z) - \Phi(z)| \end{align*}
+
+Where $\Phi(\cdot)$ is the standard normal distribution function. Then, by the above, as $n \to \infty$, both these terms are $o(1)$. Now instead let $\q$ be bounded. Under the null the numerator of $\hat F_{n}$ is now $\hat B^{\prime} (\bWn^{\prime}\Sn^{-1}\bWn)^{-1}\hat B/\q$ such that $\hat B = (R_{n}(\bWn^{\prime}\Sn^{-1}\bWn)R_{n}^{\prime})^{-1}(R_{n}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}\bWn^{\prime}\Sn^{-1}\be$...
+
+Now let $\q$ be bounded. Under this framework we have $(R_{n}^{\prime}(\bWn^{\prime}\bWn)R_{n})^{-1}(R_{n}\bWn\bYn$
+I'm not sure if this is still asymptotically normal e.g. \cite{Cal:11}, as we can have hypotheses that still lead to inconsistent estimators (say, just pooling information comparing 4-5 individuals in a sample)
 \end{proof}
 
 
@@ -293,7 +308,38 @@ When the null hypothesis (\ref{eq:lan}) holds, and the assumptions hold, with $\
 \end{lemma}
 
 \begin{proof}[Proof of Lemma \ref{lem:lan}]
+Under the alternative null hypothesis (\ref{eq:lan}) the numerator of $F_{n}^{infeas}$ is,
 
+\begin{align*} \q[\esp A_{n} \es &+ 2\delta_{n}^{\prime}R_{n}^{\prime}(\bWnp\Sn^{-1}\bWn)^{-1}\bWn\Sn^{-1}\ben \\ 
+\quad &+\delta_{n}^{\prime}(R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}\delta_{n}] \end{align*}
+
+Then, from Theorem \ref{thrm:Fnorm}, we have
+
+\begin{align*}\frac{\q}{\eta_{n}}(F_{m}^{infeas}-1) &= \esp A_{n} \es / \sqrt{\q} \eta_{n} \\
+&+ 2 \delta_{n}^{\prime}(R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}\bWn\Sn^{-1}\ben / \sqrt{\q} \eta_{n} \\
+&+ \delta_{n}^{\prime}(R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}\delta_{n}/ \sqrt{\q}\eta_{n} + o_{p}(1)\end{align*}
+
+From Theorem \ref{thrm:Fnorm} we know that the first term converges to a standard normal distribution. The second term is conditionally mean zero, with conditional variance,
+
+$$2\q^{-1}\eta_{n}^{-2}\delta_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}R_{n}^{\prime}\delta_{n}$$
+
+Which, as $\delta_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}R_{n}^{\prime}\delta_{n}$ is a quadratic form, is less than $\delta^{\prime}\delta\lambda_{\max}((\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1})$, and $2/(\q\eta_{n}^{2}) \leq n/ \q$ such that,
+
+$$(n/\q)\delta^{\prime}\delta\lambda_{\max}((\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1})$$
+
+Where as $\delta_{n}^{\prime}\delta_{n} \sim \q^{1/2}/n$, and $\lambda_{\max}((\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1})$ is bounded, then $(n/\q)\delta^{\prime}\delta\lambda_{\max}((\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1})$ converges to zero in probability. The same arguments imply that
+
+$$\delta_{n}^{\prime}(R_{n}(W_{n}^{\prime}\Sn^{-1}W_{n})^{-1}R_{n}^{\prime})^{-1}\delta_{n}/(\sqrt{\q}\eta_{n}^{-1}) \sim 1$$
+\end{proof}
+
+The above lemma is useful in establishing the asymptotic power of our infeasible test statistic around local alternatives. Next we can use this to show that the probability of rejecting the null when the null is false increases to 1.
+
+\begin{corollary}\label{cor:lan}
+Suppose the conditions of Lemma \ref{lem:Gn} hold, but the alternative hypothesis (\ref{eq:lan}) holds with $\delta_{n}^{\prime}\delta_{n} \sim 1$. Let $c_{n,\alpha}$ be the $1-\alpha$ critical value of the $F(\q,n(T-L)-K)$ distribution. Then, $P(G_{n}^{infeas} > c_{n,\alpha}) \to 1$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary \ref{cor:lan}]
+There are two cases, $\q$ bounded and $\q \to \infty$. First let $\q$ be bounded. Then $G_{n}^{infeas}$ behaves as $F_{n}^{infeas}$ and standard results apply. If $\q \to \infty$, the corollary holds as a byproduct of Lemma \ref{lem:lan}
 \end{proof}
 
 \section{Estimation}
@@ -439,7 +485,67 @@ n^{-1}\sum_{i}\sum_{t > j}\he \hej &= n^{-1}\sum_{i}\e \ej - n^{-1}\sum_{i}1/T \
 
 \section{Simulations}
 
+\section{Misc Scratch Work}
+
+A general problem I have is that $n^{-1}\bWn^{\prime}\bWn$ is singular. We can show this explicitly. $\bWn = [\bXn\ \bZn]$ such that
+
+$$\bWn^{\prime}\bWn = \left[\begin{array}{cc} \bXn^{\prime}\bXn & \bXn^{\prime}\bZn \\ \bZn^{\prime}\bXn & \bZn^{\prime}\bZn \end{array}\right]$$
+
+Then in turn, by assumption we know that $n^{-1}\bXn^{\prime}\bXn$ has bounded eigenvalues above 0, so is non-singular. However, 
+$$n^{-1} \bXn^{\prime}\bZn = n^{-1}\bXn^{\prime}\left[ \begin{array}{cccc}
+\mathbf{Z}_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & \mathbf{Z}_{2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & \mathbf{Z}_{n} \end{array} \right]$$
+
+But then, for each $i$, we have that $\bXn^{\prime}[0\ \dots \mathbf{Z}_{i} \dots 0] = O(1)$, such that $n^{-1}\bXn^{\prime}[0\ \dots \mathbf{Z}_{i} \dots 0] \to 0$. Therefore, $n^{-1} \bXn^{\prime}\bZn$ is singular. Similar logic holds for $\bZn^{\prime}\bXn$. Finally, 
+
+$$\bZn^{\prime}\bZn = \left[ \begin{array}{cccc}
+\mathbf{Z}_{1}^{\prime}\mathbf{Z}_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & \mathbf{Z}_{2}^{\prime}\mathbf{Z}_{2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & \mathbf{Z}_{n}^{\prime}\mathbf{Z}_{n} \end{array} \right]$$
+
+Then, as $n \to \infty$, $T$ fixed, implies that for $i = 1,...,n$, $n^{-1}\mathbf{Z}_{i}^{\prime}\mathbf{Z}_{i} \to 0$. Thus, $n^{-1}\bZn^{\prime}\bZn \to \mathbf{0}_{nL}$.
+
+As a result, establishing asymptotic results for $\hat \tn = (\bWn^{\prime}\bWn)^{-1}\bWn^{\prime}\bYn$ and $\hat \tn_{GLS} = (\bWn^{\prime}\Sn^{-1}\bWn)^{-1}\bWn\Sn^{-1}\bYn$ seems comparably difficult. Instead, we can use partitioned regression and establish asymptotic results for those, namely
+
+$$\hat \beta = (\bXn^{\prime}M_{\bZn}\bXn)^{-1}\bXn^{\prime}M_{\bZn}\bYn$$
+
+$$\hat \beta_{GLS} = (\bXn^{\prime}M_{\bZn}\Sn^{-1}M_{\bZn}\bXn)^{-1}\bXn^{\prime}M_{\bZn}\Sn^{-1}M_{\bZn}\bYn$$
+
+\begin{align*}\hat \gamma_{i} &= (\bZ^{\prime}\bZ)^{-1}\bZ(\bY - \bX\hat \beta) \\
+&\quad = ((\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}(\bX(\beta-\hat\beta)+\bZ\gamma_{i}+\be) \\
+&\quad \lim_{n}\hat \gamma_{i} = ((\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}(\bZ\gamma_{i}+\be) \end{align*}
+
+Now, as $\Sn^{-1} = \Omega^{-1} \otimes I_{n}$, we have,
+
+\begin{align*} \hat \gamma_{i,GLS} &= (\bZ^{\prime}\Omega^{-1}\bZ)^{-1}\bZ\Omega^{-1}(\bY - \bX\hat \beta_{GLS}) \\
+&\quad = (\bZ^{\prime}\Omega^{-1}\bZ)^{-1}\bZ\Omega^{-1}(\bX (\beta -\hat \beta_{GLS}+\bZ\gamma_{i}+\be) \\
+&\quad = (\bZ^{\prime}\Omega^{-1}\bZ)^{-1}\bZ\Omega^{-1}(\bZ\gamma_{i}+\be)  \end{align*}
+
+Under this criteria we can still establish better limiting behavior since we know how $\hat \tn = [\hat \beta\ \hat \gamma]$ behaves. Moreover, we often deal with terms like
+
+$$R_{n}\hat \tn = R_{n}[\hat \beta\ \hat \gamma]^{\prime} = [R_{n,\beta}\ R_{n,\bg}][\hat \beta\ \hat \gamma]^{\prime}$$
+
+We can show that $\hat \beta \to N(0,V)$. 
+But, we know that $R_{n,\bg}(\hat \bg - \bg)$ is a constant, and that $(R_{n,\bg}(\hat \bg - \bg))$ converges to a normal distribution. And we know that $(R_{n,\bg}(\hat \bg - \bg))^{\prime}Q(R_{n,\bg}(\hat \bg - \bg)) $ is a constant. Then, let $Q$ be a $\q \times \q$ matrix,
+
+\begin{align*} (R_{n}\hat \tn - r_{n})^{\prime}Q(R_{n}\hat \tn - r_{n}) &= (R_{n,\beta}(\hat \beta - \beta) + R_{n,\bg}(\hat \bg - \bg))^{\prime}Q(R_{n,\beta}(\hat \beta - \beta) + R_{n,\bg}(\hat \bg - \bg)) \\
+&= (R_{n,\beta}(\hat \beta - \beta)^{\prime}Q(R_{n,\beta}(\hat \beta - \beta))  \\
+&\quad+(R_{n,\beta}(\hat \beta - \beta))^{\prime}Q(R_{n,\bg}(\hat \bg - \bg)) \\
+&\quad+(R_{n,\bg}(\hat \bg - \bg))^{\prime}Q(R_{n,\beta}(\hat \beta - \beta)) \\
+&\quad+(R_{n,\bg}(\hat \bg - \bg))^{\prime}Q(R_{n,\bg}(\hat \bg - \bg)) \\
+&= \be^{\prime}M_{\bZ}\bXn(\bXn^{\prime}M_{\bZ}\bXn)R_{n,
+\beta}^{\prime}Q R_{n,\beta}(\bXn^{\prime}M_{\bZ}\bXn)^{-1}\bXn^{\prime}M_{\bZ}\be \\
+&\quad+be^{\prime}M_{\bZ}\bXn(\bXn^{\prime}M_{\bZ}\bXn)R_{n,
+\beta}^{\prime} Q R_{n,\bg}\left(\sum_{i}((\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be \right) \\
+&\quad+\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}R_{n,\bg}\sum_{i})QR_{n,
+\beta}(\bXn^{\prime}M_{\bZ}\bXn)^{-1}\bXn^{\prime}M_{\bZ}\be \\
+&\quad +  \end{align*}
+
 \bibliography{bibliography}
+
 
 \section{Technical Appendix}
 
@@ -473,10 +579,10 @@ Since $d_{n} \approx \q / (n(T-L)-K) $,
 
 And, by symmetry of the errors across individuals,
 \begin{align*} \E\left((\esp A_{n}^{*} \es)^{2} \mid \bWn \right) &= \sum_{i}\E(\esip A_{n,ii}^{*}\esi\esip A_{n,ii}^{*}\esi  \mid \bWn) + 2\sum_{i=2}^{n}\sum_{j < i}\E(\esi A_{n,ij}^{*}\esjp \esi A_{n,ij}^{*}\esjp \mid \bWn) \\ 
-&= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}+\sum_{i, j < i}\left(\sum_{t,s}A_{n,ij,tt}^{*}A_{n,ij,ss}^{*}+2\sum_{t,s}A_{n,ij,ts}^{2*}\right) \\
-&= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}-3\sum_{i}\sum_{t}A_{n,ii,tt}^{*}+\tr(A_{n}^{*})^{2}+2\tr(A_{n}^{2*}) \\
- &= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}A_{n,ii,uv}-3\sum_{i}\sum_{t}A_{n,ii,tt}+2(q_{n}+d_{n}q_{n}) \end{align*}
-Dividing by $\q^{-1}$ gives the result.
+&= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}+\sum_{i, j < i}\left(\sum_{t,s}A_{n,ii,tt}^{*}A_{n,jj,ss}^{*}+2\sum_{t,s}A_{n,ij,ts}^{2*}\right) \\
+&= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}-3\sum_{i}\sum_{t}A_{n,ii,tt}^{*2}+\tr(A_{n}^{*})^{2}+2\tr(A_{n}^{2*}) \\
+ &= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}-3\sum_{i}\sum_{t}A_{n,ii,tt}^{*2}+2(q_{n}+d_{n}q_{n}) \end{align*}
+Dividing by $\q$ gives the result.
 \end{proof}
 
 The following supplementary lemma provides the meat of the main theorem. It shows that the numerator converges to a standard normal, and the denominator converges to a degenerate distribution centered at 1.
