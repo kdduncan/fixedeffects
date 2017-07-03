@@ -58,24 +58,24 @@
 
 \newcommand{\y}{y_{it}}
 \newcommand{\by}{\mathbf{y}}
-\newcommand{\bY}{\mathbf{Y}_{i}}
+\newcommand{\bY}{Y_{i}}
 \newcommand{\bYn}{\mathbf{Y}_{n}}
 
 \newcommand{\xp}{x_{it}^{\prime}}
 \newcommand{\x}{x_{it}}
 \newcommand{\xh}{x_{ith}}
 \newcommand{\dx}{\ddot{x}_{it}}
-\newcommand{\dX}{\ddot{\mathbf{x}}_{i}}
-\newcommand{\bX}{\mathbf{X}_{i}}
+\newcommand{\dX}{\ddot{X}_{i}}
+\newcommand{\bX}{X_{i}}
 \newcommand{\bXn}{\mathbf{X}_{n}}
 
 \newcommand{\zp}{z_{it}^{\prime}}
 \newcommand{\z}{z_{it}}
 \newcommand{\zj}{z_{i(t+j)}}
 \newcommand{\zh}{z_{ith}}
-\newcommand{\bZ}{\mathbf{Z}_{i}}
-\newcommand{\bZp}{\mathbf{Z}_{i}^{\prime}}
-\newcommand{\bPZ}{z_{it}^{\prime}(\mathbf{Z}_{i}^{\prime} \mathbf{Z}_{i})^{-1}\mathbf{Z}_{i}^{\prime}}
+\newcommand{\bZ}{Z_{i}}
+\newcommand{\bZp}{Z_{i}^{\prime}}
+\newcommand{\bPZ}{z_{it}^{\prime}(Z_{i}^{\prime} Z_{i})^{-1}Z_{i}^{\prime}}
 \newcommand{\bZn}{\mathbf{Z}_{n}}
 
 \newcommand{\bWn}{\mathbf{W}_{n}}
@@ -156,16 +156,16 @@ We assume the model for each individual is described by Equation \ref{eq:data}, 
 Where $\bY$ is a $T \times 1$ column vector, $\bX = \left[x_{i1}^{\prime}\ x_{i2}^{\prime}\ \dots\ x_{iT}^{\prime} \right]^{\prime}$ is $T \times K$, etc. Define $\dx = (\x-\bPZ\bX)$, $\g = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$ and,
 
 $$\bZn =  \left[ \begin{array}{cccc}
-\mathbf{Z}_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
-\mathbf{0} & \mathbf{Z}_{2} & & \vdots \\
+Z_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & Z_{2} & & \vdots \\
 \vdots &  & \ddots  & \vdots \\
-\mathbf{0} & \ldots & \ldots & \mathbf{Z}_{n} \end{array} \right]$$
+\mathbf{0} & \ldots & \ldots & Z_{n} \end{array} \right]$$
 
 Then, a more concise way of representing the model is in the form,
 
 \begin{align}\begin{split}\label{eq:model}  \bYn &= \bXn\bb + \bZn\bg+\ben \end{split} \\
 &= [\bXn\ \bZn][\bb^{\prime}\ \bg^{\prime}]^{\prime}+\ben \\
-&= \begin{split}\label{eq:stacked} \bWn \tn + \ben \end{split}\end{align}
+ \begin{split}\label{eq:stacked} &= \bWn \tn + \ben \end{split} \end{align}
 
 Where $\bXn$ is $nT \times K$, $\bb$ is $K \times 1$, $\bZn$ is $nT \times nL$, and $\bg$ is $nL \times 1$.
 Then we impose the following set of assumptions.
@@ -187,12 +187,21 @@ These assumptions are relatively standard. The first imposes that errors are sym
 
 We can outline the proposed procedure to motivate the following technical treatment.
 
-\begin{enumerate}
-\item Estimate Equation \ref{eq:stack} with OLS.
-\item Estimate a positive definite matrix $\hat \Sigma_{n}$ using the residuals $\hat \epsilon_{it}$.
-\item Re-estimate equation (\ref{eq:stack}) by FGLS using $\hat \Sigma_{n}$, generate residuals $\hat \epsilon_{it}^{*}$.
-\item Calculate an F-test on the parameters estimated in step 3.
-\end{enumerate}
+\begin{table}
+\centering
+
+
+\begin{tabular}{||c l||}
+\hline
+&\title{Outline of Procedure} \\
+\hline
+1& Estimate Equation \ref{eq:stack} with OLS. \\
+2& Estimate a positive definite matrix $\hat \Sigma_{n}$ using the residuals $\hat \epsilon_{it}$. \\
+3& Re-estimate equation (\ref{eq:stack}) by FGLS using $\hat \Sigma_{n}$, generate residuals $\hat \epsilon_{it}^{*}$. \\
+4& Calculate an F-test on the parameters estimated in step 3.\\
+\hline
+\end{tabular}
+\end{table}
 
 First we show the asymptotic properties of an infeasible GLS F-test calculated from estimation of (\ref{eq:stacked}) assuming that $\Sn$ is known.. This includes both the convergence of the centered test, a preferred re-parametrization, and local asymptotic normality. We then devote a section to estimation of the variance-covariance matrix using the residuals from a first stage least squares regression from Equation (\ref{eq:stacked}). Finally we propose a feasible GLS F-test by combining these two sections.
 
@@ -217,24 +226,27 @@ Assume $\Sn$ is known, and define $\es = \Cn\ben$, the resulting infeasible F-st
 \begin{align} \begin{split}\label{eq:Ftest} F_{n}^{infeas} &= \frac{(R_{n}\hat \tn_{GLS}-r_{n})^{\prime}(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}^{\prime})^{-1}(R_{n}\hat \tn_{GLS}-r_{n}) / q_{n}}{(\Cn\bYn - \Cn\bWn\hat \tn_{FGLS})^{\prime}(\Cn\bYn - \Cn\bWn\hat \tn_{FGLS})/ (n(T-L)-K)} \end{split} \\
 &=^{H_{0}} \Fn \end{align}
 
-Under $H_{0}$, we know that as $n,\ \q$ jointly go to infinity, that the F-test becomes centered around $1$.
+For ease, we define the following random variables,
 
-\begin{proposition}\label{prop:mean1} Under Assumption \ref{asmp:dat}:
+\begin{definition}
+\begin{align*} 
+A_{n} &= \A \\
+B_{n} &= \B \\
+d_{n} &= \q/(n(T-L)-K) \\
+A_{n}^{*} &=  (A_{n} - d_{n} B_{n}) \\
+K_{n,stuv} &= \E(\esf \mid \bWn)\sum_{i}A_{ii,ts}^{*}A_{ii,uv}^{*}\end{align*}
+\end{definition}
+The terms $A_{n}$ and $B_{n}$ simplify our representation of the infeasible GLS F-test. Moreover, under $H_{0}$, we know that as $n,\ \q$ jointly go to infinity that the F-test becomes centered around $1$.
+
+\begin{proposition}\label{prop:mean1} Under Assumption \ref{asmp:dat}, for any $n$, $T$,
 $$\E(F_{n} \mid \bWn) = 1$$
 \end{proposition}
 
-As a result of Proposition \ref{prop:mean1}, we want to explore the behavior of the demeaned infeasible F-test to get a statistic centered at 0. Previous research has shown that under normality of errors, as $(n, \q) \to \infty$,  the F-test converges to a normal distribution with variance equal to the variance of the exact F-distribution, $\dn$. \cite{Cal:11} shows that by relaxing normality, the usual variance is wrong under the presence of excess kurtosis. Under our framework we use GLS to normalize the variance to 1, and to remove correlation between off diagonal error terms. However, similar to \cite{Cal:11} we now retain a large number of non-zero cross product fourth moments in the asymptotic variance of $F_{n}^{infeas}$. We cement this with the following lemma.
+As a result we want to explore the behavior of the demeaned infeasible F-test to get a statistic centered at 0, and $A_{n}^{*}$ is the resulting matrix in the centered F-test's numerator. $K_{n,stuv}$ becomes a major component of the resulting variance that helps clarify why the regular F-test is no longer asymptotically valid.
 
 \begin{lemma}\label{lem:Fvar}
 
-Let Assumptions \ref{asmp:dat} hold. Define 
-\begin{align*} A_{n}^{*} &=  (A_{n} - d_{n} B_{n}) \\
-A_{n} &= \A \\
-B_{n} &= \B \\
-d_{n} &= \dn \\
-K_{n,stuv} &= \E(\esf \mid \bWn)\sum_{i}A_{ii,ts}^{*}A_{ii,uv}^{*}\end{align*}
-
-Then, for a balanced panel with $n$ individuals observed $T$ time periods,
+Let Assumptions \ref{asmp:dat} hold. Then, for a balanced panel with $n$ individuals observed $T$ time periods,
 
 \begin{align*}
 \Var(&\q^{-1/2}\esp A_{n}^{*}\es \mid \bWn) = \q^{-1}\sum_{s,t,u,v}K_{stiv}-3\q^{-1}\sum_{i}\sum_{t}A_{n,ii,tt} + 2(1+d_{n})
@@ -251,9 +263,6 @@ Let Assumptions \ref{asmp:dat} hold. Then,
 With
 \begin{align*}
 \eta_{n}^{2} &= \sum_{s,t,u,v}K_{n,stuv} + 2(1+d_{n}) \\
-A_{n} &= \A \\
-B_{n} &= \B \\
-d_{n} &= \left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1\\
 \es &= \Cn\ben \\
 \end{align*}
 
@@ -595,117 +604,11 @@ $$\esp B_{n} \es/(n(T-L)-K) \to^{p} 1 $$
 
 \end{lemma}
 
-Before formalizing, the proofs work by writing out the numerator with respect to the cross product of each individual, and then the product of each individual multiplied against every other individual. The first part is shown to be asymptotically normal by the Lindeberg-Feller CLT, and a second part that is shown to be a martingale difference series (MDS). We then show this later part satisfies \cite{HnB:70}, which requires for an MDS $\{U_{in}\}$,
-
-
-\begin{equation}\label{eq:I} \sum_{1 \leq i \leq n} \E | U_{in} |^{4} \to 0, n \to \infty\end{equation}
-
-\begin{equation}\label{eq:II} \E( | \sum_{i \leq i \leq n} U_{in}^{2} -1|) \to 0,\ n \to \infty \end{equation}
-
-To accomplish this define a martingale difference series,
-
-\begin{equation*} W(n) = \sum_{i \leq n}\sum_{j \leq n}\esi A_{n,ij} \esj\end{equation*}
-and
-\begin{equation*} W_{ij} = 2\esip A_{n,ij} \esj \end{equation*}
-
-With $A_{n,ii} = 0*I_{T}$ for every $i$. Then define $U_{in} = \sigma(n)^{-1}\sum_{1 \leq j < i} W_{ij}$, such that $U_{in}$ is $\boldsymbol{\epsilon}_{1}^{*},...,\boldsymbol{\epsilon}_{i}^{*}$ measurable, Then,
-
-\begin{definition}\label{dj:def2.1}
-$W(n)$ is called clean if the conditional expectations of $W_{ij}$ vanish; $\E(W_{ij} \mid \esi ) = 0\ a.s.$ for all $i,j \leq n$.
-\end{definition}
-
-This is the major departure we make from \cite{deJ:87}, where rather than conditioning on a random variable, we condition on the random vector. This gives us,
-
-$$\E(W_{ij} \mid \esi) = \sum_{t,s}\E(\esit A_{n,ij,ts} \esjs \mid \esj) = \sum_{t,s}\E(\esit A_{n,ij,ts} \esjs \mid \esjs) = 0$$
- and since $W(n)$ is clean we have
-
-\begin{equation*} \E(U_{kn} \mid \boldsymbol{\epsilon}_{1}^{*},...,\boldsymbol{\epsilon}_{i-1}^{*}) = \sigma(n)^{-1}\sum_{1 \leq j < i} E(W_{ij} \mid \esj) = 0\ a.s. \end{equation*}
-
-The following results come directly from \cite{deJ:87}. We are now applying them to the block independent $W_{ij}$'s, viewed as a random variable with conditional mean zero and finite conditional variance. In particular, we have $\E(\esit\esis) = 1$ if $t = s$ and $0$ otherwise, such that
-
-\begin{align*} \Var(\esip A_{n,ij} \esj \mid \bWn) &= \E(\esip A_{n,ij} \esj\esip A_{n,ij} \esj\mid \bWn) \\
-&= \sum_{t,s}A_{n,ij,ts}^{2} < \infty \end{align*}
-  (Helle: I believe I can cut these and largely just connect Lemma \ref{dj:lem5.1} to Theorem 5.1 in De Jong's criteria and show how this MDS satisfies those conditions)
-
-
-
-\begin{lemma}\label{dj:lem2.1}
-Let $W(n)$ be clean. Then (under the assumption that the appropriate moments are finite),
-
-\begin{equation*} \E(W_{i_{1}j_{1}}W_{i_{2}j_{2}}\dots W_{i_{k}j_{k}}) = 0 \end{equation*}
-
-if at least one index has value occurring only once among $i_{1}, j_{1}, i_{2},\dots, i_{k}, j_{k}$. Such an index will be called free.
-\end{lemma}
-
-\begin{lemma}\label{dj:lemma2.2}
-If $\E(Z \mid \esi) = 0\ a.s. i = 1,...,n$  then $Z_{ij} = \E(Z \mid \esi, \esj)$ for all $i,j \leq n$. In particular, $Z^{*} = \sum_{i \leq i < j \leq n} Z_{ij}$ and $Z-Z^{*}$ are orthogonal and $\E Z^{*2} \leq \E Z^{2}$.
-\end{lemma}
-
-Now, define the following terms,
-
-\begin{align*}
-\pi &= \sum_{1 \leq i < j \leq n} W_{ij}^{2} \\
-\psi &= \sum_{1 \leq i < j \leq n}\sum_{i \leq k \leq n} W_{ki}W_{kj} \\
-\rho &= \sum_{1 \leq i < j < k < l \leq n}(W_{ij}W_{kl}+W)_{ik}W_{jl}+W_{il}W_{jk})
-\end{align*}
-
-Since we have an explicit functional form, we can write these out as
-
-\begin{align*}
-\pi &= \sum_{1 \leq i < j \leq n} \esi A_{n,ii}\esjp\esi A_{n,ii}\esjp \\
-\psi &= \sum_{1 \leq i < j \leq n}\sum_{i \leq k \leq n} W_{ki}W_{kj} \\
-\rho &= \sum_{1 \leq i < j < k < l \leq n}(W_{ij}W_{kl}+W)_{ik}W_{jl}+W_{il}W_{jk})
-\end{align*}
-
-
-\begin{proposition}
-
-Let $W(n)$ be clean. Then the following identities hold.
-
-\begin{center}
-\begin{tabular}{c c c c c c }
-  & $G_{I}$ & $G_{II}$ & $G_{III}$ & $G_{IV}$ & $G_{V}$ \\
- $\E \phi^{2}$ & 1 & 2 & 0 & 0 & 2 \\
- $\E \pi \psi $ & 0 & 0 & 1 & 0 & 0 \\
- $\E \psi^{2}$ & 0 & 1 & 2 & 4 & 0 \\
- $\E \rho^{2}$ & 0 & 0 & 0 & 2 & 1 \\
- $\E W(n)^{4}$  & 1 & 6 &12 &24& 6 \\
-\end{tabular}
-\end{center}
-\end{proposition}
-
-The table should be read as
-$\E \pi^{2} = G_{I} + 2G_{II}+ 2G_{V}$, etc, with
-
-\begin{align*}
-G_{I} &= \sum_{1 \leq i < j \leq n}\E W_{ij}^{4} \\
-G_{II} &= \sum_{1 \leq i < j < k \leq n} (\E W_{ij}^{2}W_{ik}^{2}+\E W_{jl}^{2}W_{jk}^{2}+E W_{kl}^{2}W_{jk}^{2})  \\
-G_{III} &= \sum_{1 \leq i < j < k \leq n} \E(W_{ij}^{2}W_{ki}W_{kj})+\E(W_{ik}^{2}W_{ji}W_{jk}) + \E(W_{kj}^{2}W_{ij}W_{ik})\\
-G_{IV} &=  \sum_{1 \leq i < k < j < l \leq n} E(W_{ij}W_{ik}W_{lj}W_{lk})+\E(W_{ij}W_{il}W_{kj}W_{kl})+E(W_{ik}W_{il}) \\
-G_{V} &= \sum_{1 \leq i < j < k < l \leq n} \E(W_{ij}^{2}W_{kl}^{2}) + \E(W_{ik}^{2}W_{jl}^{2}) + \E(W_{il}^{2}W_{jk}^{2}) \\
-\end{align*}
-
-\begin{proposition}\label{dj:prop3.2}
-Let $W(n)$ be clean and let $G_{I}, G_{II}$ and $G_{IV}$ be of lower order than $\sigma(n)^{-4}$, then,
-
-\begin{equation*} \sigma_{n}^{-1}W(n) \Rightarrow N(0,1),\ \text{as}\ n \to \infty, T\ \text{fixed}\end{equation*}
-
-\end{proposition}
-
-\begin{lemma}\label{dj:lem5.1}
-For the symmetric matrix $A_{n}$ with eigenvalues $\mu_{1},\dots, \mu_{n}$ and $\sum_{1 \leq i \leq nT}\mu_{i}^{2} = 1$, the following two statements are equivalent.
-
-\begin{align*} &\max_{1 \leq i \leq nT} \mu_{i}^{2} \to 0,\ n \to \infty, T \ \text{fixed} \\
-&\max_{1 \leq i \leq nT} \sum_{1 \leq j \leq nT} a_{ij}^{2} \to 0\text{ and }G_{IV} \to 0,\ n \to \infty \end{align*}
-\end{lemma}
-
-Finally, we return to the proof at hand,
-
 \begin{proof}[Proof of Lemma \ref{lem:asymnorm}]
 
 By symmetry of the orthogonal projection matrix we have,
 
-\begin{equation} \q^{-1/2}(\es A_{n} \esp-\q) = \q^{-1/2}\sum_{i}(\esi A_{n} \esip-\sum_{t}A_{n,ii,tt}) + 2\q^{-1/2}\sum_{i=2}^{n}\sum_{j < i-1}\esip A_{n} \esj \end{equation}
+\begin{equation} \q^{-1/2}(\esp A_{n} \es-\q) = \q^{-1/2}\sum_{i}(\esip A_{n} \esi-\sum_{t}A_{n,ii,tt}) + 2\q^{-1/2}\sum_{i=2}^{n}\sum_{j < i-1}\esip A_{n} \esj \end{equation}
 
 The first and second summation are mean zero processes, and by independence of individuals, the two are uncorrelated. Therefore, we show each part follows a central limit theorem separately. The first term is a mean zero process as,
 $$ \q^{-1/2}\sum_{i}\E(\esip A_{n,ii} \esi-\sum_{t}A_{n,ii,tt}) = \tr(A_{n,ii}) - \tr(A_{n,ii}) = 0$$
@@ -721,17 +624,27 @@ Then by Minkowski's Inequality and Assumption \ref{asmp:dat}
 
 $$\E|\esip A_{n,ii} \esi|^{2+r} \leq [\sum_{t} \{\E(|\boldsymbol{\epsilon}_{it}^{*2}|^{2+r}\}^{\frac{1}{2+r}}]^{2+r} < \infty$$
 
-Then the first term converges by the Lindeberg-Feller CLT. The second summation acts as a martingale difference series, and we augment Theorem 5.1 from De Jong (1987) to specifically apply to this summation. De Jong (1987) requires there exist a sequence of real numbers $M(n)$ such that
+Then the first term converges by the Lindeberg-Feller CLT. Define $\Lambda_{n}$ to be a block diagonal matrix with the $T \times T$ sub-matrices along $A_{n}$'s diagonal. Then, let $\tilde{A}_{n} = A_{n} - \Lambda_{n}$. Evaluation of the second term suffices to show that $\q^{-1/2}\es \tilde{A}_{n} \esp \to N(0,1)$. We proceed by defining the following martingale difference series
 
-$$M(n)^{2}\sigma(n)^{2}\max_{1 \leq i \leq n}\sum_{1 \leq j \leq n}\Var(\esip A_{n,ij}\esj \mid \bWn) \to 0$$
+\begin{equation*} U(n) = \sum_{i \leq n}\sum_{j \leq n}\esi \tilde{A}_{n,ij} \esj\end{equation*}
+
+Then let $\sigma_{n}^{2} = \sum_{ij}\E((2\esip \tilde{A}_{n,ij} \esj)^{2} \mid \bWn)$, and $U_{in} = \sigma(n)^{-1}\sum_{1 \leq j < i} 2\esip \tilde{A}_{n,ij} \esj $. Next, we want to show that this MDS satisfies \cite{HnB:70}, for which we turn to \cite{deJ:87}, where rather than conditioning on a random variable, we condition on the random vector. Based on this, .... follow exactly from their paper. As a result, we are able to combine de Jong (1987)'s Lemma 5.1 and Theorem 5.1 to prove a central limit theorem.
+
+\begin{definition}\label{dj:def2.1}
+$U(n)$ is called clean if the conditional expectations of $2\esip \tilde{A}_{n,ij} \esj$ vanish; $\E(2\esip \tilde{A}_{n,ij} \esj \mid \esi ) = 0\ a.s.$ for all $i,j \leq n$.
+\end{definition}
+
+De Jong (1987) Theorem 5.1 combined with De Jong (1987) Lemma 5.1 requires there exist a sequence of real numbers $M(n)$ such that
+
+$$M(n)^{2}\sigma(n)^{-2}\max_{1 \leq i \leq n}\sum_{1 \leq j \leq n}\Var(\esip A_{n,ij}\esj \mid \bWn) \to 0$$
 $$\max_{1 \leq i < j \leq n}\sigma_{ij}^{2}\E((\esip A_{n,ij}\esj)^{2}I\{|\esip A_{n,ij}\esj| > M(n)\Var(\esip A_{n,ij}\esj \mid \bWn)\})$$
 $$\sigma(n)^{-1}\max_{1 \leq i \leq n}\sum_{1 \leq j \leq n}\sum_{t,s}A_{n,ij,ts}^{2}\ and\ G_{IV} \to 0$$
 
 Now, $\Var(\esip A_{n,ij}\esj \mid \bWn) = \sum_{t,s}A_{n,ij,ts}^{2}$
 
-$$M(n)\sigma(n)^{-2}\max_{1 \leq i \leq n} \sum_{q \leq j \leq n}\sum_{t,s} a_{ij,ts}^{2} \to 0 \text{ as } n \to \infty$$
+$$M(n)\sigma(n)^{-2}\max_{1 \leq i \leq n} \sum_{q \leq j \leq n}\sum_{t,s} A_{n,ij,ts}^{2} \to 0 \text{ as } n \to \infty$$
 
-This first criteria requires that by picking a block $i = 1,...,n$ that the sum of the off diagonal block terms in the adjacent blocks is asymptotically negligible relative to $\xi_{n}^{-2}M(n)$. Each each row in the matrix $P_{n}^{*}$ is identified by $(i,t)$ pair. Then, as $P_{n}^{*}$ is idempotent,
+This first criteria requires that by picking a block $i = 1,...,n$ that the sum of the off diagonal block terms in the adjacent blocks is asymptotically negligible relative to $\sigma(n)^{-2}M(n)$. Each each row in the matrix $A_{n}$ is identified by $(i,t)$ pair. Then, as $A_{n}$ is idempotent,
 
 \begin{align*}
 \sum_{j \neq i}^{n}\sum_{s=1}^{T}A_{n,ij,ts}^{2}&+\sum_{s\neq t}A_{n,ii,st}^{2} = A_{n,ii,tt}-A_{n,ii,tt}^{2} < 1 \\
@@ -742,13 +655,13 @@ As a result
 ,
 $$\sum_{j \neq i}^{n}\sum_{1 \leq t \leq T}\sum_{1 \leq s \leq T}A_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < T < \infty$$
 
-As a result the first condition is satisfied for any $M_{n}$ such that $\xi_{n}^{-2}M_{n}T \to 0$. The second criteria requires that $\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\E || 2\esip A_{n,ij}\esj ||^{2} I_{|2\esip A_{n,ij}\esj | > K_{n}\sigma_{ij}} \to 0$ as $n \to \infty$, which, as above, is satisfied by the fact that $\esit$ has bounded $4+r$ moments. Finally, again by Lemma 5.1, we require the eigenvalues of the matrix $A_{n}$ to be negligible,
+As a result the first condition is satisfied for any $M_{n}$ such that $\sigma(n)^{-2}M_{n}T \to 0$. The second criteria requires that $\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\E || 2\esip A_{n,ij}\esj ||^{2} I_{|2\esip A_{n,ij}\esj | > K_{n}\sigma_{ij}} \to 0$ as $n \to \infty$, which, as above, is satisfied by the fact that $\esit$ has bounded $4+r$ moments. Finally, again by Lemma 5.1, we require the eigenvalues of the matrix $A_{n}$ to be negligible,
 
 $$\sigma(n)^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0$$
 
-Denote$\Lambda_{n}$ to be a block diagonal matrix with the $T \times T$ sub-matrices along $P_{n}^{*}$'s diagonal. As $P_{n}^{*}$ has eigenvalues of 1 and 0 only, and as $P_{n}^{*}$ is a is a block triangular matrix under our representation the eigenvalues of $P_{n}^{*}$ are the combined eigenvalues of its blocks. Equivalently, the matrix $\Lambda_{n}$ is a block diagonal matrix whose eigenvalues are the sums of is blocks. Therefore
+As $A_{n}$ has eigenvalues of 1 and 0 only, and as $A_{n}$ is a is a block triangular matrix under our representation the eigenvalues of $A_{n}$ are the combined eigenvalues of its blocks. Equivalently, the matrix $\Lambda_{n}$ is a block diagonal matrix whose eigenvalues are the sums of is blocks. Therefore
 
-$$|\lambda_{\max}(P_{n}^{*}-\Lambda_{n})| \leq |\lambda_{\max}(P_{n}^{*}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
+$$|\lambda_{\max}(\tilde{A}_{n})| \leq |\lambda_{\max}(A_{n}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
 
 ensuring that the third condition is met.
 
@@ -756,7 +669,7 @@ ensuring that the third condition is met.
 
 \begin{proof}[Proof of Theorem \ref{thrm:Fnorm}]
 
-From \ref{lem:Fvar} we know that the numerator is conditionally mean zero, with variance $\eta^{2}$. Lemma \ref{lem:asymnorm} shows that the numerator is asymptotically normal, and that the numerator converges in probability to $1$, completing the proof.
+From Lemma (\ref{lem:Fvar}) we know that the numerator is conditionally mean zero, with variance $\eta^{2}$. Lemma (\ref{lem:asymnorm}) shows that the numerator is asymptotically normal, and that the denominator converges in probability to $1$, completing the proof.
 \end{proof}
 
 
