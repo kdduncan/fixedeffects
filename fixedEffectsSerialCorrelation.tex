@@ -36,11 +36,11 @@
 \newcommand{\bs}{\bar{\sigma}_{n}^{2}}
 \newcommand{\e}{\epsilon_{it}}
 \newcommand{\ej}{\epsilon_{is}}
-\newcommand{\hef}{\hat \epsilon_{it}^{*}\hat \epsilon_{is}^{*}\hat \epsilon_{iu}^{*}\hat \epsilon_{iv}^{*}}
+\newcommand{\hef}{\hat \epsilon_{it}\hat \epsilon_{is}\hat \epsilon_{iu}\hat \epsilon_{iv}}
 \newcommand{\ef}{\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv}}
 \newcommand{\esf}{\epsilon_{it}^{*}\epsilon_{is}^{*}\epsilon_{iu}^{*}\epsilon_{iv}^{*}}
 \newcommand{\he}{\hat \epsilon_{it}}
-\newcommand{\hej}{\hat \epsilon_{i(t-j)}}
+\newcommand{\hej}{\hat \epsilon_{is}}
 \newcommand{\be}{\boldsymbol{\epsilon}_{i}}
 \newcommand{\bejp}{\boldsymbol{\epsilon}_{j}^{\prime}}
 \newcommand{\ben}{\boldsymbol{\epsilon}_{n}}
@@ -353,7 +353,7 @@ There are two cases, $\q$ bounded and $\q \to \infty$. First let $\q$ be bounded
 
 \section{Estimation}
 
-To implement a feasible test statistic we first need a consistent estimator for $\Sn$ and $K_{n,stuv}$. To accomplish this we estimate \ref{eq:model} with OLS, and use the residual errors to estimate $\Sn$. We then use this estimator to pull out terms and estimate $K_{n,stuv}$ for each time combination. The ultimate procedure at each step mirrors the process in Calhoun (2011). We first establish the large sample estimation error on our residuals. We then calculate the expected value of our residual moments. Finally, we prove the convergence of sample moment analogs to generate an invertible series of equations.
+To implement a feasible test statistic we first need consistent estimators for $\Sn$ and $K_{n,stuv}$. To accomplish this we estimate \ref{eq:model} with OLS, and use the residual errors to estimate construct a consistent estimator $\hat \Sn$ of $\Sn$. We further show that $K_{n,stuv}$ can be rewritten as a linear function of the population fourth moments, and again use our OLS residuals to construct sample equivalents. The proposed process is incredibly sensitive to GLS misspecification and parameter values. We first establish the large sample estimation error on our residuals. We then calculate the expected value of our residual moments. Finally, we prove the convergence of sample moment analogs to generate an invertible series of equations.
 
 From Greene (2012) p. 32-33, the OLS estimator for $\tn= (\bWnp\bWn)^{-1}\bWnp\bYn$ is equivalent to the partitioned regression,
 $$\hat \bb = (\bXn'M_{z}\bXn)^{-1}(\bXn'M_{z}\bYn)$$
@@ -372,15 +372,15 @@ The following Lemma allows us to explore the impact of estimation error on calcu
 As $n \to \infty$, and $T$ fixed, let $\hat \bb$ be the OLS estimate of $\bb$, and have the Assumptions hold. Then, $\hat \bb \to^{p} \bb$
 \end{lemma}
 
- Under our assumptions we do not impose stationarity. This means that the variance-covariance matrix $\Omega$ for each individual is left unconstrained, requiring the estimation of $T(T+1)/2$ terms. Usual auto-covariance estimators that rely on stationarity imply the existence of $O((nT)^{-1})$ convergence by pooling symmetric terms. However, addition of $\sigma_{t-}$ and $\sigma_{s-}$ complicates this, as we wish to generate an invertible series of equations as well as the additional terms of interest. Compared to \cite{HaK:08}, we want to be able to back out a full $T \times T$ matrix for each individual. As a result, we estimate each term individually, where for each $t$ and $j = 1,...,T$,
+ Under our assumptions we do not impose stationarity. This means that the variance-covariance matrix $\Omega$ for each individual is left unconstrained, requiring the estimation of $T(T+1)/2$ terms. Usual auto-covariance estimators that rely on stationarity imply the existence of $O((nT)^{-1})$ convergence by pooling symmetric terms. However, addition of $\sigma_{t-}$ and $\sigma_{s-}$ complicates this, as we wish to generate an invertible series of equations as well as the additional terms of interest. Compared to \cite{HaK:08}, we want to be able to back out a full $T \times T$ matrix for each individual. As a result, we estimate each term in $\Sn$ individually, where for each $t$ and $s = 1\dots,T$,
 
-\begin{equation}\label{eq:altacv} n^{-1}\sum_{i}\hat \epsilon_{it}\hat \epsilon_{i(t+j_{t})} \end{equation}
+\begin{equation}\label{eq:altacv} n^{-1}\sum_{i}\hat \epsilon_{it}\hat \epsilon_{is} \end{equation}
 
 \begin{lemma}\label{lem:sampleConv}
 Let the assumptions hold, then for fixed $T$, as $n \to \infty$, for any $t,s = 1,\dots,T$ pair we have,
 
-\begin{align}n^{-1}\sum_{i}\he \hej &=  \sigma_{t,s}-\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{1-} \\
-&\quad -\frac{\sum_{i}\zp(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{s-}+(n)^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}\end{align}
+\begin{align}n^{-1}\sum_{i}\he \hej &=  \sigma_{t,s}-\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{t-} \\
+&\quad -\frac{\sum_{i}\zp(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{s-}+n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}\end{align}
 
 Where $\sigma_{t-} = [\sigma_{t,1},...,\sigma_{t,T}]^{\prime}$.
 \end{lemma}
@@ -393,19 +393,24 @@ As a product of Lemma \ref{lem:errconv} we have,
 &= \sigma_{t,s} - z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\sigma_{t-} - \zp(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\sigma_{s-}-z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime})z_{is}\end{split}
 \end{align}
 
- Define $P_{Z_{i}} = \bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}$, with $P_{Z_{i},ts} = z_{it}(\bZ^{\prime}\bZ)^{-1}z_{is}$, and, as the matrix is idempotent we know that... As a result, we get,
+An important part of this is while we let $\z$ be stochastic, by conditioning on our set of regressors we routinely act as if they are "given," even if they vary across individuals. For each $i$, we now fix $t,s$, and sum across residuals,
 
 \begin{align*}
-n^{-1}\sum_{i}\he \hej &= n^{-1}\sum_{i}\epsilon_{i1}\epsilon_{i(1+j)}- n^{-1}\sum_{i}z_{i(t+j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i1} \\
-&\quad- n^{-1}\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(1+j)} + n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{is} \\
-&= \sigma_{t,s}-\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{1-} \\
-&\quad -\frac{\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{s-}+(n)^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}
+n^{-1}\sum_{i}\he \hej &= n^{-1}\sum_{i}\epsilon_{it}\epsilon_{is}- n^{-1}\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{it} \\
+&\quad- n^{-1}\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{is} + n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{is} \\
+&= \sigma_{t,s}-\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{t-} \\
+&\quad -\frac{\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\sigma_{s-}+n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}
 \end{align*}
 
-This holds as, $\sum_{j}\zp(\bZ^{\prime}\bZ)^{-1}\zj$ and $\sum_{j}(\zp(\bZ^{\prime}\bZ)^{-1}\zj)^{2}$ are both absolutely summable , and 
+This holds as we know that $\he\hej$ are independent across $i$, $\E(\e\ej \mid \bWn) < \infty$, 
 
+$$\E(| e_{it}z_{is}'(Z_{i}'Z_{i})^{-1}Z_{i}'\be | \mid \bWn) \leq (\E(e_{it}^{2} \mid \bWn)\E((z_{is}(Z_{i}'Z_{i})^{-1}Z_{i}'\be)^{2}\mid \bWn))^{1/2}$$
+\begin{align*} \E(|z_{is}(Z_{i}'Z_{i})^{-1}Z_{i}'\be|^{2}\mid \bWn) &= \E(|z_{is}(Z_{i}'Z_{i})^{-1}Z_{i}'Z_{i}(Z_{i}'Z_{i})^{-1}Z_{i}'\be|^{2} \mid \bWn) \\
+&\leq ||z_{is}'(Z_{i}'Z_{i})^{-1}Z_{i}'||^{2}\E(||Z_{i}(Z_{i}'Z_{i})^{-1}Z_{i}'\be||^{2} \mid \bWn) \\
+&= \tr(z_{is}'(Z_{i}'Z_{i})^{-1}z_{is})\times \E(\tr(\be^{\prime}Z_{i}(Z_{i}'Z_{i})^{-1}Z_{i}'\be)\mid \bWn) \\
+&\leq L \E( \tr( \be'\be ))\end{align*}
 \begin{align}
- \begin{split}\label{eq:ac1} &n^{-1}\sum_{i}\e \ej = \sigma_{t,j}+o_{p}(1) \end{split} \\
+ \begin{split}\label{eq:ac1} &n^{-1}\sum_{i}\e \ej = \sigma_{t,s}+o_{p}(1) \end{split} \\
  \begin{split}\label{eq:ac2} &n^{-1}\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e = \left(\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\right)\sigma_{t-} + o_{p}(1) \end{split}\\
  &n^{-1}\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej = \left(\frac{\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\right)\sigma_{s-} + o_{p}(1)\\
  &n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}/n = 
@@ -442,43 +447,58 @@ As long as $b$ is invertible, then $b^{-1}a = \sigma$ is a consistent estimator 
 stuff
 \end{proof}
 
-\begin{itemize}
-\item Can we compare this to Hansen (2007)'s invertibility condition?
-\item Do basic example, e.g. individual fixed intercepts to check invertibility condition. Then $z_{it}$ is non-stochastic as well.
-\end{itemize}
+(my concern here is that under misspecification, this is non-invertible, and other methods of "acquiring knowledge" over the structure of the error terms is required. For example, if this is actually an AR(p) process, we are attempting to estimate $T(T-1)/2$ terms, while there are only $p$ terms that matter in the population. Since $Z_{i}$ are assumed to be IID across individuals, the intercepts become the same, and the resulting rows may be linearlly dependent. I'll try to formalize this soon. The result is that other methods may be useful as a "first stage" such as generalizing \cite{HaK:08}).
 
-This step allows us to create a consistent estimator for $\Sn$ that is positive definite thanks to all terms being $O(n^{-1})$. 
-\section{Continued}
-From Lemma \ref{lem:Fvar} to generate a feasible test statistic from Theorem $\ref{thrm:Fnorm},$ we next need to calculate $K_{n,stuv}$. The process we use is similar to our auto covariance terms, but is drawn from the GLS residuals. Note that $\esi = C_{n,it}\ben$, where $C_{n,it}$ is the $n(t-1)+t$ row of $\Cn$.
+This step allows us to create a consistent estimator for $\Sn$ that is positive definite thanks to all terms being $O(n^{-1})$.  Next, from Lemma \ref{lem:Fvar} to generate a feasible test statistic from Theorem $\ref{thrm:Fnorm},$ we next need consistent estimators of $K_{n,stuv}$. The process we use is similar to our auto covariance terms. In general, define $j = \{1,\dots,nT\}$,  Note that $\esi = C_{n,n(i-1)+t}\ben$, where $C_{n,it}$ is the $n(i-1)+t$ row of $\Cn$. As a result, we can rewrite $C_{n,it}\ben = \sum_{j=1}^{nT}C_{n,it,j}\boldsymbol{\epsilon}_{n,j}$. From this, we get that
 
-%needs to be fixed
-\begin{align*}
-\E(\hef \mid \bWn) &= \E((\epsilon_{it}^{*} - z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\esi)(\epsilon_{i(t-j)}^{*} - z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\esi))^{\prime} \times \\
-&\quad (\epsilon_{i(t-k)}^{*} - z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\esi)(\epsilon_{i(t-l)}^{*} - z_{i(t-l)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\esi))^{\prime}  \mid \bWn) \\
-&= \E(\epsilon_{it}\epsilon_{i(t-j)}\epsilon_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn) \\
-& - \E(\epsilon_{it}\epsilon_{i(t-j)}\epsilon_{i(t-k)}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
-&- \E(\epsilon_{it}\epsilon_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(t-l)} \mid \bWn) \\
-&- \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}\epsilon_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn) \\
-&-\E(\zp(\bZp\bZ)^{-1}\bZp\be\epsilon_{i(t-j)}\epsilon_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn) \\
-&+ \E(\epsilon_{it}\epsilon_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn)  \\
-&+ \E(\epsilon_{it}z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn) \\
-&+ \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}\epsilon_{i(t-k)}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
-&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}\epsilon_{i(t-k)}\epsilon_{i(t-l)} \mid \bWn)  \\
-&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{i(t-l)} \mid \bWn) \\
-&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{i(t-j)}\epsilon_{i(t-k)}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
-& - \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
-& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
-& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}\epsilon_{i(t-k)}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn) \\
-& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{i(t-l)} \mid \bWn) \\
-&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}z_{i(t-k)}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{i(t-l)} \mid \bWn)
-\end{align*}
+$$\E(K_{n,stuv} \mid \bWn) = \sum_{s,t,u,v}C_{n,n(i-1)+t}C_{n,n(i-1)+s}C_{n,n(i-1)+u}C_{n,n(i-1)+v}\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)$$
 
-Where again, this motivates the sample analog
+We know the terms $\E(K_{n,stuv} \mid \bWn) = \sum_{s,t,u,v}C_{n,n(i-1)+t}C_{n,n(i-1)+s}C_{n,n(i-1)+u}C_{n,n(i-1)+v}$ come directly from our estimate of $\Sn$. (Hamilton 1998 has some section )
+Then, we return to our OLS residuals, and calculate the expected value of their sample fourth moments,
 
 \begin{align*}
-stuff
+\E(\hef \mid \bWn) &= \E((\epsilon_{it} - z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be)(\epsilon_{is} - z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be))^{\prime} \times \\
+&\quad (\epsilon_{iu} - z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be)(\epsilon_{iv} - z_{iv}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be))^{\prime}  \mid \bWn) \\
+&= \E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn) \\
+& - \E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+&- \E(\epsilon_{it}\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{iv} \mid \bWn) \\
+&- \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn) \\
+&-\E(\zp(\bZp\bZ)^{-1}\bZp\be\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn) \\
+&+ \E(\epsilon_{it}\epsilon_{i(s}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn)  \\
+&+ \E(\epsilon_{it}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iu}\epsilon_{iv} \mid \bWn) \\
+&+ \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)  \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{iv} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+& - \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{i(u}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{iv} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn)
 \end{align*}
 
+Note, there are $T(T-1)(T-2)(T-3)$ unique cross product terms in the population. We define the conditional fourth moments as, $\mu_{stuv} = \E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)$. Then we get,
+
+\begin{align*}
+\E(\hef \mid \bWn) &= \mu_{stuv} \\
+& - \sum_{w=1}^{T}\mu_{stuw}z_{iw}(\bZ^{\prime}\bZ)^{-1}z_{iv} \\
+&- \E(\epsilon_{it}\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{iv} \mid \bWn) \\
+&- \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn) \\
+&-\E(\zp(\bZp\bZ)^{-1}\bZp\be\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn) \\
+&+ \E(\epsilon_{it}\epsilon_{i(s}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn)  \\
+&+ \E(\epsilon_{it}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iu}\epsilon_{iv} \mid \bWn) \\
+&+ \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)  \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{iv} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+& - \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{i(u}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
+& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{iv} \mid \bWn) \\
+&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn)
+\end{align*}
+
+(My concern here is that this is singular)
 \section{Examples}
 
 \begin{example}[iid errors]
@@ -657,9 +677,9 @@ $$\sum_{j \neq i}^{n}\sum_{1 \leq t \leq T}\sum_{1 \leq s \leq T}A_{n,ij,st}^{2}
 
 As a result the first condition is satisfied for any $M_{n}$ such that $\sigma(n)^{-2}M_{n}T \to 0$. The second criteria requires that $\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\E || 2\esip A_{n,ij}\esj ||^{2} I_{|2\esip A_{n,ij}\esj | > K_{n}\sigma_{ij}} \to 0$ as $n \to \infty$, which, as above, is satisfied by the fact that $\esit$ has bounded $4+r$ moments. Finally, again by Lemma 5.1, we require the eigenvalues of the matrix $A_{n}$ to be negligible,
 
-$$\sigma(n)^{-2}\max_{1 \leq i \leq n} \mu_{i}^{2} \to 0$$
+$$\sigma(n)^{-2}\max_{1 \leq i \leq nT} \mu_{i}^{2} \to 0$$
 
-As $A_{n}$ has eigenvalues of 1 and 0 only, and as $A_{n}$ is a is a block triangular matrix under our representation the eigenvalues of $A_{n}$ are the combined eigenvalues of its blocks. Equivalently, the matrix $\Lambda_{n}$ is a block diagonal matrix whose eigenvalues are the sums of is blocks. Therefore
+As $A_{n}$ has eigenvalues of 1 and 0 only, and as $A_{n}$ is a is a block triangular matrix under our representation the eigenvalues of $A_{n}$ are the union of the eigenvalues of its blocks. Equivalently, the matrix $\Lambda_{n}$ is a block diagonal matrix whose eigenvalues are the union of is blocks. Therefore
 
 $$|\lambda_{\max}(\tilde{A}_{n})| \leq |\lambda_{\max}(A_{n}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
 
