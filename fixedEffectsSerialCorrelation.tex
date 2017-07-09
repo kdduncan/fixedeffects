@@ -389,8 +389,8 @@ Where $\sigma_{t-} = [\sigma_{t,1},...,\sigma_{t,T}]^{\prime}$.
 
 As a product of Lemma \ref{lem:errconv} we have,
 \begin{align}\begin{split}\label{eq:errExpVal}
-\E(\he \hej \mid \bWn) &= \E\left((\e-\zp(\bZp\bZ)^{-1}\bZp\be)(e_{is}-z_{is}(\bZp\bZ)^{-1}\bZp\be)\mid \bWn\right) \\
-&= \sigma_{t,s} - z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\sigma_{t-} - \zp(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\sigma_{s-}-z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime})z_{is}\end{split}
+\E(\he \hej \mid \bWn) &= \E\left((\e-\zp(\bZp\bZ)^{-1}\bZp\be)(e_{is}-z_{is}^{\prime}(\bZp\bZ)^{-1}\bZp\be)\mid \bWn\right) \\
+&= \sigma_{t,s} - z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\sigma_{t-} - \zp(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\sigma_{s-}+\zp(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\end{split}
 \end{align}
 
 An important part of this is while we let $\z$ be stochastic, by conditioning on our set of regressors we routinely act as if they are "given," even if they vary across individuals. For each $i$, we now fix $t,s$, and sum across residuals,
@@ -413,7 +413,7 @@ $$\E(| e_{it}z_{is}'(Z_{i}'Z_{i})^{-1}Z_{i}'\be | \mid \bWn) \leq (\E(e_{it}^{2}
  \begin{split}\label{eq:ac1} &n^{-1}\sum_{i}\e \ej = \sigma_{t,s}+o_{p}(1) \end{split} \\
  \begin{split}\label{eq:ac2} &n^{-1}\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\e = \left(\frac{\sum_{i}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\right)\sigma_{t-} + o_{p}(1) \end{split}\\
  &n^{-1}\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\ej = \left(\frac{\sum_{i}z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}}{n}\right)\sigma_{s-} + o_{p}(1)\\
- &n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}/n = 
+ &n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}/n = n^{-1}\sum_{i}z_{it}(\bZ^{\prime} \bZ)^{-1}\bZ^{\prime}\Sn\bZ(\bZ^{\prime} \bZ)^{-1}z_{is}/n+o_{p}(1)
 \end{align}
 
 [full proof required]
@@ -446,6 +446,27 @@ As long as $b$ is invertible, then $b^{-1}a = \sigma$ is a consistent estimator 
 \begin{proof}[Proof of Lemma \ref{lem:matrixInv}]
 stuff
 \end{proof}
+
+\begin{example}
+Let us have $T = 2$, and that the researcher wishes to estimate the unconstrained variance covariance matrix $\begin{array}{cc} \sigma_{11} & \sigma_{12} \\ \sigma_{21} & \sigma_{22} \end{array}$. From the above, we have that
+
+\begin{align*} n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i1} &\to^{p} \sigma_{11} - \frac{2}{T}\sigma_{11}-\frac{2}{T}\sigma_{12}+\frac{1}{T^{2}}\sum_{t}\sum_{s}\sigma_{t,s} \\
+&= (1-\frac{2}{T}+\frac{1}{T^{2}})\sigma_{11}+(\frac{2}{T^{2}}-\frac{2}{T})\sigma_{12}+\frac{1}{T^{2}}\sigma_{22} \\
+n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i2} &\to^{p} \sigma_{12}-\frac{1}{T}\sigma_{11}-\frac{1}{T}\sigma_{12}-\frac{1}{T}\sigma_{21}-\frac{1}{T}\sigma_{22}+\frac{1}{T^{2}}\sum_{t,s}\sigma_{ts} \\
+&= (\frac{1}{T^{2}}-\frac{1}{T})\sigma_{11}+(1-\frac{2}{T}+\frac{2}{T^{2}})\sigma_{12}+(\frac{1}{T^{2}}-\frac{1}{T})\sigma_{22}\\
+n^{-1}\sum_{i}\hat \epsilon_{i2}\hat \epsilon_{i2} &\to^{p} \sigma_{22}-\frac{2}{T}\sigma_{21}-\frac{2}{T}\sigma_{22}+\frac{1}{T^{2}}\sum_{t,s}\sigma_{t,s} \\
+&= \frac{1}{T^{2}}\sigma_{11}+(\frac{2}{T^{2}}-\frac{2}{T})\sigma_{12}+(1-\frac{2}{T}+\frac{1}{T^{2}})\sigma_{22}  \end{align*}
+
+Then, we can define the matrix $b$ to be,
+
+\begin{align*} b = \begin{array}{ccc} \frac{T^{2}-2T+1}{T^{2}} & \frac{2-2T}{T^{2}} & \frac{1}{T^{2}} \\ \frac{1-T}{T^{2}} &\frac{T^{2}-2T+2}{T^{2}} & \frac{1-T}{T^{2}} \\ \frac{1}{T^{2}} &  \frac{2-2T}{T^{2}}  & \frac{T^{2}-2T+1}{T^{2}} \end{array}\end{align*} 
+
+but we know $T = 2$, which implies,
+
+\begin{align*} b = \begin{array}{ccc} \frac{1}{4} & \frac{-1}{2} & \frac{1}{4} \\ \frac{-1}{4} &\frac{1}{2} & \frac{-1}{4} \\ \frac{1}{4} &  \frac{-1}{2}  & \frac{1}{4} \end{array}\end{align*} 
+
+Then the inverse of this does not exist!
+\end{example}
 
 (my concern here is that under misspecification, this is non-invertible, and other methods of "acquiring knowledge" over the structure of the error terms is required. For example, if this is actually an AR(p) process, we are attempting to estimate $T(T-1)/2$ terms, while there are only $p$ terms that matter in the population. Since $Z_{i}$ are assumed to be IID across individuals, the intercepts become the same, and the resulting rows may be linearlly dependent. I'll try to formalize this soon. The result is that other methods may be useful as a "first stage" such as generalizing \cite{HaK:08}).
 
