@@ -1,10 +1,12 @@
+library(aod)
+
 n <- 100
-t <- 10
+t <- 5
 
 step <- seq(from = 1, to = n*t, by = t)
 
 at <- matrix(0,nrow = t, ncol = n)
-y <- c()
+F
 
 
 for (i in 1:n){
@@ -14,15 +16,31 @@ for (i in 1:n){
   
   y <- cbind(y,yt)
 }
+y <- as.vector(y)
 
 d <- diag(n)
 d2 <- rep(1,t)
 D <- d %x% d2
 
 
-lm(y ~ D-1)
+reg1 <- lm(y ~ D-1)
 
-nT <- c(100,200,300)
-d
-w <- t(d)%*%d
-avgW <- (n*t)^(-1)*w
+y <- c()
+for (i in 1:n){
+  tmp <- c(runif(1,0,1),1:9)
+ for (k in 2:t){
+   tmp[k] <- 0.5*tmp[k-1]+runif(1,0,1)
+ }
+  
+  yt <- at[,i]+tmp
+  
+  y <- cbind(y,yt)
+}
+y <- as.vector(y)
+
+reg2 <- lm(y ~ D-1)
+
+# under this AR process the resulting covariance matrix is 1 1/2 \\ 1/2 1
+
+VCov <- matrix(c(1, 1/2, 1/2, 1), ncol = 2, nrow = 2)
+PopVcov <- kronecker(diag(n),D%*%VCov%*%t(D), test - 1:n)
