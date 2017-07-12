@@ -509,7 +509,12 @@ Now, sub in $T = 3$
 This matrix does have an inverse (solved in R)
 \end{example}
 
-(my concern here is that under misspecification, this is non-invertible, and other methods of "acquiring knowledge" over the structure of the error terms is required. For example, if this is actually an AR(p) process, we are attempting to estimate $T(T-1)/2$ terms, while there are only $p$ terms that matter in the population. Since $Z_{i}$ are assumed to be IID across individuals, the intercepts become the same, and the resulting rows may be linearlly dependent. I'll try to formalize this soon. The result is that other methods may be useful as a "first stage" such as generalizing \cite{HaK:08}).
+The question now is. Does this generally hold for $T>2$, or does it only hold for odd $T$? Can we develop general criteria that this holds? Define, $P_{Z_{i}} = Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}$, then,
+
+\begin{align*} n^{-1}\sum_{i}\hat \epsilon_{it}\hat \epsilon_{is} &\to^{p} \sigma_{t,s}-n^{-1}\sum_{u=1}^{T}\sum_{i=1}^{n}P_{Z_{i},tu}\sigma_{t,u}-n^{-1}\sum_{u=1}^{T}\sum_{i=1}^{n}P_{Z_{i},su}\sigma_{s,u}+n^{-1}\sum_{u=1}^{T}\sum_{v=1}^{T}\sum_{i=1}^{n}P_{Z_{i},tu}P_{Z_{i},sv}\sigma_{u,v} \\
+&= \end{align*}
+
+
 
 This step allows us to create a consistent estimator for $\Sn$ that is positive definite thanks to all terms being $O(n^{-1})$.  Next, from Lemma \ref{lem:Fvar} to generate a feasible test statistic from Theorem $\ref{thrm:Fnorm},$ we next need consistent estimators of $K_{n,stuv}$. The process we use is similar to our auto covariance terms. In general, define $j = \{1,\dots,nT\}$,  Note that $\esi = C_{n,n(i-1)+t}\ben$, where $C_{n,it}$ is the $n(i-1)+t$ row of $\Cn$. As a result, we can rewrite $C_{n,it}\ben = \sum_{j=1}^{nT}C_{n,it,j}\boldsymbol{\epsilon}_{n,j}$. From this, we get that
 
@@ -542,22 +547,13 @@ Then, we return to our OLS residuals, and calculate the expected value of their 
 Note, there are $T(T-1)(T-2)(T-3)$ unique cross product terms in the population. We define the conditional fourth moments as, $\mu_{stuv} = \E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)$. Then we get,
 
 \begin{align*}
-\E(\hef \mid \bWn) &= \mu_{stuv} \\
-& - \sum_{w=1}^{T}\mu_{stuw}z_{iw}(\bZ^{\prime}\bZ)^{-1}z_{iv} \\
-&- \E(\epsilon_{it}\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{iv} \mid \bWn) \\
-&- \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn) \\
-&-\E(\zp(\bZp\bZ)^{-1}\bZp\be\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn) \\
-&+ \E(\epsilon_{it}\epsilon_{i(s}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn)  \\
-&+ \E(\epsilon_{it}z_{is}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iu}\epsilon_{iv} \mid \bWn) \\
-&+ \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
-&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)  \\
-&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{iv} \mid \bWn) \\
-&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ\be\epsilon_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
-& - \E(\epsilon_{it}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{i(u}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
-& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
-& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}\epsilon_{iu}\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn) \\
-& - \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\epsilon_{iv} \mid \bWn) \\
-&+ \E(z_{it}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{is}z_{iu}(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be\be^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}z_{iv} \mid \bWn)
+\E(\hef \mid \bWn) &= \mu_{stuv} - \sum_{w=1}^{T}\mu_{stuw}P_{Z_{i},wv}- \sum_{w=1}^{T}\mu_{stwv}P_{Z_{i},uw}- \sum_{w=1}^{T}\mu_{twuv}P_{Z_{i},ws}-\sum_{w=1}^{T}\mu_{wsuv}P_{Z_{i},tw}\\
+&+ \sum_{w=1,x=1}^{T} \mu_{tuwx}P_{Z_{i},uw}P_{Z_{i},xv}+\sum_{w=1,x=1}^{T}\mu_{twxv}P_{Z_{i},sw}P_{Z_{i},xu} \\
+&+ \sum_{w=1,x=1}^{T} \mu_{twux}P_{Z_{i},ws}P_{Z_{i},xv}+ \sum_{w=1,x=1}^{T}\mu_{wxuv}P_{Z_{i},tw}P_{Z_{i},xs} \\
+&+\sum_{w=1,x=1}^{T} \mu_{wsxv}P_{Z_{i},tw}P_{Z_{i},ux}+ \sum_{w=1,x=1}\mu_{wsxv}P_{Z_{i},tw}P_{Z_{i},xv} \\
+& - \sum_{w,x,y}\mu_{twxy}P_{Z_{i},ws}P_{Z_{i},ux}P_{Z_{i},yv}- \sum_{w,x,y}\mu_{wsxy}P_{Z_{i},tw}P_{Z_{i},ux}P_{Z_{i},yv} \\
+& -\sum_{w,x,y} \mu_{wxuy}P_{Z_{i},tw}P_{Z_{i},xs}P_{Z_{i},uv}- \sum_{w,x,y}\mu_{wxyv}P_{Z_{i},tw}P_{Z_{i},xs}P_{Z_{i},uy} \\
+&+ \sum_{w,x,y,z}\mu_{wxyz}P_{Z_{i},tw}P_{Z_{i},xs}P_{Z_{i},uy}P_{Z_{i},zv}
 \end{align*}
 
 (My concern here is that this is singular)

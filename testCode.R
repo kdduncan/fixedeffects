@@ -42,5 +42,7 @@ reg2 <- lm(y ~ D-1)
 
 # under this AR process the resulting covariance matrix is 1 1/2 \\ 1/2 1
 
-VCov <- matrix(c(1, 1/2, 1/2, 1), ncol = 2, nrow = 2)
-PopVcov <- kronecker(diag(n),D%*%VCov%*%t(D), test - 1:n)
+VCov <- matrix(c(1, 1/2, 1/4,1/8, 1/16,1/2,1,1/2,1/4,1/8, 1/4, 1/2,1,1/2,1/4,1/8,1/4,1/2,1,1/2,1/16,1/8,1/4,1/2,1), ncol = t, nrow = t)
+PopVcov <- t(D)%*%kronecker(diag(n),VCov)%*%D
+
+wald.test(PopVcov,reg2$coefficients,1:n)
