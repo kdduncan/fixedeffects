@@ -1,5 +1,5 @@
 # number of individuals and number of time periods
-n <- 100
+n <- 1000
 t <- 3
 
 # generating variance-covariance matrix from the unbiased errors
@@ -42,9 +42,16 @@ FourthCross <- function(n,t,e){
 VarCovFE <- function(n,t,e,Zp){
  #n,t as defined by the research grid
   #e as defined from the residual errors from OLS
-  # Zp is the projection matrix from each individual.
+  # Zp SHOULD be the projection matrix Z_{n}'(Z_{n}'Z_{n})^{-1}Z_{n}
+  # currently my cases are for non-stochastic regressors shared across all individuals
+  # so this is just the resulting non-stotchastic matrix
   
   # generate pairs
+  # NOTE: in the paper I restrict this to eqch UNIQUE observation.
+  # currently I don't know how to program this up, and do the algorithm over the full covariance matrix
+  # this should imply longer run times, and the resulting matrix has extra dimensions
+  # that will need to be inverted
+  
   tmp <- list(1:t)
   pairs <- expand.grid(rep(tmp,2))
   
@@ -57,44 +64,99 @@ VarCovFE <- function(n,t,e,Zp){
     vars[i] <- n^(-1)*sum(dat[,pairs[i,1]]*dat[,pairs[i,2]]) 
   }
   
-  #construct matrix....
-  # we construct the matrix by forming an upper triangular array e.g. 
-  #\sigma_{11} ... \sigma_{1T} \sigma_{22} ... \sigma_{2T} ... \sigma_{TT}
+ # resulting covariance matrix (currently empty)
   coefTmp <- matrix(0, nrow = dim(pairs)[1], ncol= dim(pairs)[1])
   
-  # then, we know from my formula, that we have a term P_{Z_{i},tu}P_{Z_{i},sv} for each part
-  # we have "1" for the term [1,1], [2,2],... and 2 for [1,2],...,  
-  # and we have \sum_{u}P_{Z_{i},tu} and \sum_{u}P_{Z_{i},su}
-  
-  # for the super slow code...
-  
-  # note, I am not doing every pair, so I am throwing away a "large" amount of data.
+  # construct the matrix "b"
   for(a in 1:dim(pairs)[1]){
     for(b in 1:dim(pairs)[1]){
+      
+
+      
+      # generate sum matrices...
+      seq1 <- seq(from = pairs[b,1],to = (n-1)*t+pairs[b,1], by = t)
+      seq2 <- seq(from = pairs[b,2], to = (n-1)*t+pairs[b,2], by = t)
+      
+      PtTmp <- c(1:t)
+      PsTmp <- c(1:t)
+      p2Tmp <- matrix(0, nrow = t, ncol = t)
+      
+      for (u in 1:t){
+        seqU <- seq(from = u,to = (n-1)*t+u, by = t)
+        jAU <-cbind(seq1,seqU)
+        jBU <- cbind(seq2,seqU)
+        PtTmp[u] <- sum(Zp[jAU])
+        PsTmp[u] <- sum(Zp[jBU])
+        
+        for (v in 1:t){
+          seqV <- seq(from = v,to = (n-1)*t+v, by = t)
+          joint <- cbind(seq1,seqU)
+          joint2 <-cbind(seq2,seqV)
+          p2Tmp[u,v] <- n*sum(Pau*Pbv)
+       } 
+      }
+
+      
       if((pairs[b,1] == pairs[a,1] & pairs[b,2] == pairs[a,2]) || (pairs[b,2] == pairs[a,1] & pairs[b,1] == pairs[a,2]) ){
         coefTmp[a,b] <- 1
       }
       
       # add P_{tu} to each term
       if(pairs[b,1] == pairs[a,1]){
+        coefTmp[a,b] <- coefTmp[a,b] - PtTmp[pairs[b,1]]
+      }
+      if(pairs[b,2] == pairs[a,2]){
+        coefTmp[a,b] <- coefTmp[a,b] - PsTmp[pairs[b,2]]
+      }
+      # add P_{tu}P_{sv} to each term...
+      coefTmp[a,b] <- coefTmp[a,b] + p2Tmp[pairs[a,1],pairs[b,2]]
+    }
+  }
+  return(solve(coefTmp)%*%vars)
+}
+
+e <- reg1$residuals
+
+
+#generates fourth terms from erors with estimation error
+FourthCrossFE <- function(n,t,e,Zp){
+  tmp <- list(1:t)
+  pairs <-expand.grid(rep(tmp,4))
+  
+  dat <- matrix(e, ncol = t, nrow = n, byrow = TRUE)
+  
+  #sample fourth moments
+  fourth <- c(1:dim(pairs)[1])
+  for (i in 1:dim(pairs)[1]){
+    fourth[i] <- n^(-1)*sum(dat[,pairs[i,1]]*dat[,pairs[i,2]]*dat[,pairs[i,3]]*dat[,pairs[i,4]])  
+  }
+  
+  tmpPairs <- t(apply(pairs, 1, sort))
+  coefTmp <- matrix(0, nrow = dim(pairs)[1], ncol= dim(pairs)[1])
+  
+  for(a in 1:dim(pairs)[1]){
+    for(b in 1:dim(pairs)[1]){
+      if(pairs[b,1] == pairs[a,1]){
         coefTmp[a,b] <- coefTmp[a,b] - Zp[pairs[a,1],pairs[b,2]]
       }
       if(pairs[b,2] == pairs[a,2]){
         coefTmp[a,b] <- coefTmp[a,b] - Zp[pairs[b,2],pairs[b,2]]
       }
-      # add P_{tu}P_{sv} to each term...
-      coefTmp[a,b] <- coefTmp[a,b] + Zp[pairs[a,1],pairs[a,1]]*Zp[pairs[b,2],pairs[b,2]]
+      
+      if(identical(tmpPairs[a,],tmpPairs[b,])){
+        coefTmp[a,b] <- 1
+      }
+      if(identical(tmpPairs[a,1:3],tmpPairs[b,1:3])){
+        coefTmp[a,b] <- coefTmb[a,b]+0
+      }
+      coefTmp[a,b] <- coefTmp[a,b] + Zp[pairs[a,1],pairs[a,1]]*Zp[pairs[a,2],pairs[b,2]]*Zp[pairs[a,3],pairs[b,3]]*Zp[pairs[a,4],pairs[b,4]]
+      
     }
   }
-  b <- matrix(1,t,t)
-  b <- vars
-  return(solve(coefTmp)%*%vars)
+  return(coefTmp)
 }
 
-#generates fourth terms from erors with estimation error
-FourthCrossFE <- function(n,t,e){
-  
-}
+
 
 # we are imposing independence at the individual level, so block construct individual responses
 step <- seq(from = 1, to = n*t, by = t)
@@ -112,8 +174,7 @@ for (i in 1:n){
 y <- as.vector(y)
 e <- as.vector(e)
 
-test <- VarCov(n,t,e)
-test
+
 
 # since there are heterogenous intercepts, we need to control for this explicitly.
 # the resulting matrix is nT x n
@@ -124,7 +185,13 @@ dag2 <- rep(1,t)%*%solve(t(rep(1,t))%*%rep(1,t))%*%rep(1,t)
 
 reg1 <- lm(y ~ D-1)
 
-test2 <- VarCovFE(n,t,reg1$residuals,dag2)
+#exact sample autocovariances
+varCV <- VarCov(n,t,e)
+fourthM <- FourthCross(n,t,e)
+#bias corrected sample autocovariances
+varCVFE <- VarCovFE(n,t,reg1$residuals,dag)
+fourthMFE <- FourthCrossFE(n,t,reg1$residuals,dag2)
+
 
 
 
