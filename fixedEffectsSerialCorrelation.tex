@@ -512,6 +512,7 @@ This matrix does have an inverse (solved in R)
 The question now is. Does this generally hold for $T>2$, or does it only hold for odd $T$? Can we develop general criteria that this holds? Define, $P_{Z_{i}} = Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}$, then,
 
 \begin{align*} n^{-1}\sum_{i}\hat \epsilon_{it}\hat \epsilon_{is} &\to^{p} \sigma_{t,s}-n^{-1}\sum_{u=1}^{T}\sum_{i=1}^{n}P_{Z_{i},tu}\sigma_{t,u}-n^{-1}\sum_{u=1}^{T}\sum_{i=1}^{n}P_{Z_{i},su}\sigma_{s,u}+n^{-1}\sum_{u=1}^{T}\sum_{v=1}^{T}\sum_{i=1}^{n}P_{Z_{i},tu}P_{Z_{i},sv}\sigma_{u,v} \\
+	&= \sum_{u=1}^{T}\sum_{v=1}^{T}(I_{(u,v) = (t,s) \texxt{ or } (u,v) = (s,t)}-P_{Z_{i},tv}I_{u = t} -P_{Z_{i},sv}I_{u=s}+P_{Z_{i},tu}P_{Z_{i},sv})\sigma_{u,v}
 &= \end{align*}
 
 

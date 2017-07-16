@@ -138,4 +138,4 @@ hist(des[,7])
 hist(des[,8])
 hist(des[,9])
 
-save.image(list = ls(all.names = TRUE),file="VarCovFEMC.RData")
+save.image(file="VarCovFEMC.RData")
