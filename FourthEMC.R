@@ -65,7 +65,6 @@ FourthCrossFE <- function(n,t,e,Zp){
           pTUTmp[w,x] <- n*sum(Zp[cbind(seqT,seqW)]*Zp[cbind(seqU,seqX)])
           pTVTmp[w,x] <- n*sum(Zp[cbind(seqT,seqW)]*Zp[cbind(seqX,seqV)])
 
-          
           for(z in 1:t){
            seqZ <-  seq(from = z,to = (n-1)*t+z, by = t)
            
@@ -76,6 +75,7 @@ FourthCrossFE <- function(n,t,e,Zp){
            
             for(y in 1:t){
               seqY <- seq(from =x,to = (n-1)*t+x, by = t)
+              
               pWXYZTmp[a,b] <- n^(3)*sum(Zp[cbind(seqT,seqW)]*Zp[cbind(seqX,seqS)]*Zp[cbind(seqW,seqY)]*Zp[cbind(seqZ,seqV)])
             }
           }
@@ -83,61 +83,61 @@ FourthCrossFE <- function(n,t,e,Zp){
       }
       # all match
       if(identical(t(apply(pairs, 1, sort))[a,],t(apply(pairs, 1, sort))[b,])){
-        coefTmp[a,b] <- 1
+        coefTmp[b,a] <- 1
       }
       
       # 3 match, 4 possible
       if(pairs[b,1] == pairs[a,1] & pairs[b,2] == pairs[a,2] & pairs[b,3] == pairs[a,3]){
-        coefTmp[a,b] <- coefTmp[a,b]-PvTmp[pairs[a,4]]
+        coefTmp[b,a] <- coefTmp[b,a]-PvTmp[pairs[a,4]]
       }
       if(pairs[b,1] == pairs[a,1] & pairs[b,2] == pairs[a,2] & pairs[b,4] == pairs[a,4]){
-        coefTmp[a,b] <- coefTmp[a,b]-PuTmp[pairs[a,3]]
+        coefTmp[b,a] <- coefTmp[b,a]-PuTmp[pairs[a,3]]
       }
       if(pairs[b,1] == pairs[a,1] & pairs[b,3] == pairs[a,3] & pairs[b,4] == pairs[a,4]){
-        coefTmp[a,b] <- coefTmp[a,b]-PsTmp[pairs[a,2]]
+        coefTmp[b,a] <- coefTmp[b,a]-PsTmp[pairs[a,2]]
       }
       if(pairs[b,2] == pairs[a,2] & pairs[b,3] == pairs[a,3] & pairs[b,4] == pairs[a,4]){
-        coefTmp[a,b] <- coefTmp[a,b]-PtTmp[pairs[a,2]]
+        coefTmp[b,a] <- coefTmp[b,a]-PtTmp[pairs[a,2]]
       }
       
       
       # 2 match, 6 possible
       
       if(pairs[b,3] == pairs[a,3] & pairs[b,4] == pairs[a,4]){
-        coefTmp[a,b] <- coefTmp[a,b]+pUVTmp[pairs[a,1],pairs[a,2]]
+        coefTmp[b,a] <- coefTmp[b,a]+pUVTmp[pairs[a,1],pairs[a,2]] #1,2
       }
       if(pairs[b,2] == pairs[a,2] & pairs[b,3] == pairs[a,3]){
-        coefTmp[a,b] <- coefTmp[a,b]+pSUTmp[pairs[a,1],pairs[a,4]]
+        coefTmp[b,a] <- coefTmp[b,a]+pSUTmp[pairs[a,1],pairs[a,4]] #1,4
       }
       if(pairs[b,2] == pairs[a,2] & pairs[b,4] == pairs[a,4]){
-        coefTmp[a,b] <- coefTmp[a,b]+pSVTmp[pairs[a,1],pairs[a,3]]
+        coefTmp[b,a] <- coefTmp[b,a]+pSVTmp[pairs[a,1],pairs[a,3]] #1, 3
       }
       if(pairs[b,1] == pairs[a,1] & pairs[b,2] == pairs[a,2]){
-        coefTmp[a,b] <- coefTmp[a,b]+pTSTmp[pairs[a,3],pairs[a,4]]
+        coefTmp[b,a] <- coefTmp[b,a]+pTSTmp[pairs[a,3],pairs[a,4]] #3,,4
       }
       if(pairs[b,1] == pairs[a,1] & pairs[b,3] == pairs[a,3]){
-        coefTmp[a,b] <- coefTmp[a,b]+pTUTmp[pairs[a,2],pairs[a,4]]
+        coefTmp[b,a] <- coefTmp[b,a]+pTUTmp[pairs[a,2],pairs[a,4]] #2, 4
       }
       if(pairs[b,1] == pairs[a,1] & pairs[b,4] == pairs[a,4]){
-        coefTmp[a,b] <- coefTmp[a,b]+pTVTmp[pairs[a,2],pairs[a,3]]
+        coefTmp[b,a] <- coefTmp[b,a]+pTVTmp[pairs[a,2],pairs[a,3]] #2,3 
       }
       
       #1 match
       if(pairs[b,1] == pairs[a,1]){
-        coefTmp[a,b] <- coefTmp[a,b]-pSUVTmp[pairs[a,2],pairs[a,3],pairs[a,4]]
+        coefTmp[b,a] <- coefTmp[b,a]-pSUVTmp[pairs[a,2],pairs[a,3],pairs[a,4]]
       }
       if(pairs[b,2] == pairs[a,2]){
-        coefTmp[a,b] <- coefTmp[a,b]-pTUVTmp[pairs[a,1],pairs[a,3],pairs[a,4]]
+        coefTmp[b,a] <- coefTmp[b,a]-pTUVTmp[pairs[a,1],pairs[a,3],pairs[a,4]]
       }
       if(pairs[b,3] == pairs[a,3]){
-        coefTmp[a,b] <- coefTmp[a,b]-pTSUTmp[pairs[a,1],pairs[a,2],pairs[a,3]]
+        coefTmp[b,a] <- coefTmp[b,a]-pTSUTmp[pairs[a,1],pairs[a,2],pairs[a,3]]
       }
       if(pairs[b,4] == pairs[a,4]){
-        coefTmp[a,b] <- coefTmp[a,b]-pTSVTmp[pairs[a,1],pairs[a,2],pairs[a,4]]
+        coefTmp[b,a] <- coefTmp[b,a]-pTSVTmp[pairs[a,1],pairs[a,2],pairs[a,4]]
       }
       
       #0 match
-      coefTmp[a,b] <- coefTmp[a,b]+pWXYZTmp[a,b]
+      coefTmp[b,a] <- coefTmp[b,a]+pWXYZTmp[b,a]
     }
   }
   
@@ -147,14 +147,13 @@ FourthCrossFE <- function(n,t,e,Zp){
 }
 
 #number of individuals and number of time periods
-n <- 10
+n <- 1000
 t <- 2
 
 
 # num simulations
-B <- 1
+B <- 5
 # true var cov structure
-true <- c(1,0,0,0,1,0,0,0,1)
 # we know
 # E(e^{4}) = 3
 # E(e^{3}e_{j}) = 0
@@ -178,7 +177,7 @@ true <- matrix(c(3,0,0,0,1,0,0,0,1,
                  0,0,0,0,0,1,0,1,0,
                  1,0,0,0,1,0,0,0,3), nrow = 9, ncol = 9, byrow = TRUE)
 # design matrix
-des <- matrix(0,nrow = B,ncol =81)
+des <- matrix(0,nrow = B,ncol =t^4)
 
 
 for(b in 1:B){
@@ -212,4 +211,23 @@ for(b in 1:B){
   #bias corrected sample autocovariances
   FourthCrossFER <- FourthCrossFE(n,t,reg1$residuals,dag)
   des[b,] <- t(FourthCrossFER)
+  FourthCrossFER
 }
+
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])
+
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])
+
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])
+hist(des[,1])

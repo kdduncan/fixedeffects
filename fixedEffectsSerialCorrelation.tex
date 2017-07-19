@@ -570,16 +570,7 @@ For notational simplicity, we drop the $Z_{i}$, and denote the terms $P_{wv} = n
 \end{align*}
 
 \end{landscape}
-(My concern here is that this is singular)
-
-Note, that we have
-\begin{align*}
-T= 2 &\implies \mu_{1111}\ \mu_{1112}\ \mu_{1122}\ \mu_{1222}\ \mu_{2222} \\
-T= 3 &\implies \mu_{1111}\ \mu_{1112}\ \mu_{1122}\ \mu_{1222}\ \mu_{2222} \\
-&\quad \mu_{1113}\ \mu_{1133}\ \mu_{1333}\ \mu_{3333} \\
-&\quad \mu_{2223}\ \mu_{2233}\ \mu_{2333}\ \\
-&\quad \mu_{1123}\ \mu_{1233}\ \mu_{1223}
-\end{align*}
+(My concern here is that this is singular, I've coded this up, and for t = 2,3,4,5 it has come back as singular. Not sure if there is a problem here, or in my code)
 
 The resulting number of unique matches is defined by $\frac{(T+3)!}{4!(T-1)!}$. This is important, as even moderate $T$ can lead to many cross products, such as $T = 10$ implies there are $715$ cross product fourth terms to estimate, and $T=30$ implies almost $41,000$ terms need to be calculated.
 
