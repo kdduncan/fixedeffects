@@ -48,10 +48,10 @@ FourthCrossFE <- function(n,t,e,Zp){
       
       for (w in 1:t){
         seqW <- seq(from = w,to = (n-1)*t+w, by = t)
-        PtTmp[w] <- sum(cbind(seqS,seqW))
-        PsTmp[w] <- sum(cbind(seqT,seqW))
-        PuTmp[w] <- sum(cbind(seqU,seqW))
-        PvTmp[w] <- sum(cbind(seqV,seqW))
+        PtTmp[w] <- sum(Zp[cbind(seqS,seqW)])
+        PsTmp[w] <-  sum(Zp[cbind(seqT,seqW)])
+        PuTmp[w] <-  sum(Zp[cbind(seqU,seqW)])
+        PvTmp[w] <-  sum(Zp[cbind(seqV,seqW)])
         
 
         
@@ -148,7 +148,7 @@ FourthCrossFE <- function(n,t,e,Zp){
 
 #number of individuals and number of time periods
 n <- 10
-t <- 3
+t <- 2
 
 
 # num simulations
