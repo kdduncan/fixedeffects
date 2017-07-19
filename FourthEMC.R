@@ -7,7 +7,7 @@ FourthCrossFE <- function(n,t,e,Zp){
   pairs <-expand.grid(rep(tmp,4))
   pairs3 <- expand.grid(rep(tmp,3))
   
-  dat <- matrix(e, ncol = t, nrow = n, byrow = TRUE)
+  dat <- matrix(e, ncol = t, nrow = n*t, byrow = TRUE)
   
   #sample fourth moments
   fourth <- c(1:dim(pairs)[1])
@@ -76,7 +76,7 @@ FourthCrossFE <- function(n,t,e,Zp){
            
             for(y in 1:t){
               seqY <- seq(from =x,to = (n-1)*t+x, by = t)
-              pWXYZTmp[a,b] <- n^(2)*sum(Zp[cbind(seqT,seqW)]*Zp[cbind(seqX,seqS)]*Zp[cbind(seqW,seqY)]*Zp[cbind(seqZ,seqV)])
+              pWXYZTmp[a,b] <- n^(3)*sum(Zp[cbind(seqT,seqW)]*Zp[cbind(seqX,seqS)]*Zp[cbind(seqW,seqY)]*Zp[cbind(seqZ,seqV)])
             }
           }
         } 
@@ -86,7 +86,7 @@ FourthCrossFE <- function(n,t,e,Zp){
         coefTmp[a,b] <- 1
       }
       
-      # 3 match
+      # 3 match, 4 possible
       if(pairs[b,1] == pairs[a,1] & pairs[b,2] == pairs[a,2] & pairs[b,3] == pairs[a,3]){
         coefTmp[a,b] <- coefTmp[a,b]-PvTmp[pairs[a,4]]
       }
@@ -101,7 +101,7 @@ FourthCrossFE <- function(n,t,e,Zp){
       }
       
       
-      # 2 match
+      # 2 match, 6 possible
       
       if(pairs[b,3] == pairs[a,3] & pairs[b,4] == pairs[a,4]){
         coefTmp[a,b] <- coefTmp[a,b]+pUVTmp[pairs[a,1],pairs[a,2]]
@@ -124,16 +124,16 @@ FourthCrossFE <- function(n,t,e,Zp){
       
       #1 match
       if(pairs[b,1] == pairs[a,1]){
-        coefTmp[a,b] <- coefTmp[a,b]
+        coefTmp[a,b] <- coefTmp[a,b]-pSUVTmp[pairs[a,2],pairs[a,3],pairs[a,4]]
       }
       if(pairs[b,2] == pairs[a,2]){
-        coefTmp[a,b] <- coefTmp[a,b]
+        coefTmp[a,b] <- coefTmp[a,b]-pTUVTmp[pairs[a,1],pairs[a,3],pairs[a,4]]
       }
       if(pairs[b,3] == pairs[a,3]){
-        coefTmp[a,b] <- coefTmp[a,b]
+        coefTmp[a,b] <- coefTmp[a,b]-pTSUTmp[pairs[a,1],pairs[a,2],pairs[a,3]]
       }
       if(pairs[b,4] == pairs[a,4]){
-        coefTmp[a,b] <- coefTmp[a,b]
+        coefTmp[a,b] <- coefTmp[a,b]-pTSVTmp[pairs[a,1],pairs[a,2],pairs[a,4]]
       }
       
       #0 match
@@ -147,12 +147,12 @@ FourthCrossFE <- function(n,t,e,Zp){
 }
 
 #number of individuals and number of time periods
-n <- 1000
+n <- 10
 t <- 3
 
 
 # num simulations
-B <- 500
+B <- 1
 # true var cov structure
 true <- c(1,0,0,0,1,0,0,0,1)
 # we know
@@ -211,5 +211,5 @@ for(b in 1:B){
   
   #bias corrected sample autocovariances
   FourthCrossFER <- FourthCrossFE(n,t,reg1$residuals,dag)
-  des[b,] <- t(FourthCrossFER-as.vector(true))
+  des[b,] <- t(FourthCrossFER)
 }
