@@ -90,8 +90,8 @@ VarCovFE <- function(n,t,e,Zp){
         
         for (v in 1:t){
           seqV <- seq(from = v,to = (n-1)*t+v, by = t)
-          joint <- cbind(seq1,seqU)
-          joint2 <-cbind(seq2,seqV)
+          Pau <- Zp[cbind(seq1,seqU)]
+          Pbv <- Zp[cbind(seq2,seqV)]
           p2Tmp[u,v] <- n*sum(Pau*Pbv)
        } 
       }
@@ -114,9 +114,6 @@ VarCovFE <- function(n,t,e,Zp){
   }
   return(solve(coefTmp)%*%vars)
 }
-
-e <- reg1$residuals
-
 
 #generates fourth terms from erors with estimation error
 FourthCrossFE <- function(n,t,e,Zp){
@@ -181,7 +178,6 @@ e <- as.vector(e)
 D <- diag(n) %x% rep(1,t)
 
 dag <- rep(1,n*t)%*%solve(t(rep(1,n*t))%*%rep(1,n*t))%*%rep(1,n*t)
-dag2 <- rep(1,t)%*%solve(t(rep(1,t))%*%rep(1,t))%*%rep(1,t)
 
 reg1 <- lm(y ~ D-1)
 
@@ -190,7 +186,7 @@ varCV <- VarCov(n,t,e)
 fourthM <- FourthCross(n,t,e)
 #bias corrected sample autocovariances
 varCVFE <- VarCovFE(n,t,reg1$residuals,dag)
-fourthMFE <- FourthCrossFE(n,t,reg1$residuals,dag2)
+fourthMFE <- FourthCrossFE(n,t,reg1$residuals,dag)
 
 
 

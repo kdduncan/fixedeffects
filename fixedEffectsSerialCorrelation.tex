@@ -8,6 +8,8 @@
 \usepackage{setspace}
 \usepackage{hyperref}
 
+\usepackage{lscape}
+
 \usepackage[shortlabels]{enumitem}
 
 \usepackage[nottoc,notlot,notlof]{tocbibind}
@@ -512,12 +514,10 @@ This matrix does have an inverse (solved in R)
 The question now is. Does this generally hold for $T>2$, or does it only hold for odd $T$? Can we develop general criteria that this holds? Define, $P_{Z_{i}} = Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}$, then,
 
 \begin{align*} n^{-1}\sum_{i}\hat \epsilon_{it}\hat \epsilon_{is} &\to^{p} \sigma_{t,s}-n^{-1}\sum_{u=1}^{T}\sum_{i=1}^{n}P_{Z_{i},tu}\sigma_{t,u}-n^{-1}\sum_{u=1}^{T}\sum_{i=1}^{n}P_{Z_{i},su}\sigma_{s,u}+n^{-1}\sum_{u=1}^{T}\sum_{v=1}^{T}\sum_{i=1}^{n}P_{Z_{i},tu}P_{Z_{i},sv}\sigma_{u,v} \\
-	&= \sum_{u=1}^{T}\sum_{v=1}^{T}(I_{(u,v) = (t,s) \texxt{ or } (u,v) = (s,t)}-P_{Z_{i},tv}I_{u = t} -P_{Z_{i},sv}I_{u=s}+P_{Z_{i},tu}P_{Z_{i},sv})\sigma_{u,v}
-&= \end{align*}
+&= \sum_{u=1}^{T}\sum_{v=1}^{T}(I_{(u,v) = (t,s) \text{ or } (u,v) = (s,t)}-P_{Z_{i},tv}I_{u = t} -P_{Z_{i},sv}I_{u=s}+P_{Z_{i},tu}P_{Z_{i},sv})\sigma_{u,v}
+\end{align*}
 
-
-
-This step allows us to create a consistent estimator for $\Sn$ that is positive definite thanks to all terms being $O(n^{-1})$.  Next, from Lemma \ref{lem:Fvar} to generate a feasible test statistic from Theorem $\ref{thrm:Fnorm},$ we next need consistent estimators of $K_{n,stuv}$. The process we use is similar to our auto covariance terms. In general, define $j = \{1,\dots,nT\}$,  Note that $\esi = C_{n,n(i-1)+t}\ben$, where $C_{n,it}$ is the $n(i-1)+t$ row of $\Cn$. As a result, we can rewrite $C_{n,it}\ben = \sum_{j=1}^{nT}C_{n,it,j}\boldsymbol{\epsilon}_{n,j}$. From this, we get that
+This representation is useful for creating an algorithm that maps the projection matrices of individuals back into the impacts of estimation error on the sample population parameters. This step allows us to create a consistent estimator for $\Sn$ that is positive definite thanks to all terms being $O(n^{-1})$.  Next, from Lemma \ref{lem:Fvar} to generate a feasible test statistic from Theorem $\ref{thrm:Fnorm},$ we next need consistent estimators of $K_{n,stuv}$. The process we use is similar to our auto covariance terms. In general, define $j = \{1,\dots,nT\}$,  Note that $\esi = C_{n,n(i-1)+t}\ben$, where $C_{n,it}$ is the $n(i-1)+t$ row of $\Cn$. As a result, we can rewrite $C_{n,it}\ben = \sum_{j=1}^{nT}C_{n,it,j}\boldsymbol{\epsilon}_{n,j}$. From this, we get that
 
 $$\E(K_{n,stuv} \mid \bWn) = \sum_{s,t,u,v}C_{n,n(i-1)+t}C_{n,n(i-1)+s}C_{n,n(i-1)+u}C_{n,n(i-1)+v}\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)$$
 
@@ -557,6 +557,19 @@ Note, there are $T(T-1)(T-2)(T-3)$ unique cross product terms in the population.
 &+ \sum_{w,x,y,z}\mu_{wxyz}P_{Z_{i},tw}P_{Z_{i},xs}P_{Z_{i},uy}P_{Z_{i},zv}
 \end{align*}
 
+For notational simplicity, we drop the $Z_{i}$, and denote the terms $P_{wv} = n^{-1}\sum_{i}P_{Z_{i},wv}$. IN this case the $=$ sign is used more generally, to imply every combination of terms.
+
+\begin{landscape}
+\begin{align*}
+\E(\hef \mid \bWn) &= \mu_{stuv} - \sum_{w=1}^{T}\left(\mu_{stuw}P_{wv}-\mu_{stwv}P_{uw}-\mu_{twuv}P_{ws}-\mu_{wsuv}P_{tw}\right)\\
+&+ \sum_{w=1,x=1}^{T} (\mu_{tuwx}P_{uw}P_{xv}+\mu_{twxv}P_{sw}P_{xu}+ \mu_{twux}P_{ws}P_{xv}+\mu_{wxuv}P_{tw}P_{xs}+\mu_{wsxv}P_{tw}P_{ux}+ \sum_{w=1,x=1}\mu_{wsxv}P_{tw}P_{xv}) \\
+& - \sum_{w,x,y}\mu_{twxy}P_{ws}P_{ux}P_{yv}- \sum_{w,x,y}\mu_{wsxy}P_{tw}P_{ux}P_{yv} -\sum_{w,x,y} \mu_{wxuy}P_{tw}P_{xs}P_{,uv}- \sum_{w,x,y}\mu_{wxyv}P_{tw}P_{xs}P_{uy}+ \sum_{w,x,y,z}\mu_{wxyz}P_{tw}P_{xs}P_{uy}P_{zv} \\
+&= \sum_{w,x,y,z}(I_{(w,x,y,z) = (t,s,u,v)} - P_{wv}I_{v = w}-P_{uw}I_{u = w}-P_{ws}I_{s = w}-P_{tw}I_{t = w}+P_{uw}P_{xv}I_{(w,x) = (s,t)}+P_{sw}P_{xu}I_{(w,x) = (t,v)} \\
+&+P_{ws}P_{xv}I_{(w,x) = (s,v)}+P_{tw}P_{xs}I_{(w,x) = (t,s)}+P_{tw}P_{ux}I_{(w,x) = (t,u)}+P_{tw}P_{xv}I_{(w,x) = (t,v)} \\
+&\quad P_{ws}P_{ux}P_{yv}I_{(w,x,y) = (s,u,v)}-P_{tw}P_{ux}P_{yv}I_{(w,x,y) = (t,u,v)} -P_{tw}P_{xs}P_{uv}I_{(w,x,y) = (t,s,v)}-P_{tw}P_{xs}P_{uy}I_{(w,x,y) = (t,s,u)}+ \sum_{w,x,y,z}P_{tw}P_{xs}P_{uy}P_{zv})\mu_{wxyz}
+\end{align*}
+
+\end{landscape}
 (My concern here is that this is singular)
 
 Note, that we have
@@ -576,15 +589,18 @@ Again, as above, let $T = 2$ and $z_{it} = 1$ for all $i = 1,..,n$ and $t = 1,..
 \begin{align*}
 n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i1}\hat \epsilon_{i1}\hat \epsilon_{i1} &= \mu_{1111} - \sum_{w=1}^{2}\mu_{111w}1/T- \sum_{w=1}^{2}\mu_{11w1}1/T- \sum_{w=1}^{T}\mu_{1w11}1/T-\sum_{w=1}^{2}\mu_{w111}1/T\\
 &+ \sum_{w=1,x=1}^{2} \mu_{11wx}1/T^{2}+\sum_{w=1,x=1}^{T}\mu_{1wx1}1/T^{2}+ \sum_{w=1,x=1}^{2} \mu_{1w1x}1/T^{2}+ \sum_{w=1,x=1}^{T}\mu_{wx11}1/T^{2} \\
-&+\sum_{w=1,x=1}^{2} \mu_{w1x1}1/T^{2}+ \sum_{w=1,x=1}\mu_{w1x1}1/^{2} - \sum_{w,x,y}\mu_{1wxy}1/T^{3}- \sum_{w,x,y}\mu_{w1xy}1/T^{3} \\
+&+\sum_{w=1,x=1}^{2} \mu_{w1x1}1/T^{2}+ \sum_{w=1,x=1}\mu_{w11x}1/^{2} - \sum_{w,x,y}\mu_{1wxy}1/T^{3}- \sum_{w,x,y}\mu_{w1xy}1/T^{3} \\
 & -\sum_{w,x,y} \mu_{wx1y}1/T^{3}- \sum_{w,x,y}\mu_{wxy1}1/T^{3}+ \sum_{w,x,y,z}\mu_{wxyz}1/T^{4}\\
-&= \mu_{1111}s-\mu_{1111}1/T-\mu_{1121}1/T-\mu_{1111}1/T-\mu_{1211}1/T-\mu_{1111}1/T-\mu_{2111}1/T \\
-&+ \sum_{w=1,x=1}^{2} \mu_{11wx}1/T^{2}+\sum_{w=1,x=1}^{T}\mu_{1wx1}1/T^{2}+ \sum_{w=1,x=1}^{2} \mu_{1w1x}1/T^{2}+ \sum_{w=1,x=1}^{T}\mu_{wx11}1/T^{2} \\
-&+\sum_{w=1,x=1}^{2} \mu_{w1x1}1/T^{2}+ \sum_{w=1,x=1}\mu_{w1x1}1/^{2} - \sum_{w,x,y}\mu_{1wxy}1/T^{3}- \sum_{w,x,y}\mu_{w1xy}1/T^{3} \\
+&= \mu_{1111}-\mu_{1111}1/T-\mu_{1121}1/T-\mu_{1111}1/T-\mu_{1211}1/T-\mu_{1111}1/T-\mu_{2111}1/T \\
+&+\mu_{1111}1/T^{2}+\mu_{1112}1/T^{2}+\mu_{1121}1/T^{2}+\mu_{1122}1/T^{2}+\mu_{1111}1/T^{2}+\mu_{1121}1/T^{2}+\mu_{1211}1/T^{2}+\mu_{1221}1/T^{2} \\
+&+\mu_{1111}1/T^{2}+\mu_{1112}1/T^{2}+\mu_{1211}1/T^{2}+\mu_{1212}1/T^{2}+\mu_{1111}1/T^{2}+\mu_{1211}1/T^{2}+\mu_{2111}1/T^{2}+\mu_{2211}1/T^{2}\\
+&+\mu_{1111}1/T^{2}+\mu_{1121}1/T^{2}+\mu_{2111}1/T^{2}+\mu_{2121}1/T^{2}+ \mu_{1111}1/T^{2}+ \mu_{1112}1/T^{2}+ \mu_{2111}1/^{2}+ \mu_{2112}1/^{2}\\
+&- \sum_{w,x,y}\mu_{1wxy}1/T^{3}- \sum_{w,x,y}\mu_{w1xy}1/T^{3} \\
 & -\sum_{w,x,y} \mu_{wx1y}1/T^{3}- \sum_{w,x,y}\mu_{wxy1}1/T^{3}+ \sum_{w,x,y,z}\mu_{wxyz}1/T^{4}\\
 \end{align*}
 
 \begin{align*}
+n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i1}\hat \epsilon_{i1}\hat \epsilon_{i1} &= \mu_{1111}\\ 
 n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i1}\hat \epsilon_{i1}\hat \epsilon_{i2} &= \mu_{1112}\\ 
 n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i1}\hat \epsilon_{i2}\hat \epsilon_{i2} &= \mu_{1122}\\
 n^{-1}\sum_{i}\hat \epsilon_{i1}\hat \epsilon_{i2}\hat \epsilon_{i2}\hat \epsilon_{i2} &= \mu_{1222} \\

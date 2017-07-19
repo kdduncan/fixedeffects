@@ -46,15 +46,14 @@ VarCovFE <- function(n,t,e,Zp){
       
       for (u in 1:t){
         seqU <- seq(from = u,to = (n-1)*t+u, by = t)
-        jAU <-cbind(seq1,seqU)
-        jBU <- cbind(seq2,seqU)
-        PtTmp[u] <- sum(Zp[jAU])
-        PsTmp[u] <- sum(Zp[jBU])
+        PtTmp[u] <- sum(Zp[cbind(seq1,seqU)])
+        PsTmp[u] <- sum(Zp[cbind(seq2,seqU)])
+        Pau <- Zp[cbind(seq1,seqU)]
         
         for (v in 1:t){
           seqV <- seq(from = v,to = (n-1)*t+v, by = t)
-          joint <- cbind(seq1,seqU)
-          joint2 <-cbind(seq2,seqV)
+
+          Pbv <- Zp[cbind(seq2,seqV)]
           p2Tmp[u,v] <- n*sum(Pau*Pbv)
         } 
       }
@@ -87,7 +86,7 @@ t <- 3
 
 
 # num simulations
-B <- 5000
+B <- 5
 # true var cov structure
 true <- c(1,0,0,0,1,0,0,0,1)
 
@@ -118,7 +117,7 @@ for(b in 1:B){
   # the resulting matrix is nT x n
   D <- diag(n) %x% rep(1,t)
   
-  dag2 <- rep(1,t)%*%solve(t(rep(1,t))%*%rep(1,t))%*%rep(1,t)
+  dag <- rep(1,n*t)%*%solve(t(rep(1,n*t))%*%rep(1,n*t))%*%rep(1,n*t)
   
   reg1 <- lm(y ~ D-1)
   
@@ -138,4 +137,8 @@ hist(des[,7])
 hist(des[,8])
 hist(des[,9])
 
-save.image(file="VarCovFEMC.RData")
+#an interesting point of this is that the terms along the upper triangular graphs are all the
+# inverse of the lower triangular graph.
+
+
+#save.image(file="VarCovFEMC.RData")
