@@ -44,7 +44,7 @@ FourthCrossFE <- function(n,t,e,Zp){
       pTSUTmp <- array(0,dim = c(t,t,t))
       pTSVTmp <- array(0,dim = c(t,t,t))
       
-      pWXYZTmp <- matrix(0,nrow = dim(pairs)[1], ncol = dim(pairs)[1]) 
+      pWXYZTmp <- array(0,dim = c(t,t,t,t)) 
       
       for (w in 1:t){
         seqW <- seq(from = w,to = (n-1)*t+w, by = t)
@@ -76,7 +76,7 @@ FourthCrossFE <- function(n,t,e,Zp){
             for(y in 1:t){
               seqY <- seq(from =x,to = (n-1)*t+x, by = t)
               
-              pWXYZTmp[a,b] <- n^(3)*sum(Zp[cbind(seqT,seqW)]*Zp[cbind(seqX,seqS)]*Zp[cbind(seqW,seqY)]*Zp[cbind(seqZ,seqV)])
+              pWXYZTmp[w,x,z,y] <- n^(3)*sum(Zp[cbind(seqT,seqW)]*Zp[cbind(seqX,seqS)]*Zp[cbind(seqW,seqY)]*Zp[cbind(seqZ,seqV)])
             }
           }
         } 
@@ -137,7 +137,7 @@ FourthCrossFE <- function(n,t,e,Zp){
       }
       
       #0 match
-      coefTmp[b,a] <- coefTmp[b,a]+pWXYZTmp[b,a]
+      coefTmp[b,a] <- coefTmp[b,a]+pWXYZTmp[pairs[a,1],pairs[a,2],pairs[a,3],pairs[a,4]]
     }
   }
   
@@ -148,7 +148,7 @@ FourthCrossFE <- function(n,t,e,Zp){
 
 #number of individuals and number of time periods
 n <- 1000
-t <- 2
+t <- 3
 
 
 # num simulations
@@ -214,20 +214,4 @@ for(b in 1:B){
   FourthCrossFER
 }
 
-hist(des[,1])
-hist(des[,1])
-hist(des[,1])
-hist(des[,1])
-hist(des[,1])
-
-hist(des[,1])
-hist(des[,1])
-hist(des[,1])
-hist(des[,1])
-hist(des[,1])
-
-hist(des[,1])
-hist(des[,1])
-hist(des[,1])
-hist(des[,1])
 hist(des[,1])
