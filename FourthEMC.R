@@ -16,6 +16,18 @@ FourthCrossFE <- function(n,t,e,Zp){
   }
   
   tmpPairs <- t(apply(pairs, 1, sort))
+  uniquePairs <- unique(tmpPairs)
+  tMatrix <- matrix(0,nrow = dim(tmpPairs)[1],ncol = dim(uniquePairs)[1])
+  
+  for(a in 1:dim(tmpPairs)[1]){
+    for(b in 1:dim(uniquePairs)[1]){
+      if(identical(tmpPairs[a,],uniquePairs[b,])){
+        tMatrix[a,b] <- 1
+      }
+    }
+  }
+  
+  
   coefTmp <- matrix(0, nrow = dim(pairs)[1], ncol= dim(pairs)[1])
   
   for(a in 1:dim(pairs)[1]){
@@ -141,9 +153,11 @@ FourthCrossFE <- function(n,t,e,Zp){
     }
   }
   
-
+  reduc <- coefTmp%*%tMatrix
+  reduc <- reduc[!duplicated(tmpPairs),]
+  fReduc <- fourth[!duplicated(tmpPairs)]
   
-  return(solve(coefTmp)%*%fourth)
+  return(solve(reduc)%*%fReduc)
 }
 
 #number of individuals and number of time periods
@@ -152,7 +166,7 @@ t <- 3
 
 
 # num simulations
-B <- 5
+B <- 100
 # true var cov structure
 # we know
 # E(e^{4}) = 3
@@ -177,7 +191,7 @@ true <- matrix(c(3,0,0,0,1,0,0,0,1,
                  0,0,0,0,0,1,0,1,0,
                  1,0,0,0,1,0,0,0,3), nrow = 9, ncol = 9, byrow = TRUE)
 # design matrix
-des <- matrix(0,nrow = B,ncol =t^4)
+des <- matrix(0,nrow = B,ncol = choose(t+3,4))
 
 
 for(b in 1:B){
