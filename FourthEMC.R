@@ -60,6 +60,7 @@ FourthCrossFE <- function(n,t,e,Zp){
       
       for (w in 1:t){
         seqW <- seq(from = w,to = (n-1)*t+w, by = t)
+        
         PtTmp[w] <- sum(Zp[cbind(seqS,seqW)])
         PsTmp[w] <-  sum(Zp[cbind(seqT,seqW)])
         PuTmp[w] <-  sum(Zp[cbind(seqU,seqW)])
@@ -94,7 +95,7 @@ FourthCrossFE <- function(n,t,e,Zp){
         } 
       }
       # all match
-      if(identical(t(apply(pairs, 1, sort))[a,],t(apply(pairs, 1, sort))[b,])){
+      if(identical(pairs[a,],pairs[b,])){
         coefTmp[b,a] <- 1
       }
       
@@ -166,7 +167,7 @@ t <- 3
 
 
 # num simulations
-B <- 100
+B <- 5
 # true var cov structure
 # we know
 # E(e^{4}) = 3
@@ -229,3 +230,5 @@ for(b in 1:B){
 }
 
 hist(des[,1])
+
+#save.image(file="FourthFEMC.RData")

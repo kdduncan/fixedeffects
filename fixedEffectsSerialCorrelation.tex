@@ -368,6 +368,8 @@ Then for fixed $n, T$ we have the estimation errors,
 &= (\x-\zp(\bZp\bZ)^{-1}\bZp\bX)(\bb-\hat \bb)+\e-\zp(\bZp\bZ)^{-1}\bZp\be
 \end{align*}
 
+THIS IS WRONG, 
+
 The following Lemma allows us to explore the impact of estimation error on calculating relevant second and fourth sample moments,
 
 \begin{lemma}\label{lem:errconv}
@@ -490,12 +492,12 @@ n^{-1}\sum_{i}\hat \epsilon_{i3}\hat \epsilon_{i3} &\to^{p} \sigma_{33}-\frac{2}
 Again, we can now construct the matrix,
 
 
-\begin{equation} b = \begin{array}{cccccc} \frac{(T-1)^{2}}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{1}{T^{2}} & \frac{1}{T^{2}} & \frac{1}{T^{2}} \\
+\begin{equation} b = \begin{array}{cccccc} \frac{(T-1)^{2}}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{1}{T^{2}} & \frac{2}{T^{2}} & \frac{1}{T^{2}} \\
 \frac{(1-T)}{T^{2}} & \frac{T^{2}-2T+2}{T^{2}} & \frac{2-T}{T^{2}} & \frac{1-T}{T^{2}} & \frac{2-T}{T^{2}} & \frac{1}{T^{2}} \\
 \frac{(1-T)}{T^{2}} & \frac{2-T}{T^{2}} & \frac{T^{2}-2T+2}{T^{2}} & \frac{1}{T^{2}} & \frac{2-T}{T^{2}} & \frac{1-T}{T^{2}} \\
-\frac{1}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{1}{T^{2}} & \frac{T^{2}-2T+2}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{1}{T^{2}} \\
+\frac{1}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{2}{T^{2}} & \frac{(T-1)^{2}}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{1}{T^{2}} \\
 \frac{1}{T^{2}} & \frac{2-T}{^{2}} & \frac{2-T}{T^{2}} & \frac{1-T}{T^{2}} & \frac{T^{2}-2T+2}{T^{2}} & \frac{1-T}{^{2}} \\
-\frac{1}{T^{2}} & \frac{1}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{1}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{(T-1)^{2}}{T^{2}}
+\frac{1}{T^{2}} & \frac{2}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{1}{T^{2}} & \frac{2(1-T)}{T^{2}} & \frac{(T-1)^{2}}{T^{2}}
 \end{array} \end{equation}
 
 Now, sub in $T = 3$
@@ -508,8 +510,10 @@ Now, sub in $T = 3$
 1/9 & 1/9 & -4/9 & 1/9 & -4/9 & 4/9
 \end{array} \end{equation}
 
-This matrix does have an inverse (solved in R)
+This matrix does NOT have an inverse
 \end{example}
+
+Positive definiteness of $n^{-1}\sum_{i}Z_{i}^{\prime}Z_{i}$ does not seem strong enough to establish invertibility of the asymptotic bias matrix designed above. Approaches such as \cite{HaK:08} establish results by imposing distributional assumptions on the error process and estimating a rank reduced matrix. \cite{Han:07} derive their results from assuming a known AR$(p)$ process. Under this assumption, they try to estimate the parameters of the AR$(p)$ process directly. They establish panel equivalents time series estimation of AR coefficients (see Hamilton pg 215). Under their assumptions, as long as the resulting autocorrelation terms are a smooth function of the underlying parameters from the AR$(p)$ process , then the requirement is not just that my matrix $b$ can be inverted, but rather a full function of $b$ and the derivitives of the underlying autocorrelation terms.
 
 The question now is. Does this generally hold for $T>2$, or does it only hold for odd $T$? Can we develop general criteria that this holds? Define, $P_{Z_{i}} = Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}$, then,
 
@@ -603,6 +607,28 @@ n^{-1}\sum_{i}\hat \epsilon_{i2}\hat \epsilon_{i2}\hat \epsilon_{i2}\hat \epsilo
 
 
 \section{Simulations}
+ 
+ \section{Is stuff wrong?}
+
+ Note above we assume that
+
+ $$\hat e_{it} = e_{it} - z_{it}(Z_i}^{\prime}Z_{i})^{-1}Z_{i}\be$$
+
+ However, in practice this is not our estimated model, which is rather
+
+ $$y_{it} = x_{it}\beta+\tilde{z}_{it}\gamma+e_{it}$$
+ where $\tilde{z}_{it}$ denotes the relevant row from $\bZn$. We know that $(Z_{n}^{\prime}Z_{n})^{-1} = \oplus (Z_{i}^{\prime}Z_{i})^{-1}$ and that $\tilde{z}_{it} = [ 0 ... z_{it}^{\prime} ... 0]$ is an $1 \times nL$ vector. As a result, $\tilde{z}_{it}(Z_{n}^{\prime}Z_{n})^{-1}Z_{n}\be = z_{it}(Z_{i}^{\prime}Z_{i}^{\prime})^{-1}Z_{i}\be$ as everything is zero almost surely.
+
+
+\section{Extensions}
+
+Similarly, if we have fixed $n$ and increasing $T$, we can probably construct a variance covariance matrix that is robust to heteroskedasticity across $n$ and serial correlation for covariance-stationary time series processes. For example, we know that
+
+$$n^{-1}\sum_{t}e_{it}e_{jt} \to \sigma_{i,j}$$
+
+using usual LLN for dependent processes. Similarly,
+
+$$(nT)^{-1}\sum_{i}\sum_{t}e_{it}e_{i(t-j)} \to^{p} \alpha_{|j|}
 
 \section{Misc Scratch Work}
 

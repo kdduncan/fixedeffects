@@ -12,8 +12,6 @@ VarCovFE <- function(n,t,e,Zp){
   # generate pairs
   # NOTE: in the paper I restrict this to eqch UNIQUE observation.
   # currently I don't know how to program this up, and do the algorithm over the full covariance matrix
-  # this should imply longer run times, and the resulting matrix has extra dimensions
-  # that will need to be inverted
   
   tmp <- list(1:t)
   pairs <- expand.grid(rep(tmp,2))
@@ -59,21 +57,22 @@ VarCovFE <- function(n,t,e,Zp){
       }
       
       
-      if((pairs[b,1] == pairs[a,1] & pairs[b,2] == pairs[a,2]) || (pairs[b,2] == pairs[a,1] & pairs[b,1] == pairs[a,2]) ){
-        coefTmp[a,b] <- 1
+      if((pairs[b,1] == pairs[a,1] & pairs[b,2] == pairs[a,2])){
+        coefTmp[b,a] <- 1
       }
       
-      # add P_{tu} to each term
+      # add P_{tu} to each term (is this behaving)
       if(pairs[b,1] == pairs[a,1]){
-        coefTmp[a,b] <- coefTmp[a,b] - PtTmp[pairs[b,1]]
+        coefTmp[b,a] <- coefTmp[b,a] - PtTmp[pairs[a,1]]
       }
       if(pairs[b,2] == pairs[a,2]){
-        coefTmp[a,b] <- coefTmp[a,b] - PsTmp[pairs[b,2]]
+        coefTmp[b,a] <- coefTmp[b,a] - PsTmp[pairs[a,2]]
       }
       # add P_{tu}P_{sv} to each term...
-      coefTmp[a,b] <- coefTmp[a,b] + p2Tmp[pairs[a,1],pairs[b,2]]
+      coefTmp[b,a] <- coefTmp[b,a] + p2Tmp[pairs[a,1],pairs[b,2]]
     }
   }
+
   return(solve(coefTmp)%*%vars)
 }
 
