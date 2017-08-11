@@ -1,0 +1,174 @@
+\documentclass{article}
+
+
+\usepackage{amsfonts}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[small]{caption}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\usepackage{lscape}
+
+\usepackage[shortlabels]{enumitem}
+
+\usepackage[nottoc,notlot,notlof]{tocbibind}
+
+
+\bibliographystyle{apalike}
+
+\newtheorem{example}{Example}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\onehalfspacing
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{Rank}
+
+\newcommand{\Ps}{P^{*}}
+\newcommand{\I}{I_{nT}}
+\newcommand{\bs}{\bar{\sigma}_{n}^{2}}
+\newcommand{\e}{\epsilon_{it}}
+\newcommand{\ej}{\epsilon_{is}}
+\newcommand{\hef}{\hat \epsilon_{it}\hat \epsilon_{is}\hat \epsilon_{iu}\hat \epsilon_{iv}}
+\newcommand{\ef}{\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv}}
+\newcommand{\esf}{\epsilon_{it}^{*}\epsilon_{is}^{*}\epsilon_{iu}^{*}\epsilon_{iv}^{*}}
+\newcommand{\he}{\hat \epsilon_{it}}
+\newcommand{\hej}{\hat \epsilon_{is}}
+\newcommand{\be}{\boldsymbol{\epsilon}_{i}}
+\newcommand{\bejp}{\boldsymbol{\epsilon}_{j}^{\prime}}
+\newcommand{\ben}{\boldsymbol{\epsilon}_{n}}
+\newcommand{\es}{\boldsymbol{\epsilon}_{n}^{*}}
+\newcommand{\esp}{\boldsymbol{\epsilon}_{n}^{*\prime}}
+\newcommand{\esi}{\boldsymbol{\epsilon}_{i}^{*}}
+\newcommand{\esit}{\epsilon_{it}^{*}}
+\newcommand{\esis}{\epsilon_{is}^{*}}
+\newcommand{\esip}{\boldsymbol{\epsilon}_{i}^{*\prime}}
+\newcommand{\esj}{\boldsymbol{\epsilon}_{j}^{*}}
+\newcommand{\esjs}{\epsilon_{js}^{*}}
+\newcommand{\esjp}{\boldsymbol{\epsilon}_{j}^{*\prime}}
+
+\newcommand{\bep}{\epsilon_{i}\prime}
+
+\newcommand{\y}{y_{it}}
+\newcommand{\by}{\mathbf{y}}
+\newcommand{\bY}{Y_{i}}
+\newcommand{\bYn}{\mathbf{Y}_{n}}
+
+\newcommand{\xp}{x_{it}^{\prime}}
+\newcommand{\x}{x_{it}}
+\newcommand{\xh}{x_{ith}}
+\newcommand{\dx}{\ddot{x}_{it}}
+\newcommand{\dX}{\ddot{X}_{i}}
+\newcommand{\bX}{X_{i}}
+\newcommand{\bXn}{\mathbf{X}_{n}}
+
+\newcommand{\zp}{z_{it}^{\prime}}
+\newcommand{\z}{z_{it}}
+\newcommand{\zj}{z_{i(t+j)}}
+\newcommand{\zh}{z_{ith}}
+\newcommand{\bZ}{Z_{i}}
+\newcommand{\bZp}{Z_{i}^{\prime}}
+\newcommand{\bPZ}{z_{it}^{\prime}(Z_{i}^{\prime} Z_{i})^{-1}Z_{i}^{\prime}}
+\newcommand{\bZn}{\mathbf{Z}_{n}}
+
+\newcommand{\bWn}{\mathbf{W}_{n}}
+\newcommand{\bWnp}{\mathbf{W}_{n}^{\prime}}
+\newcommand{\PSW}{\bWnp(\bWnp\SnInv\bWn)^{-1}\bWn}
+
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma_{i}}
+\newcommand{\bg}{\boldsymbol{\gamma}_{n}}
+
+\newcommand{\Hnull}{ H_{0}:\ R_{n}\tn = r_{n}}
+\newcommand{\A}{\Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWn\Cn}
+\newcommand{\B}{I_{nT}-\Cnp\PSW\Cn}
+\newcommand{\dn}{\left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1}
+\newcommand{\aj}{\sigma_{t,s}}
+\newcommand{\tn}{\theta_{n}}
+\newcommand{\Sn}{\Sigma_{n}}
+\newcommand{\SnInv}{\Sigma_{n}^{-1}}
+\newcommand{\C}{C_{n}}
+\newcommand{\Cnp}{C_{n}^{-1\prime}}
+\newcommand{\Cn}{C_{n}^{-1}}
+\newcommand{\q}{q_{n}}
+
+\newcommand{\Fn}{\frac{\esp\A\es/\q}{\esp(\B)\es/(n(T-L)-K)}}
+
+\newcommand{\FAn}{\frac{\esp A_{n} \es/\q}{\esp B_{n}\es/(n(T-L)-K)}}
+
+\begin{document}
+
+Due to recent problems in my estimation strategy, I am tempted to instead test a covariance stationary process iteration. This imposes even more structure on the resulting variance covariance matrix than currently imposed, but might give more general invertibility conditions. We know already that some conditions exist where the AR(p) coefficients can be estimated (Hansen (2007)). Moreover, if I can define fourth moments as functions of those parameters for any covariance stationary AR(p) process, then this remains sufficient for my cases.
+
+The following statement of a theorem is a placeholder. In general, I am trying to show that there exists a known expression for the fourth moments of a general covariance stationary AR(p) process.
+
+\begin{theorem}
+Let $Y_{t}$ be a covariance stationary AR(p) process of the form,
+
+\begin{equation}\label{eq:process} Y_{t} = c+\psi_{1}Y_{t-1}+\psi_{2}Y_{t-2}+\dots+\psi_{p}Y_{t-p}+\epsilon_{t} \end{equation}
+
+Define $\mathbf{\epsilon}_{t} = \{ \epsilon_{1}, \epsilon_{2},...\epsilon_{t} \}$. Then, for any $t,s,u,v \in (-\infty,T)$, where, without loss of generality, $t > s > u > v$, we have
+
+\begin{equation}\label{eq:rslt} \E(Y_{t}Y_{s}Y_{u}Y_{v}) = f(\psi_{1},\dots,\psi_{p},\epsilon_{1},\dots,\epsilon_{T}) \end{equation}
+
+Where $f(\cdot)$ is a known parametric function.
+\end{theorem}
+
+
+
+\begin{proof}
+Since $Y_{t}$ is a covariance stationary pth-order autoregressiove process, we know that the roots of 
+
+\begin{equation} 1-\phi_{1}\zeta-\dots-\phi_{p}\zeta^{p} = 0 \end{equation}
+
+all lie outside the unit circle. Then, there exists a covariance stationary representation of the form,
+
+\begin{equation}Y_{t} = \mu+\psi(L)e_{t} \end{equation}
+
+where
+
+\begin{equation}\psi(L) = (1-\phi_{1}L-\dots-\phi_{p}L^{p})^{-1} \end{equation}
+
+and $\sum_{j=0}^{\infty}|\psi_{j}| < \infty$. Without loss of generality we have $t > s > u > v$, such that we can rewrite this as $s = t-i,\ u = t-j,\ v = t-k$ and $k > i > j$. Then, we have
+
+\begin{align} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= \E(Y_{t}Y_{t-i}Y_{t-j}Y_{t-k}) \\
+&= \E(\sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d}) \\
+&= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d})\end{align} 
+
+Now we know that $\epsilon_{t}$ is an iid process. Thus there are two solutions, first, $\E(\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d}) = \E(\epsilon_{e}^{4})$, or $\E(\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d}) = \E(\epsilon_{e}^{2}\epsilon_{f}^{2}) = \E(\epsilon_{e}^{2})\E(\epsilon_{f}^{2}) = \sigma^{4}$
+
+As a result,
+
+\begin{align*} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d}) \\
+&= \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad+\sigma^{2}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{2}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{2}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
+&= \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad-\sigma^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}-\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}-\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
+&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
+\end{align*}
+
+This generalizes the common leading term for the variance of a quadratic form and completes the proof.
+\end{proof}
+
+\begin{example} Let $i = j = k = 0$, then,
+
+\begin{align*} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= (\mu_{4}-3\sigma^{4})\sum_{d=0}^{\infty}\psi_{d}^{4}+\sigma^{4}(2\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d}\psi_{c}\psi_{c}\psi_{d}+\sum_{d}\sum_{b}\psi_{b}\psi_{b}\psi_{d}\psi_{d}) \\
+\end{align*}
+
+\end{example}
+
+
+\end{document}

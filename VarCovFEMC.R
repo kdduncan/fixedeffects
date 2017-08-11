@@ -72,6 +72,22 @@ VarCovFE <- function(n,t,e,Zp){
       coefTmp[b,a] <- coefTmp[b,a] + p2Tmp[pairs[a,1],pairs[b,2]]
     }
   }
+  
+  tmpPairs <- t(apply(pairs, 1, sort))
+  uniquePairs <- unique(tmpPairs)
+  tMatrix <- matrix(0,nrow = dim(tmpPairs)[1],ncol = dim(uniquePairs)[1])
+  
+  for(a in 1:dim(tmpPairs)[1]){
+    for(b in 1:dim(uniquePairs)[1]){
+      if(identical(tmpPairs[a,],uniquePairs[b,])){
+        tMatrix[a,b] <- 1
+      }
+    }
+  }
+  
+  reduc <- coefTmp%*%tMatrix
+  reduc <- reduc[!duplicated(tmpPairs),]
+  fReduc <- vars[!duplicated(tmpPairs)]
 
   return(solve(coefTmp)%*%vars)
 }
@@ -85,7 +101,7 @@ t <- 3
 
 
 # num simulations
-B <- 5
+B <- 1
 # true var cov structure
 true <- c(1,0,0,0,1,0,0,0,1)
 
@@ -119,6 +135,9 @@ for(b in 1:B){
   dag <- rep(1,n*t)%*%solve(t(rep(1,n*t))%*%rep(1,n*t))%*%rep(1,n*t)
   
   reg1 <- lm(y ~ D-1)
+  
+  e <- reg1$residuals
+  Zp <- dag
   
   #bias corrected sample autocovariances
   varCVFE <- VarCovFE(n,t,reg1$residuals,dag)
