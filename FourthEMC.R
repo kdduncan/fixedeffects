@@ -210,7 +210,7 @@ for(b in 1:B){
     e <- cbind(e,et)
   }
   y <- as.vector(y)
-  e <- as.vector(e)
+ 
   
   
   
@@ -222,6 +222,8 @@ for(b in 1:B){
   dag <- rep(1,n*t)%*%solve(t(rep(1,n*t))%*%rep(1,n*t))%*%rep(1,n*t)
   
   reg1 <- lm(y ~ D-1)
+  e <- reg1$residuals
+  Zp <- dag
   
   #bias corrected sample autocovariances
   FourthCrossFER <- FourthCrossFE(n,t,reg1$residuals,dag)

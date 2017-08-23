@@ -132,7 +132,7 @@ for(b in 1:B){
   # the resulting matrix is nT x n
   D <- diag(n) %x% rep(1,t)
   
-  dag <- rep(1,n*t)%*%solve(t(rep(1,n*t))%*%rep(1,n*t))%*%rep(1,n*t)
+  dag <- kronecker(diag(n),rep(1,t)%*%solve(t(rep(1,t))%*%rep(1,t))%*%rep(1,t))
   
   reg1 <- lm(y ~ D-1)
   
