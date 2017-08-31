@@ -107,111 +107,170 @@
 
 \begin{document}
 
-Due to recent problems in my estimation strategy, I am tempted to instead test a covariance stationary process iteration. This imposes even more structure on the resulting variance covariance matrix than currently imposed, but might give more general invertibility conditions. We know already that some conditions exist where the AR(p) coefficients can be estimated (Hansen (2007)). Moreover, if I can define fourth moments as functions of those parameters for any covariance stationary AR(p) process, then this remains sufficient for my cases.
-
-The following statement of a theorem is a placeholder. In general, I am trying to show that there exists a known expression for the fourth moments of a general covariance stationary AR(p) process.
+Previous work showed that the estimation of a variance-covariance matrix where the error process is allowed to be serially correlated, but with full heteroskedasticity in the time dimension, is not estimatable under the existing conditions. As a result, I am trying to reduce the problem to a problem that's already been "solved," in particular, Hansen (2007) shows how to estimate the coefficients for an AR(p) process under the presence of general fixed effects as long as $T > p/2$. Knowing that the errors are an invertible $AR(p)$ process also provides us information on the variance-covariance matrix for fixed $T$ panels, as well as the "cross product fourth moments," which I define to be the terms $\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)$. As a result, the problem of estimating the F-statistics variance reduces to estimation of the $AR(p)$ innovation's second and fourth moments, and the estimation of the parameters for the $AR(p)$ process.
 
 \begin{theorem}
-Let $Y_{t}$ be a covariance stationary AR(p) process of the form,
+Let $\{Y_{t}\}$ be a covariance stationary AR(p) process of the form,
 
-\begin{equation}\label{eq:process} Y_{t} = c+\psi_{1}Y_{t-1}+\psi_{2}Y_{t-2}+\dots+\psi_{p}Y_{t-p}+\epsilon_{t} \end{equation}
+\begin{equation}\label{eq:process} Y_{t} = \psi_{1}Y_{t-1}+\psi_{2}Y_{t-2}+\dots+\psi_{p}Y_{t-p}+e_{t} \end{equation}
 
-Define $\mathbf{\epsilon}_{t} = \{ \epsilon_{1}, \epsilon_{2},...\epsilon_{t} \}$. Then, for any $t,s,u,v \in (-\infty,T)$, where, without loss of generality, $t > s > u > v$, we have
+where $(1-\phi_{1}\zeta-\dots-\phi_{p}\zeta^{p}) = 0$ has roots that lie outside the unit circle. Then, for any $t,s,u,v \in (-\infty,T)$, we have
 
-\begin{equation}\label{eq:rslt} \E(Y_{t}Y_{s}Y_{u}Y_{v}) = f(\psi_{1},\dots,\psi_{p},\epsilon_{1},\dots,\epsilon_{T}) \end{equation}
-
-Where $f(\cdot)$ is a known parametric function.
+\begin{align*}\label{eq:rslt} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad-\sigma^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}-\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}-\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
+&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\ \end{align*}
 \end{theorem}
 
-
-
 \begin{proof}
-Since $Y_{t}$ is a covariance stationary pth-order autoregressiove process, we know that the roots of 
+Since $Y_{t}$ is a covariance stationary pth-order autoregressiove process, there exists a $MA(\infty)$ representation of the form,
 
-\begin{equation} 1-\phi_{1}\zeta-\dots-\phi_{p}\zeta^{p} = 0 \end{equation}
+\begin{equation}Y_{t} = \psi(L)e_{t} \end{equation}
 
-all lie outside the unit circle. Then, there exists a covariance stationary representation of the form,
-
-\begin{equation}Y_{t} = \mu+\psi(L)e_{t} \end{equation}
-
-where
-
-\begin{equation}\psi(L) = (1-\phi_{1}L-\dots-\phi_{p}L^{p})^{-1} \end{equation}
-
-and $\sum_{j=0}^{\infty}|\psi_{j}| < \infty$. Without loss of generality we have $t > s > u > v$, such that we can rewrite this as $s = t-i,\ u = t-j,\ v = t-k$ and $k > i > j$. Then, we have
+where $\psi(L) = (1-\phi_{1}L-\dots-\phi_{p}L^{p})^{-1}$ and $\sum_{j=0}^{\infty}|\psi_{j}| < \infty$. Without loss of generality we have $t > s > u > v$, such that we can rewrite this as $s = t-i,\ u = t-j,\ v = t-k$ and $k > i > j$. Then, we have
 
 \begin{align} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= \E(Y_{t}Y_{t-i}Y_{t-j}Y_{t-k}) \\
-&= \E(\sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d}) \\
-&= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d})\end{align} 
+&= \E(\sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) \\
+&= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d})\end{align} 
 
-Now we know that $\epsilon_{t}$ is an iid process. Thus there are two solutions, first, $\E(\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d}) = \E(\epsilon_{e}^{4})$, or $\E(\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d}) = \E(\epsilon_{e}^{2}\epsilon_{f}^{2}) = \E(\epsilon_{e}^{2})\E(\epsilon_{f}^{2}) = \sigma^{4}$
+Now we know that $e_{t}$ is an iid process. Thus there are two solutions, first, $\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) = \E(e_{e}^{4})$, or $\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) = \E(e_{e}^{2}e_{f}^{2}) = \E(e_{e}^{2})\E(e_{f}^{2}) = \sigma^{4}$
 
 As a result,
 
-\begin{align*} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(\epsilon_{t-a}\epsilon_{t-i-b}\epsilon_{t-j-c}\epsilon_{t-k-d}) \\
+\begin{align*} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= \E(Y_{t}Y_{t-i}Y_{t-j}Y_{t-k}) \\
+&= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) \\
 &= \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
 &\quad+\sigma^{2}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
 &\quad+\sigma^{2}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
 &\quad+\sigma^{2}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
 &= \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
-&\quad-\sigma^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}-\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}-\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
+&\quad-\sigma^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}+\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}+\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
 &\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
 &\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
 &\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
 \end{align*}
-
-This generalizes the common leading term for the variance of a quadratic form and completes the proof.
 \end{proof}
 
-\begin{example} Let $i = j = k = 0$, then,
+Next we want to show there exists consistent estimators for $\E(e_{t}^{2})$ and $E(e_{t}^{4})$. From our OLS errors, $\hat \epsilon_{it}$, we know,
 
-\begin{align*} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= (\mu_{4}-3\sigma^{4})\sum_{d=0}^{\infty}\psi_{d}^{4}+\sigma^{4}(2\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d}\psi_{c}\psi_{c}\psi_{d}+\sum_{d}\sum_{b}\psi_{b}\psi_{b}\psi_{d}\psi_{d}) \\
+\begin{proposition}
+$$ (nT)^{-1}\sum_{i}\sum_{t>p}\phi(L)^{2}\hat \epsilon_{it}\hat \epsilon_{it}/(1-2\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{it}+\phi(L)^{2}z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{it}) \to^{p} \sigma_{e}^{2}$$
+\end{proposition}
+
+\begin{proof}
+Under our assumptions we have
+\begin{equation} \phi(L)\epsilon_{it} = e_{it} \end{equation}
+Such that $\phi(L)$ has roots outside the unit circle, and there is an invertible MA($\infty$) representation,
+
+\begin{equation} \epsilon_{it} = \sum_{j=0}^{\infty}\psi_{j}e_{i(t-j)} \end{equation}
+
+Moreover, we know, $\hat \epsilon_{it} = \epsilon_{it} - z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be$, such that,
+
+\begin{equation} \phi(L)\hat \epsilon_{it} = e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \end{equation}
+
+Such that $\E(\epsilon_{it}\epsilon_{i(t-s)} \mid \bWn) = \sigma^{2}\sum_{j=0}^{\infty}\psi_{j}\psi_{j+|s|}$. Then, for $\be = [\epsilon_{i1}\ \dots\ \epsilon_{it}]^{\prime}$, we know,
+
+\begin{equation} \E(\be\be^{\prime} \mid \bWn) = \sigma^{2}\Omega \end{equation}
+
+Then, fixing $t = T$, we have
+
+\begin{align*} E[\phi(L)\hat \epsilon_{iT}\phi(L')\hat \epsilon_{iT} \mid \bWn]  &= \E((e_{iT}-\phi(1)z_{iT}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{iT}-\phi(1)z_{iT}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \mid \bWn) \\
+&= \E(e_{it}^{2} \mid \bWn) -  2\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\E(\be e_{iT} \mid \bWn) + \phi(1)^{2}\E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}\mid \bWn) \\
+&= \sigma_{e}^{2}-  2\sigma_{e}^{2}\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}\psi_{0} \\
+&\quad+ \phi(1)^{2}\E(\tr(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}\mid \bWn) \\
+&= \sigma^{2}-2\phi(1)\sigma^{2}z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{it}\psi_{0}+\phi(1)^{2}\sigma^{2}\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\
+&= \sigma^{2}(1-2\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{it}\psi_{0}+\phi(1)^{2}x\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime})  \end{align*}	
+\end{proof}
+
+As a result, for the $AR(1)$ process, we have that as $\alpha \to 1$ that 
+
+To simplify notation, define, $P_{uv} = z_{iu}(Z_{i}^{\prime}Z_{i})^{-1}z_{iv}^{\prime}$. Then, as in Calhoun (2011), we have,
+
+\begin{proposition}
+\begin{align*}
+ (nT)^{-1}\sum_{i}\sum_{t>p}(\phi(L)\hat \epsilon_{it}&\phi(L)\hat \epsilon_{it}\phi(L)\hat \epsilon_{it}\phi(L)\hat \epsilon_{it}-(\hat \sigma^{2})^{2}\omega_{1})/\omega_{2} \to^{p} \mu_{4,e} \\
+\omega_{1} &= (6\phi(L)^{2}P_{tt}-P_{tt}^{2}(6\phi(L)^{2}+12\phi(L)^{3}-3\phi(L)^{4})+12\phi(L)^{3}P_{tt}^{3}-3\phi(L)^{4}\sum_{s}P_{st}^{4})\\
+\omega_{2} &= (1-4\phi(L)P_{tt}+6\phi(L)^{2}P_{tt}^{2}-4\phi(L)^{3}P_{tt}^{3}+\sum_{s}\phi(L)^{4}P_{ts}^{4})
 \end{align*}
+\end{proposition}
 
-\end{example}
 
-Now the next problem in the context of my paper is the estimation of $\E(e_{t}^{2})$ and $E(e_{t}^{4})$. We have
-
-\begin{equation} \phi(L)\hat \epsilon_{it} = e_{t}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \end{equation}
-
-Then,
-
-\begin{align*} E[(\phi(L)\hat \epsilon_{it})^{2} \mid \bWn]  &= \E((e_{t}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{t}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \mid \bWn) \\
-&= \E(e_{t}^{2} \mid \bWn) -  \phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\E(\be e_{t} \mid \bWn) + \phi(L)\phi(L)\E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}\mid \bWn) \\
-&= \sigma^{2}-2\phi(L)\sigma^{2}z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{it}+\phi(L)\phi(L)\sigma^{2}z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{is} \end{align*}
-
-As we know that conditionining on $\bWn$ that $\E(\be\be^{\prime} \mid \bWn) = \sigma^{2} I_{T}$ and $\E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{is})$ is assumed to be stationary (?). Define, $P_{uv} = z_{iu}(Z_{i}^{\prime}Z_{i})^{-1}z_{iv}^{\prime}$. Then, as in Calhoun (2011), we have,
+\begin{proof}
 
 \begin{align*}
-\E[(\phi(L)\hat \epsilon_{it})^{4} \mid \bWn] &= \E((e_{t}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{t}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \times \\
-&\quad\quad(e_{t}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{t}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime}  \mid \bWn) \\
-&= \mu_{4}=4\sum_{s}\E(e_{t}^{3}e_{s} \mid \bWn) \phi(L)P_{ts}\\
-&\quad+6\E(e_{t}^{2}e_{s}e_{u} \mid \bWn)\phi(L)\phi(L)P_{ts}P_{tu}\\
-&\quad-4\E(e_{t}e_{s}e_{u}e_{v})\phi(L)\phi(L)\phi(L)P_{ts}P_{tu}P_{tv}\\
-&\quad+\E(e_{s}e_{u}e_{v}e_{w})\phi(L)\phi(L)\phi(L)\phi(L)P_{ts}P_{tu}P_{tv}P_{tv}\\
-&= \mu_{4}-4\mu_{4}\phi(L)P_{tt}+6\mu_{4}\phi(L)^{2}P_{tt}^{2}-4\mu_{4}\phi(L)^{4}P_{tt}^{4}+\mu_{4}\sum_{s}\phi(L)^{4}P_{ts}^{4} \\
-&\quad+6\sigma^{4}\sum_{s \neq t}\phi(L)^{2}P_{st}^{2}-12\sigma^{4}\sum_{s \neq t}\phi(L)^{3}P_{tt}P_{st}^{2}+3\sigma^{4}\sum_{s}\phi(L)^{2}P_{st}^{2}\sum_{u \neq s}\phi(L)^{2}P_{ut}^{2} \\
-&= \mu_{4}(1-4\phi(L)P_{tt}+6\phi(L)^{2}P_{tt}^{2}-4\phi(L)^{4}P_{tt}^{4}+\sum_{s}\phi(L)^{4}P_{ts}^{4}) \\
-&\quad+6\sigma^{4}\phi(L)^{2}(P_{tt}-P_{tt}^{2})-12\sigma^{4}\phi(L)^{3}P_{tt}(P_{tt}-P_{tt}^{2})+3\sigma^{4}\phi(L)^{4}\sum_{s}P_{st}^{2}(P_{tt}-P_{ts}^{2}) 
+\E[(\phi(L)\hat \epsilon_{it})^{4} \mid \bWn] &= \E((e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \times \\
+&\quad\quad(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime}  \mid \bWn) \\
+&= \mu_{4}-4(\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\E(\be e_{it}^{3} \mid \bWn)\\
+&\quad+6\E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\E(\be \be^{\prime})Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}^{\prime}
+\sum_{s,u}\E(e_{it}^{2}\epsilon_{is}\epsilon_{iu}) \mid \bWn)\phi(1)^{2}P_{ts}P_{tu}\\
+&\quad-4\sum_{s,u,v}\E(e_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv})\mid \bWn)\phi(1)^{3}P_{ts}P_{tu}P_{tv}\\
+&\quad+\sum_{s,u,v,w}\E(\epsilon_{is}\epsilon_{iu}\epsilon_{iv}\epsilon_{iw})\mid \bWn)\phi(1)^{4}P_{ts}P_{tu}P_{tv}P_{tv}\\
+\end{align*}
+\begin{align*}
+\E[(\phi(L)\hat \epsilon_{it})^{4} \mid \bWn] &= \E((e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \times \\
+&\quad\quad(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime}  \mid \bWn) \\
+&= \mu_{4}-4\sum_{s}\E(e_{it}^{3}\epsilon_{is} \mid \bWn) \phi(1)P_{ts}\\
+&\quad+6\sum_{s,u}\E(e_{it}^{2}\epsilon_{is}\epsilon_{iu}) \mid \bWn)\phi(1)^{2}P_{ts}P_{tu}\\
+&\quad-4\sum_{s,u,v}\E(e_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv})\mid \bWn)\phi(1)^{3}P_{ts}P_{tu}P_{tv}\\
+&\quad+\sum_{s,u,v,w}\E(\epsilon_{is}\epsilon_{iu}\epsilon_{iv}\epsilon_{iw})\mid \bWn)\phi(1)^{4}P_{ts}P_{tu}P_{tv}P_{tv}\\
 \end{align*}
 
-and
+Again, fix $t = T$.
+\begin{align*}
+\E(e_{iT}^{3}\epsilon_{is} \mid \bWn) &= \E(e_{iT}^{3}\sum_{d=0}^{\infty}\psi_{d}e_{i(t-s-d)} \mid \bWn) \\
+&= \mu_{4}\psi_{0} \text{ if } s = T\\
+\E(e_{iT}^{2}\epsilon_{is}\epsilon_{iu}) \mid \bWn) &= \E(e_{iT}^{2}(\sum_{d=0}^{\infty}\psi_{d}e_{i(s-d)})(\sum_{d=0}^{\infty}\psi_{d}e_{i(u-d)}) \mid \bWn)\\
+&=  \begin{cases} \mu_{4}\psi_{0}^{2}+\sigma^{4}\sum_{d=1}^{\infty}\psi_{d}\psi_{d} & \text{ if } s= u = T \\
+ \sigma^{4}\sum_{d}\phi_{d}\phi_{d+k} &\text{ if } s= u-k, k \neq 0 \end{cases}\\
+\E(e_{iT}\epsilon_{is}\epsilon_{iu}\epsilon_{iv})\mid \bWn) &= \E(e_{iT}(\sum_{d=0}^{\infty}\psi_{d}e_{i(s-d)})(\sum_{d=0}^{\infty}\psi_{d}e_{i(u-d)})(\sum_{d=0}^{\infty}\psi_{d}e_{i(v-d)}) \mid \bWn)  \\
+&=  \begin{cases} \mu_{4}\psi_{0} & \text{ if } s = u = v = T \\
+\sigma^{4}\sum_{d}\psi_{0}\psi_{d+k} & \text{ if } s = T, u = v-k, k \neq 0\\
+\sigma^{4}\sum_{d}\psi_{0}\psi_{d+l} & \text{ if } u = T, s = v-l \\
+\sigma^{4}\sum_{d}\psi_{0}\psi_{d+m} & \text{ if } v = T, s = u-m \end{cases} \\
+\E(\epsilon_{is}\epsilon_{iu}\epsilon_{iv}\epsilon_{iw})\mid \bWn) &=\E(\epsilon_{is}\epsilon_{i(s-i)}\epsilon_{i(s-j)}\epsilon_{i(s-k)})\mid \bWn) \\
+&= \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad-\sigma^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}-\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}-\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
+&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
+&= \mu_{4}\pi_{1,suvw}+\sigma^{4}\pi_{2,suvw}
+\end{align*}
+
+Since $\psi_{0} = 1$, and the sequence $[1,...,T]$ can be reindexed as $[T-(T-1),T-(T-2),...,T]$. Then,
 
 \begin{align*}
-6\sigma^{4}\phi(L)^{2}&(P_{tt}-P_{tt}^{2})-12\sigma^{4}\phi(L)^{3}P_{tt}(P_{tt}-P_{tt}^{2})+3\sigma^{4}\phi(L)^{4}\sum_{s}P_{st}^{2}(P_{tt}-P_{ts}^{2})  = \\
-&\quad = 6\sigma^{4}\phi(L)^{2}P_{tt}+6\sigma^{4}\phi(L)^{2}P_{tt}^{2}-12\sigma^{4}\phi(L)^{3}P_{tt}^{2} \\
-&\quad\quad+12\sigma^{4}\phi(L)^{3}P_{tt}^{3}+3\sigma^{4}\phi(L)^{4}\sum_{s}P_{st}^{2}P_{tt}-3\sigma^{4}\phi(L)^{4}\sum_{s}P_{st}^{4} \\
-&\quad = 6\sigma^{4}\phi(L)^{2}P_{tt}-6\sigma^{4}\phi(L)^{2}P_{tt}^{2}-12\sigma^{4}\phi(L)^{3}P_{tt}^{2} \\
-&\quad\quad+12\sigma^{4}\phi(L)^{3}P_{tt}^{3}+3\sigma^{4}\phi(L)^{4}P_{tt}^{2}-3\sigma^{4}\phi(L)^{4}\sum_{s}P_{st}^{4} \\
-&= \sigma^{4}(6\phi(L)^{2}P_{tt}-6\phi(L)^{2}P_{tt}^{2}-12\phi(L)^{3}P_{tt}^{2}+12\phi(L)^{3}P_{tt}^{3}+3\phi(L)^{4}P_{tt}^{2}-3\phi(L)^{4}\sum_{s}P_{st}^{4}) \\
-&= \sigma^{4}(6\phi(L)^{2}P_{tt}-P_{tt}^{2}(6\phi(L)^{2}+12\phi(L)^{3}-3\phi(L)^{4}))+12\phi(L)^{3}P_{tt}^{3}-3\phi(L)^{4}\sum_{s}P_{st}^{4})
+\E[(\phi(L)\hat \epsilon_{iT})^{4} \mid \bWn] &= \mu_{4} \\
+&\quad-4\mu_{4} \phi(1)P_{TT}\\
+&\quad+6(\mu_{4}+\sigma^{4}\sum_{d=1}^{\infty}\psi_{d}\psi_{d})\phi(1)^{2}P_{TT}^{2} \\
+&\quad+6\sum_{u=1}^{T-1}\sum_{k =0}^{T-1}(\sigma^{4}\sum_{d}\phi_{d}\phi_{d+k})\phi(1)^{2}P_{T(u-k)}P_{Tu}\\
+&\quad-4\mu_{4}\phi(1)^{3}P_{TT}P_{TT}P_{TT}\\
+&\quad-4\sum_{v=1}^{T-1}\sum_{k = 0}^{T-1}\sigma^{4}\sum_{d}\psi_{0}\psi_{d+k}\phi(1)^{3}P_{TT}P_{T(v-k)}P_{Tv}\\
+&\quad-4\sum_{v=1}^{T-1}\sum_{l = 0}^{T-1}\sigma^{4}\sum_{d}\psi_{0}\psi_{d+l}\phi(1)^{3}P_{T(v-l)}P_{TT}P_{Tv}\\
+&\quad-4\sum_{u=1}^{T-1}\sum_{m = 1}^{T-1}\sigma^{4}\sum_{d}\psi_{0}\psi_{d+m}\phi(1)^{3}P_{T(u-m)}P_{Tu}P_{TT}\\
+&\quad+\sum_{s,u,v,w = 1}^{T-1}(\mu_{4}\pi_{1,suvw}+\sigma^{4}\pi_{2,suvw})\phi(1)^{4}P_{Ts}P_{Tu}P_{Tv}P_{Tv}\\
 \end{align*}
 
-Were by idempotency we know $\sum_{s neq t}P_{st}^{2} = P_{tt} - P_{tt}^{2}$, so $\sum_{s}P_{st}^{2} = P_{tt}$
+\begin{align}
+\begin{split}\label{eq:ar4} \E[(\phi(L)\hat \epsilon_{iT})^{4} \mid \bWn]  &= \mu_{4}(1-4\phi(1)P_{TT}+6\phi(1)^{2}P_{TT}^{2}-4\phi(1)^{3}P_{TT}^{3}+\sum_{s,u,v,w}\pi_{1,suvw}\phi(1)^{4}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) \\
+&\quad+\sigma^{4}(6\phi(1)^{2}(P_{TT}^{2}\sum_{d=1}^{\infty}\psi_{d}\psi_{d}+\sum_{s=1}^{T-1}\sum_{k=0}^{T-1}\sum_{d=0}^{\infty}\phi_{d}\phi_{d+k}P_{T(s-k)}P_{Ts}) \\
+&\quad-12\phi(1)^{3}\sum_{s=1}^{T-1}\sum_{k = 0}^{T-1}\sum_{d=0}^{\infty}\psi_{0}\psi_{d+k}P_{TT}P_{T(s-k)}P_{Ts}+\phi(1)^{4}\sum_{s,u,v,w}\pi_{2,suvw}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) \end{split}
+\end{align}
 
-Note that fo4 $Z_{t} = e_{t}e_{s}$, that $L^{j}Z_{t} = e_{t-j}e_{s-j}$. Further, we know that $\phi(L)^{4}$ has max lag term $L^{p^4}$. THus, at our worst, we get $z_{1-(T-p)}(Z_{i}^{\prime}Z_{i})^{-1}z_{1-(T-P)}$, which is clearly out of sample. However, by imposing that $\E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}) = \E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{i(t-u)})$ (this is a bit weird due to being a conditional expectation though, right? The law of large numbers approximation is still for the (unconditional) expectation, which allows us to reuse the same "distanced" data at each point, and, by Hansen (2007) we know that $T > p/2$ is required for estimation of the AR(p) coefficients). For the unconditional expectations, thus for the terms that are "out of our data set" we can plub back in the summation of the properly distanced intervals from our data.
+Finally, the results follow as we know that $P_{Z_{i}}$ is idempotent, such that, $\sum_{s}P_{st}^{2} = P_{tt}$, $\sum_{s neq t}P_{st}^{2} = P_{tt} - P_{tt}^{2}$, and .
+Now we just have a system of equations
 
-As a result, the expected estimator is
+\begin{align*} \left[\begin{array}{cc} 1 & 0 \\ 0 & 1/\omega_{1} \end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} w_{2} & w_{3} \\ 0 & 1 \end{array}\right]\left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right] \\
+\left[\begin{array}{cc} 1/\omega_{2} & -\omega_{3}/\omega_{2} \\ 0 & 1 \end{array}\right]\left[\begin{array}{cc} 1 & 0 \\ 0 & 1/\omega_{1} \end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right]\\
+\left[ \begin{array}{cc} 1/\omega_{2} & -\omega_{3}/(\omega_{1}\omega_{2}) \\ 0 & 1/\omega_{1}\end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right]\\
+\end{align*}
+
+
+Note that for $Z_{t} = e_{t}e_{s}$, that $L^{j}Z_{t} = e_{t-j}e_{s-j}$. Further, we know that $\phi(L)^{4}$ has max lag term $L^{p^4}$. THus, at our worst, we get $z_{1-(T-p)}(Z_{i}^{\prime}Z_{i})^{-1}z_{1-(T-P)}$, which is clearly out of sample. However, by imposing that $\E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}) = \E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{i(t-u)})$ (this is a bit weird due to being a conditional expectation though, right? The law of large numbers approximation is still for the (unconditional) expectation, which allows us to reuse the same "distanced" data at each point, and, by Hansen (2007) we know that $T > p/2$ is required for estimation of the AR(p) coefficients). For the unconditional expectations, thus for the terms that are "out of our data set" we can plub back in the summation of the properly distanced intervals from our data.
+
+As a result, we get the following system of equations,
+
+
 
 \begin{align*}
 (nT)^{-1}\sum_{i}\sum_{t}(\hat \epsilon_{it}^{2})/\left((nT)^{-1}\sum_{i}(T+\phi(1)Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i})\right) &\to^{p} \sigma^{2} \\
@@ -220,4 +279,28 @@ w_{1} &= (nT)^{-1}\sum_{i}\sum_{t}(6\phi(1)P_{tt}-15\phi(1)^{2}P_{tt}^{2}+12\phi
 w_{2} &= (nT)^{-1}\sum_{i}\sum_{t}(1-4\phi(1)P_{tt}+6\phi(1)^{2}P_{tt}^{2}-4\phi(1)^{3}P_{tt}^{3}+\sum_{s=1}^{T}\phi(1)^{4}P_{st}^{4}) \\
 \end{align*}
 
+\end{proof}
+
+\begin{example}[Homoskedastic Errors]
+Assume that the errors are homoskedastic, i.e. $\E(\be \be^{\prime} \mid \bWn) = \sigma^{2} I_{T}$, then $\phi_{p} = 0 \forall p > 0$ implies that $\phi_{d} = 0, \forall d > 0$. Then Equation (\ref{eq:ar4}) reduces to
+
+\begin{align*}
+\E[(\phi(L)\hat \epsilon_{iT})^{4} \mid \bWn]  &= \E[\hat \epsilon_{iT}^{4} \mid \bWn] \\
+&=  \mu_{4}(1-4P_{TT}+6P_{TT}^{2}-4P_{TT}^{3}+\sum_{s,u,v,w}\pi_{1,suvw}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) \\
+&\quad+\sigma^{4}(6\sum_{s}P_{Ts}^{2}-12\sum_{s=1}P_{TT}P_{Ts}^{2}+\sum_{s,u,v,w}\pi_{2,suvw}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) \\
+\pi_{1,suvw} &= \sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&= \begin{cases} 1 & \text{ if } s = u = v = w \\ 0 & otherwise \end{cases}\\
+\phi_{2,suvw} &= -\sigma^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}-\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}-\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
+&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
+&=\begin{cases} 3\sigma^{4} & \text{ if } s = u, v = w; s \neq v; s = v, u = w, s \neq u; s= w, u = v, s \neq u \\ 0 & otherwise \end{cases} \\
+\implies \E[\hat \epsilon_{iT}^{4} \mid \bWn] &=  \mu_{4}(1-4P_{TT}+6P_{TT}^{2}-4P_{TT}^{3}+\sum_{s}P_{Ts}^{4}) \\
+&\quad+\sigma^{4}(6\sum_{s}P_{Ts}^{2}-12\sum_{s=1}P_{TT}P_{Ts}^{2}+3\sum_{s}P_{Ts}^{2}\sum_{u \neq s}P_{Tu}^{2}) \\
+&= \mu_{4}(1-4P_{TT}+6P_{TT}^{2}-4P_{TT}^{3}+\sum_{s}P_{Ts}^{4}) \\
+&\quad+\sigma^{4}(6\sum_{s}P_{Ts}^{2}-15P_{TT}^{2}+15P_{TT}^{3}-3\sum_{s}P_{Ts}^{4}) 
+\end{align*}
+
+We know this last equality as by idempotency, $\sum_{s}P_{Ts}^{2} = P_{TT}$ and $\sum_{u \neq s}P_{Tu}^{2} = P_{TT}-P_{Ts}^{2}$. Which is the same as in Calhoun (2011).
+\end{example}
 \end{document}

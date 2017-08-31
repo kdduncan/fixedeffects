@@ -32,72 +32,144 @@ P <- function(x,...) {
   tcrossprod(qr.Q(QR)[, QR$pivot[seq_len(QR$rank)], drop = FALSE])
 }
 
-nsim <- 10
+nsim <- 500
+
+biased <- c(1:nsim)
+unbiased <- c(1:nsim)
 diff <- c(1:nsim)
+diffUnbiased <- c(1:nsim)
+
+biased4 <- c(1:nsim)
+unbiased4D <- c(1:nsim)
 diff4 <- c(1:nsim)
+diff4Unbiased <- c(1:nsim)
 
 fourthDiff <- c(1:nsim)
 
-for(k in 1:1){
-  for(j in 1:nsim){
-    
-    # test code
-    n <- 1000
-    t <- 5
-    ar = .7
-    re <- rnorm
-    
-    y <- c()
-    innov <- c()
-    for(i in 1:n){
-      innovt <- re(t)
-      yt <- arima.sim(n = t,  list(ar = ar), innov = innovt)
-      y <- cbind(y,yt)
-      innov <- cbind(innov,innovt)
-    }
-    
-    y <- as.vector(y)
-    innov <- as.vector(innov)
-    
-    # Z
-    Z <- diag(n) %x% rep(1,t)
-    Zi <- rep(1,t)
-    
-    PZ <- P(Z)
-    PZi <- P(Zi)
-    
-    tmpReg <- lm(y ~ Z-1)
-    
-    err <- y-P(Z)%*%y
-    
-    errM <- matrix(err, nrow = n, ncol = t)
-    ARLead <- errM[1:n,(1+ceiling(length(ar)/t)):t]
-    ARLag <- errM[1:n,1:(t-ceiling(length(ar)/t))]
-    arP <- ARLead-ar*ARLag
-    arP <- as.vector(t(arP))
-    
-    true2Error <- (n*t)^{-1}*sum(innov*innov)
-    secondMerror <- (n*t)^{-1}*sum(arP*arP)
-    unbiased2 <- secondMerror/(1-2*(1-ar)*PZi[1,1]+(1-2*ar+ar^2)*PZi[1,1])
-    
-    true4Error <- (n*t)^{-1}*sum(innov^4)
-    fourthMerror <- (n*t)^{-1}*sum((arP)^4)
-    
-    w1 <- 6*(1-ar)^{2}*PZi[1,1]-(6*(1-ar)^{2}+12*(1-ar)^{3}-3*(1-ar)^{4})*PZi[1,1]^2+12*(1-ar)^{3}*PZi[1,1]^3-3*(1-ar)^{4}*t*PZi[1,1]^4
-    w2 <- (1-4*(1-ar)*PZi[1,1]+6*(1-ar)^{2}*PZi[1,1]^2-4*(1-ar)^{3}*PZi[1,1]^{3}+(1-ar)^{4}*sum(PZi[1,]^{4}))
-    
-    unbiased4 <- (fourthMerror-unbiased2^2*w1)/w2
-    
-    diff[j] <- true2Error - unbiased2
-    diff4[j] <- unbiased4 - 3
-    
-    
-  }
-  fourthDiff[k] <- mean(diff4)
+# test code
+n <- 1000
+t <- 5
+ar = .3
+sd <- 2
+re <- function(n) {
+  rnorm(n,0,sd)
 }
 
-hist(diff)
-hist(diff4)
+# Z
+Z <- diag(n) %x% rep(1,t)
+Zi <- rep(1,t)
 
-## fourth moment is still off  by roughly "1' when carrying out simulations
-# thus I'm still probably messing up the math somewhere in carrying out expectations.
+PZ <- P(Z)
+pPZi <- solve(Zi%*%Zi)%*%Zi
+PZi <- P(Zi)
+
+varcov <- acf(arima.sim(n=50000,list(ar=ar),n.start = 1000), type = "covariance", lag.max = t, plot= FALSE)
+
+diffO <- matrix(0,nrow = nsim, ncol = t^2)
+
+OmegaTT <- matrix(0,nrow = n*nsim, ncol = t^2)
+
+for(j in 1:(n*nsim)){
+  innovt <- re(t+1)
+  yt <- arima.sim(n = t+1,  list(ar = ar), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])
+  OmegaTT[j,] <- as.vector(yt[1:t]%*%t(yt[1:t]))
+}
+OmegaTT <- matrix(colMeans(OmegaTT), nrow=t, ncol = t)/sd^2
+
+for(j in 1:nsim){
+  #trying to make sure I can reconstruct the data/terms match my theory
+  #ARdiff <- c()
+  AREdiff <- c()
+  ARE2diff <- c()
+  ARE4diff <- c()
+  midTerm <- matrix(0, nrow = n, ncol = t)
+  finalTerm <- matrix(0,nrow = n, ncol = t^2)
+  
+  
+  # data
+  y <- c()
+  innov <- c()
+  arP <- c()
+  for(i in 1:n){
+    innovt <- re(t+1)
+    yt <- arima.sim(n = t+1,  list(ar = ar), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])
+    errt <- yt[1:t] - PZi%*%yt[1:t]
+    y <- c(y,yt[1:t])
+    innov <- c(innov,innovt[2:(t+1)])
+    
+    # making sure I have the right data structures in mind for evaluating expectaitons/limits
+    #ARdiff <-c(ARdiff,yt[2:t]-ar*yt[1:(t-1)]-innovt[3:(t+1)])
+    AREdiff <-c(AREdiff,errt[t]-ar*errt[(t-1)]-(innovt[(t+1)]-(1-ar)*PZi[1,]%*%yt[1:t]))
+    ARE2diff <-c(ARE2diff,(errt[t]-ar*errt[(t-1)])^2-(innovt[(t+1)]^2-2*(1-ar)*PZi[1,]%*%yt[1:t]*innovt[(t+1)]
+                                                    +(1-ar)^2*PZi[1,]%*%yt[1:t]%*%t(PZi[1,]%*%yt[1:t])))
+    ARE4diff <- c(ARE4diff,(errt[t]-ar*errt[(t-1)])^4
+                  -(innovt[(t+1)]^4
+                  -4*(1-ar)*PZi[1,]%*%yt[1:t]*innovt[(t+1)]^3
+                  +6*((1-ar)*PZi[1,]%*%yt[1:t])^2*innovt[(t+1)]^2
+                  -4*((1-ar)*PZi[1,]%*%yt[1:t])^3*innovt[(t+1)]
+                  +((1-ar)*PZi[1,]%*%yt[1:t])^4))
+
+    # final time period "sample" errors    
+    arP <- c(arP,errt[t]-ar*errt[(t-1)])
+  }
+  
+  # differences between my "very large" estimator for Omega (OmegaTT) and the "large" estimator (OMega)
+  Omega <- matrix(colMeans(finalTerm), nrow=t, ncol = t)/sd^2
+  diffO[j,] <- as.vector(OmegaTT)-as.vector(Omega)
+    
+
+  # second moment error correction    
+  true2Error <- (n*t)^{-1}*sum(innov*innov)
+  secondMerror <- (n)^{-1}*sum(arP*arP)
+  unbiased2 <- secondMerror/(1-2*(1-ar)*PZi[1,1]+(1-ar)^{2}*pPZi%*%OmegaTT%*%t(pPZi))
+    
+  # fourth moment error correction
+  true4Error <- (n*t)^{-1}*sum(innov^4)
+  fourthMerror <- (n)^{-1}*sum(arP^4)
+  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
+  phi0 <- c(1:t)
+  phiD <- c(1:t)
+  for (i in 1:t){
+    phi0[i] <- MA[1]*sum(MA[1+i:length(MA)], na.rm = TRUE)
+    phiD[i] <- sum(MA[1:(length(MA)-i)]*MA[(1+i):length(MA)])
+  }
+  omega2 <- (1-4*(1-ar)*PZi[t,t]+6*(1-ar)^2*PZi[t,t]^2-4*(1-ar)*PZi[t,t]^3+(1-ar)^4)
+  omega3 <- (6*(1-ar)^2*(PZi[t,t]*sum(MA[2:length(MA)]^2)+sum(PZi[t,1:(t-1)]*sum(PZi[t,]*phiD)))
+             -12*(1-ar)^2*PZi[t,t]*sum(PZi[t,]*sum(PZi[t,]*phi0))+(1-ar)^4)
+  unbiased4 <- (fourthMerror-unbiased2*omega3)/omega2
+  
+  # second moment comparison of biased vs bias corrected estimators
+  biased[j] <- secondMerror
+  unbiased[j] <- unbiased2
+  diff[j] <- sd^2-secondMerror
+  diffUnbiased[j] <- sd^2-unbiased2
+
+  # fourth moment estimation time!
+  biased4[j] <- fourthMerror
+  unbiased4D[j] <- unbiased4
+  diff4[j] <- fourthMerror -3*sd^4
+  diff4Unbiased[j]  <- unbiased4 - 3*sd^4
+  }
+
+par(mfrow = c(3,1))
+hist(AREdiff)
+hist(ARE2diff)
+hist(ARE4diff)
+
+par(mfrow = c(2,2))
+hist(biased)
+hist(unbiased)
+hist(diff)
+hist(diffUnbiased)
+
+c(mean(diff), var(diff))
+c(mean(diffUnbiased), var(diffUnbiased))
+
+par( mfrow = c(2,2))
+hist(biased4)
+hist(unbiased4D)
+hist(diff4)
+hist(diff4Unbiased)
+
+c(mean(diff4), var(diff4))
+c(mean(diff4Unbiased), var(diff4Unbiased))
