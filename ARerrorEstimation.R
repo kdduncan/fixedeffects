@@ -1,39 +1,47 @@
+################ REQUIRED FUNCTIONS################ 
 
-genDat <- function(n,t,ar,re){
-  # this function generates the data set. It should return a set of
-  # y's, z's, and true errors.
-  y <- c()
-  for(i in 1:n){
-    innov <- re(t)
-    yt <- arima.sim(n = t,  list(ar = ar), innov = innov)
-    y <- cbind(y,yt)
-  }
-  y <- as.vector(y)
+# this term calculates the term \pi_{1,stuv} from the tex file momentmatching.tex
+FourthCrossMu <- function(t,s,u,v,ar){
+  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
   
-  # Z
-  Z <- diag(n) %x% rep(1,t)
-  
-  tmpReg <- lm(y ~ Z-1)
+  # now we order t,s,u,v from largest to smallest
+  order <- sort(c(t,s,u,v))
+  return(sum(MA[(1+abs(order[1]-order[4])):length(MA)]
+             *MA[(1+abs(order[2]-order[4])):(length(MA)-abs(order[2]-order[1]))]
+             *MA[(1+abs(order[3]-order[4])):(length(MA)-abs(order[3]-order[1]))]
+             *MA[1:(length(MA)-abs(order[1]-order[4]))]))
 }
 
-# now need to implement Hansen (2007) estimator....
-
-
-# estimation of sample errors
-
-dat <- genDat(100,5,.7,rnorm)
-
-genARMoments <- function(){
+# this function calculaties the term \pi_{2,stuv} from the tex file momentmatching.tex
+FourthCrossSigma <- function(t,s,u,v,are){
+  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
   
+  # now we order t,s,u,v from largest to smallest
+  order <- sort(c(t,s,u,v))
+  return(sum(MA[(1+abs(order[4]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[4]-order[1]))])
+         *sum(MA[(1+abs(order[3]-order[2])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[2]))])
+         +sum(MA[(1+abs(order[2]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[2]-order[1]))])
+         *sum(MA[(1+abs(order[3]-order[4])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[4]))])
+         +sum(MA[(1+abs(order[3]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[1]))])
+         *sum(MA[(1+abs(order[2]-order[4])):length(MA)]*MA[1:(length(MA)-abs(order[2]-order[4]))])
+         -3*sum(MA[(1+abs(order[1]-order[4])):length(MA)]
+               *MA[(1+abs(order[2]-order[4])):(length(MA)-abs(order[2]-order[1]))]
+               *MA[(1+abs(order[3]-order[4])):(length(MA)-abs(order[3]-order[1]))]
+               *MA[1:(length(MA)-abs(order[1]-order[4]))]))
 }
 
+# This function generates projection matrices
 P <- function(x,...) {
   QR <- qr(x,...)
   tcrossprod(qr.Q(QR)[, QR$pivot[seq_len(QR$rank)], drop = FALSE])
 }
 
+################ Simulation Size ############
 nsim <- 500
 
+################ Variables to Track ################ 
+
+  # these variables track the mc distribution of my (un)biased second and fourth moment 
 biased <- c(1:nsim)
 unbiased <- c(1:nsim)
 diff <- c(1:nsim)
@@ -43,14 +51,18 @@ biased4 <- c(1:nsim)
 unbiased4D <- c(1:nsim)
 diff4 <- c(1:nsim)
 diff4Unbiased <- c(1:nsim)
+diff4True <- c(1:nsim)
 
-fourthDiff <- c(1:nsim)
+################ Generate Data Set ################ 
+
+
+
 
 # test code
 n <- 1000
 t <- 5
 ar = .3
-sd <- 2
+sd <- 1
 re <- function(n) {
   rnorm(n,0,sd)
 }
@@ -63,7 +75,6 @@ PZ <- P(Z)
 pPZi <- solve(Zi%*%Zi)%*%Zi
 PZi <- P(Zi)
 
-varcov <- acf(arima.sim(n=50000,list(ar=ar),n.start = 1000), type = "covariance", lag.max = t, plot= FALSE)
 
 diffO <- matrix(0,nrow = nsim, ncol = t^2)
 
@@ -71,7 +82,11 @@ OmegaTT <- matrix(0,nrow = n*nsim, ncol = t^2)
 
 for(j in 1:(n*nsim)){
   innovt <- re(t+1)
-  yt <- arima.sim(n = t+1,  list(ar = ar), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])
+  yt <- if (ar == 0) {
+  innovt[2:(t+1)]
+    } else{
+      arima.sim(n = t+1,  list(ar = ar), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])[1:t]
+    }
   OmegaTT[j,] <- as.vector(yt[1:t]%*%t(yt[1:t]))
 }
 OmegaTT <- matrix(colMeans(OmegaTT), nrow=t, ncol = t)/sd^2
@@ -92,7 +107,11 @@ for(j in 1:nsim){
   arP <- c()
   for(i in 1:n){
     innovt <- re(t+1)
-    yt <- arima.sim(n = t+1,  list(ar = ar), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])
+    yt <- if (ar == 0) {
+      innovt[2:(t+1)]
+    } else{
+      arima.sim(n = t+1,  list(ar = ar), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])[1:t]
+    }
     errt <- yt[1:t] - PZi%*%yt[1:t]
     y <- c(y,yt[1:t])
     innov <- c(innov,innovt[2:(t+1)])
@@ -127,16 +146,28 @@ for(j in 1:nsim){
   true4Error <- (n*t)^{-1}*sum(innov^4)
   fourthMerror <- (n)^{-1}*sum(arP^4)
   MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
-  phi0 <- c(1:t)
-  phiD <- c(1:t)
+  
+  indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+  phi0 <- 0
+  phiD <- 0
   for (i in 1:t){
-    phi0[i] <- MA[1]*sum(MA[1+i:length(MA)], na.rm = TRUE)
-    phiD[i] <- sum(MA[1:(length(MA)-i)]*MA[(1+i):length(MA)])
+    phi0 <- phi0+ MA[1]*sum(MA[i:length(MA)], na.rm = TRUE)
+    phiD <- phiD + sum(MA[1:(length(MA)-i)]*MA[i:(length(MA)-1)])
   }
-  omega2 <- (1-4*(1-ar)*PZi[t,t]+6*(1-ar)^2*PZi[t,t]^2-4*(1-ar)*PZi[t,t]^3+(1-ar)^4)
-  omega3 <- (6*(1-ar)^2*(PZi[t,t]*sum(MA[2:length(MA)]^2)+sum(PZi[t,1:(t-1)]*sum(PZi[t,]*phiD)))
-             -12*(1-ar)^2*PZi[t,t]*sum(PZi[t,]*sum(PZi[t,]*phi0))+(1-ar)^4)
-  unbiased4 <- (fourthMerror-unbiased2*omega3)/omega2
+  
+  sumPi1 <- 0
+  sumPi2 <- 0
+  for (i in 1:dim(indices)[1]){
+    sumPi1 <- sumPi1 +(FourthCrossMu(indices[i,1],indices[i,2],indices[i,3],indices[i,4],ar)
+                  *PZi[t,indices[i,1]]*PZi[t,indices[i,2]]*PZi[t,indices[i,3]]*PZi[t,indices[i,4]])
+    sumPi2 <- sumPi2 + (FourthCrossSigma(indices[i,1],indices[i,2],indices[i,3],indices[i,4],ar)
+                        *PZi[t,indices[i,1]]*PZi[t,indices[i,2]]*PZi[t,indices[i,3]]*PZi[t,indices[i,4]])
+  }
+  
+  omega2 <- (1-4*(1-ar)*PZi[t,t]+6*(1-ar)^2*PZi[t,t]^2-4*(1-ar)*PZi[t,t]^3+(1-ar)^4*sumPi1)
+  omega3 <- (6*(1-ar)^2*(PZi[t,t]*sum(MA[2:length(MA)]^2)+sum(PZi[t,1:(t-1)]*PZi[t,1:(t-1)]*phiD))
+             -12*(1-ar)^2*PZi[t,t]*sum(PZi[t,1:(t-1)]*PZi[t,1:(t-1)]*phi0)+(1-ar)^4*sumPi2)
+  unbiased4 <- (fourthMerror-unbiased2^2*omega3)/omega2
   
   # second moment comparison of biased vs bias corrected estimators
   biased[j] <- secondMerror
@@ -149,6 +180,7 @@ for(j in 1:nsim){
   unbiased4D[j] <- unbiased4
   diff4[j] <- fourthMerror -3*sd^4
   diff4Unbiased[j]  <- unbiased4 - 3*sd^4
+  diff4True[j] <- (fourthMerror-omega3)/omega2
   }
 
 par(mfrow = c(3,1))

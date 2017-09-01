@@ -134,19 +134,26 @@ where $\psi(L) = (1-\phi_{1}L-\dots-\phi_{p}L^{p})^{-1}$ and $\sum_{j=0}^{\infty
 &= \E(\sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) \\
 &= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d})\end{align} 
 
-Now we know that $e_{t}$ is an iid process. Thus there are two solutions, first, $\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) = \E(e_{e}^{4})$, or $\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) = \E(e_{e}^{2}e_{f}^{2}) = \E(e_{e}^{2})\E(e_{f}^{2}) = \sigma^{4}$
+Now we know that $e_{t}$ is an iid process. Such that,
 
-As a result,
+\begin{equation*}  \E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) = \begin{cases} \sigma^{4} & t-a = t-i-b\neq t-j-c = t-k-d\\
+																					& t-a=t-j-c\neq t-i-b = t-k-d \\
+																					& t-a = t-k-d\neq t-i-b = t-j-c \\ 
+																		\mu_{4} & t-a = t-i-b = t-j-c = t-k-d \\
+																		0 & otherwise\end{cases} \end{equation*}
 
-\begin{align*} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= \E(Y_{t}Y_{t-i}Y_{t-j}Y_{t-k}) \\
-&= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) \\
-&= \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
-&\quad+\sigma^{2}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
-&\quad+\sigma^{2}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
-&\quad+\sigma^{2}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
-&= \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
-&\quad-\sigma^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}+\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}+\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
-&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+Without loss of generality we can rewrite $\E(Y_{t}Y_{s}Y_{u}Y_{v}) = \E(Y_{t}Y_{t-i}Y_{t-j}Y_{t-k}) $ with $i,j,k \in \mathbb{Z}$. Then,
+
+\begin{align*}
+\E(Y_{t}Y_{s}Y_{u}Y_{v}) &=\sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) \\
+&=  \mu_{4}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad+\sigma^{4}stuff
+\end{align*}
+
+
+\begin{align*} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &=\sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) \\
+&= (\mu_{4}-3\sigma^{4})\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
 &\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
 &\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
 \end{align*}
@@ -248,7 +255,7 @@ Since $\psi_{0} = 1$, and the sequence $[1,...,T]$ can be reindexed as $[T-(T-1)
 &\quad-4\sum_{v=1}^{T-1}\sum_{k = 0}^{T-1}\sigma^{4}\sum_{d}\psi_{0}\psi_{d+k}\phi(1)^{3}P_{TT}P_{T(v-k)}P_{Tv}\\
 &\quad-4\sum_{v=1}^{T-1}\sum_{l = 0}^{T-1}\sigma^{4}\sum_{d}\psi_{0}\psi_{d+l}\phi(1)^{3}P_{T(v-l)}P_{TT}P_{Tv}\\
 &\quad-4\sum_{u=1}^{T-1}\sum_{m = 1}^{T-1}\sigma^{4}\sum_{d}\psi_{0}\psi_{d+m}\phi(1)^{3}P_{T(u-m)}P_{Tu}P_{TT}\\
-&\quad+\sum_{s,u,v,w = 1}^{T-1}(\mu_{4}\pi_{1,suvw}+\sigma^{4}\pi_{2,suvw})\phi(1)^{4}P_{Ts}P_{Tu}P_{Tv}P_{Tv}\\
+&\quad+\sum_{s,u,v,w = 1}^{T}(\mu_{4}\pi_{1,suvw}+\sigma^{4}\pi_{2,suvw})\phi(1)^{4}P_{Ts}P_{Tu}P_{Tv}P_{Tv}\\
 \end{align*}
 
 \begin{align}
@@ -290,11 +297,15 @@ Assume that the errors are homoskedastic, i.e. $\E(\be \be^{\prime} \mid \bWn) =
 &\quad+\sigma^{4}(6\sum_{s}P_{Ts}^{2}-12\sum_{s=1}P_{TT}P_{Ts}^{2}+\sum_{s,u,v,w}\pi_{2,suvw}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) \\
 \pi_{1,suvw} &= \sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
 &= \begin{cases} 1 & \text{ if } s = u = v = w \\ 0 & otherwise \end{cases}\\
-\phi_{2,suvw} &= -\sigma^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}-\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}-\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
-&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
-&\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
-&\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
-&=\begin{cases} 3\sigma^{4} & \text{ if } s = u, v = w; s \neq v; s = v, u = w, s \neq u; s= w, u = v, s \neq u \\ 0 & otherwise \end{cases} \\
+\phi_{2,suvw} &= -\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}\psi_{d}-\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}\psi_{d}-\psi_{d+|i|}\psi_{d}\psi_{d+|k-j|}\psi_{d}) \\
+&\quad+\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
+&= -(\psi_{0+|k|}\psi_{0+|j-i|}\psi_{0}^{2}-\psi_{0+|j|}\psi_{0+|k-i|}\psi_{0}^{2}-\psi_{0+|i|}\psi_{0+|k-j|}\psi_{0}^{2}) \\
+&\quad+\sum_{d=0}^{\infty}\sum_{c =0 }^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
+&=\begin{cases} 1 & \text{ if } s = u, v = w; s \neq v; s = v, u = w, s \neq u; s= w, u = v, s \neq u \\ 0 & otherwise \end{cases} \\
 \implies \E[\hat \epsilon_{iT}^{4} \mid \bWn] &=  \mu_{4}(1-4P_{TT}+6P_{TT}^{2}-4P_{TT}^{3}+\sum_{s}P_{Ts}^{4}) \\
 &\quad+\sigma^{4}(6\sum_{s}P_{Ts}^{2}-12\sum_{s=1}P_{TT}P_{Ts}^{2}+3\sum_{s}P_{Ts}^{2}\sum_{u \neq s}P_{Tu}^{2}) \\
 &= \mu_{4}(1-4P_{TT}+6P_{TT}^{2}-4P_{TT}^{3}+\sum_{s}P_{Ts}^{4}) \\
