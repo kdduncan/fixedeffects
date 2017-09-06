@@ -4,7 +4,7 @@
 
 
 mcdesign <- expand.grid(t = c(500,1000,5000,10000), # number of observations
-                        a= c(0.1,0.5,0.7),
+                        a= c(0.1,0.3,0.7),
                         e = c("rnorm","rt","re2"),
                         edf = c(5, 30), stringsAsFactors = FALSE)
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
@@ -20,7 +20,8 @@ domc <- function(mcdesign, nsim,s,u,v,w) {
   do.call(rbind, lapply(seq_along(mcdesign$t), function(i) {
     simavg <- colMeans(as.matrix(with(mcdesign[i,], replicate(nsim, {
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(t,", edf, ")")}))
-      FourthCross(t,s,u,v,w,a,re)
+      rand <- sample(c(1:5),4,replace = TRUE)
+      FourthCross(t,rand[1],rand[2],rand[3],rand[4],a,re)
     }))))
     data.frame(mcdesign[i,], stat = "Fourth Moment Error", Mean.Error = simavg, row.names = seq_along(simavg))
   }))
