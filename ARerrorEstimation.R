@@ -4,12 +4,11 @@
 # approximated by an AR(p) process
 
 ################ REQUIRED FUNCTIONS################ 
-mcdesign <- expand.grid(n = c(500,1000,5000), # number of observations
-                        t = c(2,5,10),
-                        a= c(0.1,0.3,0.7),
-                        e = c("rnorm","rt","re2"),
-                        edf = c(5, 30), stringsAsFactors = FALSE)
-mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
+mcdesign <- expand.grid(n = c(500,5000), # number of observations
+                        t = c(5,10),
+                        a= c(0.1,0.7),
+                        e = c("rnorm"),
+                        edf = c(1), stringsAsFactors = FALSE)
 mcdesign <- unique(mcdesign)
 row.names(mcdesign) <- seq_along(mcdesign$t)
 
@@ -23,7 +22,7 @@ domc <- function(mcdesign, nsim) {
     # now generate data set and 
     
     simavg <- colMeans(as.matrix(with(mcdesign[i,], replicate(nsim, {
-      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
+      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,0,", edf, ")")}))
       omega <- OmegaCalc(n,t,nsim,a,re)
       FourthErrEstimation(n,t,omega[1],omega[2],omega[3],a,re)
     }))))
@@ -76,7 +75,7 @@ OmegaCalc <- function(n,t,nsim,a,re){
   
   # for each sequence, generate OmegaTT and the omega's
   OmegaTT <- matrix(0,nrow = 10*nsim, ncol = t^2)
-  sd <- matrix(0,nrow=10*nsim,ncol=1)
+  var <- matrix(0,nrow=10*nsim,ncol=1)
   for(j in 1:(10*nsim)){
     innovt <- re(t+1)
     yt <- if (a == 0) {
@@ -85,10 +84,10 @@ OmegaCalc <- function(n,t,nsim,a,re){
       arima.sim(n = t+1,  list(ar = a), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])[1:t]
     }
     OmegaTT[j,] <- as.vector(yt[1:t]%*%t(yt[1:t]))
-    sd[j,] <- mean(innovt^2)
+    var[j,] <- mean(innovt^2)
   }
-  sd <- colMeans(sd)
-  OmegaTT <- matrix(colMeans(OmegaTT), nrow=t, ncol = t)/sd^2
+  var <- colMeans(var)
+  OmegaTT <- matrix(colMeans(OmegaTT), nrow=t, ncol = t)/var
   
   
   indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
@@ -165,12 +164,13 @@ FourthErrEstimation <- function(n,t,omega1,omega2,omega3,a,re){
 
 
 ################ Simulation Size ############
-nsim <- 1
+nsim <- 5000
 sims <- domc(mcdesign,nsim)
 
 ################ Variables to Track ################ 
 
   # these variables track the mc distribution of my (un)biased second and fourth moment 
+nsim <- 1000
 biased <- c(1:nsim)
 unbiased <- c(1:nsim)
 diff <- c(1:nsim)
@@ -188,28 +188,26 @@ diff4True <- c(1:nsim)
 
 
 # test code
-n <- 1000
+n <- 5000
 t <- 5
-ar <- 0.3
+ar <- 0.1
 MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
 sd <- 2
-re <- function(n) {
-  rnorm(n,0,sd)
-}
+re <- function(n){rnorm(n,0,sd) } 
 
 pPZi <- solve(rep(1,t)%*%rep(1,t))%*%rep(1,t)
 PZi <- P(rep(1,t))
 
-OmegaTT <- matrix(0,nrow = n*nsim, ncol = t^2)
+OmegaTT <- matrix(0,nrow = 100*nsim, ncol = t^2)
 
-for(j in 1:(n*nsim)){
+for(j in 1:(100*nsim)){
   innovt <- re(t+1)
   yt <- if (ar == 0) {
   innovt[2:(t+1)]
     } else{
       arima.sim(n = t+1,  list(ar = ar), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])[1:t]
     }
-  OmegaTT[j,] <- as.vector(yt[1:t]%*%t(yt[1:t]))
+  OmegaTT[j,] <- as.vector(yt%*%t(yt))
 }
 OmegaTT <- matrix(colMeans(OmegaTT), nrow=t, ncol = t)/sd^2
 
@@ -249,17 +247,20 @@ for(j in 1:nsim){
   innov <- c()
   arP <- c()
   for(i in 1:n){
+    
+    # individual respones
     innovt <- re(t+1)
     yt <- if (ar == 0) {
       innovt[2:(t+1)]
     } else{
       arima.sim(n = t+1,  list(ar = ar), innov = innovt[2:(t+1)], n.start = 1, start.innov = innovt[1])[1:t]
     }
+    # OLS errors
     errt <- yt[1:t] - PZi%*%yt[1:t]
+    
+    # constructing data set
     y <- c(y,yt[1:t])
     innov <- c(innov,innovt[2:(t+1)])
-
-    # final time period "sample" errors    
     arP <- c(arP,errt[t]-ar*errt[(t-1)])
   }
   
@@ -279,14 +280,14 @@ for(j in 1:nsim){
   # second moment comparison of biased vs bias corrected estimators
   biased[j] <- secondMerror
   unbiased[j] <- unbiased2
-  diff[j] <- sd^2-secondMerror
-  diffUnbiased[j] <- sd^2-unbiased2
+  diff[j] <- true2Error-secondMerror
+  diffUnbiased[j] <- true2Error-unbiased2
 
   # fourth moment estimation time!
   biased4[j] <- fourthMerror
   unbiased4D[j] <- unbiased4
-  diff4[j] <- fourthMerror -3*sd^4
-  diff4Unbiased[j]  <- unbiased4 - 3*sd^4
+  diff4[j] <- fourthMerror -true4Error
+  diff4Unbiased[j]  <- unbiased4 - true4Error
   diff4True[j] <- (fourthMerror-omega3)/omega2
   }
 
