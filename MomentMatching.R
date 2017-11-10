@@ -4,7 +4,7 @@
 
 
 mcdesign <- expand.grid(t = c(500,1000,5000,10000), # number of observations
-                        a= c(0.1,0.3,0.7),
+                        a= c(0,0.3,0.7),
                         e = c("rnorm","rt","re2"),
                         edf = c(5, 30), stringsAsFactors = FALSE)
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
@@ -27,20 +27,24 @@ domc <- function(mcdesign, nsim,s,u,v,w) {
   }))
 }
 
-VarCov <- function(n,t,s,ar,re){
+VarCov <- function(n,t,ar,re){
   innov <- re(n)
-  ARprocess <- arima.sim(n = n, list(ar = ar),innov = innov)
-  
+  if (ar != 0){
+    ARprocess <- arima.sim(n = n, list(ar = ar),innov = innov)
+  } else{
+    ARprocess <- innov
+  }
+ 
   MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
   
   var <- mean(innov^2)
-  approx2 <- (n)^{-1}*sum(ARprocess[t:(n-abs(t-s))]*ARprocess[s:n])
+  approx2 <- (n)^{-1}*sum(ARprocess[1:n]^2)
   trueSecond <- var*sum(MA^2)
   diff <- trueSecond - approx2
   
-  return(diff/var)
+  return(diff)
 }
-
+  
 FourthCross <- function(n,t,s,u,v,ar,re){
   # innovation process
   innov <- re(n)
@@ -70,18 +74,27 @@ FourthCross <- function(n,t,s,u,v,ar,re){
   
   diff <- approx4 - trueFourth
   
-  return(diff/var)
+  return(diff)
 }
 
+doSnmc <- function(mcdesign, nsim,s,u,v,w) {
+  do.call(rbind, lapply(seq_along(mcdesign$t), function(i) {
+    simavg <- colMeans(as.matrix(with(mcdesign[i,], replicate(nsim, {
+      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(t,", edf, ")")}))
+      rand <- sample(c(1:5),4,replace = TRUE)
+      VarCov(n,t,ar,re)
+    }))))
+    data.frame(mcdesign[i,], stat = "Fourth Moment Error", Mean.Error = simavg, row.names = seq_along(simavg))
+  }))
+}
 
-nsim <- 1000
+nsim <- 50
+
+sims <- doSnmc(mcdesign,nsim)
+
 sims <- domc(mcdesign,nsim,1,1,1,1)
 sims
 
 sims2 <- domc(mcdesign,nsim,1,2,3,4)
 sims2
-
-### TO D)
-# 1. Estimate moments from the AR(p) process error term.
-
 

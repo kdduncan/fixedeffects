@@ -1,0 +1,236 @@
+\documentclass{article}
+
+\usepackage{amsfonts}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[small]{caption}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\usepackage{lscape}
+
+\usepackage[shortlabels]{enumitem}
+
+\usepackage[nottoc,notlot,notlof]{tocbibind}
+
+
+\bibliographystyle{apalike}
+
+\newtheorem{example}{Example}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\onehalfspacing
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{Rank}
+
+\newcommand{\I}{I_{nT}}
+
+\newcommand{\e}{\epsilon_{it}}
+\newcommand{\ej}{\epsilon_{is}}
+\newcommand{\hef}{\hat \epsilon_{it}\hat \epsilon_{is}\hat \epsilon_{iu}\hat \epsilon_{iv}}
+\newcommand{\ef}{\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv}}
+\newcommand{\esf}{\epsilon_{it}^{*}\epsilon_{is}^{*}\epsilon_{iu}^{*}\epsilon_{iv}^{*}}
+\newcommand{\he}{\hat \epsilon_{it}}
+\newcommand{\hej}{\hat \epsilon_{is}}
+
+\newcommand{\be}{\boldsymbol{\epsilon}_{i}}
+\newcommand{\bep}{\boldsymbol{\epsilon}_{i}^{\prime}}
+\newcommand{\bekp}{\boldsymbol{\epsilon}_{i,-k}^{\prime}}
+\newcommand{\bejp}{\boldsymbol{\epsilon}_{j}^{\prime}}
+\newcommand{\ben}{\boldsymbol{\epsilon}}
+\newcommand{\benp}{\boldsymbol{\epsilon}^{\prime}}
+\newcommand{\es}{\boldsymbol{\epsilon}^{*}}
+\newcommand{\esp}{\boldsymbol{\epsilon}^{*\prime}}
+
+\newcommand{\esi}{\boldsymbol{\epsilon}_{i}^{*}}
+\newcommand{\esit}{\epsilon_{it}^{*}}
+\newcommand{\esis}{\epsilon_{is}^{*}}
+\newcommand{\esip}{\boldsymbol{\epsilon}_{i}^{*\prime}}
+\newcommand{\esj}{\boldsymbol{\epsilon}_{j}^{*}}
+\newcommand{\esjs}{\epsilon_{js}^{*}}
+\newcommand{\esjp}{\boldsymbol{\epsilon}_{j}^{*\prime}}
+
+\newcommand{\n}{\eta_{it}}
+\newcommand{\nj}{\eta_{i(t-j)}}
+
+\newcommand{\y}{y_{it}}
+\newcommand{\bY}{\mathbf{Y}_{i}}
+\newcommand{\bYn}{\mathbf{Y}}
+
+
+\newcommand{\x}{x_{it}}
+\newcommand{\xp}{x_{it}^{\prime}}
+\newcommand{\xh}{x_{ith}}
+\newcommand{\dx}{\ddot{x}_{it}}
+\newcommand{\dxp}{\ddot{x}_{it}^{\prime}}
+\newcommand{\dX}{\ddot{X}_{i}}
+\newcommand{\bX}{X_{i}}
+\newcommand{\bXn}{\mathbf{X}}
+
+\newcommand{\zp}{z_{it}^{\prime}}
+\newcommand{\z}{z_{it}}
+\newcommand{\zj}{z_{i(t+j)}}
+\newcommand{\zs}{z_{is}}
+\newcommand{\zh}{z_{ith}}
+\newcommand{\bZ}{Z_{i}}
+\newcommand{\bZp}{Z_{i}^{\prime}}
+\newcommand{\bPZ}{z_{it}^{\prime}(Z_{i}^{\prime} Z_{i})^{-1}Z_{i}^{\prime}}
+\newcommand{\bZn}{\mathbf{Z}}
+
+\newcommand{\R}{R}
+
+\newcommand{\bWn}{\mathbf{W}}
+\newcommand{\bWnp}{\mathbf{W}^{\prime}}
+\newcommand{\PSW}{\bWnp(\bWnp\SnInv\bWn)^{-1}\bWn}
+
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma_{i}}
+\newcommand{\bg}{\boldsymbol{\gamma}_{n}}
+\newcommand{\hbb}{\hat{\beta}}
+\newcommand{\hbg}{\hat{\boldsymbol{\gamma}}_{n}}
+
+\newcommand{\A}{\Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}\R'(\R(\bWnp\SnInv\bWn)^{-1}\R')^{-1}\R(\bWnp\SnInv\bWn)^{-1}\bWn\Cn}
+\newcommand{\B}{I_{nT}-\Cnp\PSW\Cn}
+\newcommand{\dn}{\left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1}
+
+\newcommand{\tn}{\theta_{n}}
+\newcommand{\Sn}{I_{n} \otimes \Gamma(\alpha)}
+\newcommand{\SnInv}{\Sigma^{-1}}
+\newcommand{\C}{C}
+\newcommand{\Cnp}{C^{-1\prime}}
+\newcommand{\Cn}{C^{-1}}
+\newcommand{\q}{q}
+
+\newcommand{\Fn}{\frac{\esp\A\es/\q}{\esp(\B)\es/(n(T-L)-K)}}
+
+\newcommand{\FAn}{\frac{\esp A \es/\q}{\esp B\es/(n(T-L)-K)}}
+
+
+\begin{document}
+
+This first section is used as reference. I've tried to make it as clear as possible.
+
+\section{Notation}
+
+Let us assume the data generating process for each individual follows the equation,
+
+\begin{equation}\label{eq:alt} \y = \xp\beta+\zp\gamma^{i}+\e \end{equation}
+
+where $\xp$ is a $1 \times K$ vector of covariates whose coefficient is shared across all individuals, $\zp$ is a $1 \times L$ vector of covariates whose coefficient varies across individuals. We assume that for each individual the errors follow a mean zero, covariance stationary time series process. For any $1 \times B$ matrix $b_{it}$ and $T \times B$ matrix $b_{i} = [b_{i1},\dots,b_{iT}]^{\prime}$, we define, $\ddot{b}_{it} = b_{it}-\zp(\bZp\bZ)^{-1}\bZ^{\prime}b_{i}$, and $\e^{-} = [e_{i(t-p)},\dots,e_{i(t-1)}]$.
+
+\begin{assumption}\label{asmp:dat}
+\begin{enumerate}
+\item $\e = \e^{-\prime}\alpha+\n$ where $\n$ is strictly stationary in $t$ for each $i$, $\E[\eta_{it}^{2}] = \sigma_{\eta}^{2},\ \E[\eta_{it}\eta_{i\tau}] = 0$ for all $t \neq \tau$, and the roots of $1-\alpha_{1}z-\alpha_{2}z^{2}-\dots-\alpha_{p}z^{p} = 0$ have modulous greater than 1.
+\item $\{(\bX\ \bZ), \ \be,\ \eta_{i}\}$ are iid across $i$.
+\item $\E(\be \mid \bX\ \bZ) = 0,\ \E(\be\bep \mid \bX\ \bZ)  = \Gamma(\alpha)$
+\item $\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\ddot{X}_{i}^{\prime}\ddot{X}_{i}]) = K,\quad \E(\bZp\bZ) = L$
+\item $\E(\eta_{it}^{4}) = \mu_{4,\eta} < \infty$ and there exists a $\Delta$ such that $\E[x_{ith}^{4}] \leq \Delta < \infty$, and $\E[z_{ith}^{4}] \leq \Delta < \infty$.
+\end{enumerate}
+\end{assumption}
+
+
+For notational simplicitly, we drop the $n$ subscript as we aggregate to the population wide level. By stacking these equations, we get the estimated equation,
+
+\begin{equation}\label{eq:stacked} \bYn = \bXn\bb+\bZn\bg+\ben \end{equation}
+
+with
+
+$$\bZn =  \left[ \begin{array}{cccc}
+Z_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & Z_{2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & Z_{n} \end{array} \right]$$
+
+and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$. We can further define $\bWn = [\bXn\ \bZn]$. Researchers are interested in the null hypothesis,
+
+\begin{equation}\label{eq:null}H_{0}:\ \R[\bb\ \bg] = r \end{equation}
+
+Where $\R$ is a $q \times (K+nL)$ matrix, and $r$ is $q \times 1$. Then, $\E(\ben \benp) = \Sn$. We define the OLS errors for equation \ref{eq:stacked} as $\he = \y - \x\hbb - \z\hbg$. We also utilize a GLS version. Since $\Sn$ is positive-definite, we know $\Sn =  \C^{\prime}\C$, then
+
+\begin{equation}\label{eq:gls} \Cn\bYn = \Cn\bXn\bb+\Cn\bZn\bg+\Cn\ben \end{equation}
+
+Such that $\es = \Cn\ben$ is an $nT \times 1$ vector, with $\esit$ defined to be the $i(t-1)+t$-th row in the column vector. We further define the variables,
+
+\begin{definition}
+\begin{align*} 
+A &= \A \\
+B &= \B \\
+d &= \q/(n(T-L)-K) \\
+A^{*} &=  (A - d B-d) \\
+K_{stuv} &= \E(\esf \mid \bWn)\sum_{i}A_{ii,ts}^{*}A_{ii,uv}^{*}\end{align*}
+\end{definition}
+
+And,
+
+
+\begin{definition}
+\begin{align*}
+\Gamma_{-k}(\alpha) &= \E(\be\bekp) \\
+\bekp &= [\boldsymbol{\epsilon}_{i(p+1-k)},\ \boldsymbol{\epsilon}_{i(p+2-k)},\dots,\ \boldsymbol{\epsilon}_{i(T-k)}]
+\end{align*}
+
+\end{definition}
+
+\section{Initial Proof in Question}
+
+
+\begin{lemma}[Bias Correction for Estimating an AR(p) Innovation's Second Moments]\label{prop:2nd}
+\begin{align*} &(n)^{-1}\sum_{i}\phi(L)\ddot{\epsilon}_{iT}\phi(L')\ddot{\epsilon}_{iT}/\omega_{1} \to^{p} \sigma_{e}^{2} \\
+&\omega_{1} = (1-2\phi(1)n^{-1}\sum_{i}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+ \phi(1)^{2}\tr(\Omega n^{-1}\sum_{i}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime})\end{align*}
+\end{lemma}
+
+\begin{proof} Define $\phi(L) = 1-\alpha_{1}L-\alpha_{2}L^{2}-\dots-\alpha_{p}L^{p}$, where $L$ is the lag operator. Under Assumption \ref{asmp:dat},
+\begin{equation} \phi(L)\epsilon_{it} = \n \end{equation}
+Since $\phi(L)$ has roots outside the unit circle, there exists an invertible MA($\infty$) representation,
+
+\begin{equation} \epsilon_{it} = \sum_{j=0}^{\infty}\psi_{j}\nj \end{equation}
+
+This implies $\E(\epsilon_{it}\epsilon_{i(t-s)} \mid \bWn) = \sigma^{2}\sum_{j=0}^{\infty}\psi_{j}\psi_{j+|s|}$. For $\be = [\epsilon_{i1}\ \dots\ \epsilon_{iT}]^{\prime}$, we know
+
+\begin{equation} \E(\be\be^{\prime} \mid \bWn) = \sigma^{2}\Omega \end{equation}
+
+This implies for $\ddot{\epsilon}_{it} = \epsilon_{it} - \sum_{s=1}^{T}\z(\bZp\bZ)^{-1}\zs\epsilon_{is}$,
+
+\begin{equation} \phi(L)\ddot{\epsilon}_{it} = \n-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \end{equation}
+
+Fixing $t = T$,\footnote{In general we can relax this requirement, but it drastically complicates the analytical correction.} we have
+
+\begin{align*} \E[\phi(L)\ddot{\epsilon}_{iT}\phi(L')\ddot{\epsilon}_{iT} \mid \bWn]  &= \E((\eta_{iT}-\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(\eta_{iT}-\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \mid \bWn) \\
+&= \E(\eta_{it}^{2} \mid \bWn) -  2\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\E(\be \eta_{iT} \mid \bWn) \\
+&\quad+ \phi(1)^{2}\E(z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}\mid \bWn) \\
+&= \sigma_{\eta}^{2}-  2\sigma_{\eta}^{2}\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT} \\
+&\quad+ \phi(1)^{2}\E(\tr(z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}\mid \bWn) \\
+&= \sigma_{\eta}^{2}-2\phi(1)\sigma_{\eta} ^{2}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+\phi(1)^{2}\sigma^{2}\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\
+&= \sigma_{\eta}^{2}(1-2\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+ \phi(1)^{2}\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\
+&< \infty  \end{align*}
+
+Then the results follow follow from the Khintchine's LLN as,
+
+\begin{itemize}
+\item $\phi(L)\ddot{\epsilon}_{iT}\phi(L')\ddot{\epsilon}_{iT}$ are iid by Assumption \ref{asmp:dat}
+\item $\E\mid \n \n \mid < \infty$
+\item $\E\mid z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \eta_{iT}\bWn)  \mid < \left(\E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn)\E(|\eta_{iT}^{2}| \mid \bWn) \right)^{1/2} $
+\item $\E(|z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT} | \mid \bWn) \leq \left(\E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn)\E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn)\right)^{1/2}$
+\end{itemize}
+
+With
+
+\begin{align*}
+\E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn) &= \E(|z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}\bZp\bZ(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn) \\
+&\leq ||z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}\bZp||^{2} \E(||z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}\bZp||^{2} \mid \bWn) \\
+&= \tr(z_{iT}(Z_{i}^{\prime}\bZ)^{-1}z_{iT}) \times \E(\tr(\be \bZ(\bZp\bZ)^{-1}\bZp\bep) \mid \bWn) \\
+&= L \E(\tr(\be\bep) \mid \bWn) = L \E( \sum_{t}^{T}\n \mid \bWn) < \infty 
+\end{align*}
+
+\end{proof}
+
+\end{document}

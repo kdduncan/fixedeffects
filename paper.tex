@@ -1,0 +1,670 @@
+\documentclass{article}
+
+
+\usepackage{amsfonts}
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage[margin=1in]{geometry}
+\usepackage[small]{caption}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\usepackage{lscape}
+
+\usepackage[shortlabels]{enumitem}
+
+\usepackage[nottoc,notlot,notlof]{tocbibind}
+
+
+\bibliographystyle{apalike}
+
+\newtheorem{example}{Example}[section]
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{definition}{Definition}[section]
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{corollary}{Corollary}[section]
+
+\onehalfspacing
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{Rank}
+
+\newcommand{\I}{I_{nT}}
+
+\newcommand{\e}{\epsilon_{it}}
+\newcommand{\ej}{\epsilon_{is}}
+\newcommand{\hef}{\hat \epsilon_{it}\hat \epsilon_{is}\hat \epsilon_{iu}\hat \epsilon_{iv}}
+\newcommand{\ef}{\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv}}
+\newcommand{\esf}{\epsilon_{it}^{*}\epsilon_{is}^{*}\epsilon_{iu}^{*}\epsilon_{iv}^{*}}
+\newcommand{\he}{\hat \epsilon_{it}}
+\newcommand{\hej}{\hat \epsilon_{is}}
+
+\newcommand{\be}{\boldsymbol{\epsilon}_{i}}
+\newcommand{\bep}{\boldsymbol{\epsilon}_{i}^{\prime}}
+\newcommand{\bekp}{\boldsymbol{\epsilon}_{i,-k}^{\prime}}
+\newcommand{\bejp}{\boldsymbol{\epsilon}_{j}^{\prime}}
+\newcommand{\ben}{\boldsymbol{\epsilon}}
+\newcommand{\benp}{\boldsymbol{\epsilon}^{\prime}}
+\newcommand{\es}{\boldsymbol{\epsilon}^{*}}
+\newcommand{\esp}{\boldsymbol{\epsilon}^{*\prime}}
+
+\newcommand{\esi}{\boldsymbol{\epsilon}_{i}^{*}}
+\newcommand{\esit}{\epsilon_{it}^{*}}
+\newcommand{\esis}{\epsilon_{is}^{*}}
+\newcommand{\esip}{\boldsymbol{\epsilon}_{i}^{*\prime}}
+\newcommand{\esj}{\boldsymbol{\epsilon}_{j}^{*}}
+\newcommand{\esjs}{\epsilon_{js}^{*}}
+\newcommand{\esjp}{\boldsymbol{\epsilon}_{j}^{*\prime}}
+
+
+\newcommand{\y}{y_{it}}
+\newcommand{\bY}{\mathbf{Y}_{i}}
+\newcommand{\bYn}{\mathbf{Y}}
+
+
+\newcommand{\x}{x_{it}}
+\newcommand{\xp}{x_{it}^{\prime}}
+\newcommand{\xh}{x_{ith}}
+\newcommand{\dx}{\ddot{x}_{it}}
+\newcommand{\dxp}{\ddot{x}_{it}^{\prime}}
+\newcommand{\dX}{\ddot{X}_{i}}
+\newcommand{\bX}{X_{i}}
+\newcommand{\bXn}{\mathbf{X}}
+
+\newcommand{\zp}{z_{it}^{\prime}}
+\newcommand{\z}{z_{it}}
+\newcommand{\zj}{z_{i(t+j)}}
+\newcommand{\zh}{z_{ith}}
+\newcommand{\bZ}{Z_{i}}
+\newcommand{\bZp}{Z_{i}^{\prime}}
+\newcommand{\bPZ}{z_{it}^{\prime}(Z_{i}^{\prime} Z_{i})^{-1}Z_{i}^{\prime}}
+\newcommand{\bZn}{\mathbf{Z}}
+
+\newcommand{\R}{R}
+
+\newcommand{\bWn}{\mathbf{W}}
+\newcommand{\bWnp}{\mathbf{W}^{\prime}}
+\newcommand{\PSW}{\bWnp(\bWnp\SnInv\bWn)^{-1}\bWn}
+
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma_{i}}
+\newcommand{\bg}{\boldsymbol{\gamma}_{n}}
+
+\newcommand{\A}{\Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}\R'(\R(\bWnp\SnInv\bWn)^{-1}\R')^{-1}\R(\bWnp\SnInv\bWn)^{-1}\bWn\Cn}
+\newcommand{\B}{I_{nT}-\Cnp\PSW\Cn}
+\newcommand{\dn}{\left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1}
+
+\newcommand{\tn}{\theta_{n}}
+\newcommand{\Sn}{I_{n} \otimes \Gamma(\alpha)}
+\newcommand{\SnInv}{\Sigma^{-1}}
+\newcommand{\C}{C}
+\newcommand{\Cnp}{C^{-1\prime}}
+\newcommand{\Cn}{C^{-1}}
+\newcommand{\q}{q}
+
+\newcommand{\Fn}{\frac{\esp\A\es/\q}{\esp(\B)\es/(n(T-L)-K)}}
+
+\newcommand{\FAn}{\frac{\esp A \es/\q}{\esp B\es/(n(T-L)-K)}}
+
+\begin{document}
+
+\section{Notation}
+
+Let us assume the data generating process for each individual follows the equation,
+
+\begin{equation}\label{eq:alt} \y = \xp\beta+\zp\gamma^{i}+\e \end{equation}
+
+where $\xp$ is a $1 \times K$ vector of covariates whose coefficient is shared across all individuals, $\zp$ is a $1 \times L$ vector of covariates whose coefficient varies across individuals. We assume that for each individual the errors follow a mean zero, covariance stationary time series process. We then define, $\dx = \x-\zp(\bZp\bZ)^{-1}\bZ$, and $\e^{-} = [e_{i(t-p)},\dots,e_{i(t-1)}]$.
+
+\begin{assumption}\label{asmp:dat}
+\begin{enumerate}
+\item $\e = \e^{-\prime}\alpha+\eta_{it}$ where $\eta_{it}$ is strictly stationary in $t$ for each $i$, $\E[\eta_{it}^{2}] = \sigma_{\eta}^{2},\ \E[\eta_{it}\eta_{i\tau}] = 0$ for all $t \neq \tau$, and the roots of $1-\alpha_{1}z-\alpha_{2}z^{2}-\dots-\alpha_{p}z^{p} = 0$ have modulous greater than 1.
+\item $\{(\bX\ \bZ), \ \be,\ \eta_{i}\}$ are iid across $i$.
+\item $\E(\be \mid \bX\ \bZ) = 0,\ \E(\be\bep \mid \bX\ \bZ)  = \Gamma(\alpha)$
+\item $\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\ddot{X}_{i}^{\prime}\ddot{X}_{i}]) = K,\quad \E(\bZp\bZ) = L$
+\item $\E(\eta_{it}^{4}) = \mu_{4,\eta} < \infty$ and there exists a $\Delta$ such that $\E[x_{ith}^{4}] \leq \Delta < \infty$, and $\E[z_{ith}^{4}] \leq \Delta < \infty$.
+\end{enumerate}
+\end{assumption}
+
+
+For notational simplicitly, we drop the $n$ subscript as we aggregate to the population wide level. By stacking these equations, we get the estimated equation,
+
+\begin{equation}\label{eq:stacked} \bYn = \bXn\bb+\bZn\bg+\ben \end{equation}
+
+with
+
+$$\bZn =  \left[ \begin{array}{cccc}
+Z_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & Z_{2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & Z_{n} \end{array} \right]$$
+
+and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$ with the null hypothesis,
+
+\begin{equation}\label{eq:null}H_{0}:\ \R[\bb\ \bg] = r \end{equation}
+
+Where $\R$ is a $q \times (K+nL)$ matrix, and $r$ is $q \times 1$. Then, $\E(\ben \benp) = \Sn$. We also utilize a GLS version. Since $\Sn$ is positive-definite, we know $\Sn =  \C^{\prime}\C$, then
+
+\begin{equation}\label{eq:gls} \Cn\bYn = \Cn\bXn\bb+\Cn\bZn\bg+\Cn\ben \end{equation}
+
+Such that $\es = \Cn\ben$ is an $nT \times 1$ vector, with $\esit$ defined to be the $i(t-1)+t$-th row in the column vector. We further define the variables,
+
+\begin{definition}
+\begin{align*} 
+A &= \A \\
+B &= \B \\
+d &= \q/(n(T-L)-K) \\
+A^{*} &=  (A - d B-d) \\
+K_{stuv} &= \E(\esf \mid \bWn)\sum_{i}A_{ii,ts}^{*}A_{ii,uv}^{*}\end{align*}
+\end{definition}
+
+And,
+
+
+\begin{definition}
+\begin{align*}
+\Gamma_{=k}(\alpha) &= \E(\be\bekp) \\
+\bekp &= [\boldsymbol{\epsilon}_{i(p+1-k)},\ \boldsymbol{\epsilon}_{i(p+2-k)},\dots,\ \boldsymbol{\epsilon}_{i(T-k)}]
+\end{align*}
+
+\end{definition}
+
+\section{GLS F-test}
+
+\begin{theorem}\label{thrm:Fnorm}
+Let Assumptions \ref{asmp:dat} hold. Then,
+
+\begin{equation}\label{eq:asmpnorm} \frac{\q^{1/2}}{\eta_{n}}\left(\FAn - 1\right) \Rightarrow N(0,1) \end{equation}
+
+With
+\begin{align*}
+\eta^{2} &= \sum_{s,t,u,v}K_{stuv} + 2(1+d_{n}) \\
+\end{align*}
+
+\end{theorem}
+
+However, this test statistic is infeasible, and requires consistent estimation of $\Sn$ in order to have a FGLS implementation.
+
+\section{Estimating an $AR(p)$ error process with many fixed effects}
+
+
+\begin{lemma}
+Let $\hat \beta_{1}$ be the ordinary least squares estimate of $\beta_{1}$. Then if the conditions of Assumption \ref{asmp:dat} are satisfied $\hat \beta_{1} - \beta \to^{p} 0$ and $\sqrt{N}(\hat \beta_{1} - \beta) \to^{d} N(0,M^{-1}\Sigma M^{-1})$ where $M = \E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})$ and $\Sigma = \ddot{X}_{i}^{\prime}\Gamma(\alpha)\ddot{X}_{i}$.
+\end{lemma}
+
+\begin{lemma}
+
+\begin{align*}
+N^{-1}\sum_{i}\frac{1}{T-p}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime} &=\\
+N^{-1}\sum_{i}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{\prime} &= 
+\end{align*}
+\end{lemma}
+
+\begin{proof}
+
+\begin{align*}
+\left[N^{-1}\sum_{i}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime} \right]_{k,j} &= N^{-1}\sum_{i}\frac{1}{T-p}\sum_{t=p+1}^{T}\epsilon_{(t-k)}\epsilon_{i(t-j)} \\
+&\quad + N^{-1}\sum_{i}\frac{1}{T-p}\sum_{t=p+1}^{T}\epsilon_{i(t-k)}z_{i(t-j)}^{\prime}(\bZp\bZ)^{-1}\bZp\be\\
+&\quad + N^{-1}\sum_{i}\frac{1}{T-p}\sum_{t=p+1}^{T}\epsilon_{i(t-j)}z_{i(t-k)}^{\prime}(\bZp\bZ)^{-1}\bZp\be\\
+&\quad + N^{-1}\sum_{i}\frac{1}{T-p}\sum_{t=p+1}^{T}z_{i(t-k)}^{\prime}(\bZp\bZ)^{-1}\bZp\be\bep\bZ(\bZp\bZ)^{-1}z_{i(t-j)}\\
+&= N^{-1}\sum_{i}\frac{1}{T-p}\sum_{t=p+1}^{T}\epsilon_{(t-k)}\epsilon_{i(t-j)} \\
+&\quad + N^{-1}\sum_{i}\frac{1}{T-p}Z_{i,-j}^{\prime}(\bZp\bZ)^{-1}\bZp\be\boldsymbol{\epsilon}_{i,-k}\\
+&\quad + N^{-1}\sum_{i}\frac{1}{T-p}Z_{i,-k}^{\prime}(\bZp\bZ)^{-1}\bZp\be\boldsymbol{\epsilon}_{i,-j}\\
+&\quad + N^{-1}\sum_{i}\frac{1}{T-p}Z_{i,-k}^{\prime}(\bZp\bZ)^{-1}\bZp\be\bep\bZ(\bZp\bZ)^{-1}Z_{i,-j}\\
+&= \sigma_{k-j} + ((N(T-p))^{-1}\sum_{i}Z_{i,-j}^{\prime}(\bZp\bZ)^{-1}\bZp)\Gamma_{-k}(\alpha)\\
+&\quad + ((N(T-p))^{-1}\sum_{i}Z_{i,-k}^{\prime}(\bZp\bZ)^{-1}\bZp)\Gamma_{-j}(\alpha)\\
+&\quad + \tr(\Gamma(\alpha)(N(T-p))^{-1}\sum_{i}\bZ(\bZp\bZ)^{-1}Z_{i,-j}Z_{i,-k}^{\prime}(\bZp\bZ)^{-1}\bZp)\\
+\end{align*}
+
+Denote $\E^{*}$ to be the conditional expectation given $\bX$ and $\bZ$. Then the results follow from the Khinchin Law of Large Numbers, repeated application of the triangle and Cauchy-Schwarz inequalities since,
+
+\begin{itemize}
+\item $\left[ \sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime} \right]_{k,j}$ is idd across individuals under Assumption \ref{asmp:dat}.
+
+\item $\E^{*}[\epsilon_{(t-k)}\epsilon_{i(t-j)}] < \infty$ for all $k, j$.
+
+\item $\E^{*}[\epsilon_{i(t-k)}z_{i(t-j)}^{\prime}(\bZp\bZ)^{-1}\bZp\be] \leq \left(\E^{*}(|z_{i(t-j)}^{\prime}(\bZp\bZ)^{-1}\bZp\be|^{2})\E^{*}(|\epsilon_{i(t-k)}|^{2})\right)^{1/2}$
+
+\item $\E^{*}(z_{i(t-k)}^{\prime}(\bZp\bZ)^{-1}\bZp\be\bep\bZ(\bZp\bZ)^{-1}z_{i(t-j)}) \leq \left(\E^{*}(|z_{i(t-j)}^{\prime}(\bZp\bZ)^{-1}\bZp\be|^{2})\E^{*}(|z_{i(t-j)}^{\prime}(\bZp\bZ)^{-1}\bZp\be|^{2}) \right)^{1/2} $
+
+\item \begin{align*} \E^{*}(|z_{i(t-j)}^{\prime}(\bZp\bZ)^{-1}\be|^{2}) &= \E^{*}(|z_{i(t-j)}^{\prime}(\bZp\bZ)^{-1}(\bZp\bZ)(\bZp\bZ)^{-1}\bZ\be|^{2}) \\
+&\leq ||z_{i(t-j)}^{\prime}(\bZp\bZ)^{-1}\bZ||^{2}\E^{*}(||\bZ(\bZ^{\prime}\bZ)^{-1}\bZ\be||^{2}) \\
+&= trace(z_{i(t-j)}(\bZ^{\prime}\bZ)^{-1}z_{i(t-j)}) \times \E^{*}[trace(\bep\bZ(\bZ^{\prime}\bZ)^{-1}\bZp\be)] \\
+&\leq L\E^{*}(trace(\bep\be)) < \infty \end{align*}
+\end{itemize}
+
+Then, by the Law of Iterated Expectations, it follows that, $\E\left[ \frac{1}{T-p}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime} \right] < \infty $
+
+\end{proof}
+
+\begin{lemma}
+Define $\tilde{e}_{it}$ to be the residual from least squares regression, i.e. $\tilde{e}_{it} = y_{it} - x_{it}^{\prime}\beta_{1}-z_{it}^{\prime}\beta_{2}^{i} = v_{it} - x_{it}^{\prime}(\hat \beta_{1} - \beta) - z_{it}^{\prime}(\hat \beta_{2}^{i} - \beta_{2})$, where $\hat \beta_{1}$ and $\hat \beta_{2}^{i}$ are least squares estimates of $\beta_{1}$ and $\beta_{2}^{i}$. Then under the conditions of Assumption \ref{asmp:dat}, $N^{-1}\sum_{i}\sum_{t=p+1}^{T}\tilde{e}_{it}^{-}\tilde{e}_{it}^{-\prime} = N^{-1}\sum_{i}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime}+o_{p}(N^{-1/2}$ and  $N^{-1}\sum_{i}\sum_{t=p+1}^{T}\tilde{e}_{it}^{-}\tilde{e}_{it}^{\prime} = N^{-1}\sum_{i}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{\prime}+o_{p}(N^{-1/2})$
+\end{lemma}
+
+\begin{lemma}
+Let the assumptions hold. Then define $\hat \alpha = \left(\frac{1}{N}\sum_{i=1}^{n}\sum_{t=p+1}^{T}\tilde{e}_{it}^{-}\tilde{e}_{it}^{-\prime}\right)^{-1}\left(\frac{1}{N}\sum_{i=1}^{n}\sum_{t=p+1}^{T}\tilde{e}_{it}^{-}\tilde{e}_{it}^{\prime} \right)$ be the least squares estimate of $\alpha$ using the lest squares residuals $\tilde{e}_{it}$ from estimating $\beta_{1}$. Then, 
+
+$$\hat \alpha = \left(\frac{1}{N}\sum_{i=1}^{n}\sum_{t=p+1}^{T}\ddot{e}{it}^{-}\ddot{e}_{it}^{-\prime}\right)^{-1}\left(\frac{1}{N}\sum_{i=1}^{n}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{\prime} \right) + o_{p}(N^{-1/2})$$ 
+
+\end{lemma}
+
+\begin{proof}
+Same as \cite{Ha:07}
+\end{proof}
+
+\begin{proposition}
+Suppose $\alpha_{T}(\alpha)$ is continuously differntiable in $\alpha$ and that the derivative matrix of $\alpha_{T}(\alpha)$ in $\alpha$, $H$, is invertible for all $\alpha$ such that Assumption ... is satisfied. Then, if conditoins .... of Assumption ... are satisfied, $\hat \alpha^{\infty}-\alpha \to^{p} 0$ and 
+
+\begin{align*} \sqrt{N}&(\hat \alpha^{\infty}-\alpha) \to^{d} \\
+& \frac{1}{T-p}H^{-1}(\gamma_{p}(\alpha)+\frac{1}{T-p}\Delta_{\gamma(\alpha)})^{-1}\chi \end{align*}
+
+where $\chi \sum N(0,\Xi_{T})$, and
+
+$$\Xi_{t} = \E[\sum_{t_{1} = p+1}^{T}\sum_{t_{2} = p+1}^{T}\ddot{v_{it_{1}}}\ddot{\mu_{it_{1}}}\ddot{\mu_{it_{2}}}\ddot{v_{it_{2}}}]$$
+
+and
+
+$$\ddot{\mu_{it}} = \ddot{v}_{it}-\ddot{v}_{it}^{-\prime}\alpha_{T}(\alpha) < \infty$$
+\end{proposition}
+
+
+\section{Lemmas for the GLS F-test}
+
+
+\begin{lemma}\label{prop:mean1} Under Assumption \ref{asmp:dat}, for any $n$, $T$,
+$$\E(F_{n} \mid \bWn) = 1$$
+\end{lemma}
+
+
+\begin{lemma}\label{lem:Gn}
+Suppose the conditions of Theorem \ref{thrm:Fnorm} hold but $q_{n}$ may be bounded. Let $\zeta_{n} \sim F(\q,n(T-L)-K)$, then under the null (\ref{eq:null}), for any $c_{n} \in \mathbb{R}$,
+
+$$\lim_{n} P(G_{n}^{infeas} \leq c_{n}) - P(\eta_{n} \leq c_{n}) \to 0$$
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem:Gn}]
+Let the assumptions hold. From Theorem \ref{thrm:Fnorm} we know that 
+
+$$\frac{\q}{2(1+d_{n})}(\zeta_{n} - 1) \to N(0,1)$$
+
+and that
+
+$$\frac{\q}{\eta_{n}}(\hat F_{n}^{infeas}-1) \to N(0,1)$$
+
+Then,
+
+\begin{align*} P(F_{n}^{infeas} \leq \zeta_{n}) - P(\eta_{n} \leq \zeta_{n}) &\leq |P(G_{n}^{infeas} \leq \zeta_{n}) - P(\eta_{n} \leq \zeta_{n})| \\
+&\leq \sup_{z} |P(F_{n}^{infeas} \leq z) - P(\eta_{n} \leq z)| \\
+&\leq \sup_{z} |P(F_{n}^{infeas} \leq z) - \Phi(z)| + \sup_{z}|P(\eta_{n} \leq z) - \Phi(z)| \end{align*}
+
+Where $\Phi(\cdot)$ is the standard normal distribution function. Then, by the above, as $n \to \infty$, both these terms are $o(1)$. Now instead let $\q$ be bounded. Under the null the numerator of $\hat F_{n}$ is now $\hat B^{\prime} (\bWn^{\prime}\Sn^{-1}\bWn)^{-1}\hat B/\q$ such that $\hat B = (R_{n}(\bWn^{\prime}\Sn^{-1}\bWn)R_{n}^{\prime})^{-1}(R_{n}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}\bWn^{\prime}\Sn^{-1}\be$...
+
+Now let $\q$ be bounded. Under this framework we have $(R_{n}^{\prime}(\bWn^{\prime}\bWn)R_{n})^{-1}(R_{n}\bWn\bYn$
+I'm not sure if this is still asymptotically normal e.g. \cite{Cal:11}, as we can have hypotheses that still lead to inconsistent estimators (say, just pooling information comparing 4-5 individuals in a sample)
+\end{proof}
+
+
+\begin{lemma}\label{lem:lan}
+When the null hypothesis (\ref{eq:lan}) holds, and the assumptions hold, with $\delta_{n}^{\prime}\delta_{n} \sim \q^{1/2}/n$, then;
+
+\begin{align*} \sqrt{\q}/\eta_{n} (\hat F_{n}^{infeas}-1)-\psi_{n} &\Rightarrow N(0,1) \\
+\psi_{n} &= \delta_{n}^{\prime}(R_{n}(W_{n}^{\prime}\Sn^{-1}W_{n})^{-1}R_{n}^{\prime})^{-1}\delta_{n}/(\sqrt{\q}\eta_{n}^{-1}) \sim 1
+\end{align*}
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem:lan}]
+Under the alternative null hypothesis (\ref{eq:lan}) the numerator of $F_{n}^{infeas}$ is,
+
+\begin{align*} \q[\esp A_{n} \es &+ 2\delta_{n}^{\prime}R_{n}^{\prime}(\bWnp\Sn^{-1}\bWn)^{-1}\bWn\Sn^{-1}\ben \\ 
+\quad &+\delta_{n}^{\prime}(R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}\delta_{n}] \end{align*}
+
+Then, from Theorem \ref{thrm:Fnorm}, we have
+
+\begin{align*}\frac{\q}{\eta_{n}}(F_{m}^{infeas}-1) &= \esp A_{n} \es / \sqrt{\q} \eta_{n} \\
+&+ 2 \delta_{n}^{\prime}(R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}\bWn\Sn^{-1}\ben / \sqrt{\q} \eta_{n} \\
+&+ \delta_{n}^{\prime}(R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}\delta_{n}/ \sqrt{\q}\eta_{n} + o_{p}(1)\end{align*}
+
+From Theorem \ref{thrm:Fnorm} we know that the first term converges to a standard normal distribution. The second term is conditionally mean zero, with conditional variance,
+
+$$2\q^{-1}\eta_{n}^{-2}\delta_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}R_{n}^{\prime}\delta_{n}$$
+
+Which, as $\delta_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}R_{n}^{\prime}\delta_{n}$ is a quadratic form, is less than $\delta^{\prime}\delta\lambda_{\max}((\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1})$, and $2/(\q\eta_{n}^{2}) \leq n/ \q$ such that,
+
+$$2\q^{-1}\eta_{n}^{-2}\delta_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}R_{n}^{\prime}\delta_{n} \leq (n/\q)\delta^{\prime}\delta\lambda_{\max}((\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1})$$
+
+Where as $\delta_{n}^{\prime}\delta_{n} \sim \q^{1/2}/n$, and $\lambda_{\max}((\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1})$ is bounded, then $(n/\q)\delta^{\prime}\delta\lambda_{\max}((\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1})$ converges to zero in probability. The same arguments imply that
+
+$$\delta_{n}^{\prime}(R_{n}(W_{n}^{\prime}\Sn^{-1}W_{n})^{-1}R_{n}^{\prime})^{-1}\delta_{n}/(\sqrt{\q}\eta_{n}^{-1}) \sim 1$$
+\end{proof}
+
+
+\begin{corollary}\label{cor:lan}
+Suppose the conditions of Lemma \ref{lem:Gn} hold, but the alternative hypothesis (\ref{eq:lan}) holds with $\delta_{n}^{\prime}\delta_{n} \sim 1$. Let $c_{n,\alpha}$ be the $1-\alpha$ critical value of the $F(\q,n(T-L)-K)$ distribution. Then, $P(G_{n}^{infeas} > c_{n,\alpha}) \to 1$.
+\end{corollary}
+
+\begin{proof}[Proof of Corollary \ref{cor:lan}]
+There are two cases, $\q$ bounded and $\q \to \infty$. First let $\q$ be bounded. Then $G_{n}^{infeas}$ behaves as $F_{n}^{infeas}$ and standard results apply. If $\q \to \infty$, the corollary holds as a byproduct of Lemma \ref{lem:lan}
+\end{proof}
+
+
+
+
+\begin{lemma}\label{lem:Fvar}
+
+Let Assumptions \ref{asmp:dat} hold. Then, for a balanced panel with $n$ individuals observed $T$ time periods,
+
+\begin{align*}
+\Var(&\q^{-1/2}\esp A_{n}^{*}\es \mid \bWn) = \q^{-1}\sum_{s,t,u,v}K_{n,stuv}-\q^{-1}\left(\sum_{i}\left(\sum_{t,s}A_{n,ii,tt}A_{n,ii,ss}+2\sum_{t,s}A_{n,ii,ts}^{2}\right) \right)+ 2(1+d_{n})
+\end{align*}
+\end{lemma}
+
+
+\section{Lemmas for Estimating the FGLS F-test Variance}
+
+
+\begin{lemma}[Cross Product Fourth Moments for Covariance-Stationary AR(p) Processes]\label{prop:cpfm}
+Let $\{Y_{t}\}$ be a covariance stationary AR(p) process of the form,
+
+\begin{equation}\label{eq:process} Y_{t} = \psi_{1}Y_{t-1}+\psi_{2}Y_{t-2}+\dots+\psi_{p}Y_{t-p}+e_{t} \end{equation}
+
+where $(1-\phi_{1}\zeta-\dots-\phi_{p}\zeta^{p}) = 0$ has roots that lie outside the unit circle. Then, for any $t\in (-\infty,T)$, and $i,j,k \in \mathbb{Z}$ we have
+
+\begin{align*}\label{eq:rslt} \E(Y_{t}Y_{t-i}Y_{t-j}Y_{t-k})  &=  (\mu_{4}-3\sigma^{4})\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\\end{align*}
+\end{lemma}
+
+\begin{proof}
+Since $Y_{t}$ is a covariance stationary pth-order autoregressiove process, there exists a $MA(\infty)$ representation of the form,
+
+\begin{equation}Y_{t} = \psi(L)e_{t} \end{equation}
+
+where $\psi(L) = (1-\phi_{1}L-\dots-\phi_{p}L^{p})^{-1}$ and $\sum_{j=0}^{\infty}|\psi_{j}| < \infty$. Then, for any $t,s,u,v$, such that we can rewrite this as $s = t-i,\ u = t-j,\ v = t-k$ with $i,j,k \in \mathbb{Z}$. Then, we have
+
+\begin{align} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &= \E(Y_{t}Y_{t-i}Y_{t-j}Y_{t-k}) \\
+&= \E(\sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) \\
+&= \sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d})\end{align} 
+
+Now we know that $e_{t}$ is an iid process. Such that,
+
+\begin{equation*}  \E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) = \begin{cases} \sigma^{4} & t-a = t-i-b\neq t-j-c = t-k-d\\
+																					& t-a=t-j-c\neq t-i-b = t-k-d \\
+																					& t-a = t-k-d\neq t-i-b = t-j-c \\ 
+																		\mu_{4} & t-a = t-i-b = t-j-c = t-k-d \\
+																		0 & otherwise\end{cases} \end{equation*}
+
+Carrying out expectations, we get,
+
+\begin{align*} \E(Y_{t}Y_{s}Y_{u}Y_{v}) &=\sum_{a=0}^{\infty}\sum_{b=0}^{\infty}\sum_{c=0}^{\infty}\sum_{d=0}^{\infty}\psi_{a}\psi_{b}\psi_{c}\psi_{d}\E(e_{t-a}e_{t-i-b}e_{t-j-c}e_{t-k-d}) \\
+&= (\mu_{4}-3\sigma^{4})\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
+\end{align*}
+\end{proof}
+
+In the following proofs, we further denote $P_{\bZ,ts} = z_{it}^{\prime}(\bZp\bZ)^{-1}z_{is}$.
+
+\begin{lemma}[Bias Correction for Estimating an AR(p) Innovation's Second Moments]\label{prop:2nd}
+\begin{align*} &(n)^{-1}\sum_{i}\phi(L)\hat \epsilon_{iT}\phi(L')\hat \epsilon_{iT}/\omega_{1} \to^{p} \sigma_{e}^{2} \\
+&\omega_{1} = (1-2\phi(1)n^{-1}\sum_{i}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+ \phi(1)^{2}\tr(\Omega n^{-1}\sum_{i}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime})\end{align*}
+\end{lemma}
+
+\begin{proof}
+First, under Assumption \ref{asmp:dat},
+\begin{equation} \phi(L)\epsilon_{it} = e_{it} \end{equation}
+Such that $\phi(L)$ has roots outside the unit circle, and there is an invertible MA($\infty$) representation,
+
+\begin{equation} \epsilon_{it} = \sum_{j=0}^{\infty}\psi_{j}e_{i(t-j)} \end{equation}
+
+Secondly, $\hat \epsilon_{it} = \epsilon_{it} - \sum_{s}P_{\bZ,Ts}\epsilon_{is}$, such that,
+
+\begin{equation} \phi(L)\hat \epsilon_{it} = e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \end{equation}
+
+This implies $\E(\epsilon_{it}\epsilon_{i(t-s)} \mid \bWn) = \sigma^{2}\sum_{j=0}^{\infty}\psi_{j}\psi_{j+|s|}$. Then, for $\be = [\epsilon_{i1}\ \dots\ \epsilon_{it}]^{\prime}$, we know,
+
+\begin{equation} \E(\be\be^{\prime} \mid \bWn) = \sigma^{2}\Omega \end{equation}
+
+Fixing $t = T$,\footnote{In general we can relax this requirement, but it drastically complicates the analytical correction.} we have
+
+\begin{align*} \E[\phi(L)\hat \epsilon_{iT}\phi(L')\hat \epsilon_{iT} \mid \bWn]  &= \E((e_{iT}-\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{iT}-\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \mid \bWn) \\
+&= \E(e_{it}^{2} \mid \bWn) -  2\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\E(\be e_{iT} \mid \bWn) \\
+&\quad+ \phi(1)^{2}\E(z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}\mid \bWn) \\
+&= \sigma_{e}^{2}-  2\sigma_{e}^{2}\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT} \\
+&\quad+ \phi(1)^{2}\E(\tr(z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}\mid \bWn) \\
+&= \sigma^{2}-2\phi(1)\sigma^{2}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+\phi(1)^{2}\sigma^{2}\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\
+&= \sigma^{2}(1-2\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+ \phi(1)^{2}\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\
+&< \infty  \end{align*}
+
+Then the results follow from the Khintchine's LLN, as the errors are independent aross $i$.
+
+\end{proof}
+
+Note, this result differs from previous results such as in Calhoun (2011). It implies that the OLS residuals need an analytical correction in the limit to recover a deeper population parameter, in this case the second moment of the underlying $AR(p)$ process.
+
+\begin{proposition}[Bias Correction for the Fourth Moments of an AR(p)'s innovations with persistent estimation error]
+\begin{align*}
+&(nT)^{-1}\sum_{i}\sum_{t>p}(\phi(L)\hat \epsilon_{it}\phi(L)\hat \epsilon_{it}\phi(L)\hat \epsilon_{it}\phi(L)\hat \epsilon_{it}-(\hat \sigma^{2})^{2}\omega_{1})/\omega_{2} \to^{p} \mu_{4,e} \\
+\omega_{1} &= (6\phi(1)^{2}(P_{TT}^{2}\sum_{d=1}^{\infty}\psi_{d}^{2}+\sum_{s=1}^{T-1}\sum_{k=0}^{T-1}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+k}P_{T(s-k)}P_{Ts}) \\
+&\quad-12\phi(1)^{3}(3P_{TT}^{3}\sum_{d=1}^{\infty}\psi_{d}^{2}+P_{TT}\sum_{s=1}^{T-1}\sum_{k = 0}^{T-1}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+k}P_{T(s-k)}P_{Ts}) \\
+&\quad+\phi(1)^{4}\sum_{s,u,v,w}\pi_{2,suvw}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) \\
+\omega_{2} &= (1-4\phi(1)P_{TT}+6\phi(1)^{2}P_{TT}^{2}-4\phi(1)^{3}P_{TT}^{3}+\sum_{s,u,v,w}\pi_{1,suvw}\phi(1)^{4}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) 
+\end{align*}
+\end{proposition}
+
+
+\begin{proof}
+
+\begin{align*}
+\E[(\phi(L)\hat \epsilon_{it})^{4} \mid \bWn] &= \E((e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \times \\
+&\quad\quad(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(e_{it}-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime}  \mid \bWn) \\
+&= \mu_{4}-4\sum_{s}\E(e_{it}^{3}\epsilon_{is} \mid \bWn) \phi(1)P_{ts}\\
+&\quad+6\sum_{s,u}\E(e_{it}^{2}\epsilon_{is}\epsilon_{iu}) \mid \bWn)\phi(1)^{2}P_{ts}P_{tu}\\
+&\quad-4\sum_{s,u,v}\E(e_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv})\mid \bWn)\phi(1)^{3}P_{ts}P_{tu}P_{tv}\\
+&\quad+\sum_{s,u,v,w}\E(\epsilon_{is}\epsilon_{iu}\epsilon_{iv}\epsilon_{iw})\mid \bWn)\phi(1)^{4}P_{ts}P_{tu}P_{tv}P_{tv}\\
+\end{align*}
+
+As above, we fix $t = T$. Under the presence of serial correlation, not fixing $t$ results in differing expectations for each sum. Fixing which $t$ to sum across guarantees a shared rate of convergence.
+
+\begin{align*}
+\E(e_{iT}^{3}\epsilon_{is} \mid \bWn) &= \E(e_{iT}^{3}\sum_{d=0}^{\infty}\psi_{d}e_{i(t-s-d)} \mid \bWn) \\
+&=  \begin{cases} \mu_{4} & s = T \end{cases}\\
+\E(e_{iT}^{2}\epsilon_{is}\epsilon_{iu}) \mid \bWn) &= \E(e_{iT}^{2}(\sum_{d=0}^{\infty}\psi_{d}e_{i(s-d)})(\sum_{d=0}^{\infty}\psi_{d}e_{i(u-d)}) \mid \bWn)\\
+&=  \begin{cases} \mu_{4}+\sigma^{4}\sum_{d=1}^{\infty}\psi_{d}\psi_{d} & \text{ if } s= u = T \\
+ \sigma^{4}\sum_{d=0}^{\infty}\phi_{d}\phi_{d+k} &\text{ if } s= u-k, u \neq T\end{cases}\\
+\E(e_{iT}\epsilon_{is}\epsilon_{iu}\epsilon_{iv})\mid \bWn) &= \E(e_{iT}(\sum_{d=0}^{\infty}\psi_{d}e_{i(s-d)})(\sum_{d=0}^{\infty}\psi_{d}e_{i(u-d)})(\sum_{d=0}^{\infty}\psi_{d}e_{i(v-d)}) \mid \bWn)  \\
+&=  \begin{cases} \mu_{4}\psi_{0}+\sigma^{4}\sum_{d=1}^{\infty}\phi_{d}^{2}  & \text{ if } s = u = v = T \\
+\sigma^{4}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+k} & \text{ if } s = T, u = v-k, u \neq T\\
+\sigma^{4}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+l} & \text{ if } u = T, s = v-l \\
+\sigma^{4}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+m} & \text{ if } v = T, s = u-m \end{cases} \\
+\E(\epsilon_{is}\epsilon_{iu}\epsilon_{iv}\epsilon_{iw})\mid \bWn) &=\E(\epsilon_{is}\epsilon_{i(s-i)}\epsilon_{i(s-j)}\epsilon_{i(s-k)})\mid \bWn) \\
+&= (\mu_{4}-3\sigma^{4})\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d}+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d}\\
+&\quad +\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d}+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\
+&= \mu_{4}\pi_{1,suvw}+\sigma^{4}\pi_{2,suvw}
+\end{align*}
+
+Then,
+
+\begin{align}
+\begin{split}\label{eq:ar4} \E[(\phi(L)\hat \epsilon_{iT})^{4} \mid \bWn]  &= \mu_{4}(1-4\phi(1)P_{TT}+6\phi(1)^{2}P_{TT}^{2}-4\phi(1)^{3}P_{TT}^{3}+\sum_{s,u,v,w}\pi_{1,suvw}\phi(1)^{4}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) \\
+&\quad+\sigma^{4}(6\phi(1)^{2}(P_{TT}^{2}\sum_{d=1}^{\infty}\psi_{d}^{2}+\sum_{s=1}^{T-1}\sum_{k=0}^{T-1}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+k}P_{T(s-k)}P_{Ts}) \\
+&\quad-4\phi(1)^{3}P_{TT}^{3}\sum_{d=1}^{\infty}\psi_{d}^{2} \\
+&\quad-12\phi(1)^{3}P_{TT}\sum_{s=1}^{T-1}\sum_{k = 0}^{T-1}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+k}P_{T(s-k)}P_{Ts} \\
+&\quad+\phi(1)^{4}\sum_{s,u,v,w}\pi_{2,suvw}P_{Ts}P_{Tu}P_{Tv}P_{Tv}) \end{split}
+\end{align}
+
+Now we just have a system of equations
+
+\begin{align*} \left[\begin{array}{cc} 1 & 0 \\ 0 & 1/\omega_{1} \end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} w_{2} & w_{3} \\ 0 & 1 \end{array}\right]\left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right] \\
+\left[\begin{array}{cc} 1/\omega_{2} & -\omega_{3}/\omega_{2} \\ 0 & 1 \end{array}\right]\left[\begin{array}{cc} 1 & 0 \\ 0 & 1/\omega_{1} \end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right]\\
+\left[ \begin{array}{cc} 1/\omega_{2} & -\omega_{3}/(\omega_{1}\omega_{2}) \\ 0 & 1/\omega_{1}\end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right]\\
+\end{align*}
+
+
+Note that for $Z_{t} = e_{t}e_{s}$, that $L^{j}Z_{t} = e_{t-j}e_{s-j}$. Further, we know that $\phi(L)^{4}$ has max lag term $L^{p^4}$. THus, at our worst, we get $z_{1-(T-p)}(Z_{i}^{\prime}Z_{i})^{-1}z_{1-(T-P)}$, which is clearly out of sample. However, by imposing that $\E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}) = \E(z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{i(t-u)})$ (this is a bit weird due to being a conditional expectation though, right? The law of large numbers approximation is still for the (unconditional) expectation, which allows us to reuse the same "distanced" data at each point, and, by Hansen (2007) we know that $T > p/2$ is required for estimation of the AR(p) coefficients). For the unconditional expectations, thus for the terms that are "out of our data set" we can plub back in the summation of the properly distanced intervals from our data.
+
+As a result, we get the following system of equations,
+
+
+
+\begin{align*}
+(nT)^{-1}\sum_{i}\sum_{t}(\hat \epsilon_{it}^{2})/\left((nT)^{-1}\sum_{i}(T+\phi(1)Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i})\right) &\to^{p} \sigma^{2} \\
+(nT)^{-1}\sum_{i}\sum_{t}(\hat \epsilon_{it}^{4}-\sigma^{4}w_{1})/w_{2} &\to^{p} \mu_{4} \\
+w_{1} &= (nT)^{-1}\sum_{i}\sum_{t}(6\phi(1)P_{tt}-15\phi(1)^{2}P_{tt}^{2}+12\phi(1)^{3}P_{tt}^{3}-3\sum_{s=1}^{T}\phi(1)^{4}P_{st}^{4} )\\
+w_{2} &= (nT)^{-1}\sum_{i}\sum_{t}(1-4\phi(1)P_{tt}+6\phi(1)^{2}P_{tt}^{2}-4\phi(1)^{3}P_{tt}^{3}+\sum_{s=1}^{T}\phi(1)^{4}P_{st}^{4}) \\
+\end{align*}
+
+\end{proof}
+
+
+\section{Technical Appendix}
+
+
+\begin{proof}[Proof of Proposition \ref{prop:mean1}]
+We know $\E(\es) = 0$, by our GLS parameterization the resulting error structure is equivalent to the identity matrix, $\E(\es\esp) = \Cn\Sn\Cnp = I_{nT}$, and by usual expectations of a quadratic form (\cite{SnL:03}), we have
+
+\begin{align*} \E(&\esp\Cn\bWn(\bWnp\SnInv \bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp\es/q_{n} \mid \bWn) \\
+&= \tr(\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp)/q_{n} \\
+&= \tr((R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp\Cn\bWn(\bWnp\SnInv\bWn)^{-1}R_{n}')/q_{n} \\
+&= \tr((R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')/q_{n} = 1
+\end{align*}
+
+Similarly,
+\begin{align*}
+\E(\esp B_{n}\es/(n(T-L)-K) \mid \bWn) &= \tr(\B)/(n(T-L)-K) \\
+&= \tr((\B)\Sn)/(n(T-L)-K) \\
+&= 1
+\end{align*}
+\end{proof}
+
+
+\begin{proof}[Proof of Lemma \ref{lem:Fvar}]
+The usual variance formula is,
+$$\Var(\esp A_{n}^{*}\es \mid \bWn) = \E\left((\esp A_{n}^{*} \es)^{2} \mid \bWn \right)-\E\left(\es A_{n}^{*} \esp \mid \bWn \right)^{2}$$
+
+Since $d_{n} \approx \q / (n(T-L)-K) $,
+\begin{align*} \E\left(\esp A_{n}^{*} \es \mid \bWn \right) &= \tr(A_{n}^{*} I_{nT}) \\
+&= \tr(A_{n}^{*}) = \tr(A_{n}-d_{n}B_{n}) \\
+&= \tr(A_{n})-d_{n}\tr(B_{n}) = q_{n}-d_{n}(n(T-L)-K) = q_{n} - q_{n} = 0 \end{align*}
+
+And, by symmetry of the errors across individuals,
+\begin{align*} \E\left((\esp A_{n}^{*} \es)^{2} \mid \bWn \right) &= \sum_{i}\E(\esip A_{n,ii}^{*}\esi\esip A_{n,ii}^{*}\esi  \mid \bWn) + 2\sum_{i=2}^{n}\sum_{j < i}\E(\esi A_{n,ij}^{*}\esjp \esi A_{n,ij}^{*}\esjp \mid \bWn) \\ 
+&= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}+\sum_{i, j < i}\left(\sum_{t,s}A_{n,ii,tt}^{*}A_{n,jj,ss}^{*}+2\sum_{t,s}A_{n,ij,ts}^{2*}\right) \\
+&= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}-3\sum_{i}\sum_{t}A_{n,ii,tt}^{*2}+\tr(A_{n}^{*})^{2}+2\tr(A_{n}^{2*}) \\
+ &= \sum_{t,s,u,v}\E(\esf \mid \bWn)\sum_{i}A_{n,ii,ts}^{*}A_{n,ii,uv}^{*}-3\sum_{i}\sum_{t}A_{n,ii,tt}^{*2}+2(q_{n}+d_{n}q_{n}) \end{align*}
+Dividing by $\q$ gives the result.
+\end{proof}
+
+The following supplementary lemma provides the meat of the main theorem. It shows that the numerator converges to a standard normal, and the denominator converges to a degenerate distribution centered at 1.
+
+\begin{lemma}\label{lem:asymnorm} Let assumptions \ref{asmp:dat} hold, then as $n, q_{n} \to \infty$, $T$ fixed, then,
+
+$$\frac{\esp A_{n} \es-\q}{\sqrt{\Var(\esp A_{n} \es \mid \bWn)}} \Rightarrow N(0,1)$$
+
+$$\esp B_{n} \es/(n(T-L)-K) \to^{p} 1 $$
+
+\end{lemma}
+
+\begin{proof}[Proof of Lemma \ref{lem:asymnorm}]
+
+By symmetry of the orthogonal projection matrix we have,
+
+\begin{equation} \q^{-1/2}(\esp A_{n} \es-\q) = \q^{-1/2}\sum_{i}(\esip A_{n} \esi-\sum_{t}A_{n,ii,tt}) + 2\q^{-1/2}\sum_{i=2}^{n}\sum_{j < i-1}\esip A_{n} \esj \end{equation}
+
+The first and second summation are mean zero processes, and by independence of individuals, the two are uncorrelated. Therefore, we show each part follows a central limit theorem separately. The first term is a mean zero process as,
+$$ \q^{-1/2}\sum_{i}\E(\esip A_{n,ii} \esi-\sum_{t}A_{n,ii,tt}) = \tr(A_{n,ii}) - \tr(A_{n,ii}) = 0$$
+Define the Frobenious Norm of a $nT \times nT$ matrix $A$ to be $||A|| = \sqrt{\tr(AA^{\prime})}$. Therefore, by applying Cauchy-Schwarz and definition of the Frobenious Norm we have,
+
+\begin{align*}
+|\esip A_{n,ii} \esi| &\leq ||\esi || ||A_{n,ii} \esi || \\
+ &\leq ||\esi || ||A_{n,ii}|| ||\esi|| = ||\esi||^{2} ||A_{n,ii} ||
+\end{align*}
+ Then $|\esip A_{n,ii} \esi| \leq ||\es ||^{2}$ as $A_{n,ii}$ is a sub-matrix of $A_{n}$, which is an orthogonal projection matrix, and has Frobenious norm $1$. The Frobenious norm is also weakly increasing in the number of cell blocks, such that $||A_{n,ii}|| \leq 1$, and $|\esip A_{n,ii} \esi| \leq ||\es ||^{2}$.
+
+Then by Minkowski's Inequality and Assumption \ref{asmp:dat}
+
+$$\E|\esip A_{n,ii} \esi|^{2+r} \leq [\sum_{t} \{\E(|\boldsymbol{\epsilon}_{it}^{*2}|^{2+r}\}^{\frac{1}{2+r}}]^{2+r} < \infty$$
+
+Then the first term converges by the Lindeberg-Feller CLT. Define $\Lambda_{n}$ to be a block diagonal matrix with the $T \times T$ sub-matrices along $A_{n}$'s diagonal. Then, let $\tilde{A}_{n} = A_{n} - \Lambda_{n}$. Evaluation of the second term suffices to show that $\q^{-1/2}\es \tilde{A}_{n} \esp \to N(0,1)$. We proceed by defining the following martingale difference series
+
+\begin{equation*} U(n) = \sum_{i \leq n}\sum_{j \leq n}\esi \tilde{A}_{n,ij} \esj\end{equation*}
+
+Then let $\sigma_{n}^{2} = \sum_{ij}\E((2\esip \tilde{A}_{n,ij} \esj)^{2} \mid \bWn)$, and $U_{in} = \sigma(n)^{-1}\sum_{1 \leq j < i} 2\esip \tilde{A}_{n,ij} \esj $. Next, we want to show that this MDS satisfies \cite{HnB:70}, for which we turn to \cite{deJ:87}, where rather than conditioning on a random variable, we condition on the random vector. Based on this, .... follow exactly from their paper. As a result, we are able to combine de Jong (1987)'s Lemma 5.1 and Theorem 5.1 to prove a central limit theorem.
+
+\begin{definition}\label{dj:def2.1}
+$U(n)$ is called clean if the conditional expectations of $2\esip \tilde{A}_{n,ij} \esj$ vanish; $\E(2\esip \tilde{A}_{n,ij} \esj \mid \esi ) = 0\ a.s.$ for all $i,j \leq n$.
+\end{definition}
+
+De Jong (1987) Theorem 5.1 combined with De Jong (1987) Lemma 5.1 requires there exist a sequence of real numbers $M(n)$ such that
+
+$$M(n)^{2}\sigma(n)^{-2}\max_{1 \leq i \leq n}\sum_{1 \leq j \leq n}\Var(\esip A_{n,ij}\esj \mid \bWn) \to 0$$
+$$\max_{1 \leq i < j \leq n}\sigma_{ij}^{2}\E((\esip A_{n,ij}\esj)^{2}I\{|\esip A_{n,ij}\esj| > M(n)\Var(\esip A_{n,ij}\esj \mid \bWn)\})$$
+$$\sigma(n)^{-1}\max_{1 \leq i \leq n}\sum_{1 \leq j \leq n}\sum_{t,s}A_{n,ij,ts}^{2}\ and\ G_{IV} \to 0$$
+
+Now, $\Var(\esip A_{n,ij}\esj \mid \bWn) = \sum_{t,s}A_{n,ij,ts}^{2}$
+
+$$M(n)\sigma(n)^{-2}\max_{1 \leq i \leq n} \sum_{q \leq j \leq n}\sum_{t,s} A_{n,ij,ts}^{2} \to 0 \text{ as } n \to \infty$$
+
+This first criteria requires that by picking a block $i = 1,...,n$ that the sum of the off diagonal block terms in the adjacent blocks is asymptotically negligible relative to $\sigma(n)^{-2}M(n)$. Each each row in the matrix $A_{n}$ is identified by $(i,t)$ pair. Then, as $A_{n}$ is idempotent,
+
+\begin{align*}
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}A_{n,ij,ts}^{2}&+\sum_{s\neq t}A_{n,ii,st}^{2} = A_{n,ii,tt}-A_{n,ii,tt}^{2} < 1 \\
+\sum_{j \neq i}^{n}\sum_{s=1}^{T}A_{n,ij,ts}^{2}&= A_{n,ii,tt}-A_{n,ii,tt}^{2}-\sum_{s\neq t}A_{n,ii,st}^{2} = c_{it} < 1
+\end{align*}
+
+As a result
+,
+$$\sum_{j \neq i}^{n}\sum_{1 \leq t \leq T}\sum_{1 \leq s \leq T}A_{n,ij,st}^{2} = \sum_{1 \leq t \leq T}c_{it} < T < \infty$$
+
+As a result the first condition is satisfied for any $M_{n}$ such that $\sigma(n)^{-2}M_{n}T \to 0$. The second criteria requires that $\max_{1 \leq i < j \leq n} \sigma_{ij}^{-2}\E || 2\esip A_{n,ij}\esj ||^{2} I_{|2\esip A_{n,ij}\esj | > K_{n}\sigma_{ij}} \to 0$ as $n \to \infty$, which, as above, is satisfied by the fact that $\esit$ has bounded $4+r$ moments. Finally, again by Lemma 5.1, we require the eigenvalues of the matrix $A_{n}$ to be negligible,
+
+$$\sigma(n)^{-2}\max_{1 \leq i \leq nT} \mu_{i}^{2} \to 0$$
+
+As $A_{n}$ has eigenvalues of 1 and 0 only, and as $A_{n}$ is a is a block triangular matrix under our representation the eigenvalues of $A_{n}$ are the union of the eigenvalues of its blocks. Equivalently, the matrix $\Lambda_{n}$ is a block diagonal matrix whose eigenvalues are the union of is blocks. Therefore
+
+$$|\lambda_{\max}(\tilde{A}_{n})| \leq |\lambda_{\max}(A_{n}) - \lambda_{\min}(\Lambda_{n})| \leq 1$$ 
+
+ensuring that the third condition is met.
+
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{thrm:Fnorm}]
+The numerator and denominator are independent as $A_{n}B_{n} = 0$, 
+
+\small
+\begin{align*} \Cnp\bWnp&(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp(I_{nT}-\Cn\PSW\Cn) \\
+&= \Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cn \\
+&- \Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cn\Cnp\PSW\Cn \\
+&= \Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cn \\
+&- \Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cn \\
+&= 0 \end{align*}
+\normalsize
+
+From Lemma (\ref{lem:Fvar}) we know that the numerator is conditionally mean zero, with variance $\eta^{2}$. Lemma (\ref{lem:asymnorm}) shows that the numerator is asymptotically normal, and that the denominator converges in probability to $1$, completing the proof.
+\end{proof}
+
+
+\begin{proof}[Proof of \ref{lem:errconv}]
+\begin{align*} \E || \ddot{\bX}^{\prime} \ddot{\bX}|| &\leq \E ||\ddot{\bX}|| || \ddot{\bX} || = \E ||\ddot{\bX}||^{2} \\
+&= \E(\tr(\bX^{\prime}\bX-\bX^{\prime}\bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\bZ)) \\
+&\leq \tr(\E(\bX^{\prime}\bX)) = \tr(\sum_{t=1}^{T}\E(\x \x^{\prime})) < \infty
+\end{align*}
+
+Next, define $\ddot{\be} = \be - \bZ(\bZ^{\prime}\bZ)^{-1}\bZ^{\prime}\be$. Then, $||\ddot{\bX}^{\prime} \ddot{\be}|| \leq (\E(||\ddot{\bX}||^{2})\E(\ddot{\be})^{2})^{1/2}$,and the same arguments as before hold. By the weak law of large numbers,
+
+$$\frac{1}{nT}\sum_{i}\ddot{\bX}^{\prime}\ddot{\bX} \to^{p} \E(\ddot{\bX}^{\prime} \ddot{\bX})$$
+and
+$$\frac{1}{nT}\sum_{i}\ddot{\bX}^{\prime}\ddot{\be} \to^{p} 0$$
+
+Then $\hat \bb - \bb \to^{p} 0$.
+\end{proof}
+
+\begin{proof}[Proof of Lemma \ref{lem:lan}]
+The proof is the same as \cite{Cal:11} Lemma 2.5 and is therefore omitted.
+\end{proof}
+\end{document}
