@@ -21,12 +21,8 @@ StatVar <- function(dat,n,t,a,W.alt,W.null){
   omega <- OmegaCalc(n,a,VarCov(t,a))
   
   indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+  FourthMoments <- c(1:dim(indices)[1])
   K <- c(1:dim(indices)[1])
-  
-  
-  Snd <- SecondErrEstimation(arP,omega[1])
-  
-  Frth <- FourthErrEstimation(arP,Snd,omega[1],omega[2],omega[3])
   
   sndM <- expand.grid(c(1:t),c(1:t))
   diagSum <- 0
@@ -43,9 +39,15 @@ StatVar <- function(dat,n,t,a,W.alt,W.null){
     
     A.ts <- A.s[c(sq.1,sq.2)]
     A.uv <- A.s[c(sq.3,sq.4)]
-    K[i] <- Fourth(indices[i,1],indices[i,2],indices[i,3],indices[i,4],Snd,Frth,a)*sum(A.s[cbind(sq.1,sq.2)]*A.s[cbind(sq.3,sq.4)])
+    FourthMoments[i] <- Fourth(indices[i,1],indices[i,2],indices[i,3],indices[i,4],1,3,a)*sum(A.s[cbind(sq.1,sq.2)]*A.s[cbind(sq.3,sq.4)])
   }
   
+  for(i in 1:dim(indices)[1]){
+    K[i] <- 0
+    for(j in 1:dim(indices)[1]){
+      K[i] <- K[i]+(FourthMoments[j]*C[indices[i,1],indices[j,1]]*C[indices[i,2],indices[j,2]]*C[indices[i,3],indices[j,3]]*C[indices[i,4],indices[j,4]])
+    }
+  }
   
   
   return(nrst^{-1}*sum(K)-nrst^{-1}*(diagSum+2*sum((diag(n) %x% matrix(1,nrow = t, ncol = t))*A.s^2))+2*(1+d))

@@ -1,0 +1,348 @@
+\documentclass{beamer}
+
+\setbeamertemplate{sidebar right}{}
+\setbeamertemplate{footline}{%
+\hfill\usebeamertemplate***{navigation symbols}
+\hspace{1cm}\insertframenumber{}/\inserttotalframenumber}
+
+\usetheme{Warsaw}
+\usecolortheme{beaver}
+
+\usepackage{amsmath, amssymb, amsthm}
+\usepackage{graphicx}
+
+
+\newtheorem{assumption}{Assumption}[section]
+\newtheorem{claim}{Claim}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{Rank}
+
+\newcommand{\n}{\eta_{it}}
+\newcommand{\nj}{\eta_{i(t-j)}}
+
+\newcommand{\I}{I_{nT}}
+
+\newcommand{\e}{\epsilon_{it}}
+\newcommand{\ej}{\epsilon_{is}}
+\newcommand{\hef}{\hat \epsilon_{it}\hat \epsilon_{is}\hat \epsilon_{iu}\hat \epsilon_{iv}}
+\newcommand{\ef}{\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv}}
+\newcommand{\esf}{\epsilon_{it}^{*}\epsilon_{is}^{*}\epsilon_{iu}^{*}\epsilon_{iv}^{*}}
+\newcommand{\he}{\hat \epsilon_{it}}
+\newcommand{\hej}{\hat \epsilon_{is}}
+
+\newcommand{\be}{\boldsymbol{\epsilon}_{i}}
+\newcommand{\bep}{\boldsymbol{\epsilon}_{i}^{\prime}}
+\newcommand{\bekp}{\boldsymbol{\epsilon}_{i,-k}^{\prime}}
+\newcommand{\bejp}{\boldsymbol{\epsilon}_{j}^{\prime}}
+\newcommand{\ben}{\boldsymbol{\epsilon}}
+\newcommand{\benp}{\boldsymbol{\epsilon}^{\prime}}
+\newcommand{\es}{\boldsymbol{\epsilon}^{*}}
+\newcommand{\esp}{\boldsymbol{\epsilon}^{*\prime}}
+
+\newcommand{\esi}{\boldsymbol{\epsilon}_{i}^{*}}
+\newcommand{\esit}{\epsilon_{it}^{*}}
+\newcommand{\esis}{\epsilon_{is}^{*}}
+\newcommand{\esip}{\boldsymbol{\epsilon}_{i}^{*\prime}}
+\newcommand{\esj}{\boldsymbol{\epsilon}_{j}^{*}}
+\newcommand{\esjs}{\epsilon_{js}^{*}}
+\newcommand{\esjp}{\boldsymbol{\epsilon}_{j}^{*\prime}}
+
+
+
+\newcommand{\y}{y_{it}}
+\newcommand{\bY}{\mathbf{Y}_{i}}
+\newcommand{\bYn}{\mathbf{Y}}
+
+
+\newcommand{\x}{x_{it}}
+\newcommand{\xp}{x_{it}^{\prime}}
+\newcommand{\xh}{x_{ith}}
+\newcommand{\dx}{\ddot{x}_{it}}
+\newcommand{\dxp}{\ddot{x}_{it}^{\prime}}
+\newcommand{\dX}{\ddot{X}_{i}}
+\newcommand{\bX}{X_{i}}
+\newcommand{\bXn}{\mathbf{X}}
+
+\newcommand{\zp}{z_{it}^{\prime}}
+\newcommand{\z}{z_{it}}
+\newcommand{\zj}{z_{i(t+j)}}
+\newcommand{\zs}{z_{is}}
+\newcommand{\zh}{z_{ith}}
+\newcommand{\bZ}{Z_{i}}
+\newcommand{\bZp}{Z_{i}^{\prime}}
+\newcommand{\bPZ}{z_{it}^{\prime}(Z_{i}^{\prime} Z_{i})^{-1}Z_{i}^{\prime}}
+\newcommand{\bZn}{\mathbf{Z}}
+
+\newcommand{\R}{R}
+
+\newcommand{\bWn}{\mathbf{W}}
+\newcommand{\bWnp}{\mathbf{W}^{\prime}}
+\newcommand{\PSW}{\bWnp(\bWnp\SnInv\bWn)^{-1}\bWn}
+
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma_{i}}
+\newcommand{\bg}{\boldsymbol{\gamma}_{n}}
+
+\newcommand{\A}{\Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}\R'(\R(\bWnp\SnInv\bWn)^{-1}\R')^{-1}\R(\bWnp\SnInv\bWn)^{-1}\bWn\Cn}
+\newcommand{\B}{I_{nT}-\Cnp\PSW\Cn}
+\newcommand{\dn}{\left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1}
+
+\newcommand{\tn}{\theta_{n}}
+\newcommand{\Sn}{I_{n} \otimes \Gamma(\alpha)}
+\newcommand{\SnInv}{\Sigma^{-1}}
+\newcommand{\C}{C}
+\newcommand{\Cnp}{C^{-1\prime}}
+\newcommand{\Cn}{C^{-1}}
+\newcommand{\q}{q}
+
+\title{Why Coding is Annoying and You Should Always Trust Your Theory}
+\subtitle{Mistakes Were Made and Surely Not by Me}
+\author{Kevin D. Duncan}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}
+\frametitle{The Setup}
+
+\begin{itemize}
+\item We have a balanced panel where the data generating process is,
+
+\begin{equation}\label{eq:alt} \y = \xp\beta+\zp\gamma^{i}+\e \end{equation}
+
+\item where $\xp$ is a $1 \times K$ vector of covariates whose coefficient is shared across all individuals, $\zp$ is a $1 \times L$ vector of covariates whose coefficient varies across individuals. Define, $\dx = \x-\zp(\bZp\bZ)^{-1}\bZ$, and $\e^{-} = [e_{i(t-p)},\dots,e_{i(t-1)}]$.
+\item We assume that for each individual the errors follow a mean zero, covariance stationary time series process.  $\e = \e^{-\prime}\alpha+\eta_{it}$ where $\eta_{it}$ is strictly stationary in $t$ for each $i$, $\E[\eta_{it}^{2}] = \sigma_{\eta}^{2},\ \E[\eta_{it}\eta_{i\tau}] = 0$ for all $t \neq \tau$, and the roots of $1-\alpha_{1}z-\alpha_{2}z^{2}-\dots-\alpha_{p}z^{p} = 0$ have modulous greater than 1.
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{The Setup pt II}
+
+\begin{itemize}
+\item By stacking these equations, we get the estimated equation,
+\begin{equation}\label{eq:stacked} \bYn = \bXn\bb+\bZn\bg+\ben \end{equation}
+\item with
+$$\bZn =  \left[ \begin{array}{cccc}
+Z_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & Z_{2} & & \vdots \\
+\vdots &  & \ddots  & \vdots \\
+\mathbf{0} & \ldots & \ldots & Z_{n} \end{array} \right]$$
+and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$
+\item Researchers are interested in the null hypothesis,
+\begin{equation}\label{eq:null}H_{0}:\ \R[\bb\ \bg] = r \end{equation}
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{The Setup pt III}
+
+\begin{itemize}
+\item Under our assumptions, we know $\E(\ben\benp \mid \bWn) = I_{n} \otimes \Gamma(a) = \Sigma$ is postiive definite, therefore, there exists a $C$ such that $\E(\ben\benp \mid \bWn) = C'C$
+\item Since naive OLS is no longer BLUE, we motivate our theory by starting with the GLS model,
+
+\begin{align}\begin{split}\label{eq:gls} \Cn\bYn &= \Cn\bXn\bb+\Cn\bZn\bg+\Cn\ben \end{split}\\
+\mathbf{Y}^{*} &= \mathbf{X}^{*}\bb+\mathbf{Z}^{*}\bg+\es \\
+&= \mathbf{W}^{*}\tn + \es\end{align}
+
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{The Problem}
+
+\begin{itemize}
+\item Our asymptitcs are $n \to \infty$ and $T$ fixed. No consistent estimators for $\gamma$,
+\item When we impose hypotheses over these fixed effects, as $n \to \infty$, the number of restrictions grows
+\item Previous literature has shown that the limiting distribution of F-tests is now no longer $\chi_{k}^{2}$, and instead normal.
+\item We focus on a GLS F-test that takes the form,
+\small
+\begin{align} \begin{split}\label{eq:Ftest} F_{n}^{infeas} &= \frac{(R_{n}\hat \tn_{GLS}-r_{n})^{\prime}(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}^{\prime})^{-1}(R_{n}\hat \tn_{GLS}-r_{n}) / q_{n}}{(\mathbf{Y}^{*} - \mathbf{W}^{*}\hat \tn_{FGLS})^{\prime}(\mathbf{Y}^{*} - \mathbf{W}^{*}\hat \tn_{FGLS}\hat \tn_{FGLS})/ (n(T-L)-K)} \end{split} \\
+\end{align}
+\item For any $b \times a$ matrix $A$, define $P_{A} = A(A'A)^{-1}A'$, such that $P_{A,ts} = A_{t}'(A'A)^{-1}A_{s}$ is $1 \times 1$.
+\item Then define $P_{R\bWnp\C}-d_{n}P_{\bWnp\C}+d_{n} = P^{*}$
+\end{itemize}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{The Problem pt II}
+
+\begin{assumption}\label{asmp:dat}
+\begin{itemize}
+\item $\{(\bX\ \bZ),\ \be\}$ are iid across $i$.
+\item $\E(\be \mid \bX\ \bZ) = 0,\ \E(\be\bep \mid \bX\ \bZ)  = \Gamma(\alpha)$
+\item $\rank(\E[\ddot{X}_{i}^{\prime}\ddot{X}_{i}]) = K,\quad \rank(\E(\bZp\bZ)) = L$
+\item $\E(\eta_{it}^{4}) = \mu_{4,\eta} < \infty$
+\item There exists a $\Delta$ such that $\E[x_{ith}^{4}] \leq \Delta < \infty$, and $\E[z_{ith}^{4}] \leq \Delta < \infty$.
+\end{itemize}
+\end{assumption}
+\end{frame}
+
+\begin{frame}
+\frametitle{The Big Theorem}
+
+\begin{theorem}\label{thrm:Fnorm}
+Let Assumptions \ref{asmp:dat} hold. Then,
+
+\begin{equation}\label{eq:asmpnorm} \frac{\q^{1/2}}{\eta_{n}}\left(F_{n}^{infeas} - 1\right) \Rightarrow N(0,1) \end{equation}
+
+With
+\begin{align*}
+\eta^{2} &= \q^{-1}\sum_{s,t,u,v}K_{n,stuv}\\
+&\quad-\q^{-1}\left(\sum_{i}\left(\sum_{t,s}P_{n,ii,tt}^{*}P_{n,ii,ss}^{*}+2\sum_{t,s}P_{n,ii,ts}^{*2}\right) \right) \\
+&\quad+ 2(1+d_{n})
+\end{align*}
+
+\end{theorem}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{What is eta?}
+
+$$K_{n,stuv} = \E(\esf \mid \bWn)/\sigma^{4}\sum_{i}P_{ii,ts}^{*}P_{ii,uv}^{*}$$
+
+\begin{lemma}\label{lem:Fvar}
+
+Let Assumptions \ref{asmp:dat} hold. Then, for a balanced panel with $n$ individuals observed $T$ time periods,
+
+\begin{align*}
+\Var(\q^{-1/2}&\esp A_{n}^{*}\es \mid \bWn) = \q^{-1}\sum_{s,t,u,v}K_{n,stuv} \\
+&\quad-\q^{-1}\left(\sum_{i}\left(\sum_{t,s}P_{n,ii,tt}^{*}P_{n,ii,ss}^{*}+2\sum_{t,s}P_{n,ii,ts}^{*2}\right) \right) \\
+&\quad+ 2(1+d_{n})
+\end{align*}
+\end{lemma}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{How about those $K$'s?}
+\begin{lemma}[Cross Product Fourth Moments for Covariance-Stationary AR(p) Processes]\label{prop:cpfm}
+Let $\{Y_{t}\}$ be a covariance stationary AR(p) process of the form
+
+\begin{equation}\label{eq:process} Y_{t} = \phi_{1}Y_{t-1}+\phi_{2}Y_{t-2}+\dots+\phi_{p}Y_{t-p}+e_{t} \end{equation}
+
+where $(1-\phi_{1}\zeta-\dots-\phi_{p}\zeta^{p}) = 0$ has roots that lie outside the unit circle, and $\E(e_{t}^{2}) =\sigma^{2}$ and $\E(e_{t}^{4}) = \mu_{4}$. Then, for any $t\in (-\infty,T)$, and $i,j,k \in \mathbb{Z}$ we have
+\footnotesize
+\begin{align*}\label{eq:rslt} \E(Y_{t}Y_{t-i}Y_{t-j}Y_{t-k})  &=  (\mu_{4}-3\sigma^{4})\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{c}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma^{4}\sum_{d}\sum_{b}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\\end{align*}
+\end{lemma}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{So in GLS World...}
+
+\begin{itemize}
+\item Since we "know" the $AR$ structure, its covariance stationary, we know what the invertible $MA(\infty)$ representation, and can calculate both the required second and third moments as long as we can estimate $\sigma_{\eta}^{2}$ and $\mu_{\eta,4}$.
+\end{itemize}
+
+\small
+\begin{lemma}[Bias Correction for Estimating an AR(p) Innovation's Second Moments]\label{prop:2nd}
+\begin{align*} &(n)^{-1}\sum_{i}\phi(L)\ddot{\epsilon}_{iT}\phi(L')\ddot{\epsilon}_{iT}/\omega_{1} \to^{p} \sigma_{\eta}^{2} \\
+&\omega_{1} = (1-2\phi(L)\frac{\sum_{i}P_{Z_{i},TT}}{n}+\tr(\Omega \frac{\sum_{i}P_{Z_{i},\cdot T}P_{Z_{i},T \cdot}}{n})\end{align*}
+\normalsize
+\end{lemma}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Those Fourth Moments}
+
+\begin{proposition}[Bias Correction for the Fourth Moments of an AR(p)'s innovations with persistent estimation error]
+\footnotesize
+\begin{align*}
+&(nT)^{-1}\sum_{i}(\phi(L)\hat \epsilon_{iT}\phi(L)\hat \epsilon_{iT}\phi(L)\hat \epsilon_{iT}\phi(L)\hat \epsilon_{iT}-(\hat \sigma^{2})^{2}\omega_{1})/\omega_{2} \to^{p} \mu_{4,e} \\
+\omega_{1} &= (6\phi(1)^{2}(P_{Z_{i},TT}^{2}\sum_{d=1}^{\infty}\psi_{d}^{2}+\sum_{s=1}^{T-1}\sum_{k=0}^{T-1}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+k}P_{Z_{i},T(s-k)}P_{Z_{i},Ts}) \\
+&\quad-12\phi(1)^{3}(3P_{Z_{i},TT}^{3}\sum_{d=1}^{\infty}\psi_{d}^{2}+P_{Z_{i},TT}\sum_{s=1}^{T-1}\sum_{k = 0}^{T-1}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+k}P_{Z_{i},T(s-k)}P_{Z_{i},Ts}) \\
+&\quad+\phi(1)^{4}\sum_{s,u,v,w}\pi_{2,suvw}P_{Z_{i},Ts}P_{Z_{i},Tu}P_{Z_{i},Tv}P_{Z_{i},Tv}) \\
+\omega_{2} &= (1-4\phi(1)P_{Z_{i},TT}+6\phi(1)^{2}P_{Z_{i},TT}^{2}-4\phi(1)^{3}P_{Z_{i},TT}^{3} \\
+&\quad+\sum_{s,u,v,w}\pi_{1,suvw}\phi(1)^{4}P_{Z_{i},Ts}P_{Z_{i},Tu}P_{Z_{i},Tv}P_{Z_{i},Tv}) 
+\end{align*}
+\normalsize
+\end{proposition}
+
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{So....}
+
+\begin{itemize}
+\item These results allow us to characterize the variance of our infeasible F-test as a function of just $\mu_{4,\eta}$ and $\sigma_{\eta}^{2}$, and the known terms from the $MA(\infty)$ representation of the $AR(p)$ structure.
+\item We have two theorems (that at least for the special case I'm working on) show we can estimate these terms.
+\item Should be able to compute monte carlo tests at this point to show everything is doing what I say it is.
+\item But, results weren't behaving as a said they did besides when $\alpha = 0$.
+\end{itemize}
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{When $\alpha = 0$}
+
+\includegraphics[height = \textheight]{glsARzero.jpg}
+\end{frame}
+
+\begin{frame}
+\frametitle{When $\alpha = 0.5$}
+
+\includegraphics[height = \textheight]{glsoff.jpg}
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Going Deeper}
+
+\begin{itemize}
+\item Since, from above, the only unknown element is estimating the missing terms... was I estimating them properly?
+\item Turns out: nope!
+\item Took me a while to find it: but I wasn't having a burn in period for each individual's error process long enough.
+\item So once I moved for checking the above propositions with large $T$ to large $n$ poooling, this mistake impacted the finite sample monte carlo estimates
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Before the Fix; second moments}
+
+\includegraphics[height = \textheight]{a5error.jpg}
+\end{frame}
+
+\begin{frame}
+\frametitle{After the Fix: second moment, $\alpha = .5$}
+\includegraphics[height = \textheight]{a5error2.jpg}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{After the Fix; fourth moment}
+
+\includegraphics[height = \textheight]{fourthMomentsfix.jpg}
+
+\end{frame}
+\begin{frame}
+\frametitle{But wait, is the GLS behaving right even when we know the innovations?}
+
+My graphic here somehow got overwritten (remember to comment some parts out!) but turns out no. Even when we input the true second and fourth moments, the test is still off when $\alpha \neq 0$.
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Conclusion}
+
+Something is still going on, and I'm not getting the results I'm expecting But a lot 
+\end{frame}
+\end{document}

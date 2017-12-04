@@ -5,13 +5,14 @@ setwd("~/papers/fixedeffects")
 
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
 
+
 # number simulations for each proposed AR(1) process
-nsim <- 1000
+nsim <- 500
 
 # Data generation
-n = 500 # number of individuals
+n = 1000 # number of individuals
 t = 5 # number of time periods we observe each individual
-a <- c(0,.5,.9) # proposed set of AR(1) coefficients to do the bias correction on
+a <- c(.5) # proposed set of AR(1) coefficients to do the bias correction on
 re <- rnorm # innovations 
 
 # these three vectors just track the empirically true bias correction
@@ -49,6 +50,7 @@ for(j in 1:length(a)){
     # improve it to include W.null and beta.null for more general research designs
     dat <- dataGen(n,t,a[j],re)
     # calculate OLS errors
+    #View(crossprod(P.alt,dat[,1])) is the same for each t-block as required.
     err.ols <- dat[,1]-crossprod(P(W.alt),dat[,1])
     
     # Following Lemma 2.1 we only care about t = T, and since its an AR(1) process
@@ -57,13 +59,15 @@ for(j in 1:length(a)){
     sq.2 <- seq(t,n*t,t)
     arP <- err.ols[sq.2] - a[j]*err.ols[sq.1]
     
+    #arP.true <- dat[sq.2,1]-a[j]*dat[sq.1,1]
+    #arP.true.est <- arP.true - dat[sq.2,2]
     # next we show that this ols based estimate agrees with equation (8)
     CrossProd <- crossprod(P.alt,dat[,1])[sq.2]
     arP.est <- arP-(dat[sq.2,2]-(1-a[j])*CrossProd)
     # Last time I ran it, yes, up to (-4e^-16,4e^16) for about all a.
     
     # Repeat for arP^2/equation (8) squared
-    arP2.est <- arP^2-(dat[sq.2,2]^2-2*(1-a[j])*CrossProd*dat[sq.2,2]+(1-a[j])^2*CrossProd^2)
+    #arP2.est <- arP^2-(dat[sq.2,2]^2-2*(1-a[j])*CrossProd*dat[sq.2,2]+(1-a[j])^2*CrossProd^2)
     # this one is slightly less accurate, at only (-2e^-15,2e^-15)
     # but still relatively accurate up to "floating point error"
     
@@ -74,18 +78,23 @@ for(j in 1:length(a)){
     #Calculate each term to compare.
     first.term[i] <- mean(dat[sq.2,2]^2)
     second.term[i] <- mean(-2*(1-a[j])*CrossProd*dat[sq.2,2])
-    third.term[i] <- mean((1-a[j])^2*CrossProd^2)
+    third.term[i] <- (1-a[j])^2*mean(CrossProd^2)
+    
   }
   
   # track the expected values according to Lemma 2.1
+  # om3.prime is exactly the third term from Lemma 2.1
+  om3.prime <- (1-a[j])^{2}*sum(diag(VarCov(t,a[j])%*%as.vector(P.alt[1:t,1])%*%P.alt[1,1:t]))
   om2 <- -2*(1-a[j])*P.alt[1,1]
-  om3 <- (1-a[j])^{2}*P.alt[1,1:t]%*%VarCov(t,a[j])%*%as.vector(P.alt[1:t,1])
   
   # differences between the expected values and the exact correction for each part
   # plus overall differences
-  diff1[j] <- 1- mean(first.term)
-  diff2[j] <- om2 - mean(second.term)
-  diff3[j] <- om3 - mean(third.term)
-  diff.total[j] <- ((1-2*(1-a[j])*P.alt[1,1]+(1-a[j])^{2}*P.alt[1,1:t]%*%VarCov(t,a[j])%*%as.vector(P.alt[1:t,1]))
-                    -(mean(first.term)+mean(second.term)+mean(third.term)))
+  diff1[j] <- sqrt(n)*(1-mean(first.term))
+  diff2[j] <- sqrt(n)*(om2-mean(second.term))
+  diff3[j] <- sqrt(n)*(om3-mean(third.term))
+  diff.total[j] <- sqrt(n)*((1-2*(1-a[j])*P.alt[1,1]+(1-a[j])^{2}*P.alt[1,1:t]%*%VarCov(t,a[j])%*%as.vector(P.alt[1:t,1]))-(mean(first.term)+mean(second.term)+mean(third.term)))
 }
+
+jpeg('a5sndCorrect.jpg')
+hist(as.vector(1-2*(1-a[j])*P.alt[1,1]+(1-a[j])^{2}*P.alt[1,1:t]%*%VarCov(t,a[j])%*%as.vector(P.alt[1:t,1]))-(first.term+second.term+third.term), xlab = "diff", main = "AR = 0.5, nsim = 500, n = 1000;\n Differences between finite sample and asymptotic theory")
+dev.off()

@@ -138,9 +138,6 @@ When the number of parameters in the model is asymptotically non-negligible comp
 
 This paper provides a new test statistic that is asymptotically valid for panel data models with symmetric serial correlation within each individual.
 
-[more here]
-%In general, these results are limited. A more general study done by \cite{CJN:16} shows that broadly a \cite{whi:80}, or \cite{NaW:87} style heteroskedastic robust variance covariance matrix cannot be estimated when the number of regressors is not asymptotically negligible compared to the number of observations. Instead, our method rely on pooling information across individuals that are independent of each other. This motivates, for large $n$ small $T$, estimation of autocovariances by sample analog, such as in \cite{BnD:91}.
-
 \section{Asymptotic Theory}
 
 We assume the model for each individual is described by Equation \ref{eq:data}, where $\xp$ is a $1 \times K$ vector of variables whose coefficients do not vary across individuals, $\zp$ is a $1 \times L$ vector of variables whose coefficients differ across individuals.  Many papers treat the fixed effect regressors as non-random, for example \cite{Han:07} and \cite{Wool:05}, and include intercepts and a time trends. Our paper allows these to vary across individuals, but conditions on the sample regressor data, treating these as fixed. We can stack this model for each individuals as,
@@ -284,7 +281,7 @@ The previous section defines the the asymptotic normality for $\sqrt{\q}F_{n}^{i
 
 
 \begin{lemma}\label{lem:lan}
-When the null hypothesis (\ref{eq:lan}) holds, and the assumptions hold, with $\delta_{n}^{\prime}\delta_{n} \sim \q^{1/2}/n$, then;
+When the null hypothesis $(\ref{eq:lan})$ holds, and the assumptions hold, with $\delta_{n}^{\prime}\delta_{n} \sim \q^{1/2}/n$, then;
 
 \begin{align*} \sqrt{\q}/\eta_{n} (\hat F_{n}^{infeas}-1)-\psi_{n} &\Rightarrow N(0,1) \\
 \psi_{n} &= \delta_{n}^{\prime}(R_{n}(W_{n}^{\prime}\Sn^{-1}W_{n})^{-1}R_{n}^{\prime})^{-1}\delta_{n}/(\sqrt{\q}\eta_{n}^{-1}) \sim 1
@@ -292,7 +289,7 @@ When the null hypothesis (\ref{eq:lan}) holds, and the assumptions hold, with $\
 \end{lemma}
 
 \begin{proof}[Proof of Lemma \ref{lem:lan}]
-Under the alternative null hypothesis (\ref{eq:lan}) the numerator of $F_{n}^{infeas}$ is,
+Under the alternative null hypothesis $ R_{n}\tn = r_{n}+\delta_{n}$ the numerator of $F_{n}^{infeas}$ is,
 
 \begin{align*} \q[\esp A_{n} \es &+ 2\delta_{n}^{\prime}R_{n}^{\prime}(\bWnp\Sn^{-1}\bWn)^{-1}\bWn\Sn^{-1}\ben \\ 
 \quad &+\delta_{n}^{\prime}(R_{n}^{\prime}(\bWn^{\prime}\Sn^{-1}\bWn)^{-1}R_{n})^{-1}\delta_{n}] \end{align*}

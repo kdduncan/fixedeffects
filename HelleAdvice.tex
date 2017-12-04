@@ -125,7 +125,7 @@ Let us assume the data generating process for each individual follows the equati
 
 \begin{equation}\label{eq:alt} \y = \xp\beta+\zp\gamma^{i}+\e \end{equation}
 
-where $\xp$ is a $1 \times K$ vector of covariates whose coefficient is shared across all individuals, $\zp$ is a $1 \times L$ vector of covariates whose coefficient varies across individuals. We assume that for each individual the errors follow a mean zero, covariance stationary time series process. For any $1 \times B$ matrix $b_{it}$ and $T \times B$ matrix $b_{i} = [b_{i1},\dots,b_{iT}]^{\prime}$, we define, $\ddot{b}_{it} = b_{it}-\zp(\bZp\bZ)^{-1}\bZ^{\prime}b_{i}$, and $\e^{-} = [e_{i(t-p)},\dots,e_{i(t-1)}]$.
+where $\xp$ is a $1 \times K$ vector of covariates whose coefficient is shared across all individuals, $\zp$ is a $1 \times L$ vector of covariates whose coefficient varies across individuals. We assume that for each individual the errors follow a mean zero, covariance stationary time series process. For any $B \times 1$ matrix $b_{it}$, define $\ddot{b}_{it}^{\prime} = b_{it}^{\prime}-\zp(\bZp\bZ)^{-1}\bZ^{\prime}b_{i}$, and $\e^{-} = [e_{i(t-p)},\dots,e_{i(t-1)}]^{\prime}$, $\bX = [x_{i1},\dots,x_{iT}]^{\prime}$, $\bZ = [z_{i1},\dots,z_{iT}]^{\prime}$, $\be = [\epsilon_{i1},\dots,\epsilon_{iT}]^{\prime}$.
 
 \begin{assumption}\label{asmp:dat}
 \begin{enumerate}
@@ -154,7 +154,7 @@ and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$. We can further define $
 
 \begin{equation}\label{eq:null}H_{0}:\ \R[\bb\ \bg] = r \end{equation}
 
-Where $\R$ is a $q \times (K+nL)$ matrix, and $r$ is $q \times 1$. Then, $\E(\ben \benp) = \Sn$. We define the OLS errors for equation \ref{eq:stacked} as $\he = \y - \x\hbb - \z\hbg$. We also utilize a GLS version. Since $\Sn$ is positive-definite, we know $\Sn =  \C^{\prime}\C$, then
+Where $\R$ is a $q \times (K+nL)$ matrix, and $r$ is $q \times 1$. Since we have a balanced panel, $\E(\ben \benp) = \Sn$. We define the OLS errors for equation \ref{eq:stacked} as $\he = \y - \x\hbb - \z\hbg$. We also utilize a GLS version. Since $\Sn$ is positive-definite, we know $\Sn =  \C^{\prime}\C$, then
 
 \begin{equation}\label{eq:gls} \Cn\bYn = \Cn\bXn\bb+\Cn\bZn\bg+\Cn\ben \end{equation}
 
@@ -182,10 +182,9 @@ And,
 
 \section{Initial Proof in Question}
 
-
 \begin{lemma}[Bias Correction for Estimating an AR(p) Innovation's Second Moments]\label{prop:2nd}
-\begin{align*} &(n)^{-1}\sum_{i}\phi(L)\ddot{\epsilon}_{iT}\phi(L')\ddot{\epsilon}_{iT}/\omega_{1} \to^{p} \sigma_{e}^{2} \\
-&\omega_{1} = (1-2\phi(1)n^{-1}\sum_{i}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+ \phi(1)^{2}\tr(\Omega n^{-1}\sum_{i}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime})\end{align*}
+\begin{align*} &(n)^{-1}\sum_{i}\phi(L)\ddot{\epsilon}_L{iT}\phi(L^{*})\ddot{\epsilon}_{iT}/\omega_{1} \to^{p} \sigma_{e}^{2} \\
+&\omega_{1} = (1-2\phi(L)\frac{\sum_{i}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}}{n}+ \tr(\Omega \frac{\sum_{i}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}(\phi(L)z_{iT})(\phi(L^{\prime})z_{iT})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}}{n})\end{align*}
 \end{lemma}
 
 \begin{proof} Define $\phi(L) = 1-\alpha_{1}L-\alpha_{2}L^{2}-\dots-\alpha_{p}L^{p}$, where $L$ is the lag operator. Under Assumption \ref{asmp:dat},
@@ -194,31 +193,39 @@ Since $\phi(L)$ has roots outside the unit circle, there exists an invertible MA
 
 \begin{equation} \epsilon_{it} = \sum_{j=0}^{\infty}\psi_{j}\nj \end{equation}
 
-This implies $\E(\epsilon_{it}\epsilon_{i(t-s)} \mid \bWn) = \sigma^{2}\sum_{j=0}^{\infty}\psi_{j}\psi_{j+|s|}$. For $\be = [\epsilon_{i1}\ \dots\ \epsilon_{iT}]^{\prime}$, we know
+Such that $\E(\epsilon_{it}\epsilon_{i(t-s)} \mid \bWn) = \sigma^{2}\sum_{j=0}^{\infty}\psi_{j}\psi_{j+|s|}$. For $\be = [\epsilon_{i1}\ \dots\ \epsilon_{iT}]^{\prime}$, we know
 
 \begin{equation} \E(\be\be^{\prime} \mid \bWn) = \sigma^{2}\Omega \end{equation}
 
-This implies for $\ddot{\epsilon}_{it} = \epsilon_{it} - \sum_{s=1}^{T}\z(\bZp\bZ)^{-1}\zs\epsilon_{is}$,
+Then, for $\ddot{\epsilon}_{it} = \epsilon_{it} - \zp(\bZp\bZ)^{-1}\bZp\be$,
 
-\begin{equation} \phi(L)\ddot{\epsilon}_{it} = \n-\phi(1)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \end{equation}
+\begin{equation} \phi(L)\ddot{\epsilon}_{it} = \n-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be = \n-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \end{equation}
 
 Fixing $t = T$,\footnote{In general we can relax this requirement, but it drastically complicates the analytical correction.} we have
 
-\begin{align*} \E[\phi(L)\ddot{\epsilon}_{iT}\phi(L')\ddot{\epsilon}_{iT} \mid \bWn]  &= \E((\eta_{iT}-\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(\eta_{iT}-\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \mid \bWn) \\
-&= \E(\eta_{it}^{2} \mid \bWn) -  2\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\E(\be \eta_{iT} \mid \bWn) \\
-&\quad+ \phi(1)^{2}\E(z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}\mid \bWn) \\
-&= \sigma_{\eta}^{2}-  2\sigma_{\eta}^{2}\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT} \\
-&\quad+ \phi(1)^{2}\E(\tr(z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}\mid \bWn) \\
-&= \sigma_{\eta}^{2}-2\phi(1)\sigma_{\eta} ^{2}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+\phi(1)^{2}\sigma^{2}\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\
-&= \sigma_{\eta}^{2}(1-2\phi(1)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+ \phi(1)^{2}\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\
-&< \infty  \end{align*}
+\begin{align*} \E[\phi(L)\ddot{\epsilon}_{iT}\phi(L^{*})\ddot{\epsilon}_{iT} \mid \bWn]  &= \E((\eta_{iT}-\phi(L)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )(\eta_{iT}-\phi(L^{*})z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be )^{\prime} \mid \bWn)\end{align*}
+We first multiply out the terms
+\begin{align*}
+&= \E(\eta_{it}^{2} \mid \bWn) -  2\phi(L)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\E(\be \eta_{iT} \mid \bWn) \\
+&\quad+ \E((\phi(L)z_{iT})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}\phi(L^{*})z_{iT}\mid \bWn) \\
+&= \sigma_{\eta}^{2}-  2\sigma_{\eta}^{2}\phi(L)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT} \\
+&\quad+ \E(\tr((\phi(L)z_{iT})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}\phi(L^{*})z_{iT}\mid \bWn)\end{align*}
+The first equality follows by fixing $T$ we have $\E(\bep\eta_{iT} \mid \bWn) = [0\ \dots\ 0\ \sigma_{\eta}^{2}]$. We finally rearrange the final term
+\begin{align*}
+&=\sigma_{\eta}^{2}-  2\sigma_{\eta}^{2}\phi(L)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT} \\
+&\quad+ \E(\tr(\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}\phi(L^{*})z_{iT}(\phi(L)z_{iT})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\mid \bWn) \\
+&=\sigma_{\eta}^{2}-  2\sigma_{\eta}^{2}\phi(L)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT} \\
+&\quad+ \tr(\E(\be\be^{\prime} \mid \bWn) Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}\phi(L^{*})z_{iT}(\phi(L)z_{iT})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime} \\
+&= \sigma_{\eta}^{2}-2\phi(L)\sigma_{\eta} ^{2}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+\phi(1)^{2}\sigma^{2}\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\
+&= \sigma_{\eta}^{2}(1-2\phi(L)z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT}+\tr(\Omega Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}\phi(L^{*})z_{iT}(\phi(L)z_{iT})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}) \\ 
+&< \infty \end{align*}
 
 Then the results follow follow from the Khintchine's LLN as,
 
 \begin{itemize}
-\item $\phi(L)\ddot{\epsilon}_{iT}\phi(L')\ddot{\epsilon}_{iT}$ are iid by Assumption \ref{asmp:dat}
-\item $\E\mid \n \n \mid < \infty$
-\item $\E\mid z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \eta_{iT}\bWn)  \mid < \left(\E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn)\E(|\eta_{iT}^{2}| \mid \bWn) \right)^{1/2} $
+\item $\phi(L)\ddot{\epsilon}_{iT}\phi(L^{*})\ddot{\epsilon}_{iT}$ are iid by Assumption \ref{asmp:dat}
+\item $\E( | \n \n | \mid \bWn) < \infty$
+\item $\E(| z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be \eta_{iT} | \mid \bWn) < \left(\E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn)\E(|\eta_{iT}^{2}| \mid \bWn) \right)^{1/2} $
 \item $\E(|z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be\be^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{iT} | \mid \bWn) \leq \left(\E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn)\E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn)\right)^{1/2}$
 \end{itemize}
 
@@ -226,10 +233,12 @@ With
 
 \begin{align*}
 \E( |z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn) &= \E(|z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}\bZp\bZ(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\be|^{2} \bWn) \\
-&\leq ||z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}\bZp||^{2} \E(||z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}\bZp||^{2} \mid \bWn) \\
-&= \tr(z_{iT}(Z_{i}^{\prime}\bZ)^{-1}z_{iT}) \times \E(\tr(\be \bZ(\bZp\bZ)^{-1}\bZp\bep) \mid \bWn) \\
-&= L \E(\tr(\be\bep) \mid \bWn) = L \E( \sum_{t}^{T}\n \mid \bWn) < \infty 
+&\leq ||z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}\bZp||^{2} \E(||z_{iT}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}\bZp\be||^{2} \mid \bWn) \\
+&= \tr(z_{iT}(Z_{i}^{\prime}\bZ)^{-1}z_{iT}) \times \E(\tr(\bep \bZ(\bZp\bZ)^{-1}\bZp\be) \mid \bWn) \\
+&\leq L \E(\tr(\be\bep) \mid \bWn) = L \E( \sum_{t}^{T}\n \mid \bWn) < \infty 
 \end{align*}
+
+The final inequality follows as $\tr(\zp(\bZp\bZ)^{-1}\z) < \tr(\bZ(\bZp\bZ)^{-1}\bZp) = L$ and $\tr(\bep \bZ(\bZp\bZ)^{-1}\bZp\be) \leq \tr(\bep\be)$.
 
 \end{proof}
 
