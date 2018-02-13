@@ -1,19 +1,19 @@
-fGLS <- function(dat,n,t,a,W.alt,W.null){
-  # GLS var-cov matrix
-  Om <- diag(n) %x% VarCov(t,a)
-  C <-chol(solve(Om))
-  
+fGLS <- function(dat,n,t,a,C,W.alt,W.null,P.alt,P.null){
+
   nobs <- length(dat[,1])
   nreg <- ncol(W.alt)
   nrst <- nreg - ncol(W.null)
+  d <- nrst/(nobs-nreg)
   
-  P.null <- P(C%*%W.null)
-  P.alt <- P(C%*%W.alt)
-  e.null <- (C%*%dat[,1] - crossprod(P.null, C%*%dat[,1]))
-  e.alt  <- (C%*%dat[,1] - crossprod(P.alt,  C%*%dat[,1]))
+  Y.star <- C%*%dat[,1] 
+  X.star.null <- crossprod(P.null, C%*%dat[,1])
+  X.star.alt <- crossprod(P.alt,  C%*%dat[,1])
   
+  e.null <- (Y.star - X.star.null)
+  e.alt  <- (Y.star - X.star.alt)
   
-  fGLS.var <-  StatVar(dat,n,t,a,W.alt,W.null)
+  # this is where all the runtime loss is at these days
+  fGLS.var <-  StatVar(dat,n,t,a,nrst,d,C,W.alt,P.alt,P.null)
   
   return(sqrt(nrst/fGLS.var)*drop(((crossprod(e.null) - crossprod(e.alt))/nrst) / (crossprod(e.alt)/(nobs-nreg))-1))
 }

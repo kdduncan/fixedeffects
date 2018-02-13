@@ -1,5 +1,0 @@
-export(ekurtosis)
-export(gstat)
-export(fstat)
-export(nstat)
-export(AllStats)

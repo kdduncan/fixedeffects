@@ -1,0 +1,1 @@
+expInverse <- inverse(function (x) ExpValueAR.input(x), -.99, .99)

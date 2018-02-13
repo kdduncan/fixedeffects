@@ -1,20 +1,4 @@
-StatVarGLS <- function(dat,n,t,a,W.alt,W.null){
-  # GLS var-cov matrix
-  Om <- diag(n) %x% VarCov(t,a)
-  C <-chol(solve(Om))
-  
-  nobs <- length(dat[,1])
-  nreg <- ncol(W.alt)
-  nrst <- nreg - ncol(W.null)
-  d <- nrst/(nobs-nreg)
-  
-  P.null <- P(C%*%W.null)
-  P.alt <- P(C%*%W.alt)
-  e.alt  <- (C%*%dat[,1] - crossprod(P.alt,  C%*%dat[,1]))
-  e.ols <- (dat[,1]-crossprod(P(W.alt),dat[,1]))
-  sq.1 <- seq(t-1,n*t-1,t)
-  sq.2 <- seq(t,n*t,t)
-  arP <- e.ols[sq.2] - a*e.ols[sq.1]
+StatVarGLS <- function(n,t,a,nrst,d,C,W.alt,P.alt,P.null){
   
   A.s <- P.null-d*P.alt-d
   

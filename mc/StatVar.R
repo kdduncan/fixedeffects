@@ -1,28 +1,16 @@
-StatVar <- function(dat,n,t,a,W.alt,W.null){
-  # GLS var-cov matrix
-  Om <- diag(n) %x% VarCov(t,a)
-  C <-chol(solve(Om))
+StatVar <- function(n,t,a,nrst,d,C,W.alt,P.alt,P.null){
+  # FGLS var-cov matrix
   
-  nobs <- length(dat[,1])
-  nreg <- ncol(W.alt)
-  nrst <- nreg - ncol(W.null)
-  d <- nrst/(nobs-nreg)
-  
-  P.null <- P(C%*%W.null)
-  P.alt <- P(C%*%W.alt)
-  e.alt  <- (C%*%dat[,1] - crossprod(P.alt,  C%*%dat[,1]))
-  e.ols <- (dat[,1]-crossprod(P(W.alt),dat[,1]))
-  sq.1 <- seq(t-1,n*t-1,t)
-  sq.2 <- seq(t,n*t,t)
-  arP <- e.ols[sq.2] - a*e.ols[sq.1]
-  
+  # Numerator matrix
   A.s <- P.null-d*P.alt-d
   
+  #calculate omega's
   omega <- OmegaCalc(n,a,VarCov(t,a))
   
+  #calculate K's
   indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
   FourthMoments <- c(1:dim(indices)[1])
-  K <- c(1:dim(indices)[1])
+  
   
   sndM <- expand.grid(c(1:t),c(1:t))
   diagSum <- 0
@@ -42,6 +30,8 @@ StatVar <- function(dat,n,t,a,W.alt,W.null){
     FourthMoments[i] <- Fourth(indices[i,1],indices[i,2],indices[i,3],indices[i,4],1,3,a)*sum(A.s[cbind(sq.1,sq.2)]*A.s[cbind(sq.3,sq.4)])
   }
   
+  # this is the most inefficient process in the setup.
+  K <- c(1:dim(indices)[1])
   for(i in 1:dim(indices)[1]){
     K[i] <- 0
     for(j in 1:dim(indices)[1]){
