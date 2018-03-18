@@ -3,6 +3,8 @@ setwd("~/papers/fixedeffects")
 
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
 
+expInverse <- inverse(function (x) ExpValueAR.input(x), -.99, .99)
+
 require(aod)
 
 ExpValueAR.input <- ExpValueAR(t,Z)
