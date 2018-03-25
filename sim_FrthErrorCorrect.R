@@ -3,7 +3,7 @@ setwd("~/papers/fixedeffects")
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
 
 # number simulations for each proposed AR(1) process
-nsim <- 2500
+nsim <- 200
 
 n <- 750
 t <- 5
@@ -18,6 +18,8 @@ seq2<- seq(t,(n*t),by = t)
 aP.alt <- P.alt[,-seq1] - a*P.alt[,-seq2]
 MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
 
+phiT <- toeplitz(MA[1:t])
+phiT[lower.tri(phiT)] <- 0
 
 snd.mid <- 0
 snd.thrd <- matrix(0,t,t)
@@ -82,6 +84,9 @@ omega3 <- (1-1/(n*(t-length(a)))*4*om3.two+1/(n*(t-length(a)))*6*om3.three-1/(n*
 snd.est.term <- c(1:nsim)
 frth.est.term <- c(1:nsim)
 
+P.sym <- P(rep(1,t))
+omega.sym <- OmegaCalcSymmetric(n,t,a,P.sym)
+
 for(i in 1:nsim){
     dat <- dataGen(n,t,a,re)
     err.ols <- dat[,1]-crossprod(P(W.alt),dat[,1])
@@ -110,6 +115,8 @@ plot(density(frth.est.term))
 #mean(missed)
 
 #
-#jpeg("fourthMomentsfix.jpg")
+jpeg("fourthMomentsfix.jpg")
+plot(density(frth.est.term), main = "Fourth Moment Error Correction", sub = "Corrected")
+lines(density(frth.est.term.4))
 #hist(diff.total, main = "nsim = 850, n = 1000, a = 0.5, t = 3\n Fourth Moment")
-#dev.off()
+dev.off()

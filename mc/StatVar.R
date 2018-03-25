@@ -1,16 +1,9 @@
-StatVar <- function(n,t,a,nrst,d,C,W.alt,P.alt,P.null){
-  # FGLS var-cov matrix
+StatVar <- function(n,t,a,nrst,d,C,W.alt,P.alt,P.null, Snd, Frth){
+
+  A.s <- P.null+d*P.alt-d
   
-  # Numerator matrix
-  A.s <- P.null-d*P.alt-d
-  
-  #calculate omega's
-  omega <- OmegaCalc(n,a,VarCov(t,a))
-  
-  #calculate K's
   indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
-  FourthMoments <- c(1:dim(indices)[1])
-  
+  K <- c(1:dim(indices)[1])
   
   sndM <- expand.grid(c(1:t),c(1:t))
   diagSum <- 0
@@ -27,18 +20,13 @@ StatVar <- function(n,t,a,nrst,d,C,W.alt,P.alt,P.null){
     
     A.ts <- A.s[c(sq.1,sq.2)]
     A.uv <- A.s[c(sq.3,sq.4)]
-    FourthMoments[i] <- Fourth(indices[i,1],indices[i,2],indices[i,3],indices[i,4],1,3,a)*sum(A.s[cbind(sq.1,sq.2)]*A.s[cbind(sq.3,sq.4)])
-  }
-  
-  # this is the most inefficient process in the setup.
-  K <- c(1:dim(indices)[1])
-  for(i in 1:dim(indices)[1]){
+    
     K[i] <- 0
+    # I think this is wrong? I think I'm missing the sums.
     for(j in 1:dim(indices)[1]){
-      K[i] <- K[i]+(FourthMoments[j]*C[indices[i,1],indices[j,1]]*C[indices[i,2],indices[j,2]]*C[indices[i,3],indices[j,3]]*C[indices[i,4],indices[j,4]])
+      K[i] <- K[i]+(Fourth(indices[j,1],indices[j,2],indices[j,3],indices[j,4],Snd,Frth,a)*C[indices[i,1],indices[j,1]]*C[indices[i,2],indices[j,2]]*C[indices[i,3],indices[j,3]]*C[indices[i,4],indices[j,4]])*sum(A.s[cbind(sq.1,sq.2)]*A.s[cbind(sq.3,sq.4)])
     }
   }
-  
   
   return(nrst^{-1}*sum(K)-nrst^{-1}*(diagSum+2*sum((diag(n) %x% matrix(1,nrow = t, ncol = t))*A.s^2))+2*(1+d))
 }

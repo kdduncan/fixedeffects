@@ -1,11 +1,8 @@
 StatVarGLS <- function(n,t,a,nrst,d,C,W.alt,P.alt,P.null){
   
-  A.s <- P.null-d*P.alt-d
-  
-  omega <- OmegaCalc(n,a,VarCov(t,a))
+  A.s <- P.null+d*P.alt-d
   
   indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
-  FourthMoments <- c(1:dim(indices)[1])
   K <- c(1:dim(indices)[1])
   
   sndM <- expand.grid(c(1:t),c(1:t))
@@ -23,13 +20,11 @@ StatVarGLS <- function(n,t,a,nrst,d,C,W.alt,P.alt,P.null){
     
     A.ts <- A.s[c(sq.1,sq.2)]
     A.uv <- A.s[c(sq.3,sq.4)]
-    FourthMoments[i] <- Fourth(indices[i,1],indices[i,2],indices[i,3],indices[i,4],1,3,a)*sum(A.s[cbind(sq.1,sq.2)]*A.s[cbind(sq.3,sq.4)])
-  }
-  
-  for(i in 1:dim(indices)[1]){
+    
     K[i] <- 0
+    # I think this is wrong? I think I'm missing the sums.
     for(j in 1:dim(indices)[1]){
-      K[i] <- K[i]+(FourthMoments[j]*C[indices[i,1],indices[j,1]]*C[indices[i,2],indices[j,2]]*C[indices[i,3],indices[j,3]]*C[indices[i,4],indices[j,4]])
+      K[i] <- K[i]+(Fourth(indices[j,1],indices[j,2],indices[j,3],indices[j,4],1,3,a)*C[indices[i,1],indices[j,1]]*C[indices[i,2],indices[j,2]]*C[indices[i,3],indices[j,3]]*C[indices[i,4],indices[j,4]])*sum(A.s[cbind(sq.1,sq.2)]*A.s[cbind(sq.3,sq.4)])
     }
   }
   
