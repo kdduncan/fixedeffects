@@ -1,0 +1,142 @@
+\documentclass{beamer}
+
+
+\begin{document}
+
+\begin{frame}
+\frametitle{"Intuitive" Start}
+
+Let us have the simple model
+
+$$y_{i} = x_{i}^{\prime}\beta+e_{i}$$
+
+With $E(e_{i}^{2}) = \sigma^{2}$. We are interested in the hypothesis;
+
+$$H_{0}: R\beta = r$$
+
+With $R$ being $q \times K$, $\beta$ being $K \times 1$, and $r$ is $q \times 1$.
+\end{frame}
+
+\begin{frame}
+\frametitle{"Intuitive" Start pt II}
+Then, the Wald test takes the form,
+
+$$W = n(R\hat \beta - r)^{\prime}(R(X'\Sigma^{-1}X)^{-1}R^{\prime})^{-1}(R\hat \beta - r)$$
+
+As $n \to \infty$, and $q$ fixed, we know that $\sqrt(n)(R\hat \beta -r) \to N(0,V)$, such that the test statistic becomes $\chi_{q}^{2}$.
+
+But what happens if both $q$ and $n$ go to infinity jointly? 
+
+\end{frame}
+
+\begin{frame}
+\frametitle{"Intuitive" Start pt III}
+Let $\{ X_{i} \}_{i=1}^{q}$ and $\{ Y_{j} \}_{j =1}^{n}$ be independent Chi-sqquared samples. In both cases we know $E(X_{i}) = 1$, $Var(X_{i}) = 2$, and that $E(X_{i}^{2+\delta})$ moments exist. Then as $n,q \to \infty$
+
+\begin{align*} \sqrt{n}(\bar X_{i} - 1) &\to^{d} N(0,2) \\
+\sqrt{n}(\bar Y_{i} - 1) &\to^{d} N(0,2) \end{align*} 
+
+Define $g(x,y) = \frac{x}{y}$, such that $\triangledown g(x,y) = (1/y, -x/y^{2})$, and
+
+$$\sqrt{q}(g(\bar X, \bar Y)) - g(1,1)) \to^{d} N(0,4)$$
+
+But $g(\bar X, \bar Y) \sim F(q,n)$, so $\sqrt{q}(F-1) \to N(0,4)$ too.
+\end{frame}
+
+\begin{frame}
+\frametitle{"Intuitive" Start pt IV}
+
+Note, the above proof also states that
+
+$$\sqrt{q}(1/q \chi_{q}^{2} - q) \to N(0,2)$$
+
+This is the centered asymptotic distribution for the GLS Wald test directly. 
+
+The imposed variance correction for the $\Xi_{q}^{2}$ distribution as $q \to \infty$ might not be $2$ aymptotically under a variety of research design matrices. This can lead to either over or under rejection under a variety of situations.
+\end{frame}
+
+
+
+\begin{frame}
+\frametitle{"Intuitive" Start pt III}
+Let $\{ X_{i} \}_{i=1}^{q}$ be a sequence of independent Chi-squared random variables. Then $E(X_{i}) = 1$, $Var(X_{i}) = 2$, and that $E(X_{i}^{2+\delta})$ moments exist. Then as $n,q \to \infty$
+
+\begin{align*} \sqrt{n}(\bar X_{i} - 1) &\to^{d} N(0,2) \end{align*}
+
+So, asymptotically, we can construct a centered $\Chi_{q}^{2}$ test for $q,n \to \infty$
+\end{frame}
+
+\begin{frame}
+\frametitle{"Intuitive" Start pt IV}
+
+But this relies on a variety of issues, namely $\{ X_{i} \}_{i=1}^{n}$ is a sequence of independent Chi-squared random variables. If we have many fixed effects, we know that as $n \to \infty$, $T$ fixed implies that our precision on those parameters remained the same. So the regular centered Chi-squared test may no longer perform well.
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Some Meat to Our Bones}
+
+Let us assume our brave researcher is has the usual panel data model
+
+\begin{align*} y_{it} &= x_{it}^{\prime}\beta+z_{it}\gamma_{i}+e_{it}; i = 1,...,n \\
+E(e_{i}e_{i}^{\prime} \mid X_{i}, Z_{i}) &= \Sigma \end{align*}
+
+And is interested in hypothesis of the form
+
+\begin{equation}H_{0}: R_{n}[\beta\ \ganma] = r \end{equation}
+
+where $\gamma =  [\gamma_{1}\ \gamma_{2}\ ... \ \gamma_{n}]$
+
+Under this framework, as $n \to \infty$, the number of joint restrictions, $q$ increases to infinity as well
+\end{frame}
+
+\begin{frame}
+\frametitle{Meat on Our Bones pt II}
+
+Not only that, but we know that the regular Dummy OLS estimator for $\hat \gamma_{1}$ is unbiased but inconsistent. Asymptotic normality of these estimators asymptotically normal doesn't necessarily hold, and the centered Chi-squared distribution proposed above would have the wrong size.
+
+\end{frame}
+
+\begin{frame}
+
+Paper:
+
+\begin{enuemrate}
+\item Develops a test statistic that can be used in varying, fixed, coefficient panel data models with serial correlation
+\item We provide results for a general set of joint restrictions, $R_{n}$ that impose a stationary $AR(p)$ process on the error process
+\item ... and for the specific hypothesis of testing inclusion in a fixed number of groups with no parametric or stationary assumptions imposed on the errors
+\item I think I can extend this to fixed $n$ large $T$ panels with fixed heteroskedasticity across time periods and a stationary $AR(p)$ process. But I'm not sure if testing a large number of time dummy's is useful.
+\item Useful for when researchers have models where fixed effects carry economically meaningful weight, but small $T$ asymptotics make them impossible to generate point estimates
+\end{enuemrate}
+
+
+\end{frame}
+
+\begin{frame}
+\frametitle{BORING Formalities. FAKE assumptions}
+
+\begin{assumption}\label{asmp:independence}
+$\{(\bX\ \bZ),\ \be\}$ are iid across $i$. $\be$ is exogenous of $(\bX, \bZ)$. $\E(\bZ \mid \bX) = \E(\bZ)$.
+\end{assumption}
+
+
+\begin{assumption}\label{asmp:moments}
+$\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\ddot{X}_{i}^{\prime}\ddot{X}_{i}]) = K,\quad \rank(\E(\bZp\bZ)) = L$  and there exists a $\Delta$ such that $\E[x_{ith}^{4}] \leq \Delta < \infty$, and $\E[z_{ith}^{4}] \leq \Delta < \infty$.
+\end{assumption}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{BORING Hypothesis}
+
+Under the general null hypothesis, $R_{n}[\beta \gamma] = r$, we have to impose the following assumption.
+
+\begin{assumption}\label{asmp:errors}
+$\e = \e^{-\prime}\alpha+\eta_{it}$ where $\eta_{it}$ is strictly stationary in $t$ for each $i$, $\E[\eta_{it}^{2}] = \sigma_{\eta}^{2},\ \E[\eta_{it}\eta_{i\tau}] = 0$ for all $t \neq \tau$, $\E(\eta_{it}^{4+r}) < \infty$ for some $r > 0$, and the roots of $1-\alpha_{1}\xi-\alpha_{2}\xi^{2}-\dots-\alpha_{p}\xi^{p} = 0$ have modulous greater than 1. We also have $T > p/2$
+
+$$\E(\be \mid \bX\ \bZ) = 0,\ \E(\be\bep \mid \bX\ \bZ)  = \Gamma(\alpha)$$
+\end{assumption}
+
+\end{frame}
+
+\end{document}

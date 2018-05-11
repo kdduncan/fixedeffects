@@ -8,11 +8,6 @@ OmegaCalcSymmetric <- function(n,t,a,P.alt){
   seq2<- seq(t,(n*t),by = t)
   aP.alt <- P.alt[,-seq1]-a*P.alt[,-seq2]
   
-  # trying to edit the code to not need these anymore
-  # / make more general
-  pPZi <- solve(rep(1,t)%*%rep(1,t))%*%rep(1,t)
-  PZi <- P(rep(1,t))
-  
   # MA coefficients
   MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
   
