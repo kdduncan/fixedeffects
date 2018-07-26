@@ -261,42 +261,44 @@ Both of these theorems are very similar to existing results. Sequences of indepe
 
 \section{Generating a Feasible Test}
 
-However, this test statistic is infeasible as $\Sigma$ isn't known. A consistent estimator for $\Sn$ and $\E(\esf \mid \bWn)$ needs to be constructed in order to have a feasible GLS implementation. Assumption \ref{asmp:errors} provides some additional structure to the errors that allows for consistent estimation under the general linear restrictions imposed by Equation \ref{eq:null}. Later, we look at testing for the specific hypothesis of group assignment under the assumption of a fixed number of groups. This allows us to relax Assumption \ref{asmp:errors} to be fully non-stationary.
+This section of the paper develops methods for estimating $\Sigma$ and $\E(\esf \mid \bWn)$. We discuss two methods, the first is under a general $R$, and $\bZ$ that vary across individuals. Under this framework it suffices for the errors to be a mean zero, covariance stationary $AR(p)$ process. Under this framework we can estimate a structural variance covariance matrix at rate $o_{p}(n*(T-p))$. This structural assumption provides closed form solutions for the cross-product fourth moments $\E\sf \mid \bWn)$. Alternatively, if $\bZ$ is the same across individuals, under hypotheses where at least two individuals are assumed to have the same varying coefficients under the null, we develop a method that estimates a fully non-stationary variance-covariance matrix and resulting cross product fourth moments. This method has the downside of only being $o_{p}(n)$.
 
-We first show how to estimate the coefficients in the underlying $AR(p)$ coefficients. Estimation of these terms doesn't require knowing the moments of the error processes innovation structure. This method is a simple extension of \cite{Han:07}. Estimation of these terms then allows us to construct feasible estimates of the second and fourth moments of the $AR(p)$ error process using residuals from a first stage OLS regression.
+\subsection{General $R$, Varying $\bZ$}
 
+We first clarify our structural assumption on the errors DGP.
 
 \begin{assumption}\label{asmp:errors}
-$\e = \e^{-\prime}\alpha+\eta_{it}$ where $\eta_{it}$ is strictly stationary in $t$ for each $i$, $\E[\eta_{it}^{2}] = \sigma_{\eta}^{2},\ \E[\eta_{it}\eta_{i\tau}] = 0$ for all $t \neq \tau$, $\E(\eta_{it}^{4+r}) < \infty$ for some $r > 0$, and the roots of $1-\alpha_{1}\xi-\alpha_{2}\xi^{2}-\dots-\alpha_{p}\xi^{p} = 0$ have modulus greater than 1. We also have $T > p/2$
+$\e = \e^{-\prime}\alpha+\eta_{it}$ where $\eta_{it}$ is strictly stationary in $t$ for each $i$, $\E[\eta_{it}^{2}] = \sigma_{\eta}^{2},\ \E(\eta_{it}^{4}) = \mu_{4,\eta}, \ \E[\eta_{it}\eta_{i\tau}] = 0$ for all $t \neq \tau$, $\E(\eta_{it}^{4+r}) < \infty$ for some $r > 0$, and the roots of $1-\alpha_{1}\xi-\alpha_{2}\xi^{2}-\dots-\alpha_{p}\xi^{p} = 0$ have modulus greater than 1. We also have $T > p/2$ such that
 
 $$\E(\be \mid \bX\ \bZ) = 0,\ \E(\be\bep \mid \bX\ \bZ)  = \Gamma(\alpha)$$
+
+and $MA(\infty)$ representation,
+
+$$\e = \sum_{d=0}^{\infty}\psi_{d}\eta_{i(t-d)}$$
 \end{assumption}
 
+This assumption states that the errors follow a mean zero $AR(p)$ process, where the innovation process has $4+r$ moments. This assumption effectively states that the individual error process is "block homogeneous" in time.  We also know that there exists an invertible $MA(\infty)$ representation of each individual's error process with absolutely summable coefficients. The $AR(p)$'s innovation structure is assumed to be symmetric across individuals such that the variance-covariance matrix can be represented as a function of $\alpha$. 
 
-This assumption states that the errors follow a mean zero $AR(p)$ process, where the innovation process has $4+r$ moments. This assumption effectively states that the individual error process is "block homogeneous" in time.  We also know that there exists an invertible $MA(\infty)$ representation of each individual's error process with absolutely summable coefficients.. The $AR(p)$'s innovation structure is assumed to be symmetric across individuals such that $\E(\be\bep \mid \bX \bZ) = \Gamma(\alpha)$. 
+Generating a feasible test now takes on several steps. First is consistent estimation of $\alpha$. Then, consistent on that, we estimate $\sigma_{\eta}^{2}$ and $\mu_{4,\eta}$. Generating consistent estimators for the innovation's second and fourth moments along with $\alpha$ enable us to estimate $\Sigma$ and $\E(\esf \mid \bWn)$. Define the OLS estimator for $\alpha$ to be,
 
+\begin{equation} \hat \alpha = \left(\frac{1}{n(T-p)}\sum_{i=1}^{n}\sum_{t=p+1}^{T}\hat{\epsilon}_{it}^{-}\hat{\epsilon}_{it}^{-\prime}\right)^{-1}\left(\frac{1}{n(T-p)}\sum_{i}\sum_{t=p+1}^{T}\hat \epsilon_{it}^{-}\hat \epsilon_{it}\right) \end{equation}
 
-Define the OLS estimator for $\alpha$ to be,
+Where $\hat \epsilon_{it}^{-\prime} = [\hat \epsilon_{i(t-p)},\dots,\hat \epsilon_{i(t-1)}]$. Under these asymptotics, we can show $\hat \alpha \to^{p} \alpha_{T} = (\Gamma(\alpha)+\frac{1}{T-p}\Delta_{\Gamma}(\alpha))^{-1}(A(\alpha)+\frac{1}{T-p}\Delta_{A}(\alpha))$, with $A(\alpha) = [\gamma_{1}\ \dots\ \gamma_{p}]^{\prime}$, $\Delta_{\Gamma}$ is a $p \times p$ matrix with
 
-\begin{equation} \hat \alpha = \left(\frac{1}{n(T-p)}\sum_{i}\sum_{t=p+1}^{T}\hat{\epsilon}_{it}^{-}\hat{\epsilon}_{it}^{-\prime}\right)^{-1}\left(\frac{1}{n(T-p)}\sum_{i}\sum_{t=p+1}^{T}\hat \epsilon_{it}^{-}\hat \epsilon_{it}\right) \end{equation}
+\begin{align*}[\Delta_{\Gamma}(\alpha)]_{k,j} &= \tr(\Gamma(\alpha)\frac{1}{n}\sum_{i=1}^{n}\bZ(\bZp\bZ)^{-1}Z_{i,-k}^{\prime}Z_{i,-j}(\bZp\bZ)^{-1}\bZp) \\
+&-\tr(\Gamma_{-k}(\alpha)\frac{1}{n}\sum_{i=1}^{n}Z_{i,-j}(\bZp\bZ)^{-1}\bZp)-\tr(\Gamma_{-j}(\alpha)\frac{1}{n}\sum_{i=1}^{n}Z_{i,-k}(\bZp\bZ)^{-1}\bZp)\end{align*}
 
-Where $\hat \epsilon_{it}^{-\prime} = [\hat \epsilon_{i(t-p)},\dots,\hat \epsilon_{i(t-1)}]$. Define $\E(\epsilon_{it}\epsilon)]$. Under these asymptotics, we can show $\hat \alpha \to^{p} \alpha_{T} = (\Gamma(\alpha)+\frac{1}{T-p}\Delta_{\Gamma}(\alpha))^{-1}(A(\alpha)+\frac{1}{T-p}\Delta_{A}(\alpha))$, with $A(\alpha) = [\gamma_{1}\ \dots\ \gamma_{p}]^{\prime}$, $\Delta_{\Gamma}$ is a $p x p$ matrix with
+and $\Delta_{A}(\alpha)$ is a $p \times 1$ matrix with
 
-\begin{equation}[\Delta_{\Gamma}(\alpha)]_{i,j} = \end{equation}
+\begin{align*}[\Delta_{A}(\alpha)]_{i,1} &= \tr(\Gamma(\alpha)\frac{1}{n}\sum_{i=1}^{n}\bZ(\bZp\bZ)^{-1}Z_{i,-k}^{\prime}Z_{i,-0}(\bZp\bZ)^{-1}\bZp) \\
+&-\tr(\Gamma_{-k}(\alpha)\frac{1}{n}\sum_{i=1}^{n}Z_{i,-0}(\bZp\bZ)^{-1}\bZp)-\tr(\Gamma_{-0}(\alpha)\frac{1}{n}\sum_{i=1}^{n}Z_{i,-k}(\bZp\bZ)^{-1}\bZp)
+\end{align*}
 
-and $\Delta_{A}(\alpha)$ is a $p x p$ matrix with
-
-\begin{equation}[\Delta_{A}(\alpha)]_{i,j} = 
-\end{equation}
-
-Note that this implies that for sufficiently large $n$, if $\alpha_{T}(\alpha)$ is invertible, we can suggest the natural estimator
+with $\Gamma_{-k}(\alpha) = \E(\be\bekp \mid \bWn)$, $\bekp = [\boldsymbol{\epsilon}_{i(p+1-k)},\ \boldsymbol{\epsilon}_{i(p+2-k)},\dots,\ \boldsymbol{\epsilon}_{i(T-k)}]$, and $Z_{i,-k}$ defined equivalently. Note that this implies that for sufficiently large $n$, if $\alpha_{T}(\alpha)$ is invertible, we can suggest the natural estimator
 
 \begin{equation}\hat \alpha^{\infty} = \alpha_{T}^{-1}(\hat \alpha) \end{equation}
 
-This is the same estimator suggested in \cite{Han:07}, and our change in the design matrix leads to a mostly notational change in their proofs. Crucially, we get,
-
-
-
+This is the same estimator suggested in \cite{Han:07}, and our change in the design matrix leads to a mostly notational change in their proofs (see Technical Appendix).
 
 \begin{proposition}
 Suppose $\alpha_{T}(\alpha)$ is continuously differentiable in $\alpha$ and that the derivative matrix of $\alpha_{T}(\alpha)$ in $\alpha$, $H = D\alpha_{T}(\alpha)$, is invertible for all $\alpha$ such that Assumption \ref{asmp:errors} is satisfied, and $D\alpha_{T}(\alpha)$ is the derivative matrix of $\alpha_{T}(\alpha)$ in $\alpha$ . Then, $\hat \alpha^{\infty}-\alpha \to^{p} 0$ and 
@@ -305,66 +307,73 @@ Suppose $\alpha_{T}(\alpha)$ is continuously differentiable in $\alpha$ and that
 
 where $\chi = N(0,\Xi_{T})$, and
 
-$$\Xi_{t} = \E[\sum_{t_{1} = p+1}^{T}\sum_{t_{2} = p+1}^{T}\ddot{\epsilon}_{it_{1}}\ddot{\mu}_{it_{1}}\ddot{\mu}_{it_{2}}\ddot{\epsilon_{it_{2}}}]$$
+$$\Xi_{T} = \E[\sum_{t_{1} = p+1}^{T}\sum_{t_{2} = p+1}^{T}\ddot{\epsilon}_{it_{1}}\ddot{\mu}_{it_{1}}\ddot{\mu}_{it_{2}}\ddot{\epsilon_{it_{2}}}]$$
 
 and
 
 $$\ddot{\mu_{it}} = \ddot{\epsilon}_{it}-\ddot{\epsilon}_{it}^{-\prime}\alpha_{T}(\alpha)$$
 \end{proposition}
 
+This iteration estimator provides consistent estimation of $\alpha$. We now show that under Assumption \ref{asmp:errors} we can estimate $\Sigma$ and $\E(\esf \mid \bWn)$ through estimation of $\sigma_{\eta}^{2}$ and $\mu_{4,\eta}$. Define $\hat \phi(L) = 1-\hat \alpha_{1}L-\dots-\hat \alpha_{p}L^{p}$. Using this we have,
 
-\begin{definition}
+
+\begin{lemma}\label{prop:cpfm}
+Let Assumption \ref{asmp:errors} hold. Then, for any $t$, and $j,k,l \in \mathbb{Z}$ we have
+
 \begin{align*}
-\Gamma_{-k}(\alpha) &= \E(\be\bekp) \\
-\bekp &= [\boldsymbol{\epsilon}_{i(p+1-k)},\ \boldsymbol{\epsilon}_{i(p+2-k)},\dots,\ \boldsymbol{\epsilon}_{i(T-k)}]
+\E(\e\epsilon_{i(t-s)}) &= \sigma^{2}\sum_{d=0}^{\infty}\psi_{d}\psi_{d+s}
 \end{align*}
 
-Where $\Gamma_{-k}$ is $T \times (T-p-1)$ and $\bekp$ is $1 \times (T-p-1)$
-\end{definition}
+and
+
+\begin{align*}\label{eq:rslt} \E(\e\epsilon_{i(t-i)}\epsilon_{i(t-j)}\epsilon_{i(t-k)})  &=  \mu_{4,\eta}\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
+&\quad-\sigma_{\eta}^{4}\sum_{d=0}^{\infty}(\psi_{d+|k|}\psi_{d+|j-i|}\psi_{d}^{2}+\psi_{d+|j|}\psi_{d+|k-i|}\psi_{d}^{2}+\psi_{d+|i|}\psi_{d+|k-j|}\psi_{d}^{2}) \\
+&\quad+\sigma_{\eta}^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d}+\sigma_{\eta}^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma_{\eta}^{4}\sum_{d=0}^{\infty}\sum_{b \neq d}^{\infty}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \end{align*}
+\end{lemma}
+
+The first result is standard, and part of most traditional time series texts. The later can be extracted under some tedious algebra. In cases where there is no serial correlation, the result trivially becomes $\mu_{4,\eta}$, which becomes the fourth moment of $\e$. This characterizes the fourth moments of any stationary $AR(p)$ process. Using the later result, we can estimate $\E(\esf \mid \bWn)$ using the following Lemma.
 
 
 
-Now define $\hat \phi(L) = 1-\hat \alpha_{1}L-\dots-\hat \alpha_{p}L^{p}$. Using this we have,
-
-\begin{proposition}\label{prop:2nd}
+\begin{lemma}\label{lem:crossprod}
 Let the assumptions hold. Then,
 
-\begin{align*} &(n(T-p))^{-1}\sum_{i}\sum_{t > p}\hat \phi(L)\hat{\epsilon}_{it}\hat \phi(L')\hat{\epsilon}_{it}/\omega_{1} \to^{p} \sigma_{e}^{2} \\
-&\omega_{1} = (1-2\frac{\sum_{i, t > p}(\hat \phi(L)z_{it}^{\prime})(Z_{i}^{\prime}Z_{i})^{-1}\bZp\hat{\boldsymbol{\psi}}_{t}^{\prime}}{n(T-p)}+\tr(\hat \Omega \frac{\sum_{i, t > p}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}(\phi(L)z_{it})(\phi(L^{\prime})z_{it})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}}{n(T-p)})\end{align*}
+\begin{equation} \E(\esf \mid \bWn) = \sum_{e,d,f,g}\E(\epsilon_{ie}\epsilon_{id}\epsilon_{if}\epsilon_{ig} \mid \bWn)C_{i(T-1)+t,e}C_{i(T-1)+s,d}C_{i(T-1)+u,f}C_{i(T-1)+v,g} \end{equation}
+\end{lemma}
 
-with $\hat{\boldsymbol{\psi}}_{t} =[ \hat\psi_{1-t} \dots \hat\psi_{T-t} ]$, and $\hat\psi_{-j} = 0\ \forall\ j > 0$. Under the null, then we can use the residuals from the restricted model $\hat \epsilon_{0,it}$ and $\psi(L)(P_{\Cnp\bWnp,ii,t}-P_{\Cnp\bWnp,ii,t}^{*}$ replaces $(\phi(L^{\prime})z_{it})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime})$.
+If we can estimate $\alpha$ and $\sigma_{\eta}^{2}$ we can consistently estimate $\Sigma$, and by extension, $C$. Similarly, Lemma \ref{prop:cpfm} enables allows us to estimate our cross product fourth moments if we're able to identify $\mu_{4,\eta}$. By combining all these moving parts, we're able to generate feasible versions of our proposed test statistics. Thankfully relatively established methods have been developed that allow for tractable analytical corrections.
 
+\begin{proposition}\label{prop:2nd}
+Let the assumptions hold. Define, $P_{Z_{i},st}^{L} = \phi(L)P_{Z_{i},st} = (\phi(L^{\prime})z_{it})^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}z_{is})$. Then,
 
+\begin{align*} &(n(T-p))^{-1}\sum_{i}\sum_{t > p}\hat \phi(L)\hat{\epsilon}_{it}\hat \phi(L')\hat{\epsilon}_{it}/\omega_{1} \to^{p} \sigma_{\eta}^{2} \\
+&\omega_{1} = (1-2\frac{\sum_{i, t > p}\sum_{s}P_{Z_{i},st}^{L}\hat \psi_{t-s}}{n(T-p)}+\frac{\sum_{i, t > p}\sum_{s,u}P_{Z_{i},st}^{L}P_{Z_{i},ut}^{L}\hat \sigma_{us}}{n(T-p)})\end{align*}
+
+where $\hat\psi_{-j} = 0\ \forall\ j > 0$. Under the null, then we can use the residuals from the restricted model $\hat \epsilon_{0,it}$ and $P_{\Cnp\bWnp,ii,st}^{L}-P_{\Cnp\bWnp,ii,st}^{L*}$ replaces $P_{Z_{i},st}^{L}$.
 \end{proposition}
 
-Proposition \ref{prop:2nd} implies that the OLS residuals need an analytical correction in the limit to recover a deeper population parameter, in this case the second moment of the underlying $AR(p)$ process. A similar method can be used to create a correction for the fourth moments.
+Proposition \ref{prop:2nd} implies that the OLS residuals need an analytical correction in the limit to recover a deeper population parameter, in this case the second moment of the underlying $AR(p)$ process. Under both the alternative and null, we know an analytical correction exists. Again, we are careful here to denote that under the null $q$ can be increasing in a way to make the total number of regressors still be non-negligible to the sample size in the limit. Under this framework the correction will still be needed. As noted in \cite{Cal:11}, the null usually has fewer parameters and thus is the preferred method for estimating the sample moments. A similar method can be used to create a correction for the fourth moments.
 
 \begin{proposition}\label{lem:fourthmoment}
 Let the assumptions hold. Then,
 
 \begin{align*}
-&(n(T-p))^{-1}\sum_{i}\sum_{t>p}(\hat\phi(L)\hat \epsilon_{it}\hat\phi(L)\hat \epsilon_{it}\hat\phi(L)\hat \epsilon_{it}\hat\phi(L)\hat \epsilon_{it}-(\hat \sigma^{2})^{2}\omega_{1})/\omega_{2} \to^{p} \mu_{4,e} \\
-\omega_{2} &= \frac{1}{n(T-p)}\sum_{i,t>p}(6\sum_{s,u}P_{ts}P_{tu}(\sum_{d=0}^{\infty}\hat\psi_{d}\hat\psi_{d+|s-u|}-\hat\psi_{u-t}\hat\psi_{|u-t|+|s-u|}) \\
-&\quad\quad\quad-4\sum_{s,u,v}P_{ts}P_{tur}P_{tv}(\hat\psi_{s-t}\sum_{d=0}^{\infty}\hat\psi_{d}\hat\psi_{|u-v|+f}+\hat\psi_{u-t}\sum_{d=0}^{\infty}\hat\psi_{d}\hat\psi_{|s-v|+d}+\hat\psi_{v-t}\sum_{d=0}^{\infty}\hat\psi_{d}\hat\psi_{|u-s|+d}-3\hat\psi_{v-t}\hat\psi_{u-t}\hat\psi_{s-t}) \\
-\omega_{3} &= \frac{1}{n(T-p)}\sum_{i,t>p}(1 -4\sum_{s}\hat\psi_{s-t}P_{ts}+6\sum_{s,u}P_{ts}P_{tu}\hat\psi_{u-t}\hat\psi_{|u-t|+|s-u|} \\
-&\quad\quad\quad-4\sum_{s,u,v}\hat\psi_{v-t}\hat\psi_{u-t}\hat\psi_{s-t}P_{ts}P_{tu}P_{tv}+\sum_{s,u,v,w}\hat\pi_{1,suvw})
+&(n(T-p))^{-1}\sum_{i}\sum_{t>p}(\hat\phi(L)\hat \epsilon_{it}\hat\phi(L)\hat \epsilon_{it}\hat\phi(L)\hat \epsilon_{it}\hat\phi(L)\hat \epsilon_{it}-(\hat \sigma^{2})^{2}\omega_{1})/\omega_{2} \to^{p} \mu_{4,\eta} \\
+\omega_{2} &= \frac{1}{n(T-p)}\sum_{i,t>p}(6\sum_{s,u}P_{Z_{i},ts}^{L}P_{Z_{i},tu}^{L}(\sum_{d=0}^{\infty}\hat\psi_{d}\hat\psi_{d+|s-u|}-\hat\psi_{u-t}\hat\psi_{s-t}) \\
+&\quad\quad\quad-4\sum_{s,u,v}P_{Z_{i},ts}^{L}P_{Z_{i},tu}^{L}P_{Z_{i},tv}^{L}(\hat\psi_{s-t}\sum_{d=0}^{\infty}\hat\psi_{d}\hat\psi_{d+|u-v|}+\hat\psi_{u-t}\sum_{d=0}^{\infty}\hat\psi_{d}\hat\psi_{|s-v|+d}+\hat\psi_{v-t}\sum_{d=0}^{\infty}\hat\psi_{d}\hat\psi_{|u-s|+d}-3\hat\psi_{v-t}\hat\psi_{u-t}\hat\psi_{s-t}) \\
+\omega_{3} &= \frac{1}{n(T-p)}\sum_{i,t>p}(1 -4\sum_{s}\hat\psi_{s-t}P_{Z_{i},ts}^{L}+6\sum_{s,u}P_{Z_{i},ts}^{L}P_{Z_{i},tu}^{L}\hat\psi_{u-t}\hat\psi_{|u-t|+|s-u|} \\
+&\quad\quad\quad-4\sum_{s,u,v}\hat\psi_{v-t}\hat\psi_{u-t}\hat\psi_{s-t}P_{Z_{i},ts}^{L}P_{Z_{i},tu}^{L}P_{Z_{i},tv}^{L}+\sum_{s,u,v,w}\hat\psi_{v-t}\hat\psi_{u-t}\hat\psi_{s-t}\hat\psi_{w-t}P_{Z_{i},ts}^{L}P_{Z_{i},tu}^{L}P_{Z_{i},tv}^{L}P_{Z_{i},tw}^{L})
 \end{align*}
 
-Where $P_{ts} = \hat\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}^{\prime}$ and $\hat\psi_{-j} = 0\ \forall\ j > 0$. $\hat \pi_{1,suvw} = $. Under the null, then we can use the residuals from the restricted model $\hat \epsilon_{0,it}$ and $...$ replaces $...$
+With $\hat\psi_{-j} = 0\ \forall\ j > 0$. Under the null, then we can use the residuals from the restricted model $\hat \epsilon_{0,it}$ and $P_{\Cnp\bWnp,ii,st}^{L}-P_{\Cnp\bWnp,ii,st}^{L*}$ replaces $P_{Z_{i},st}^{L}$
 \end{proposition}
 
-These estimators both follow standard procedures and arguments in the literature. A main concern is the amount of data required to generate actual convergence. In practice $n \approx 800$ seems to generate strong convergence properties even for very short panels, where $t = 3$. A main concern of increasing the panel length is that the run time to calculate the analytic correction is $O(n(t-p)4^t)$, and can be quite cumbersome for even reasonable panel lengths. At $t = 10$, there are $10000$ different permutations that need to be computed for the fourth moment. This generates very large run times in Monte Carlo estimation to establish size and power tests. More reasonable representations can be found by fixing $t = T$, where the run time falls to $O(n)$, but more crucially becomes simple means times coefficients from the $MA(\infty)$ representation of the $AR(p)$ process. This has the downside of throwing away large amounts of data, and weakens the the estimator, but makes simulation run time significantly faster.
+These estimators both follow standard procedures and arguments in the literature. A main concern is the amount of data required to generate actual convergence. Combining these results motivate a feasible GLS test statistic.
 
-Combining these results motivate a feasible GLS test statistic. In particularly, for sufficiently large $n$, we have
+\subsection{Shared $\bZ$ with Group Varying Coefficients}
 
-\begin{theorem}
-
-
-\end{theorem}
-
-\section{Unrestricted Variance-Covariance Estimation}
-
-One of the major downsides of this estimation method is that it imposes a parametric form of the distribution of errors. In general we require that the variance covariance matrix remains identical across individuals, since our method crucially relies on summing information across increasingly many individuals. Considerable gains could be made if the method could be extended to a general unconstrained variance covariance matrix. Specifically, this implies that each term in $\E(\be\bep) = \Omega$ is allowed to vary, with not requirements for stationarity of the errors. When we impose a general set of restrictions $R$, even in the most simple case we cannot extend the methods used above. However, by restricting our focus to models where the set of coefficients are fixed, or predetermined, for every individual in the sample, and we are testing a set of hypothesis that match each individual into a fixed number of groups, $G$, we can us assumptions under the null to estimate an unconstrained variance-covariance matrix.
+One of the major downsides of this estimation method is that it imposes a parametric form of the distribution of errors. In general we require that the variance covariance matrix remains identical across individuals, since our method relies on summing information across individuals. Considerable gains could be made if the method could be extended to a general unconstrained variance covariance matrix. Specifically, this implies that each term in $\E(\be\bep) = \Omega$ is allowed to vary, with not requirements for stationarity of the errors. When we impose a general set of restrictions $R$ we cannot extend the methods used above. However, by restricting our focus to models where the set of regressors is fixed, or predetermined, for every individual in the sample, and we are testing a set of hypothesis that claim at least two individuals lie into some group, $g = 1,\dots,G_{n}$, we can us assumptions under the null to estimate an unconstrained variance-covariance matrix.
 
 \begin{assumption}\label{asmp:uninverstible}
 Let the data be generated by Equation (\ref{eq:data}). We then make the following assumptions,
@@ -372,50 +381,48 @@ Let the data be generated by Equation (\ref{eq:data}). We then make the followin
 \begin{enumerate}[(a)]
 \item $\E(\e \mid \bWn ) = 0$, $\E(\be\bep \mid \bWn) = \Omega\quad \forall i$, $\E(\be\bejp \mid \bWn) = \mathbf{0} \quad \forall j \neq i$, $\E(\ben \ben^{\prime} \mid \bWn) = I_{n} \otimes \Omega$ is positive definite, where the $t,s$ term is denoted $\sigma_{t,s}^{2}$. There exists an $r > 0$ such that $\E(|\e|^{4+r}) < \infty$ for all $i,t$.
 \item $\{\bX,, \be\}_{i=1}^{n}$ are i.i.d. $\bZ$ is non-stochastic and shared across everyone in the sample.
-\item  $\rank(\sum_{t=1}^{T}\E[\dx\dx']) = \rank(\E[\dX\dX']) = K$ and $\rank(\bZp\bZ) = L, \forall i$. Moreover, $n^{-1}\sum_{i}X_{i}^{\prime}X_{i}$ and $n^{-1}\sum_{i}Z_{i}^{\prime}Z_{i}$ are positive definite.
+\item  $\rank(\sum_{t=1}^{T}\E[\dx\dx']) = \rank(\E[\dX\dX']) = K$ and $\rank(\bZp\bZ) = L, \forall i$.
 \item There exists a $\Delta$ such that $\E[\xh^{4}] \leq \Delta < \infty$.
-\item For all $n$, there exist a fixed number of groups $G$, where $g_{i}$ denotes the group assignment of individual $i$. Group size is denoted $n_{g}$ and grows at the same rate across all $g$.
+\item For all $n$, there exist a number of groups $G_{n}$, where $g_{i}$ denotes the group assignment of individual $i$, such that group size is denoted $n_{g}$. As $n \to \infty$, $\sum_{g}n_{g} \to \infty$.
 \end{enumerate}
 \end{assumption}
 
-Now we reassert the equation,
+Now we can think of the null as assuming the individual's DGP is the equation,
 
-\begin{equation} \y = \xp\beta+\zp\g+\e \end{equation}
+\begin{equation} y_{igt} = \xp\beta+\zp\gamma_{g}+\e \end{equation}
 
 Now we are interesting in specific hypotheses such that,
 
-\begin{equation} \g = g_{g_{i}} \forall i \end{equation}
+\begin{equation} \g = \gamma_{g} \forall \forall i \end{equation}
 
 That is, for all individual, their individual varying regressors are actually the same as some deterministic grouping mechanism.  Under this null, note that
 
 \begin{equation} \y - \xp\beta - y_{jt} - x_{jt}^{\prime}\beta =^{H_{0}} \epsilon_{It}-\epsilon_{jt} \end{equation}
-
-This has several useful properties.
+Since $\z$ is the same across individuals, and $\g$ is the same for everyone in a particular group. Note here that our hypothesis cannot separate out two-way, i.e. individual and group, fixed effects under this regime. This has several useful properties.
 
 \begin{align*} 
 \E(\epsilon_{it} - \epsilon_{jt} \mid \bWn) &= 0 \\
 \Var(\epsilon_{it} -\epsilon_{jt} \mid \bWn) &= 2\sigma_{tt} \\
 \Cov( \epsilon_{it} -\epsilon_{jt},\epsilon_{is} -\epsilon_{js} \mid \bWn) &= 2\sigma_{ts} \\
-\E(( \epsilon_{it} -\epsilon_{jt})(\epsilon_{is} -\epsilon_{js})(\epsilon_{iu} -\epsilon_{ju})(\epsilon_{iv} -\epsilon_{jv}) \mid \bWn) &= \E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)+ \sigma_{t,s}\sigma_{u,v}+\sigma_{t,u}\sigma_{s,v}+\sigma_{t,v}\sigma_{s,u}\\
-&+\sigma_{t,v}\sigma_{s,u}+\sigma_{t,u}\sigma_{s,v}+\sigma_{t,s}\sigma_{u,v}+\E(\epsilon_{jt}\epsilon_{js}\epsilon_{ju}\epsilon_{jv} \mid \bWn) \\
-&= 2(\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)+ \sigma_{t,s}\sigma_{u,v}+\sigma_{t,u}\sigma_{s,v}+\sigma_{t,v}\sigma_{s,u})
+\E(( \epsilon_{it} -\epsilon_{jt})(\epsilon_{is} -\epsilon_{js})(\epsilon_{iu} -\epsilon_{ju})(\epsilon_{iv} -\epsilon_{jv}) \mid \bWn) &= (\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)+ \sigma_{t,s}\sigma_{u,v}+\sigma_{t,u}\sigma_{s,v}+\sigma_{t,v}\sigma_{s,u})
 \end{align*}
 
 This result motivates two types of estimator. The first is to match every individual in a group with every other member. Each group is $n_{g}$ and gives rise to $G\left(\begin{array}{c} n_{g} \\ 2 \end{array}\right)$ combinations, where we assume group size is the same across individuals. Then, taking $n_{g} \to \infty$ becomes the relevant asymptotic. The downside of this estimator is that it is highly sensitive to where outliers are in the sequence. The second natural estimator is a bootstrap. By creating $\lfloor n/2 \rfloor$ pairs, independence is induced and a regular weak law of large numbers can be applied. The downside is that fourth moments are particularly data hungry, and while the estimators are still converging in probability at rate $n$, it still happens much more slower due to cutting the sample in half. 
 
 \begin{proposition}
-Let assumptions \ref{asmp:uninverstible} hold. Then,
+Let assumptions \ref{asmp:uninverstible} hold. Then as $\sum_{g} n_{g} \to \infty$
 
 \begin{align*}
-\frac{1}{2G}\left(\begin{array}{c} n_{g} \\ 2 \end{array}\right)^{-1}\sum_{g=1}^{G}\sum_{i}\sum_{i <j}(\hat\epsilon_{it} - \hat\epsilon_{jt})(\hat\epsilon_{is} - \hat\epsilon_{js}) &\to^{p} \sigma_{t,s} \\
-\frac{1}{2G}\left(\begin{array}{c} n_{g} \\ 2 \end{array}\right)^{-1}\sum_{g=1}^{G}\sum_{i}\sum_{i < j}(\hat\epsilon_{it} - \hat\epsilon_{jt})(\hat\epsilon_{is} - \hat\epsilon_{js})(\hat\epsilon_{iu} - \hat\epsilon_{ju})(\hat\epsilon_{iv} - \hat\epsilon_{jv}) &\to^{p} 2(\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)+ \sigma_{t,s}\sigma_{u,v}+\sigma_{t,u}\sigma_{s,v}+\sigma_{t,v}\sigma_{s,u})
+\left(2\sum_{g}\begin{array}{c} n_{g} \\ 2 \end{array}\right)^{-1}\sum_{g=1}^{G}\sum_{i}\sum_{i <j}(\hat\epsilon_{it} - \hat\epsilon_{jt})(\hat\epsilon_{is} - \hat\epsilon_{js}) &\to^{p} \sigma_{t,s} \\
+\left(2\sum_{g}\begin{array}{c} n_{g} \\ 2 \end{array}\right)^{-1}\sum_{g=1}^{G}\sum_{i}\sum_{i < j}(\hat\epsilon_{it} - \hat\epsilon_{jt})(\hat\epsilon_{is} - \hat\epsilon_{js})(\hat\epsilon_{iu} - \hat\epsilon_{ju})(\hat\epsilon_{iv} - \hat\epsilon_{jv}) \\
+\quad-(\hat\sigma_{t,s}\hat\sigma_{u,v}+\hat\sigma_{t,u}\hat\sigma_{s,v}+\hat\sigma_{t,v}\hat\sigma_{s,u}) &\to^{p} (\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)
 \end{align*}
 \end{proposition}
 
 The alternative approach is a bootstrapped estimator. This induces independence by cutting the sample in half. Naturally this leads to significantly slower convergence rates, but doesn't have some of the undesirable properties of the all-matching estimator.
 
 \begin{proposition}
-Let $\zeta = [(\zeta_{1_{1}}, \zeta_{1_{2}}), \dots, (\zeta_{\lfloor n/2 \rfloor_{1}}, \zeta_{\lfloor n/2 \rfloor_{2}})]$ denote a bootstrapped index pairing. Then
+Let assumptions \ref{asmp:uninverstible} hold. Define $\zeta = [(\zeta_{1_{1}}, \zeta_{1_{2}}), \dots, (\zeta_{\lfloor n/2 \rfloor_{1}}, \zeta_{\lfloor n/2 \rfloor_{2}})]$ to be a bootstrapped index such that $\hat\epsilon_{\zeta_{i_{1}}t} - \hat\epsilon_{\zeta_{i_{2}}t}$ denote a series of iid bootstrapped random variables. Then
 
 \begin{equation}\left( \lfloor n/2 \rfloor\right)^{-1}\sum_{\zeta}(\hat\epsilon_{\zeta_{i_{1}}t} - \hat\epsilon_{\zeta_{i_{2}}t})(\hat\epsilon_{\zeta_{i_{1}}s} - \hat\epsilon_{\zeta_{i_{2}}s}) \to^{p} \sigma_{t,s} \end{equation}
 
@@ -435,7 +442,8 @@ Consistent with the Weighted Least Squares and F-test literature, we can show fi
 We now want to explore the asymptotic behavior of the test. There are a variety of different proposed tests. The main counterpoint to our test is to use the FGLS Wald Test. The canonical null we use as the data generating process is
 
 $$y_{it} = \epsilon_{it}$$
-Where $\epsilon_{it}$ follows some $AR(p)$ process. Generally, we test an $AR(1)$ with values $-.75,-5,.1,.5,9$, and several different innovation structures. We then estimate the model
+
+Where $\epsilon_{it}$ follows some $AR(p)$ process. Generally, we test an $AR(1)$ with values $-.75,-5,.1,.5,9$, and several different innovation structures, including a normal distribution, a students t-distribution with degrees of freedom $8$, and $15$, and a centered exponential distribution.\footnote{Of note, as we get into heavier tailed distributions our methods become quite data intensive, and the "feasible" term increasingly hard to meet.} We also vary $n = 500,\ 1000,\ 2000$, and $t = 2,3,5$. A main concern of increasing the panel length is that the run time to calculate the analytic correction is $O(n(t-p)4^t)$, and can be quite cumbersome for even reasonable panel lengths. At $t = 10$, there are $10000$ different permutations that need to be computed for the fourth moment. This generates very large run times in Monte Carlo estimation to establish size and power tests, so we tend to avoid "medium $T$" framework. We then estimate the model
 
 $$y_{it} = \mu_{i} + \epsilon_{it}$$
 
@@ -445,11 +453,14 @@ $$y_{it} = \mu + \epsilon_{it}$$
 
 Under our asymptotics, as $n \to \infty$, $\hat \mu \to 0$ under the null.  Note, this is the same hypothesis we talk about with group assignment, under the assumption that every individual's fixed effect is equal to the OLS intercept. There are several questions here.
 
+In practice $n \approx 800$ seems to generate strong convergence properties even for very short panels, where $t = 3$. A main concern of increasing the panel length is that the run time to calculate the analytic correction is $O(n(t-p)4^t)$, and can be quite cumbersome for even reasonable panel lengths. At $t = 10$, there are $10000$ different permutations that need to be computed for the fourth moment. This generates very large run times in Monte Carlo estimation to establish size and power tests. More reasonable representations can be found by fixing $t = T$, where the run time falls to $O(n)$, but more crucially becomes simple means times coefficients from the $MA(\infty)$ representation of the $AR(p)$ process. This has the downside of throwing away large amounts of data, and weakens the the estimator, but makes simulation run time significantly faster.
+
 \begin{enumerate}
 \item Under our model, all three estimators for the variance-covariance and cross product fourth moments is consistent. If the researcher believes the true DGP follows an $AR(p)$ process, is our fully analytic correction superior then the matched-pairs estimator?
 \item How does the FGLS estimator compare to a naive Wald test that doesn't control for the increasing number of parameters and the infeasible GLS test?
 \end{enumerate}
 
+\subsection{Recovering $\Sigma$ and $\E(\esf \mid \bWn)$}
 \begin{center}
 \includegraphics[width=0.5\textwidth]{secondMomentsCompar.png}
 \end{center}
@@ -458,12 +469,15 @@ Under our asymptotics, as $n \to \infty$, $\hat \mu \to 0$ under the null.  Note
 \includegraphics[width=0.5\textwidth]{fourthMomentsfix.jpg}
 \end{center}
 
+\subsection{Test Statistic Size and Power}
+
 \section{Applications}
 
 \section{Conclusion}
 
 \bibliography{bibliography}
 
+\pagebreak
 \section{Technical Appendix}
 
 \subsection{Fixed Effect Estimation Lemmas}
@@ -523,20 +537,6 @@ Define $\tilde{e}_{it}$ to be the residual from least squares regression, i.e. $
 \subsection{Supplementary Lemmas}
 
 These Lemma's are useful for establishing some of the results, but are not a direct interest of the paper.
-
-\begin{lemma}[Cross Product Fourth Moments for Covariance-Stationary AR(p) Processes]\label{prop:cpfm}
-Let $\{\e\}$ be a covariance stationary $AR(p)$ process of the form,
-
-\begin{equation}\label{eq:process} \e =  \e^{-\prime}\alpha+\eta_{it} \end{equation}
-
-where $(1-\alpha_{1}\zeta-\dots-\alpha_{p}\zeta^{p}) = 0$ has roots that lie outside the unit circle. Then, for any $t$, and $i,j,k \in \mathbb{Z}$ we have
-
-\begin{align*}\label{eq:rslt} \E(\e\epsilon_{i(t-i)}\epsilon_{i(t-j)}\epsilon_{i(t-k)})  &=  (\mu_{4}-3\sigma^{4})\sum_{d=0}^{\infty}\psi_{d+|k|}\psi_{d+|k-i|}\psi_{d+|k-j|}\psi_{d} \\
-&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{d+|k|}\psi_{c+|j-i|}\psi_{c}\psi_{d} \\
-&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{c \neq d}^{\infty}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
-&\quad+\sigma^{4}\sum_{d=0}^{\infty}\sum_{b \neq d}^{\infty}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \\\end{align*}
-\end{lemma}
-
 
 \begin{proof}[Proof of Lemma \ref{prop:cpfm}]
 Since $Y_{t}$ is a covariance stationary pth-order autoregressiove process, there exists a $MA(\infty)$ representation of the form,

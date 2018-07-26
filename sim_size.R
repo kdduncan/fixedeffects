@@ -363,16 +363,19 @@ all.stats <- function(Y,t,W.alt,W.null,P.alt,C,a){
 #################
 
 # design matrix
-mcdesign <- expand.grid(n = c(500),
-                        t = 3,
+mcdesign <- expand.grid(n = c(500,1500),
+                        t = 2,
                         e = c("rt","re2","rnorm"),
-                        edf = c(5),
+                        edf = c(8),
                         a = c(.5),
                         stringsAsFactors = FALSE)
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
 row.names(mcdesign) <- seq_along(mcdesign$n)
 
+#####
+# accurately calculate \sigma_{\eta}^{2} and \mu_{4,\eta} under a variety of DGPs
+####
 moments.accuracy <- function(n,t,a,re,snd.true,frth.true,W.alt,W.null){
   Y <- dataGen(n,t,a,re)
   ar <- a.est(Y,t,W.alt,W.null)
@@ -384,38 +387,8 @@ moments.accuracy <- function(n,t,a,re,snd.true,frth.true,W.alt,W.null){
   
   Snd <- SecondErrEstimation(arP,omega[1])
   Frth <- FourthErrEstimation(arP,Snd,omega[1],omega[2],omega[3])
- c("second moments" = Snd-snd.true, "fourth moments" = Frth-frth.true)
+  c("second moments" = Snd-snd.true, "fourth moments" = Frth-frth.true)
 }
-
-# takes in a bunch of things
-rpval <- function(n,t,a,W.alt,W.null,P.alt,re) {
-  snd <- var(re(100000))
-  C <- diag(n) %x% chol(solve(snd*VarCov(t,a)))
-  
-  y <- dataGen(n,t,a,re)
-  stats <- all.stats(y,t,W.alt,W.null,P.alt,C,a)
-  
-  
-  c("W.ols.nc"    = pnorm(stats[1], lower.tail = FALSE), 
-    "W.gls.nc" = pnorm(stats[2], lower.tail = FALSE),
-    "w.fgls.nc" = pnorm(stats[3], lower.tail = FALSE),
-    "W.gls.c" = pnorm(stats[4], lower.tail = FALSE),
-    "W.fgls.c"    = pnorm(stats[4], lower.tail = FALSE))
-}   
-
-
-domc <- function(mcdesign, nsim, size = 0.05) {
-  do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
-    simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
-      W.alt <- diag(n) %x% rep.int(1,t)
-      W.null <- matrix(1,nrow = n*t, ncol = 1)
-      P.alt <- P(W.alt)
-      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-      rpval(n,t,a,W.alt,W.null,P.alt,re)
-       #rpval...
-    })) < size)
-    data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
-  }))}
 
 mommc <- function(mcdesign,nsim){
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
@@ -432,7 +405,22 @@ mommc <- function(mcdesign,nsim){
   }))
 }
 
-#mom.mc <- mommc(mcdesign,nsim)
+nsim <- 1000
+n <- 250
+t <- 2
+a <- 0.5
+re <- re2
+snd.true <- mean(re2(10000)^2)
+frth.true <- mean(re2(10000)^4)
+W.alt <- diag(n) %x% rep(1,2)
+W.null <- matrix(1,nrow = n*t)
+mom.rep <- replicate(1000,moments.accuracy(n,t,a,re,snd.true,frth.true,W.alt,W.null))
+mom.rep.nmore <- replicate(1000,moments.accuracy(1000,t,a,re,snd.true,frth.true,diag(1000) %x% rep(1,t), matrix(1,nrow = 1000*t)))
+mom.rep.5000 <- replicate(1000,moments.accuracy(5000,t,a,re,snd.true,frth.true,diag(5000) %x% rep(1,t), matrix(1,nrow = 5000*t)))
+
+# accurately calculate the second and fourth moments of the AR(p)
+# under a variety of DGPs
+
 ## fourth moments are still off for my estimators ?!?! what's going on.
 
 snd.est <- function(Y,s,t,L){
@@ -457,16 +445,10 @@ Fourth.2 <- function(t,s,u,v,Snd,Frth,ar){
   MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
   # now we order t,s,u,v from largest to smallest
   order <- sort(c(t,s,u,v))
-  return(Frth*sum(MA[(1+abs(order[1]-order[4])):length(MA)]
-                  *MA[(1+abs(order[2]-order[4])):(length(MA)-abs(order[2]-order[1]))]
-                  *MA[(1+abs(order[3]-order[4])):(length(MA)-abs(order[3]-order[1]))]
-                  *MA[1:(length(MA)-abs(order[1]-order[4]))])
-         -Snd^2*(sum(MA[(1+abs(order[4]-order[1])):(length(MA)/2)]*MA[1:(length(MA)/2-abs(order[4]-order[1]))]
-                       *MA[(1+abs(order[3]-order[2])):(length(MA)/2-abs(order[4]-order[1])+abs(order[3]-order[2]))]*MA[1:(length(MA)/2-abs(order[4]-order[1]))])
-                   +sum(MA[(1+abs(order[2]-order[1])):(length(MA)/2)]*MA[1:(length(MA)/2-abs(order[2]-order[1]))]
-                        *MA[(1+abs(order[3]-order[4])):(length(MA)/2-abs(order[2]-order[1])+abs(order[3]-order[4]))]*MA[1:(length(MA)/2-abs(order[2]-order[1]))])
-                   +sum(MA[(1+abs(order[3]-order[1])):(length(MA)/2)]*MA[1:(length(MA)/2-abs(order[3]-order[1]))]
-                        *MA[(1+abs(order[2]-order[4])):(length(MA)/2-abs(order[3]-order[1])+abs(order[2]-order[4]))]*MA[1:(length(MA)/2-abs(order[3]-order[1]))]))
+  return((Frth-3*Snd^2)*sum(MA[(1+abs(order[1]-order[4])):length(MA)]
+                            *MA[(1+abs(order[2]-order[4])):(length(MA)-abs(order[2]-order[1]))]
+                            *MA[(1+abs(order[3]-order[4])):(length(MA)-abs(order[3]-order[1]))]
+                            *MA[1:(length(MA)-abs(order[1]-order[4]))])
          +Snd^2*(sum(MA[(1+abs(order[4]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[4]-order[1]))])
                  *sum(MA[(1+abs(order[3]-order[2])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[2]))])
                  +sum(MA[(1+abs(order[2]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[2]-order[1]))])
@@ -487,11 +469,11 @@ arPmoments <- function(n,t,a,re){
   
   snd.thry <- apply(snd, MARGIN = 1, function(x) { Second(x[1],x[2],Snd,a)})
   snd.maybe <- apply(snd,MARGIN=1,function(x){ snd.est(Y,x[1],x[2],t)})
- 
-  frth.thry <-apply(indices,MARGIN=1, function(x){Fourth.2(x[1],x[2],x[3],x[4],Snd,Frth,a)})
+  
+  frth.thry <-apply(indices,MARGIN=1, function(x){Fourth(x[1],x[2],x[3],x[4],Snd,Frth,a)})
   #frth.thry <- apply(indices,MARGIN=1, function(x){Fourth(x[1],x[2],x[3],x[4],Snd,Frth,a)})
   frth.maybe <- apply(indices,MARGIN=1,function(x){ frth.est(Y,x[1],x[2],x[3],x[4],t)})
-  c("second moments" =mean(snd.maybe-snd.thry), "fourth moments" = mean(frth.maybe[1]-frth.thry[1]))
+  c("second moments" =mean(snd.maybe-snd.thry), "fourth moments" = mean(frth.maybe-frth.thry))
 }
 
 arpmc <- function(mcdesign,nsim){
@@ -504,10 +486,41 @@ arpmc <- function(mcdesign,nsim){
   }))
 }
 
+# calculate F/Wald tests
 
-nsim <- 1000
-mc.hom <- arpmc(mcdesign, nsim)
+rpval <- function(n,t,a,W.alt,W.null,P.alt,re) {
+  snd <- var(re(100000))
+  C <- diag(n) %x% chol(solve(snd*VarCov(t,a)))
+  
+  y <- dataGen(n,t,a,re)
+  stats <- all.stats(y,t,W.alt,W.null,P.alt,C,a)
+  
+  
+  c("W.ols.nc"    = pnorm(stats[1], lower.tail = FALSE), 
+    "W.gls.nc" = pnorm(stats[2], lower.tail = FALSE),
+    "w.fgls.nc" = pnorm(stats[3], lower.tail = FALSE),
+    "W.gls.c" = pnorm(stats[4], lower.tail = FALSE),
+    "W.fgls.c"    = pnorm(stats[4], lower.tail = FALSE))
+}   
 
+domc <- function(mcdesign, nsim, size = 0.05) {
+  do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
+    simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
+      W.alt <- diag(n) %x% rep.int(1,t)
+      W.null <- matrix(1,nrow = n*t, ncol = 1)
+      P.alt <- P(W.alt)
+      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
+      rpval(n,t,a,W.alt,W.null,P.alt,re)
+       #rpval...
+    })) < size)
+    data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
+  }))}
+
+nsim <- 100
+
+mc.mom <- mommc(mcdesign,nsim)
+mc.ar <- arpmc(mcdesign,nsim)
+#mc.test <- domc(mcdesign,nsim)
 # chi sq convergence
 plot(density(1/sqrt(2)*(rchisq(50000,1)-1)), main = "Convergence of Centered Chi Sq to Normal", xlim = c(-6,6))
 lines(density(1/sqrt(2*3)*(rchisq(50000,3)-3)),col = "2")

@@ -17,7 +17,7 @@ ARcovFLag <- function (ar = numeric(), lag, lag.max = r) {
   }
   else Acf <- ar
   if (lag.max > p) {
-    xx <- rep(0, lag+lag.max-1-p)
+    xx <- max(rep(0, lag+lag.max-1-p),0)
     Acf <- c(Acf, filter(xx, ar, "recursive", init = rev(Acf)[1:p]))
   }
   Acf <- Acf[(1+lag):(lag+lag.max)]
