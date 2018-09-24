@@ -17,11 +17,13 @@ ARcovF <- function (ar = numeric(), lag.max = r) {
   }
   else Acf <- ar
   if (lag.max > p) {
-    xx <- max(rep(0, lag.max-1-p),0)
-    Acf <- c(Acf, filter(xx, ar, "recursive", init = rev(Acf)[1:p]))
+    xx <- rep(0, max(lag.max-1-p,1))
+    Acf <- c(Acf, stats::filter(xx, ar, "recursive", init = rev(Acf)[1:p]))
   }
   Acf <- Acf[1L:lag.max]
   names(Acf) <- 0:(lag.max-1)
   
   Acf
 }
+
+# filter(xx,.5,"recursive", init = )

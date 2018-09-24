@@ -430,7 +430,6 @@ snd.est <- function(Y,s,t,L){
   
   return(mean(Y[seq.1]*Y[seq.2]))
 }
-
 frth.est <- function(Y,s,t,u,v,L){
   n <- length(Y)/L
   seq.1 <- seq(s,n*(L-1)+s,by = L)
