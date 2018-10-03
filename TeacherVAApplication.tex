@@ -1,0 +1,46 @@
+\documentclass{article}
+
+\usepackage{amsmath, amssymb, amsthm}
+
+\newtheorem{assumption}{Assumption}[section]
+
+\begin{document}
+
+Let us have the following model
+
+\begin{align*} A_{it}^{*} &= \beta X_{it} + v_{it} \\
+ v_{it} &= \mu_{tj} + \theta_{c}+\epsilon_{it} \\
+ &= \mu_{tj} + \tilde{\epsilon}_{it} \end{align*}
+
+ Where $\mu_{tj}$ is teacher value-added that is allowed to vary across years, and $\tilde{\epsilon}_{it}$ is the ideosyncratic individual error that is clustered at the class-year-level.
+
+ For each individual we can now estimate
+
+ $$A_{it}^{*} = \alpha_{j} + \beta X_{it}$$
+
+ where $\alpha_{j}$ is a teacher fixed effect. Then define the residuals
+
+ $$A_{it} = A_{it}^{*} - \hat \beta^{FE(j)} X_{it}$$
+
+ Note, we can write this estimator as $J \to \infty$ in the following manner. First take sums for each teacher
+
+
+$$\frac{\sum_{i \in \{i: j(i,t) = j\}}A_{it}^{*}}{n}  = \alpha_{j} + \beta\frac{\sum_{i \in \{i: j(i,t) = j\}}X_{it}}{n}$$
+
+Under my framework, we can estimate $\alpha_{j}$ directly, and look to perform inference. This is particularly useful when $\mu_{jt} = \mu_{j}$, or if we assume $\mu_{jt} = \mu_{t}$, that is, shared across teachers with similar levels of teaching experience. Traditionally these models have already been estimated directly with either Fixed or Random Effects (citations).
+
+Chetty et al take the usual FE transformation by applying the traditional annihilator matrix to generate the residuals
+
+ \begin{align*} \bar{A}_{jt} &= \frac{1}{n}\sum_{i \in \{i: j(i,t) = j\}} A_{i} \\
+ &= \frac{1}{n}\sum_{i \in \{i: j(i,t) = j\}} A_{it}^{*} - \hat \beta X_{it}  \\
+ &= \frac{\sum_{i \in \{i: j(i,t) = j\}} A_{it}^{*}}{n} - \hat \beta^{FE(j)}\frac{\sum_{i \in \{i: j(i,t) = j\}} X_{it}}{n} \end{align*}
+
+Teacher value added is now estimated as the best linear predictor of $\bar{A}_{jt}$ based on prior scores $\mathbb{A}_{j}^{t} = (\bar{A}_{j1},...\bar{A}_{jt-1})^{\prime}$ that is
+
+$$\hat \mu_{jt} = \sum_{s=1}^{t-1}\phi_{s}\bar{A}_{js}$$
+
+Where the coefficients $\phi$ are,
+
+$$\phi = arg \min_{\phi_{1},\dots,\phi_{t-1}} \sum_{j} \left(\bar{A}_{jt} - \sum_{s=1}^{t-1}\phi_{s}\bar{A}_{js} \right)^{2} $$
+
+\end{document}

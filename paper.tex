@@ -98,7 +98,7 @@
 \newcommand{\bPZ}{z_{it}^{\prime}(Z_{i}^{\prime} Z_{i})^{-1}Z_{i}^{\prime}}
 \newcommand{\bZn}{\mathbf{Z}}
 \newcommand{\bZnp}{\mathbf{Z}^{\prime}}
-\newcommand{\R}{R}
+\newcommand{\R}{R_{n}}
 
 \newcommand{\bWn}{\mathbf{W}}
 \newcommand{\bWnp}{\mathbf{W}^{\prime}}
@@ -136,53 +136,51 @@
 \author{Kevin D. Duncan}
 \maketitle
 
+\begin{abstract}
+We develop a centered Wald test for large $n$ small $T$ panel data models with fixed effects, including both the traditional additive individual varying intercept as well as individual specific slope coefficients. Under the assumption that conditional error moments are symmetric across individuals we show there exists a feasible GLS test. We focus on two specific cases, the first shows that under a general set of restrictions, the underlying error moments can be estimated by assuming the error process follows a stationary $AR(p)$ structure. Alternatively a fully unconstrained error process can be estimated when there exists under the null a known group structure with at least two individuals per a group. Under this assumption a transformation of the data exists that allows unbiased and consistent estimates of underlying population error moments. We apply this method to several questions in the teacher value added literature, where we test whether or not teacher value added is the same across teachers with equivalent amount of teaching experience [to be added].
+\end{abstract}
+
+\pagebreak
+
 \section{Introduction}
 
-This paper develops a centered Wald test for joint hypotheses over fixed effect in large $n$ small $T$ panel data models when the data features symmetric serial correlation among observations. The proposed method allows researchers to test joint hypotheses over inconsistent estimators, such as varying intercepts in the canonical fixed effect model,\footnote{ This is the model usually expressed by the linear equation $y_{it} = x_{it}'\beta + \alpha_{i} + \epsilon_{it}$} as well as varying slope coefficient models. We apply our tests to a variety of hypotheses in the teacher value added literature.
+Economic theory often does not impose parameter stability across individuals. Historical examples that are no longer believed include claims such as that the returns to education are the same across individuals (\cite{HaV:98}), that teachers share the same value added (\cite{CFR:14}), or that all countries share the same aggregate production function (\cite{Detal:01}).\footnote{See for example \cite{Hsi:14} Chapter 6 for an overview of other research into varying coefficients.} When the underlying population features individual or group varying effects single coefficient models are misspecified, and Ordinary Least Squares may not recover the mean effect (\cite{CnAl:18}, \cite{HaV:98}).
 
-Economic theory often does not impose parameter stability across individuals in a sample, but in small $T$ panels observation level fixed effects cannot be consistently estimated. Our method allows researchers to estimate a more general model, and then perform joint hypotheses to test underlying panel structure.\footnote{A variety of papers have approached the topic of large $n$ large $T$ panels. These methods enable researchers to estimate latent panel data structures, such as unobserved group assignment or coefficients that vary across the sample. Empowered with the development of large $N,T$ asymptotics developed by \cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16} utilize machine learning techniques to jointly estimate group assignment and group-specific fixed slopes. } We generate a feasible version for a general hypotheses when the error process is a stationary $AR(p)$ process, and a second version that assuming heterogeneity over a known group structure and allowing for a fully non-stationary error variance structure.
+Variable coefficient models explain the true underlying economic behavior at the cost generating inconsistent estimates in large $n$ small $T$ panels. Historically these inconsistent parameters were treated as 'nuisance parameters' (\cite{Nic:81}) and swept away by common fixed effects, first differencing techniques, or with a specific focus on trying to estimate mean partial effects. In many areas this variation is of concern to the researcher.
 
+A variety of techniques already exist to help researchers parse out whether or not there exists latent panel data heterogeneity. In large $n$ small $T$ panels \cite{CnAl:18} develop tests to show if the fixed effect estimator is subject to heterogeneity bias. \cite{OnY:06} and \cite{OnY:14} develop F-tests over additive individual intercepts under a GARCH error process. With large $n$ large $T$ panels \cite{PnY:08} and \cite{BnW:13} provide tests of slope homogeneity under homoskedastic and serially correlated panels. Using augmented LASSO methods, with large panels \cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16} allow joint estimation of group assignment and group-specific fixed slopes.
 
+We add to this literature by developing a test over fixed effect in large $n$ small $T$ panel data models when the data features symmetric serial correlation among observations. This differs from the existing literature in a few notable of ways. We focus on a class of models that allows for individual-varying slopes and intercepts.\footnote{This model is comparatively common among the Correlated Random Coefficients literature, see for example \cite{Wool:05} and \cite{AnB:11}.}  We also allow for a general joint hypothesis to be imposed on the parameters instead of forcing a joint test that all parameters are the same. This provides a valid test for latent group assignment, or individual-specific joint hypotheses that might arise from economic theory.
 
+We prove the asymptotic behavior of a general centered F and Wald test under the conditions of a shared error structure across individuals. Then then generate two feasible implementations. The first allowing for a general hypotheses when the errors are a stationary $AR(p)$ process, and a second version that assumes a known group structure with at least two members under the null while allowing for a fully non-stationary error variance structure. To add clarity, consider the following panel data model;
 
-Joint hypothesis tests over individual fixed effects lead to a non-negligible number of regressors relative to the number of observations. For example, teacher value added is often estimated as a fixed effect (\cite{MetAl:03}, \cite{CFR:14}), and inference over whether or not individual teacher value added is homogeneous across different groups impacts optimal hiring and funding practices. Under this pressure, researchers may be interesting to test hypotheses about teacher value added among new teachers. 
-
-
-Lafontaine \& Shaw (2016) estimate a fixed effect that relate to small-business duration. In both of these settings, researchers may want to test whether or not these fixed effects are learned and shared across similar indidividuals, such as first year teachers, or individuals who have previously owned or operated a single small business.
-
-Firm or individual specific fixed effects are also common in estimation of production and cost functions, for example where stochastic frontier analysis estimates fixed effects models to judge the relative efficiency of firms (Greene (2005)). In all these cases, performing standard inference on the resulting fixed effects estimators may be unreliable due to fixed $T$ asymptotics, but provide valuable information to researchers and policy makers.
-
-In general, theory often provides no reason to assume that returns to education are the same across individuals, or that the unobserved components that connect taxes and growth are uniform between states (see for example \cite{Hsi:14} Chapter 6). Many studies have found considerable slope heterogeneity in panel data models, and recent work has also looked to uncover this slope heterogeneity (Campello, Galvao, and Juhl (2018)). Under this framework single coefficient models are misspecified, and, as in the correlated random coefficient models, may not even recover the population average. Variable coefficient models explain the true underlying economic behavior at the cost of less reliable estimates on each term. While much of the work has viewed this heterogeneity as a nuisance parameter (\cite{Nic:81}), increasingly this variation is of concern to the researcher. In turn exploring underlying heterogeneity requires imposing linear hypotheses over an increasing number of fixed effects as the sample size increases. Under homoskedasticity it has been shown that tests no longer converge to the usual $\chi^{2}$ distribution ( \cite{Cal:11}, \cite{Ana:12}). 
-
-This paper develops several Feasible GLS tests for hypotheses over increasingly many parameters in large $n$ fixed $T$ panels. We first develop the test for a general set of linear restrictions under the assumption that the error process follows a stationary $AR(p)$ process. This model generalizes the traditional linear fixed effects model to include a general set of stochastic regressors under a simple moment condition. By relaxing this to the usual case that the fixed effects are the same across individuals, say an intercept and a time trend, and researchers are testing hypotheses where at least two individuals are assumed to have the same fixed effect coefficient, we are able to estimate a fully non-stationary variance-covariance matrix. In both cases our estimation strategy assumes that the error process is independent and identically distributed across individuals, ruling out the common cluster-robust method. Recent work has shed light on general issues in estimation of such general variance-covariance matrices when the number of parameters is growing (\cite{CJN:16}).
-
-This paper develops a new Feasible GLS F-test for large $n$ fixed $T$ panel data models when the number of regressors is asymptotically non-negligible compared to the sample size. We consider the data generating process,
-
-\begin{align}\label{eq:data} \y &= \xp\bb+\zp\g+\e;\quad i = 1,...,n;\ t = 1,...,T \\ 
-\E(\be\bep \mid \bX\ \bZ) &= \Omega\quad \forall i; \quad \E(\e \epsilon_{js} \mid \bX\ \bZ\ \bXj\ \bZj) = 0 \quad  \forall j \neq i;\ s = 1,...,T
+\begin{align}\label{eq:data} &\y = \xp\bb+\zp\g+\e;\quad i = 1,...,n;\ t = 1,...,T \\ 
+&\E(\be\bep \mid \bX\ \bZ\ \g) = \Omega\quad \forall i \\
+&\E(\e \epsilon_{js} \mid \bX\ \bZ\ \bXj\ \bZj\ \g\ \gamma_{j}) = 0 \quad  \forall j \neq i;\ \forall t,s = 1,...,T
 \end{align}
 
-where $\z$ is a set of regressors whose coefficient values vary across individuals, and $\x$ are a set of regressors whose coefficients are shared across individuals. Under this linear model, researchers are interested in testing hypotheses of the form,
+where $\z$ is a $L \times 1$ vector of regressors whose coefficient values vary across individuals, and $\x$ is a $K \times 1$ vector of regressors whose coefficients are shared across individuals.  Compared to the unobsered effects literature (see for example \cite{Wol:10} chapter 10) we do not have to condition on $\bg$ since in our model we are explicitly estimating these terms and they are not unobserved. Under this model our method is intended for testing hypotheses of the form,
 
 \begin{equation} R_{n}[\bb\ \gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]^{\prime} = r_{n} \end{equation}
 
-Crucially in this setup we allow testing over both $\beta$, the set of parameters that can be consistently estimated, and $\gamma_{i}$, the set of individual coefficients. When parameter heterogeneity holds, linear hypotheses offer an approach to perform tests on the underlying grouping structure in panel structure, such as imposing restrictions on fixed effects to jointly be equal to a constant, or, given a deterministic grouping, if the coefficients for each individual in that group are actually shared. This tests generalizes to finite sample tests where the number of restrictions present in the model is not negligible compared to the sample size. These may be of importance for difference-in-difference designs, where the actual degrees of freedom may be much lower than perceived by researchers (\cite{DnL:07}). In practice the number of regressors for these models remains relatively large.
+Where $R_{n}$ is a $q_{n} \times K+nL$ matrix of restrictions, and $r_{n}$ is a $q_{n} \times 1$ vector of hypotheses.
+
+Hypotheses of this type arise in many common economic models. Teacher value added is often estimated as a fixed effect (\cite{MetAl:03}, \cite{Roc:04}), and inference over whether or not individual teacher value added is homogeneous across different groups impacts optimal hiring and funding practices. The structure of \cite{Ketal:08} try to estimate these subgroup value added directly. \cite{LnS:16} estimate a fixed effect that relate to small-business duration.  Firm specific fixed effects are also common in estimation of production and cost functions (\cite{Grn:05}). In all these cases, performing inference on the resulting fixed effects provides valuable information to researchers and policy makers. Across these are questions of whether or not fixed effects are better grouped by duration or individual characteristics, the existence of latent group structure, or spatial heterogeneity. Despite this, many traditional tests are unreliable or perform badly due to the underlying paramter inconsistency under fixed $T$ asymptotics.
+
+However, testing joint hypotheses of this form lead to a non-negligible number of regressors relative to the number of observations. This research builds off of early work that showed parameter estimates are no longer consistent if the number of parameters grows with the sample size (\cite{Hub:73}). This led to questions on the behavior of joint hypothesis tests when the number of parameters is non-negligible relative to the sample size. \cite{BoB:95} study the behavior of ANOVA tests when the number of levels increases with the sample size. \cite{AnP:04} extend this framework to allow for heteroskedasticity, non-normality with fixed effects (\cite{Bat:04})). For regression models, \cite{Cal:11} develops an F test for non-normal but homoskedastic data under this asymptotic framework. Equivalently, \cite{Ana:12} explores the behavior of the F, LM, and LR tests with homoskedastic Gaussian errors.  These papers show that traditional hypothesis tests no longer converge to a $\chi^{2}_{K}$ distribution when the number of regressors grows with the sample size, and alternative asymptotic distributions must be used.
+
+In large $n$ small $T$ panels individual effects cannot be consistently estimated by construction. Creating valid tests must account for persistent estimation error in model residuals that leads to biased estimates of population moments. A variety of papers have explored bias corrected estimates for fixed effect GLS models. \cite{Han:07} develops bias correction methods for FGLS estimation for panel data when errors follow a stationary $AR(p)$ process under both fixed and increasing $T$ panels. \cite{HaK:08} show consistent estimation of a non-stationary variance covariance matrix for panels with additive unobserved heterogeneity, but results in a $T-1 \times T-1$ variance covariance matrix. \cite{Swa:70} develops tests for random coefficient models,  \cite{PnY:08} and \cite{BnW:13}extends this to a more general class of large $n,T$ panels. \cite{OnY:06} develop a test for the hypothesis that all fixed effects are equal to the POLS constant in panel data models. \cite{OnY:14} extend this test for conditionally heteroskedastic but serially uncorrelated errors. Our paper is different in that it explicitly allows for an estimates serial correlation for fixed $T$ panels. Recent work has shed light on general issues in estimation of general variance-covariance matrices without symmetry across individuals when the number of parameters is growing (\cite{CJN:16}).
 
 
-When the number of parameters in the model is asymptotically non-negligible compared to the sample size, parameter estimates are no longer consistent (\cite{Hub:73}). In fixed effect models, each individual effect cannot be consistently estimated. This estimation error remains a persistent part of model residuals and leads to biased estimates of population moments. A variety of papers have explored bias corrected estimates for fixed effect GLS models. \cite{Han:07} develops bias correction methods for FGLS estimation for panel data when errors follow a stationary AR(p) process under both fixed and increasing $T$ panels. \cite{HaK:08} show consistent estimation of a non-stationary variance covariance matrix for panels with additive unobserved heterogeneity, but results in a $T-1 \times T-1$ variance covariance matrix. Our method allows for valid inference for linear hypotheses when the ratio of restrictions to the number of observations is quite large, when errors are serially correlated, and may not be stationary.
-
-This is not the first test developed for when the number of restrictions is non-negligible compared to the sample size. \cite{BoB:95} study the behavior of ANOVA tests when the number of levels increases with the sample size. This has been extended to allow for heteroskedasticity (\cite{AnP:04}), non-normality with fixed effects (\cite{Bat:04})), and rank tests \cite{WnA:04}. For regression models, \cite{Cal:11} develops an F test for non-normal but homoskedastic data under this asymptotic framework. Equivalently, \cite{Ana:12} explores the behavior of the F, LM, and LR tests with homoskedastic Gaussian errors. Many papers have also looked to explicit test fixed effects or slope heterogeneity. Swamy (1970) develops tests for random coefficient models,  Pesaran and Yamagata (2008) extends this to a more general class of large $N,T$ panels. \cite{OnY:06} develop a test for the hypothesis that all fixed effects are equal to the POLS constant in panel data models. \cite{OnY:14} extend this test for conditionally heteroskedastic but serially uncorrelated errors. Our paper is different in that it explicitly allows for an estimates serial correlation for fixed $T$ panels.
-
-
-We first develop our assumptions and general notation. We then develop GLS F and centered Wald tests. Developing feasible tests follows two paths, first is under a general hypothesis but allowing for differences in our regressors that have individual specific coefficients, and a second method in which individual specific fixed effects are the same across everyone, but researchers are interested in testing group assignment. We then provide Monte Carlo evidence of the size and power of our proposed tests.
+The paper proceeds in the following manner. Section 2 outlines notation and assumptions, and provides a proof for the asymptotic behavior of the infeasible GLS F and centered Wald tests. Section 3 develops a feasible tests following two paths. First shows how with a set of general restrictions with the errors following a stationary $AR(p)$ process we can generate consistent estimates of the error processes moments. Alternatively, a second set of assumptions allows for an unconstrained error structure where under the null there is a known grouping structure of all individuals that explains parameter heterogeneity, and all groups have more than a single individual. Section 4 provides Monte Carlo evidence of the size and power of our proposed tests. SEction 5 applies this to an application in teacher value added. Section 6 concludes.
 
 \section{Assumptions \& Notation}
 
 Let us assume the data generating process for each individual follows the equation,
 
-\begin{equation}\label{eq:alt} \y = \xp\beta+\zp\gamma^{i}+\e \end{equation}
+\begin{equation}\label{eq:alt} \bY = \bXp\beta+\bZp\g+\epsilon_{i}; i = 1,\dots,n \end{equation}
 
-where $\xp$ is a $1 \times K$ vector of covariates whose coefficient is shared across all individuals, $\zp$ is a $1 \times L$ vector of covariates whose coefficient vary across individuals. We assume that for each individual the errors are mean and iid. For any $B \times 1$ matrix $b$ we define, $\ddot b_{it} = b_{it}-\zp(\bZp\bZ)^{-1}\bZp b_{i}$, and for any $B \times D$ matrix $A$ with individual terms denoted $A_{t}$, define $P_{A} = A(A'A)^{-1}A'$, such that $P_{A,ts} = A_{t}'(A'A)^{-1}A_{s}$ is $1 \times 1$. Finally, let $\e^{-} = [e_{i(t-p)},\dots,e_{i(t-1)}]$. For notational simplicity, we drop the $n$ subscript as we aggregate to the population wide level. Since we care about the individual fixed effects, we stack the individual equations, giving rise to the estimated model
+where $\bXp$ is a $T \times K$ vector of covariates whose coefficient is shared across all individuals, $\bZp$ is a $T \times L$ vector of covariates whose coefficient varies across individuals. We assume that for each individual the errors arev for all individualsariance $\E(\be\bep \mid \bX\ \bZ\ \g) = \Omega$ for all individuals. For any $B \times T$ matrix $b$ we define the usual within transformation to be, $\ddot b = (I_{T} -\bZ(\bZp\bZ)^{-1}\bZp)b$, and for any $B \times D$ matrix $A$ with individual terms denoted $A_{t}$, define $P_{A} = A(A'A)^{-1}A'$, such that $P_{A,ts} = A_{t}(A'A)^{-1}A_{s}^{\prime}$ is $1 \times 1$. We stack the individual equations, giving rise to the estimated model at the individual level,
 
 \begin{equation}\label{eq:stacked} \bYn = \bXn\bb+\bZn\bg+\ben \end{equation}
 
@@ -201,33 +199,41 @@ and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$. The natural estimators 
 \hat \beta &= (\ddot \bXnp\ddot \bXn)^{-1}\ddot \bXnp \ddot \bYn \\
 \hat \bg &= (\bZnp\bZn)^{-1}\bZnp(\bYn-\bXn\hat \bb)
 \end{align*}
-At this point is is common that researchers are interested in inference on $\bb$. But, in many situations, there are still interesting economic questions that can be answered by imposing hypotheses over the set of fixed effects. In these cases, researchers assume the null hypothesis,
 
-\begin{equation}\label{eq:null}H_{0}:\ \R[\bb\ \bg] = r \end{equation}
+We are interested in testing the null hypothesis,
 
-Where $\R$ is a $q \times (K+nL)$ matrix, and $r$ is $q \times 1$. Then, $\E(\ben \benp \mid \bXn\ \bZn) = \Sigma = I_{n} \otimes \Omega$. Under Assumption \ref{asmp:errors} we know that OLS is not the best linear unbiased estimator, and that GLS is preferred. Since $\Sigma$ is positive-definite, we know there exists a positive definite $C$ such that, $\Sigma =  \C^{\prime}\C$. Then, we can rewrite Equation \ref{eq:stacked} to take on the GLS form
+\begin{equation}\label{eq:null}H_{0}:\ \R[\bb\ \bg] = r_{n} \end{equation}
+
+Where $\R$ is a $q_{n} \times (K+nL)$ matrix, and $r_{n}$ is $q_{n} \times 1$. Then, $\E(\ben \benp \mid \bXn\ \bZn \bg) = \Sigma = I_{n} \otimes \Omega$. Under the usual regularity conditions OLS is not the best linear unbiased estimator, and that GLS is preferred. Since $\Sigma$ is positive-definite, we know there exists a positive definite $C$ such that, $\Sigma =  \C^{\prime}\C$. Then, we can rewrite Equation \ref{eq:stacked} to take on the GLS form
 
 \begin{equation}\label{eq:gls} \Cn\bYn = \Cn\bXn\bb+\Cn\bZn\bg+\Cn\ben \end{equation}
 
 Such that $\es = \Cn\ben$ is an $nT \times 1$ vector, with $\esit$ defined to be the $i(T-1)+t$-th row in the column vector. We impose a standard assumption of independence across individuals.
 
 \begin{assumption}\label{asmp:independence}
-$\{(\bX\ \bZ),\ \be\}$ are iid across $i$. $\be$ is exogenous of $(\bX, \bZ)$. $\E(\bZ \mid \bX) = \E(\bZ)$. 
+$\{(\bX\ \bZ),\ \be\}$ are iid across $i$. $\E(\be \mid \bX\ \bZ\ \g) = 0$. 
 \end{assumption}
 
-We have independence across individuals and errors are strictly exogenous of our regressors such that $\E(\be\bep \mid \bX\ \bZ) = \Omega$ is the same for everyone in the population. We do not assume that $\bX$ and $\bZ$ are independent of each other, so $\E(\bZp\bX)$ is allowed to be arbitrary. This can be thought of in terms of factor analysis or decomposition such as in \cite{Bai:09}, where $\bX$ can be decomposed into a function of $\bZ$. This differs from the traditional fixed effect model which assumes $\bZ$ are identical across individuals in the sample. Instead $\bZ$ being conditionally independent of $\bX$ guarantees that $\E(\bZ'\bX)$ doesn't alter the underlying relationship between $\bX$ and $\bY$. This gives rise to the traditional fixed effects regressors, such as an intercept and a time trend. This also puts considerable restrictions what stochastic regressors researchers can include as having varying coefficients across individuals.  We finally impose a set of standard finite higher order conditions.
-
+The imposed assumptions are standard in the fixed effects literature (see for example \cite{Wol:10} section 11.7.2). This assumption implies independence across individuals along with strict exogeneity of our regressors. This rules out dynamic panel settings. We do not restrict the relationships between $(\bX, \bZ, \g)$, leaving us in a "fixed-effects" or "Correlated Random Coefficients" effects setting. Compared to the later, we are not interested in estimating the population mean coefficients, and instead want to do inference over our in-sample fixed effects coefficients. We next impose the traditional moment conditions,
 
 \begin{assumption}\label{asmp:moments}
-$\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\ddot{X}_{i}^{\prime}\ddot{X}_{i}]) = K,\quad \rank(\E(\bZp\bZ)) = L$  and there exists a $\Delta$ such that $\E[x_{ith}^{4}] \leq \Delta < \infty$, and $\E[z_{ith}^{4}] \leq \Delta < \infty$. $\E(|\e|^{4+r}) < \infty$ 
+$\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\ddot{X}_{i}^{\prime}\ddot{X}_{i}]) = K,\quad \rank(\bZp\bZ) = L$ with probability $1$ and there exists a $\Delta$ such that $\E[x_{ith}^{4}] \leq \Delta < \infty$, and $z_{ith}^{4} \leq \Delta < \infty$ with probability 1. $\E(|\e|^{4+r}) < \infty$ 
 \end{assumption}
 
-These assumptions are all standard to guarantee that the usual law of large numbers of central limit theorems are applicable. Importantly, the rank conditions in Assumption \ref{asmp:moments} implies that there can only be a single time-invariant regressor among $(\bX,\ \bZ)$. 
+The first part of this assumption requires that $J < T$. For the usual additive intercept this implies $T \geq 2$, and with a time trend implies $T \geq 3$. The rank condition on $\bZ$ is due to the fixed $T$ asymptotics. Under small $T$ we need that matrices and moments hold with probability 1, rather than in expectation. The higher moments enable us to use variations of the law of large numbers and central limit theorems to estimate our parameters. Finally we impose a general assumption on the error variance structure. We assume this is the same across all individuals in the sample, ruling out cluster or hierarchical effects. 
+
+\begin{assumption}
+$$\E(\be\bep \mid \bX\ \bZ\ \g) = \Omega$$
+\end{assumption}
+
+The rank conditions in Assumption \ref{asmp:moments} implies that there can only be a single time-invariant regressor among $(\bX,\ \bZ)$. Since we are focusing on observation level fixed effect, this is somewhat cumbersome. Reduced rank models can still be estimated, but we cannot generate consistent estimates of the entire parameter space that may be of interest. Under the null there may be alternative grouping structures, and such an addition might be an additional structure to this test (see, for example \cite{Han:07}).
+
+In the next section we develop asymptotic theory for the infeasible GLS estimator. This motivates questions on what needs to be estimated in order to generate a feasible test. 
 
 
 \section{GLS F-test}
 
-We first develop two GLS hypothesis tests for when the number of restrictions grows with the sample size. While infeasible, these tests provide an intuitive framework to start discussing feasible tests. In practice both are very similar to each other, one being a traditional F-test with GLS terms, and the second a centered Wald test. In both cases the arguments are largely identical, and that we can generate pivotal test statistics that converge to a standard Normal distribution.
+We develop two GLS hypothesis tests for when the number of restrictions grows with the sample size. While infeasible these tests motivate seperate paths to generate feasible tests. In practice both are very similar to each other, one being a traditional F-test with GLS terms, and the second a centered Wald test. In both cases the arguments are largely identical, and that we can generate pivotal test statistics that converge to a standard Normal distribution.
 
 \begin{theorem}\label{thrm:Fnorm}
 Let Assumptions \ref{asmp:independence}-\ref{asmp:moments} hold and $ \E(\be\bep \mid \bX\ \bZ) = \Sigma$ is known. Then,
@@ -243,7 +249,6 @@ and
 
 \begin{align*}
 \bWn &= [\bXn\ \bZn] \\
-\theta &= [\beta\ \bg] \\
 P_{\Cnp\bWnp}^{*} &= \A \\
 P_{\Cnp\bWnp} &= \B \\
 d &= \q/(n(T-L)-K) \\

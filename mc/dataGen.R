@@ -15,7 +15,6 @@ dataGen <- function(n,t,a,re){
     
     y <- c(y,yt[1:t])
     innov <- c(innov,innovt[101:(100+t)])
-    
   }
   return(cbind(y,innov))
 }

@@ -1,12 +1,12 @@
 # This program follows the results of Lemma 2.1 to estimate the second moments of a variety of
 # AR(1) processes and judge the efficiency of the proof.  
 require(gtools)
-setwd("~/papers/fixedeffects")
+setwd("~/papers/fixedeffects_reset")
 
 # Canned Functions
 ##################
 
-sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
+sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects_reset/mc", full.names=TRUE), source)
 
 re2 <- function(n) rexp(n) - 1
 
@@ -41,11 +41,21 @@ snd.boot.ind <- function(x,t,s,u){
   return((length(ids)-1)^{-1}*sum(apply(x.p,MARGIN = 1, ind.mse.pair)))
 }
 
+analytic.snd <- function(a,sigmasq,s,u){
+  MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+  
+  sigmasq*sum(MA[1:(length(MA)-abs(s-u))]*MA[(1+abs(s-u)):(length(MA))])
+}
+
 snd.true.est <- function(a,t,re){
   
   snd <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))  
   
-  AR <- arima.sim(model = list(ar = a),n = 10000, rand.gen = re,n.start = 5000)
+  if(a == 0){
+    AR <- re(10000)
+  } else{
+    AR <- arima.sim(model = list(ar = a),n = 10000, rand.gen = re,n.start = 5000)
+  }
   snd.true.mom <- c(1:dim(snd)[1])
   for(j in 1:length(snd.true.mom)){
     seq1 <- snd[j,1]-1
@@ -93,39 +103,54 @@ second.pair.accuracy <- function(n,t,a,re,P.null){
 # Simulation
 ############
 
-nsim <- 100
-rslts <- matrix(0,nrow = 4*dim(mcdesign)[1],ncol = nsim)
-for(i in 1:dim(mcdesign)[1]){
-  rslts[(4*(i-1)+1):(4*i),] <- as.matrix(with(mcdesign[i,], replicate(nsim, {
-    #P.null <- P(matrix(1,nrow = n*t, ncol = 1))
-    re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-    
+nsim <- 10
+
+mat.rslts <- array(0,c(nsim,3,4))
+
+# with a t dist and 8 df, a = 0
+# var = 8/6 = 1.333 and 0 on the diagonal
+# with a t dist and 8 df, a = 0.5
+# var11 = 8/6*1/(1-.5^2) = 1.7733
+# var12 = .8888
+
+for(i in 1:nsim){
+  
     snd.i <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))  
     
-    snd.true <- rowMeans(replicate(500,snd.true.est(a,t,re))) 
+    snd.true <- rowMeans(replicate(1000,snd.true.est(a,t,re))) 
+    snd.true.parts <- matrix(0,nrow = dim(snd.i)[1], ncol = 4)
+    snd.true.parts[,1] <- snd.true
+    snd.true.parts[,4] <- snd.true
+      
+    snd.est <- c(1:dim(snd.i)[1])
+    snd.parts <- matrix(0,nrow = dim(snd.i)[1], ncol = 4)
     
+    x <- dataGen(5000,t,a,re)
     
-    s <- 1
-    u <- 2
-    ind <- c(s,u)
-    ind.2 <- which(apply(snd.i, 1, function(x) all.equal(x, ind)) == "TRUE")
+    for(j in 1:dim(snd.i)[1]){
+      s <- snd.i[j,1]
+      u <- snd.i[j,2]
     
-    x <- dataGen(n,t,a,re)
-    # genera id pairs. Have to be iid, so sample the length without replacement
-    ids <- matrix(sample(c(1:(dim(x)[1]/t)),dim(x)[1]/t, replace = FALSE),ncol =2)
-    pair.s <- (x[t*(ids[,1]-1)+s]-x[t*(ids[,2]-1)+s])
-    pair.u <- (x[t*(ids[,1]-1)+u]-x[t*(ids[,2]-1)+u])
+      ids <- matrix(sample(c(1:(dim(x)[1]/t)),dim(x)[1]/t, replace = FALSE),ncol =2)
+
+      #(x.u - y.u)(x.s-y.s) = (x.u*x.s - x.u*y.s - y.u*x.s + y.u*y.s)
+      pair.fst <- x[t*(ids[,1]-1)+u]*x[t*(ids[,1]-1)+s]
+      pair.snd <- -x[t*(ids[,1]-1)+u]*x[t*(ids[,2]-1)+s]
+      pair.thrd <- -x[t*(ids[,2]-1)+u]*x[t*(ids[,1]-1)+s]
+      pair.frth <- x[t*(ids[,2]-1)+u]*x[t*(ids[,2]-1)+s]
     
-    pair.fst <- x[t*(ids[,1]-1)+u]*x[t*(ids[,1]-1)+s]
-    pair.snd <- -x[t*(ids[,2]-1)+u]*x[t*(ids[,1]-1)+s]
-    pair.thrd <- -x[t*(ids[,2]-1)+u]*x[t*(ids[,1]-1)+s]
-    pair.frth <- x[t*(ids[,2]-1)+u]*x[t*(ids[,2]-1)+s]
+      snd.est[j] <- 1/2*mean(pair.fst+pair.snd+pair.thrd+pair.frth)
+      snd.parts[j,] <- c(mean(pair.fst),mean(pair.snd),mean(pair.thrd),mean(pair.frth))
+    }
+
     
-    c(mean(pair.fst),mean(pair.snd),mean(pair.frth),1/2*mean(pair.fst+2*pair.snd+pair.frth)-snd.true[ind.2])
-  })))
+    mat.rslts[i,,] <- snd.true.parts - snd.parts
 }
 
+
 snd.true <- rowMeans(replicate(500,snd.true.est(a,t,re))) 
+
+
 
 sndpairmc <- function(mcdesign,nsim){
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
