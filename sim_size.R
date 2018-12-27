@@ -1,10 +1,10 @@
 set.seed(50014)
-setwd("~/papers/fixedeffects")
+setwd("~/papers/fixedeffects_reset")
 require(aod)
 require(lmtest)
 require(sandwich)
 
-sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
+sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects_reset/mc", full.names=TRUE), source)
 
 ## additional functions
 
@@ -111,17 +111,18 @@ frth.boot.ind <- function(x,t,s,u,v,w){
 }
 
 # note F.fgls can be the same for both the FGLS and GLS version
-a.est <- function(Y,t,W.alt,W.null){
+a.est <- function(Y,t,W.null,W.alt){
   n <- length(Y)/t
   ols <- lm(Y ~ W.alt-1)
-  seq1 <- seq(1,(n*t-t+1),by = t)
-  seq2<- seq(t,(n*t),by = t)
-  ARp <- data.frame(Lead = ols$residuals[-seq1], Lag = ols$residuals[-seq2])
-  a.coef <- OLS(ARp$Lead,ARp$Lag)
+  ARp <- data.frame(Lead = ols$residuals[-seq(1,(n*t-t+1),by = t)], Lag = ols$residuals[-seq(t,(n*t),by = t)])
+  a.coef <- lm(ARp$Lead ~ ARp$Lag-1)
   ExpValueAR.input <- ExpValueAR(t,W.null)
-  expInverse <- inverse(function (x) ExpValueAR.input(x), -.99, .99)
-  ar <- as.numeric(expInverse(a.coef))
+  expInverse <- inverse(function(x) ExpValueAR.input(x), lower = -.99, upper = .99)
+  return(tryCatch({as.numeric(expInverse(a.coef$coef[1]))},error=function(e){NA}))
 }
+
+
+
 F.gls <- function(Y,t,W.null,W.alt,P.alt,P.null,C,a,glsVar){
   
   nobs <- length(Y)
@@ -329,6 +330,83 @@ wald.fgls.robust <- function(Y,t,a,nrst,W.alt,W.null){
 
 re2 <- function(n) rexp(n) - 1
 
+all.stats.base <- function(Y,t,W.alt,P.alt,W.null.P.null){
+  n <- length(Y)/t
+  
+  nobs <- length(Y)
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  
+  #naive
+  ols.null <- Y - crossprod(P.null, Y)
+  ols.alt  <- Y - crossprod(P.alt,  Y)
+  
+
+  
+  F.test <- (nrst/(2*(1+n/(n*(t-1)))))^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-1)
+  
+  #var <- (crossprod(ols.alt)/(n*(t-1)))^(-1)*t(W.alt)%*%solve(diag(n) %x% VarCov(t,a))%*%W.alt
+  #Waldgls <- (nrst/(2*(1+n/(n*(t-1)))))^(1/2)*(1/(nrst)*t(ols.alt$coefficients)%*%var%*%ols.alt$coefficients-1)
+  
+  
+  return(c(F.test))
+} 
+
+n <- 1000
+t <- 3
+a <- 0.5
+
+re <- function(n){rt(n,12)}
+snd <- mean(re(10000000)^2)
+#C.gls.og <- chol(solve(VarCov(t,a)))
+C.gls <- diag(n) %x% chol(solve(snd*VarCov(t,a)))
+
+#re <- rnorm
+W.alt <- diag(n) %x% rep(1,t)
+W.null <- matrix(1,nrow = n*t)
+P.alt <- P(C.gls%*%W.alt)
+P.null <- P(C.gls%*%W.null)
+
+nsim <- 1000
+gls <- replicate(nsim,{
+  Y <- dataGen(n,t,a,re)[,1]
+  Y <- crossprod(t(C.gls),Y)
+  all.stats.base(Y,t,C.gls,W.alt,P.alt,W.null.P.null)
+  
+})
+
+fgls <- replicate(nsim,{
+  ar <- NA
+  
+  while(is.na(ar)){
+    Y <- dataGen(n,t,a,re)[,1]
+    ar <- a.est(Y,t,W.null,W.alt)
+  }
+  
+  C.fgls <- diag(n) %x% chol(solve(VarCov(t,ar)))
+  
+  Y <- dataGen(n,t,ar,re)[,1]
+  return(c(ar-a,all.stats.base(Y,t,ar,C.fgls,W.alt,W.null)))
+  
+})
+
+plot(density(1/sd(gls)*gls),main = "GLS Tests")
+#lines(density(gls[2,]),col=2)
+lines(density(re(1000000)),col=3)
+
+#a0.gls <- gls
+#a.5.gls <- gls
+
+plot(density(1/sd(a0.gls)*a0.gls),main = "GLS Tests")
+lines(density(1/sd(a.5.gls)*a.5.gls),col = 2)
+
+plot(density(1/var(fgls[1,])*fgls[1,]),main = "GLS Tests")
+
+plot(density(1/var(fgls[2,])*fgls[2,]),main = "GLS Tests")
+lines(density(1/var(fgls[3,])*fgls[2,]),col=2)
+lines(density(re(10000000)),col=3)
+
+
 all.stats <- function(Y,t,W.alt,W.null,P.alt,C,a){
   n <- length(Y)/t
 
@@ -363,11 +441,11 @@ all.stats <- function(Y,t,W.alt,W.null,P.alt,C,a){
 #################
 
 # design matrix
-mcdesign <- expand.grid(n = c(500,1500),
-                        t = 2,
-                        e = c("rt","re2","rnorm"),
-                        edf = c(8),
-                        a = c(.5),
+mcdesign <- expand.grid(n = c(250,1000),
+                        t = 3,
+                        e = c("rt","re2"),
+                        edf = c(8,25),
+                        a = c(-.1,.5,.8),
                         stringsAsFactors = FALSE)
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
@@ -377,8 +455,13 @@ row.names(mcdesign) <- seq_along(mcdesign$n)
 # accurately calculate \sigma_{\eta}^{2} and \mu_{4,\eta} under a variety of DGPs
 ####
 moments.accuracy <- function(n,t,a,re,snd.true,frth.true,W.alt,W.null){
-  Y <- dataGen(n,t,a,re)
-  ar <- a.est(Y,t,W.alt,W.null)
+  ar <- NA
+  
+  while(is.na(ar)){
+    Y <- dataGen(n,t,a,re)[,1]
+    ar <- a.est(Y,t,W.null,W.alt)
+  }
+
   # construct OLS estimator for $\alpha$
   omega <- OmegaCalcSymmetric(n,t,ar,P(W.alt))
   
@@ -406,20 +489,17 @@ mommc <- function(mcdesign,nsim){
 }
 
 nsim <- 1000
-n <- 250
-t <- 2
-a <- 0.5
+n <- 1000
+t <- 3
+a <- 0
 re <- re2
 snd.true <- mean(re2(10000)^2)
 frth.true <- mean(re2(10000)^4)
-W.alt <- diag(n) %x% rep(1,2)
+W.alt <- diag(n) %x% rep(1,t)
 W.null <- matrix(1,nrow = n*t)
-mom.rep <- replicate(1000,moments.accuracy(n,t,a,re,snd.true,frth.true,W.alt,W.null))
-mom.rep.nmore <- replicate(1000,moments.accuracy(1000,t,a,re,snd.true,frth.true,diag(1000) %x% rep(1,t), matrix(1,nrow = 1000*t)))
-mom.rep.5000 <- replicate(1000,moments.accuracy(5000,t,a,re,snd.true,frth.true,diag(5000) %x% rep(1,t), matrix(1,nrow = 5000*t)))
+mom.rep <- replicate(10,moments.accuracy(n,t,a,re,snd.true,frth.true,W.alt,W.null))
 
-# accurately calculate the second and fourth moments of the AR(p)
-# under a variety of DGPs
+
 
 ## fourth moments are still off for my estimators ?!?! what's going on.
 
@@ -456,50 +536,22 @@ Fourth.2 <- function(t,s,u,v,Snd,Frth,ar){
                  *sum(MA[(1+abs(order[2]-order[4])):length(MA)]*MA[1:(length(MA)-abs(order[2]-order[4]))])))
 }
 
-
-arPmoments <- function(n,t,a,re){
-  Y <- dataGen(n,t,a,re)
-  Snd <- mean(re(10000)^{2})
-  Frth <- mean(re(10000)^{4})
-  
-  snd <- expand.grid(c(1:t),c(1:t))
-  indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
-  
-  
-  snd.thry <- apply(snd, MARGIN = 1, function(x) { Second(x[1],x[2],Snd,a)})
-  snd.maybe <- apply(snd,MARGIN=1,function(x){ snd.est(Y,x[1],x[2],t)})
-  
-  frth.thry <-apply(indices,MARGIN=1, function(x){Fourth(x[1],x[2],x[3],x[4],Snd,Frth,a)})
-  #frth.thry <- apply(indices,MARGIN=1, function(x){Fourth(x[1],x[2],x[3],x[4],Snd,Frth,a)})
-  frth.maybe <- apply(indices,MARGIN=1,function(x){ frth.est(Y,x[1],x[2],x[3],x[4],t)})
-  c("second moments" =mean(snd.maybe-snd.thry), "fourth moments" = mean(frth.maybe-frth.thry))
-}
-
-arpmc <- function(mcdesign,nsim){
-  do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
-    simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
-      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-      arPmoments(n,t,a,re)
-    })))
-    data.frame(mcdesign[i,], stat = names(simavg), error = simavg, row.names = seq_along(simavg))
-  }))
-}
-
 # calculate F/Wald tests
 
 rpval <- function(n,t,a,W.alt,W.null,P.alt,re) {
   snd <- var(re(100000))
   C <- diag(n) %x% chol(solve(snd*VarCov(t,a)))
   
-  y <- dataGen(n,t,a,re)
+  y <- dataGen(n,t,a,re)[,1]
   stats <- all.stats(y,t,W.alt,W.null,P.alt,C,a)
   
   
-  c("W.ols.nc"    = pnorm(stats[1], lower.tail = FALSE), 
-    "W.gls.nc" = pnorm(stats[2], lower.tail = FALSE),
-    "w.fgls.nc" = pnorm(stats[3], lower.tail = FALSE),
-    "W.gls.c" = pnorm(stats[4], lower.tail = FALSE),
-    "W.fgls.c"    = pnorm(stats[4], lower.tail = FALSE))
+  c("test.base"    = pnorm(stats[1], lower.tail = FALSE))
+  ##, 
+  #  "W.gls.nc" = pnorm(stats[2], lower.tail = FALSE),
+  #  "w.fgls.nc" = pnorm(stats[3], lower.tail = FALSE),
+  #  "W.gls.c" = pnorm(stats[4], lower.tail = FALSE),
+  #  "W.fgls.c"    = pnorm(stats[4], lower.tail = FALSE))
 }   
 
 domc <- function(mcdesign, nsim, size = 0.05) {
@@ -515,11 +567,12 @@ domc <- function(mcdesign, nsim, size = 0.05) {
     data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
   }))}
 
-nsim <- 100
+nsim <- 10
 
-mc.mom <- mommc(mcdesign,nsim)
-mc.ar <- arpmc(mcdesign,nsim)
-#mc.test <- domc(mcdesign,nsim)
+#mc.mom <- mommc(mcdesign,nsim)
+#mc.ar <- arpmc(mcdesign,nsim)
+mc.test <- domc(mcdesign,nsim)
+
 # chi sq convergence
 plot(density(1/sqrt(2)*(rchisq(50000,1)-1)), main = "Convergence of Centered Chi Sq to Normal", xlim = c(-6,6))
 lines(density(1/sqrt(2*3)*(rchisq(50000,3)-3)),col = "2")

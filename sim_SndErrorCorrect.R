@@ -10,6 +10,12 @@ sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects_reset/mc", full.n
 
 re2 <- function(n) rexp(n) - 1
 
+snd.calc <- function(sigsq,a,s,u){
+  MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+  
+  sigsq*sum(MA[1:(length(MA)-abs(s-u))]*MA[(1+abs(s-u)):length(MA)])
+}
+
 # New Functions
 ###############
 
@@ -72,9 +78,9 @@ snd.true.est <- function(a,t,re){
 
 mcdesign <- expand.grid(n = c(250,500),
                         t = 2,
-                        e = c("rt","re2","rnorm"),
+                        e = c("rt"),
                         edf = c(8),
-                        a = c(.5),
+                        a = c(0.5),
                         stringsAsFactors = FALSE)
 mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
 mcdesign <- unique(mcdesign)
@@ -84,8 +90,9 @@ row.names(mcdesign) <- seq_along(mcdesign$n)
 # MC Setup
 ###########
 
+## subsampling
 
-second.pair.accuracy <- function(n,t,a,re,P.null){
+second.subsample.accuracy <- function(n,t,a,re,P.null){
   # data
   Y <- dataGen(n,t,a,re)[,1]
   
@@ -98,207 +105,133 @@ second.pair.accuracy <- function(n,t,a,re,P.null){
 }
 
 
-
-
-# Simulation
-############
-
-nsim <- 10
-
-mat.rslts <- array(0,c(nsim,3,4))
-
-# with a t dist and 8 df, a = 0
-# var = 8/6 = 1.333 and 0 on the diagonal
-# with a t dist and 8 df, a = 0.5
-# var11 = 8/6*1/(1-.5^2) = 1.7733
-# var12 = .8888
-
-for(i in 1:nsim){
-  
-    snd.i <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))  
-    
-    snd.true <- rowMeans(replicate(1000,snd.true.est(a,t,re))) 
-    snd.true.parts <- matrix(0,nrow = dim(snd.i)[1], ncol = 4)
-    snd.true.parts[,1] <- snd.true
-    snd.true.parts[,4] <- snd.true
-      
-    snd.est <- c(1:dim(snd.i)[1])
-    snd.parts <- matrix(0,nrow = dim(snd.i)[1], ncol = 4)
-    
-    x <- dataGen(5000,t,a,re)
-    
-    for(j in 1:dim(snd.i)[1]){
-      s <- snd.i[j,1]
-      u <- snd.i[j,2]
-    
-      ids <- matrix(sample(c(1:(dim(x)[1]/t)),dim(x)[1]/t, replace = FALSE),ncol =2)
-
-      #(x.u - y.u)(x.s-y.s) = (x.u*x.s - x.u*y.s - y.u*x.s + y.u*y.s)
-      pair.fst <- x[t*(ids[,1]-1)+u]*x[t*(ids[,1]-1)+s]
-      pair.snd <- -x[t*(ids[,1]-1)+u]*x[t*(ids[,2]-1)+s]
-      pair.thrd <- -x[t*(ids[,2]-1)+u]*x[t*(ids[,1]-1)+s]
-      pair.frth <- x[t*(ids[,2]-1)+u]*x[t*(ids[,2]-1)+s]
-    
-      snd.est[j] <- 1/2*mean(pair.fst+pair.snd+pair.thrd+pair.frth)
-      snd.parts[j,] <- c(mean(pair.fst),mean(pair.snd),mean(pair.thrd),mean(pair.frth))
-    }
-
-    
-    mat.rslts[i,,] <- snd.true.parts - snd.parts
-}
-
-
-snd.true <- rowMeans(replicate(500,snd.true.est(a,t,re))) 
-
-
-
 sndpairmc <- function(mcdesign,nsim){
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
     simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
       P.null <- P(matrix(1,nrow = n*t, ncol = 1))
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
       
-      second.pair.accuracy(n,t,a,re,P.null)-rowMeans(replicate(1000,snd.true.est(a,t,re)))
+      second.subsample.accuracy(n,t,a,re,P.null)-rowMeans(replicate(1000,snd.true.est(a,t,re)))
     })))
     data.frame(mcdesign[i,], stat = names(simavg),error = simavg, row.names = seq_along(simavg))
   }))
 }
 
-nsim <- 5000
-spairmcrslt <- sndpairmc(mcdesign,nsim)
 
 ## analytic second moments
 
-second.accuracy <- function(n,t,a,re,snd.true,omega,W.alt,W.null,P.alt,P.null){
+second.analytic.accuracy <- function(n,t,a,re,omega,W.alt,P.alt){
   Y <- dataGen(n,t,a,re)
   #ar <- a.est(Y[,1],t,W.null)
   
-  # construct OLS estimator for $\alpha$
-  
-  err.ols <- Y
-  #err.null <- Y-crossprod(P.null,Y)
+  err.ols <- Y-crossprod(P.alt,Y)
   
   arP <- err.ols[-seq(1,(n*t-t+1),by = t)] - a*err.ols[-seq(t,n*t,by = t)]
-  #arP <- err.null[-seq(1,(n*t-t+1),by = t)] - a*err.null[-seq(t,(n*t),by = t)]
-  
-  Snd <- SecondErrEstimation(arP,omega[1])
-  
-  c("second moments" = Snd-snd.true)
-}
 
-re2 <- function(n) rexp(n) - 1
+  Snd <- mean(arP^2)/omega[1] 
+    #SecondErrEstimation(arP,omega[1])
+  
+  c("second moments" = Snd)
+}
 
 sndmc <- function(mcdesign,nsim){
   do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
     simavg <- mean(with(mcdesign[i,], replicate(nsim, {
       
-      W.alt <- diag(n) %x% rep.int(1,t)
-      W.null <- matrix(1,nrow = n*t, ncol = 1)
-      P.null <- P(W.null)
-      P.alt <- P(W.alt)
-      omega <- OmegaCalcSymmetric(n,t,a,P.null)
+      #W.null <- matrix(1,nrow = n*t, ncol = 1)
+      #P.null <- P(W.null)
+      #omega <- OmegaCalcSymmetric(n,t,a,P.null)
+      
       re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
       snd.true <- mean(re(10000)^2)
       
-      second.accuracy(n,t,a,re,snd.true,omega,W.alt,W.null,P.alt,P.null)
+      W.alt <- diag(n) %x% rep.int(1,t)
+      P.alt <- P(W.alt)
+      omega <- OmegaCalcSymmetric(n,t,a,P.alt)
+
+      
+      second.analytic.accuracy(n,t,a,re,omega,W.alt,P.alt)-mean(re(10000)^2)
     })))
     data.frame(mcdesign[i,], error = simavg, row.names = seq_along(simavg))
   }))
 }
 
-nsim <- 1000
-anlytic.rslts <- matrix(0,nrow = 2*dim(mcdesign)[1],ncol = nsim)
-for(i in 1:dim(mcdesign)[1]){
-  anlytic.rslts[(2*(i-1)+1):(2*(i-1)+2),] <- as.matrix(with(mcdesign[i,], replicate(nsim, {
+
+
+omega.sym <- OmegaCalcSymmetric(100,2,0.5,P(diag(100) %x% rep.int(1,2)))
+omega.full <- OmegaCalc(100,2,0.5,P(diag(100) %x% rep.int(1,2)))
+
+# Simulation
+############
+
+nsim <- 10
+snd.subsample.mc <- sndpairmc(mcdesign,nsim)
+
+snd.analytic.mc <- sndmc(mcdesign,nsim)
+
+
+plot(density(mc.analytic.rslts[1,]), main = "Distribution of Errors for Second Moments")
+lines(density(mc.subsample.rslts[1,]), col = 2)
+
+plot(density(mc.analytic.rslts[2,]))
+lines(density(mc.subsample.rslts[2,]), col = 2)
+
+plot(density(mc.analytic.rslts[3,]))
+lines(density(mc.subsample.rslts[3,]), col = 2)
+
+
+n <- 2000
+t <- 2
+a <- 0.5
+re <- function(n){rt(n,8)}
+
+density.plots <- function(n,t,a,re,nsim){
+  W.alt <- diag(n) %x% rep.int(1,t)
+  P.alt <- P(W.alt)
+  omega <- OmegaCalcSymmetric(n,t,a,P.alt)
+  snd.true <- rowMeans(replicate(1000,snd.true.est(a,t,re)))
+  indices <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))
+  
+  mc.subsample.rslts.2 <- matrix(0,ncol = nsim, nrow = dim(indices)[1])
+  mc.analytic.rslts.2 <- matrix(0,ncol = nsim, nrow = dim(indices)[1])
+  
+  replicate(nsim,function(n,t,a,re){
     
-    W.alt <- diag(n) %x% rep.int(1,t)
-    W.null <- matrix(1,nrow = n*t, ncol = 1)
-    P.null <- P(W.null)
-    P.alt <- P(W.alt)
-    omega <- OmegaCalcSymmetric(n,t,a,P.null)
-    re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-    snd.true <- mean(re(10000)^2)
+    Y <- dataGen(n,t,a,re)
     
-    second.accuracy(n,t,a,re,snd.true,omega,W.alt,W.null,P.alt,P.null)
-  })))
+    snd.subsample <- second.subsample.accuracy(n,t,a,re,P.null)
+    
+    sigma.est <- second.analytic.accuracy(n,t,a,re,omega,W.alt,P.alt)
+    
+    snd.analytic <- apply(indices,1,function(x){snd.calc(sigma.est,a,x[1],x[2])})
+    
+    
+    mc.analytic.rslts.2[,i] <- snd.analytic-snd.true
+    mc.subsample.rslts.2[,i] <- snd.subsample-snd.true
+  })
 }
 
-snd.mc <- sndmc(mcdesign,nsim)
 
-# Data generation
-n = 1000 # number of individuals
-t = 5 # number of time periods we observe each individual
-a <- 0.5 # proposed set of AR(1) coefficients to do the bias correction on
+plot(density(mc.analytic.rslts.2[1,]), main = "Distribution of Errors for Second Moments")
+lines(density(mc.subsample.rslts.2[1,]), col = 2)
 
-# these three vectors just track the empirically true bias correction
-# that recovers the innovation process' second moments
-# ideally my bias correction should be equal to the mean(first.term+second.term+third.term)
-first.term <- c(1:nsim)
-second.term <- c(1:nsim)
-third.term <- c(1:nsim)
-est.term <- c(1:nsim)
+plot(density(mc.analytic.rslts.2[2,]))
+lines(density(mc.subsample.rslts.2[2,]), col = 2)
 
-# design matrix is that the intercept changes for every
-# individual
-W.alt <- diag(n) %x% rep(1,t)
-P.alt <- P(W.alt) # projection matrix for the design matrix
-seq1 <- seq(1,(n*t-t+1),by = t)
-seq2<- seq(t,(n*t),by = t)
-aP.alt <- P.alt[,-seq1] - a*P.alt[,-seq2]
-MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+plot(density(mc.analytic.rslts.2[3,]))
+lines(density(mc.subsample.rslts.2[3,]), col = 2)
 
-phiT <- toeplitz(MA[1:t])
-phiT[lower.tri(phiT)] <- 0
+plot(density(mc.analytic.rslts[1,]))
+lines(density(mc.analytic.rslts.2[1,]),col=2)
+plot(density(mc.analytic.rslts[2,]))
+lines(density(mc.analytic.rslts.2[2,]),col=2)
+plot(density(mc.analytic.rslts[3,]))
+lines(density(mc.analytic.rslts.2[3,]),col=2)
 
-# 2nd Error Correct
-# for each i, we know the part of P.alt is ((i-1)*t+1):((i-1)*t+t),((i-1)*t+1):((i-1)*t+t)
-# we can then construct projection matrices for each point
-mid <- 0
-for (i in 1:n){
-  for(k in 1:(t-length(a))){
-    mid <- mid +aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*(t-1)+k)]%*%phiT[k+length(a),]
-  }
-}
-mid <- -2/(n*(t-length(a)))*mid
+plot(density(mc.subsample.rslts[1,]))
+lines(density(mc.subsample.rslts.2[1,]),col=2)
+plot(density(mc.subsample.rslts[2,]))
+lines(density(mc.subsample.rslts.2[2,]),col=2)
+plot(density(mc.subsample.rslts[3,]))
+lines(density(mc.subsample.rslts.2[3,]),col=2)
 
-thrd <- matrix(0,t,t)
-for (i in 1:n){
-  for(k in 1:(t-length(a))){
-    thrd <- thrd + aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*(t-1)+k)]%*%t(aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*(t-1)+k)])
-  }
-}
-thrd <- 1/(n*(t-length(a)))*sum(diag(VarCov(t,a)%*%thrd))
-# currently off by something like +/- 1e^{-4}. Very accurate!
-
-nsim <- 1000
-for(i in 1:nsim){
-    # draw a sample. This function already assumes W.alt, and in the future need to
-    # improve it to include W.null and beta.null for more general research designs
-    dat <- dataGen(n,t,a,re)
-    # calculate OLS errors
-    #View(crossprod(P.alt,dat[,1])) is the same for each t-block as required.
-    err.ols <- dat[,1]-crossprod(P(W.alt),dat[,1])
-    
-    # Following Lemma 2.1 we only care about t = T, and since its an AR(1) process
-    # the terms in t-1. So we construct our OLS residual based AR(1) sample.
-    arP <- err.ols[-seq1] - a*err.ols[-seq2]
-    
-    # next we show that this ols based estimate agrees with equation (8)
-    CrossProd <- crossprod(P.alt,dat[,1])[-seq1]
-
-    #Calculate sample "in sample" perfect correction
-    first.term[i] <- mean(dat[-seq1,2]^2)
-    second.term[i] <- mean(-2*(1-a)*CrossProd*dat[-seq1,2])
-    third.term[i] <- (1-a)^2*mean(CrossProd^2)
-    est.term[i] <- mean(arP^{2})/(first.term[i]/first.term[i]+second.term[i]/first.term[i]+third.term[i]/first.term[i])
-}
-
-hist(var(re(10000))-est.term)
-mean(var(re(10000))-est.term)
-#hist(c(mid) - second.term)
-#hist(c(thrd) - third.term)
-
-
-jpeg('a5sndCorrect.jpg')
-hist(as.vector(1-2*(1-a)*P.alt[1,1]+(1-a)^{2}*P.alt[1,1:t]%*%VarCov(t,a)%*%as.vector(P.alt[1:t,1]))-(first.term+second.term+third.term), xlab = "diff", main = "AR = 0.5, nsim = 500, n = 1000;\n Differences between finite sample and asymptotic theory")
-dev.off()

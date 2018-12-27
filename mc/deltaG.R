@@ -11,5 +11,6 @@ deltaG <- function(ar,t,Z){
                       +diag(toeplitz(ARcovFLag(ar,0,t))%*%subProjectionLast(Z,Zj,Zk,t)))
     }
   }
+  
   return(1/(t-length(ar))*tmp)
 }

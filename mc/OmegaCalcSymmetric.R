@@ -4,9 +4,7 @@
 OmegaCalcSymmetric <- function(n,t,a,P.alt){
   
   # arZ is now the lagged projection matrix
-  seq1 <- seq(1,(n*t-t+1),by = t)
-  seq2<- seq(t,(n*t),by = t)
-  aP.alt <- P.alt[,-seq1]-a*P.alt[,-seq2]
+  aP.alt <- P.alt[,-seq(1,(n*t-t+1),by = t)]-a*P.alt[,-seq(t,(n*t),by = t)]
   
   # MA coefficients
   MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
@@ -14,6 +12,7 @@ OmegaCalcSymmetric <- function(n,t,a,P.alt){
   # \phi_{t} matrix
   phiT <- toeplitz(MA[1:t])
   phiT[lower.tri(phiT)] <- 0
+
   
   # 2nd Error Correct
   # the correction is mean(arP^2)/(1+mid+th)
@@ -33,9 +32,12 @@ OmegaCalcSymmetric <- function(n,t,a,P.alt){
   om3.five <- 0
   
   i = 1
+  aP.alt.sym <- aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*t+1):((i-1)*t+t)]
+  
+  snd.thrd <- sum(diag(VarCov(t,a)%*%aP.alt.sym%*%t(aP.alt.sym)))
   for(k in 1:(t-length(a))){
       snd.mid <- snd.mid+aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*(t-1)+k)]%*%phiT[k+length(a),]
-      snd.thrd <- snd.thrd + aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*(t-1)+k)]%*%t(aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*(t-1)+k)])
+      
       for(s in 1:t){
         om3.two <- sum(om3.two,ifelse(s >= k, aP.alt[((i-1)*t+s),((i-1)*(t-1)+k)]*MA[1+s-(k+length(a))],0),na.rm=T)
         
@@ -63,7 +65,7 @@ OmegaCalcSymmetric <- function(n,t,a,P.alt){
   
   
   # correction for second moment
-  omega1 <- (1-2/(t-length(a))*snd.mid+1/(t-length(a))*sum(diag(VarCov(t,a)%*%snd.thrd)))
+  omega1 <- (1-2/(t-length(a))*snd.mid+1/(t-length(a))*snd.thrd)
   
   omega2 <- 1/(t-length(a))*(6*om2.one-4*om2.two+om2.three)
   
