@@ -1,3 +1,12 @@
+setwd("C:/Users/kdduncan/OneDrive/Documents/papers/fixedeffects_reset")
+
+# Canned Functions
+##################
+
+sapply(list.files(pattern="[.]R$", path="C:/Users/kdduncan/OneDrive/Documents/papers/fixedeffects_reset/mc", full.names=TRUE), source)
+
+re2 <- function(n) rexp(n) - 1
+
 
 ##### 
 # Functions
