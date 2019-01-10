@@ -1,10 +1,10 @@
 set.seed(50014)
-setwd("~/papers/fixedeffects_reset")
+setwd("~/papers/fixedeffects")
 require(aod)
 require(lmtest)
 require(sandwich)
 
-sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects_reset/mc", full.names=TRUE), source)
+sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
 
 ## additional functions
 
@@ -330,35 +330,72 @@ wald.fgls.robust <- function(Y,t,a,nrst,W.alt,W.null){
 
 re2 <- function(n) rexp(n) - 1
 
-all.stats.base <- function(Y,t,W.alt,P.alt,W.null.P.null){
-  n <- length(Y)/t
+
+all.stats.complete <- function(n,t,a,W.alt,W.null,re){
+  ar <- NA
+  
+  while(is.na(ar)){
+    Y <- dataGen(n,t,a,re)[,1]
+    ar <- a.est(Y,t,W.null,W.alt)
+  }
+  
+  ols.null <- Y - crossprod(P(W.null), Y)
+  
+  snd <- mean(ols.null^2)
+  
+  C.fgls <- diag(n) %x% chol(solve(snd*VarCov(t,ar)))
+ 
+  P.alt <- P(C.fgls%*%W.alt)
+  P.null <- P(C.fgls%*%W.null)
+  Y <- crossprod(C.fgls,Y)
   
   nobs <- length(Y)
   nreg <- ncol(W.alt)
   nrst <- nreg - ncol(W.null)
   
-  #naive
-  ols.null <- Y - crossprod(P.null, Y)
-  ols.alt  <- Y - crossprod(P.alt,  Y)
+  gls.null <- Y - crossprod(P.null, Y)
+  gls.alt  <- Y - crossprod(P.alt,  Y)
   
+  F.test <- nrst^(1/2)*(drop(((crossprod(gls.null) - crossprod(gls.alt))/nrst))-1)
+  #min.prob <- pnorm(F.test, mean = 0, sd = sqrt(2), lower.tail = TRUE, log.p = FALSE)
+  
+  return(c(r.prob= pnorm(F.test,lower.tail = FALSE)))
+}
 
-  
-  F.test <- (nrst/(2*(1+n/(n*(t-1)))))^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-1)
-  
-  #var <- (crossprod(ols.alt)/(n*(t-1)))^(-1)*t(W.alt)%*%solve(diag(n) %x% VarCov(t,a))%*%W.alt
-  #Waldgls <- (nrst/(2*(1+n/(n*(t-1)))))^(1/2)*(1/(nrst)*t(ols.alt$coefficients)%*%var%*%ols.alt$coefficients-1)
-  
-  
-  return(c(F.test))
-} 
+mcdesign <- expand.grid(n = c(250,1000),
+                        t = 3,
+                        e = c("rt","re2"),
+                        edf = c(8,25),
+                        a = c(-.1,.5,.8),
+                        stringsAsFactors = FALSE)
+mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
+mcdesign <- unique(mcdesign)
+row.names(mcdesign) <- seq_along(mcdesign$n)
 
-n <- 1000
+
+domc <- function(mcdesign, nsim, size = 0.025) {
+  do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
+    simavg <- mean(with(mcdesign[i,], replicate(nsim, {
+      W.alt <- diag(n) %x% rep.int(1,t)
+      W.null <- matrix(1,nrow = n*t, ncol = 1)
+      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
+      all.stats.complete(n,t,a,W.alt,W.null,re)
+    })) < size)
+    data.frame(mcdesign[i,], r.prob = simavg, row.names = seq_along(simavg))
+  }))}
+
+nsim <- 1000
+
+mc.test <- domc(mcdesign,nsim)
+
+########### OLD ???
+
+n <- 250
 t <- 3
-a <- 0.5
+a <- 0
 
 re <- function(n){rt(n,12)}
 snd <- mean(re(10000000)^2)
-#C.gls.og <- chol(solve(VarCov(t,a)))
 C.gls <- diag(n) %x% chol(solve(snd*VarCov(t,a)))
 
 #re <- rnorm
@@ -371,7 +408,7 @@ nsim <- 1000
 gls <- replicate(nsim,{
   Y <- dataGen(n,t,a,re)[,1]
   Y <- crossprod(t(C.gls),Y)
-  all.stats.base(Y,t,C.gls,W.alt,P.alt,W.null.P.null)
+  all.stats.base(Y,t,W.alt,P.alt,W.null.P.null)
   
 })
 
@@ -386,55 +423,14 @@ fgls <- replicate(nsim,{
   C.fgls <- diag(n) %x% chol(solve(VarCov(t,ar)))
   
   Y <- dataGen(n,t,ar,re)[,1]
-  return(c(ar-a,all.stats.base(Y,t,ar,C.fgls,W.alt,W.null)))
+  P.alt <- P(C.fgls%*%W.alt)
+  P.null <- P(C.fgls%*%W.null)
+  Y <- crossprod(t(C.fgls),Y)
+  
+  return(c(ar-a,all.stats.base(Y,t,W.alt,P.alt,W.null.P.null)))
   
 })
 
-plot(density(1/sd(gls)*gls),main = "GLS Tests")
-#lines(density(gls[2,]),col=2)
-lines(density(re(1000000)),col=3)
-
-#a0.gls <- gls
-#a.5.gls <- gls
-
-plot(density(1/sd(a0.gls)*a0.gls),main = "GLS Tests")
-lines(density(1/sd(a.5.gls)*a.5.gls),col = 2)
-
-plot(density(1/var(fgls[1,])*fgls[1,]),main = "GLS Tests")
-
-plot(density(1/var(fgls[2,])*fgls[2,]),main = "GLS Tests")
-lines(density(1/var(fgls[3,])*fgls[2,]),col=2)
-lines(density(re(10000000)),col=3)
-
-
-all.stats <- function(Y,t,W.alt,W.null,P.alt,C,a){
-  n <- length(Y)/t
-
-  #naive
-  ols.naive <- lm(Y ~ W.alt-1)
-  wald.naive <- sqrt(2*n)^{-1}*(t(ols.naive$coefficients)%*%vcov(ols.naive)%*%ols.naive$coefficients-n)
-  
-  #gls
-  ls.gls <- lm(C%*%Y ~ C%*%W.alt-1)
-  wald.g <- sqrt(2*n)^{-1}*(t(ls.gls$coefficients)%*%solve(vcov(ls.gls))%*%ls.gls$coefficients-n)
-  
-  #fgls
-  ar <- a.est(Y,t,W.alt,W.null)
-  C.fgls <- diag(n) %x% chol(solve(VarCov(t,ar)))
-  ls.fgls <- lm(C.fgls%*%Y ~ C.fgls%*%W.alt-1)
-  wald.f <-  sqrt(2*n)^{-1}*(t(ls.fgls$coefficients)%*%solve(vcov(ls.fgls))%*%ls.fgls$coefficients-n)
-  
-  ### Robust Estimators
-  #f.gls <- F.gls(Y,t,W.null,W.alt,P.alt,P.null,C,a,gls.var)
-  #fgls.nomom <- F.gls.nomom(Y,W.null,W.alt,P.alt,P.null,C,a)
-  #f.fgls <- F.fgls(Y,t,W.null,W.alt)
-  #f.boot.fgls <- F.boot.fgls(Y,t,W.alt,W.null)
-  wald.gls.robust <- wald.test(Y,t,a,C,W.alt)
-  wald.fgls.robust <- wald.fgls(Y,t,W.null,W.alt,P.alt)
-  #wald.b.robust <- wald.boot(Y,t,W.null,W.alt)
-
-  return(c(wald.naive, wald.g, wald.f,wald.gls.robust,wald.fgls.robust))
-}
 
 #################
 ### MC DESIGN ###
@@ -538,40 +534,7 @@ Fourth.2 <- function(t,s,u,v,Snd,Frth,ar){
 
 # calculate F/Wald tests
 
-rpval <- function(n,t,a,W.alt,W.null,P.alt,re) {
-  snd <- var(re(100000))
-  C <- diag(n) %x% chol(solve(snd*VarCov(t,a)))
-  
-  y <- dataGen(n,t,a,re)[,1]
-  stats <- all.stats(y,t,W.alt,W.null,P.alt,C,a)
-  
-  
-  c("test.base"    = pnorm(stats[1], lower.tail = FALSE))
-  ##, 
-  #  "W.gls.nc" = pnorm(stats[2], lower.tail = FALSE),
-  #  "w.fgls.nc" = pnorm(stats[3], lower.tail = FALSE),
-  #  "W.gls.c" = pnorm(stats[4], lower.tail = FALSE),
-  #  "W.fgls.c"    = pnorm(stats[4], lower.tail = FALSE))
-}   
 
-domc <- function(mcdesign, nsim, size = 0.05) {
-  do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
-    simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
-      W.alt <- diag(n) %x% rep.int(1,t)
-      W.null <- matrix(1,nrow = n*t, ncol = 1)
-      P.alt <- P(W.alt)
-      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
-      rpval(n,t,a,W.alt,W.null,P.alt,re)
-       #rpval...
-    })) < size)
-    data.frame(mcdesign[i,], stat = names(simavg), r.prob = simavg, row.names = seq_along(simavg))
-  }))}
-
-nsim <- 10
-
-#mc.mom <- mommc(mcdesign,nsim)
-#mc.ar <- arpmc(mcdesign,nsim)
-mc.test <- domc(mcdesign,nsim)
 
 # chi sq convergence
 plot(density(1/sqrt(2)*(rchisq(50000,1)-1)), main = "Convergence of Centered Chi Sq to Normal", xlim = c(-6,6))
