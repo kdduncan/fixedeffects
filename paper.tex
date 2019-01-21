@@ -44,20 +44,46 @@
 \newcommand{\e}{\epsilon_{it}}
 \newcommand{\ejs}{\epsilon_{js}}
 \newcommand{\bei}{\boldsymbol{\epsilon}_{i}}
+\newcommand{\ben}{\boldsymbol{\epsilon}}
+\newcommand{\dben}{\ddot{\mathbf{\epsilon}}}
 
 \newcommand{\y}{y_{it}}
+\newcommand{\dYn}{\ddot{\mathbf{Y}}}
 \newcommand{\bYi}{\mathbf{Y}_{i}}
 \newcommand{\bYn}{\mathbf{Y}}
 
 \newcommand{\x}{x_{it}}
 \newcommand{\xp}{x_{it}^{\prime}}
+\newcommand{\xh}{x_{ith}}
+\newcommand{\dx}{\ddot{x}_{it}}
+\newcommand{\dxp}{\ddot{x}_{it}^{\prime}}
 \newcommand{\bXi}{\mathbf{X}_{i}}
 \newcommand{\bXip}{\mathbf{X}_{i}^{\prime}}
+\newcommand{\dXi}{\ddot{\mathbf{X}}_{i}}
+\newcommand{\dXip}{\ddot{\mathbf{X}}_{i}^{\prime}}
+\newcommand{\bXn}{\mathbf{X}}
+\newcommand{\bXnp}{\mathbf{X}^{\prime}}
+\newcommand{\Mxi}{\mathbf{M}_{\mathbf{X}_{i}}}
+\newcommand{\Mxn}{\mathbf{M}_{\mathbf{X}_{n}}}
+\newcommand{\dXn}{\ddot{\mathbf{X}}_{n}}
+\newcommand{\dXnp}{\ddot{\mathbf{X}}_{n}^{\prime}}
 
 \newcommand{\zp}{z_{it}^{\prime}}
 \newcommand{\z}{z_{it}}
 \newcommand{\bZi}{\mathbf{Z}_{i}}
 \newcommand{\bZip}{\mathbf{Z}_{i}^{\prime}}
+\newcommand{\dZi}{\ddot{\mathbf{Z}}_{i}}
+\newcommand{\dZip}{\ddot{\mathbf{Z}}_{i}^{\prime}}
+\newcommand{\bZn}{\mathbf{Z}}
+\newcommand{\bZnp}{\mathbf{Z}^{\prime}}
+\newcommand{\dZn}{\ddot{\mathbf{Z}}_{n}}
+\newcommand{\dZnp}{\ddot{\mathbf{Z}}_{n}^{\prime}}
+
+\newcommand{\Mzi}{\mathbf{M}_{\mathbf{Z}_{i}}}
+\newcommand{\Mzn}{\mathbf{M}_{\mathbf{Z}_{n}}}
+
+\newcommand{\bWn}{\mathbf{W}}
+\newcommand{\bWnp}{\mathbf{W}^{\prime}}
 
 \newcommand{\bb}{\beta}
 \newcommand{\g}{\gamma_{i}}
@@ -65,12 +91,14 @@
 \newcommand{\bg}{\boldsymbol{\gamma}_{n}}
 
 \newcommand{\Rn}{R_{n}}
+\newcommand{\R}{R_{n}}
+\newcommand{\Rp}{R_{n}^{\prime}}
+
 % working commands in paper
 \newcommand{\n}{\eta_{it}}
 \newcommand{\nj}{\eta_{i(t-j)}}
 
 \newcommand{\I}{I_{nT}}
-
 
 \newcommand{\ej}{\epsilon_{is}}
 \newcommand{\hef}{\hat \epsilon_{it}\hat \epsilon_{is}\hat \epsilon_{iu}\hat \epsilon_{iv}}
@@ -83,7 +111,7 @@
 \newcommand{\bep}{\boldsymbol{\epsilon}_{i}^{\prime}}
 \newcommand{\bekp}{\boldsymbol{\epsilon}_{i,-k}^{\prime}}
 \newcommand{\bejp}{\boldsymbol{\epsilon}_{j}^{\prime}}
-\newcommand{\ben}{\boldsymbol{\epsilon}}
+
 \newcommand{\benp}{\boldsymbol{\epsilon}^{\prime}}
 \newcommand{\es}{\boldsymbol{\epsilon}^{*}}
 \newcommand{\esp}{\boldsymbol{\epsilon}^{*\prime}}
@@ -104,15 +132,13 @@
 
 
 
-\newcommand{\xh}{x_{ith}}
-\newcommand{\dx}{\ddot{x}_{it}}
-\newcommand{\dxp}{\ddot{x}_{it}^{\prime}}
+
+
 \newcommand{\dX}{\ddot{X}_{i}}
 \newcommand{\bX}{X_{i}}
 \newcommand{\bXj}{X_{j}}
 \newcommand{\bXp}{X_{i}^{\prime}}
-\newcommand{\bXn}{\mathbf{X}}
-\newcommand{\bXnp}{\mathbf{X}^{\prime}}
+
 
 
 \newcommand{\zj}{z_{i(t+j)}}
@@ -122,12 +148,10 @@
 \newcommand{\bZj}{Z_{j}}
 \newcommand{\bZp}{Z_{i}^{\prime}}
 \newcommand{\bPZ}{z_{it}^{\prime}(Z_{i}^{\prime} Z_{i})^{-1}Z_{i}^{\prime}}
-\newcommand{\bZn}{\mathbf{Z}}
-\newcommand{\bZnp}{\mathbf{Z}^{\prime}}
-\newcommand{\R}{R_{n}}
 
-\newcommand{\bWn}{\mathbf{W}}
-\newcommand{\bWnp}{\mathbf{W}^{\prime}}
+
+
+
 \newcommand{\PSW}{\bWnp(\bWnp\SnInv\bWn)^{-1}\bWn}
 
 
@@ -195,7 +219,7 @@ The paper proceeds in the following manner. Section 2 outlines notation and assu
 
 \section{Assumptions \& Notation}
 
-This section develops notation and assumptions required to prove the asymptotic behavior for an \textit{infeasible} generalized least squares F and centered Wald tests. For any $B \times T$ matrix $b$ we define the usual within transformation to be, $\ddot b = (I_{T} -\bZ(\bZp\bZ)^{-1}\bZp)b$, and for any $B \times D$ matrix $A$ with individual terms denoted $A_{t}$, define $P_{A} = A(A'A)^{-1}A'$, such that $P_{A,ts} = A_{t}(A'A)^{-1}A_{s}^{\prime}$ is $1 \times 1$. Stacking Equation (\ref{eq:data}) across time periods, each individual's data generating process follows the equation,
+This section deescribes the estimated equation, what hypothesis researchers are interested in testing, and a baseline set of assumptions required to establish the asymptotic behavior for an \textit{infeasible} generalized least squares F and centered Wald tests. Stacking Equation (\ref{eq:data}) across time periods, each individual's data generating process follows the equation,
 
 \begin{equation*} \bYi = \bXip\bb+\bZip\g+\bei; i = 1,\dots,n \end{equation*}
 
@@ -206,10 +230,10 @@ where $\bXip$ is a $T \times K$ vector of covariates whose coefficient is shared
 where
 
 $$\bZn =  \left[ \begin{array}{cccc}
-Z_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
-\mathbf{0} & Z_{2} & & \vdots \\
+\mathbf{Z}_{1} & \mathbf{0} & \ldots & \mathbf{0} \\
+\mathbf{0} & \mathbf{Z}_{2} & & \vdots \\
 \vdots &  & \ddots  & \vdots \\
-\mathbf{0} & \ldots & \ldots & Z_{n} \end{array} \right]$$
+\mathbf{0} & \ldots & \ldots & \mathbf{Z}_{n} \end{array} \right]$$
 
 and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$. The natural estimators for $\bb$ and $\bg$ are,
 
@@ -219,47 +243,92 @@ and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$. The natural estimators 
 \hat \bg &= (\bZnp\bZn)^{-1}\bZnp(\bYn-\bXn\hat \bb)
 \end{align*}
 
-We are interested in testing the null hypothesis,
+The joint hypothesis of interest takes the form,
 
 \begin{equation}\label{eq:null}H_{0}:\ \R[\bb\ \bg] = r_{n} \end{equation}
 
-Where $\R$ is a $q_{n} \times (K+nL)$ matrix, and $r_{n}$ is $q_{n} \times 1$. Then, $\E(\ben \benp \mid \bXn\ \bZn \bg) = \Sigma = I_{n} \otimes \Omega$. Under the usual regularity conditions OLS is not the best linear unbiased estimator, and that GLS is preferred. Since $\Sigma$ is positive-definite, we know there exists a positive definite $C$ such that, $\Sigma =  \C^{\prime}\C$. Then, we can rewrite Equation \ref{eq:stacked} to take on the GLS form
+Where $\R$ is a $q_{n} \times (K+nL)$ matrix, and $r_{n}$ is $q_{n} \times 1$. Then,. Under the usual regularity conditions OLS is not the best linear unbiased estimator, and that GLS is preferred. Since $\Sigma$ is positive-definite, we know there exists a positive definite $C$ such that, $\Sigma =  \C^{\prime}\C$. Then, we can rewrite Equation \ref{eq:stacked} to take on the GLS form
 
 \begin{equation}\label{eq:gls} \Cn\bYn = \Cn\bXn\bb+\Cn\bZn\bg+\Cn\ben \end{equation}
 
 Such that $\es = \Cn\ben$ is an $nT \times 1$ vector, with $\esit$ defined to be the $i(T-1)+t$-th row in the column vector. We impose a standard assumption of independence across individuals.
 
 \begin{assumption}\label{asmp:independence}
-$\{(\bX\ \bZ),\ \bei\}$ are iid across $i$. $\E(\bei \mid \bX\ \bZ\ \g) = 0$. 
+$\{(\bXi\ \bZi),\ \bei\}$ are iid across $i$. $\E(\bei \mid \bXi\ \bZi\ \g) = 0$. 
 \end{assumption}
 
-The imposed assumptions are standard in the fixed effects literature (see for example \cite{Wol:10} section 11.7.2). This assumption implies independence across individuals along with strict exogeneity of our regressors. This rules out dynamic panel settings. We do not restrict the relationships between $(\bX, \bZ, \g)$, leaving us in a "fixed-effects" or "Correlated Random Coefficients" effects setting. Compared to the later, we are not interested in estimating the population mean coefficients, and instead want to do inference over our in-sample fixed effects coefficients. We next impose the traditional moment conditions,
+The imposed assumptions are standard in the fixed effects literature (see for example \cite{Wol:10} section 11.7.2). This assumption implies independence across individuals along with strict exogeneity of our regressors. This rules out dynamic panel settings. We do not restrict the relationships between $(\bX, \bZ, \g)$, leaving us in a "fixed-effects" or "Correlated Random Coefficients" effects setting. Compared to the later, we are not interested in estimating the population mean coefficients, and instead want to do inference over our in-sample fixed effects coefficients. For any $B \times T$ matrix $b$ we define the usual within transformation to be, $\ddot b = (I_{T} -\bZ(\bZp\bZ)^{-1}\bZp)b$, and for any $B \times D$ matrix $A$ with individual terms denoted $A_{t}$, define $P_{A} = A(A'A)^{-1}A'$, such that $P_{A,ts} = A_{t}(A'A)^{-1}A_{s}^{\prime}$ is $1 \times 1$. We next impose the traditional moment conditions,
 
 \begin{assumption}\label{asmp:moments}
-$\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\ddot{X}_{i}^{\prime}\ddot{X}_{i}]) = K,\quad \rank(\bZp\bZ) = L$ with probability $1$ and there exists a $\Delta$ such that $\E[x_{ith}^{4}] \leq \Delta < \infty$, and $z_{ith}^{4} \leq \Delta < \infty$ with probability 1. $\E(|\e|^{4+r}) < \infty$ 
+$\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\dXip\dXi]) = K,\quad \rank(\bZp\bZ) = L$ with probability $1$ and there exists a $\Delta$ such that $\E[\xh^{4}] \leq \Delta < \infty$, and $z_{ith}^{4} \leq \Delta < \infty$ with probability 1. $\E(|\e|^{4+r}) < \infty$ 
 \end{assumption}
 
-The first part of this assumption requires that $J < T$. For the usual additive intercept this implies $T \geq 2$, and with a time trend implies $T \geq 3$. The rank condition on $\bZ$ is due to the fixed $T$ asymptotics. Under small $T$ we need that matrices and moments hold with probability 1, rather than in expectation. The higher moments enable us to use variations of the law of large numbers and central limit theorems to estimate our parameters. Finally we impose a general assumption on the error variance structure. We assume this is the same across all individuals in the sample, ruling out cluster or hierarchical effects. 
+The first part of this assumption requires that $J < T$. For the usual additive intercept this implies $T \geq 2$, and with a time trend implies $T \geq 3$. The rank condition on $\bZi$ is due to the fixed $T$ asymptotics. Under small $T$ we need that matrices and moments hold with probability 1, rather than in expectation. The higher moments enable us to use variations of the law of large numbers and central limit theorems to estimate our parameters. The rank conditions in Assumption \ref{asmp:moments} implies that there can only be a single time-invariant regressor among $(\bXi,\ \bZi)$.  Finally we impose a general assumption on the error variance structure. We assume this is the same across all individuals in the sample, ruling out cluster or hierarchical effects. 
 
-\begin{assumption}
-$$\E(\bei\bep \mid \bX\ \bZ\ \g) = \Gamma(\alpha)$$
+\begin{assumption}\label{asmp:var}
+$$\E(\bei\bep \mid \bXi\ \bZi\ \g) =   \Omega$$
+$$\E(\ben \benp \mid \bXn\ \bZn\ \bg) = \Sigma = I_{n} \otimes \Omega$$
+
+With $\E(\epsilon_{it}\epsilon_{is} \mid \bXi\ \bZi\ \g) = \sigma_{t,s}$
+$$\E(\ef \mid \bXi\ \bZi\ \g) = \mu_{stuv}$$
+
 \end{assumption}
 
-The rank conditions in Assumption \ref{asmp:moments} implies that there can only be a single time-invariant regressor among $(\bX,\ \bZ)$. Since we are focusing on observation level fixed effect, this is somewhat cumbersome. Reduced rank models can still be estimated, but we cannot generate consistent estimates of the entire parameter space that may be of interest. Under the null there may be alternative grouping structures, and such an addition might be an additional structure to this test (see, for example \cite{Han:07}).
+This assumption has two parts. The first is that the variance-covariance matrix is symmetric across individuals in the sample. To prove the GLS Wald and F test as asymptotically valid we do not need to impose further structure on the second moments, and can allow for it to be unconstrainted. The second is dealing with the serial correlation present in the higher moments. To the best of my knowledge, few papers have dealt with terms such as $\E(\ef \mid \bXi\ \bZi\ \g) $. Throughout the paper I will refer to these as the frouth cross-product moments. Under homoskedasticity this term is only equal to $\sigma^{4}$ when $s = t= u = v$, and 0 elsewhere. When $\bei \sim N(0,V)$, Isserlis' Theorem states that $\E[\ef \mid \bXi\ \bZi\ \g) = \E[\epsilon_{it}\epsilon_{is}\mid \bXi\ \bZi \g]\E[\epsilon_{iu}\epsilon_{iv}\mid \bXi\ \bZi \g]+\E[\epsilon_{it}\epsilon_{iu}\mid \bXi\ \bZi \g]\E[\epsilon_{is}\epsilon_{iv}\mid \bXi\ \bZi \g]+\E[\epsilon_{it}\epsilon_{iv}\mid \bXi\ \bZi \g]\E[\epsilon_{is}\epsilon_{iu}\mid \bXi\ \bZi \g]$. Throughout we allow this to be general, and not just data generating processes where these fourth cross product terms are a function of underlying covariance terms. 
 
-
-// Commentary about asymptotic behavior of our estimators
+Two immediate reults come out of these assumptions. The first is the traditional asymptotic normality for the fixed effects estimator for $\beta$, and the second is that under the Frisch-Waugh-Lovell theorem that the residual sum of squares for model (\ref{eq:stacked}) are the same as within-transformed regression. These results hold under the GLS transformation as well.
 
 \begin{lemma}\label{lem:errconv}
-Let $\hat \beta_{1}$ be the ordinary least squares estimate of $\beta_{1}$. Then if the assumptions hold, $\hat \beta_{1} - \beta \to^{p} 0$ and $\sqrt{N}(\hat \beta_{1} - \beta) \to^{d} N(0,M^{-1}\Sigma M^{-1})$ where $M = \E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})$ and $\Sigma = \ddot{X}_{i}^{\prime}\Gamma(\alpha)\ddot{X}_{i}$.
+Let $\hat \beta$ be the ordinary least squares estimate of $\beta$. Then if the assumptions hold, $\hat \beta - \beta \to^{p} 0$ and $\sqrt{N}(\hat \beta - \beta) \to^{d} N(0,\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1}\ddot{X}_{i}^{\prime}\Omega\ddot{X}_{i}\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1})$.
+
+Similarly, under equation (\ref{eq:gls}),
+
+$$\sqrt{N}(\hat \beta_{GLS} - \beta) \to N(0,\E(\ddot{X}_{i}^{\prime}\Omega\ddot{X}_{i})^{-1})$$
+
+Moreover,
+
+$$\hat{\bYn} - \bYn = \hat{\dYn} - \ddot{\bYn} = (1-\mathbf{P}_{\dXn})\dben = \mathbf{M}_{\dXn}\mathbf{M}_{\bZn}\ben$$
 \end{lemma}
 
-In the next section we develop asymptotic theory for the infeasible GLS estimator. This motivates questions on what needs to be estimated in order to generate a feasible test. 
+The equivalency between the residuals for either Dummy OLS and the Within-Transformed holds under the GLS transformation in equation (\ref{eq:gls}). This results motivate two different Wald tests,
+
+\begin{align*} W_{n,OLS} &= \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T} \hat{\epsilon}_{OLS,it}^{2}-\hat{\epsilon}_{OLS,it,0}^{2}]\\
+W_{n,GLS} &=  \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T} \hat{\epsilon}_{GLS,it}^{2}-\hat{\epsilon}_{GLS,it,0}^{2}]\end{align*}
+
+These two tests are very similar. The first is similar to the regular Wald test, using the residual sum of squares from an unconstrainted OLS regression of equation (\ref{eq:stacked}), and after imposing (\ref{eq:null}). The second test uses the residual sum of squares from the GLS regression (\ref{eq:gls}). The two tests are very similar, and require estimation of the same underlying componenets. Using the above Lemma, we can also express both statistics as the difference in the residual sum of squares, which generates quadratic forms,
+
+\begin{align*} W_{n,OLS} &= \frac{1}{\q}(\R[\bb\ \bg] - r_{n} )^{\prime}(\bWnp\hat \Sigma^{-1} \bWn)(\R[\bb\ \bg] - r_{n} ) \\  \\
+&=^{H_{0}} \frac{1}{\q}\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben \\
+W_{n,GLS} &=  \frac{1}{\q}(\R[\bb\ \bg] - r_{n} )^{\prime}(\bWnp\Sigma\bWn)(\R[\bb\ \bg] - r_{n} ) \\
+&=^{H_{0}} \frac{1}{\q}\esp\A\es\end{align*}
+
+Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally proofs of this quadratic term converging to a $\chi_{K}^{2}$ distribution have used the fact that, $\sqrt{n}R(\hat \theta-\theta) \to^{d} N(0,R(Q^{-1})R^{\prime})$ for some positive definite $Q$. Under this setup, the sum of squares of independent standard Normal variables is distributed as $\chi_{K}^{2}$. Under my asymptotic framework only a share of the variables converge to a standard normal distribution, and remaining terms contain persistent squared estimation error. The main driver of our results is letting $\q \to \infty$ as $n$ increases. Imposing a larger joint hypothesis under the null adds of more of these terms together acts as a central limit theorem. Thus the test statistic converges to a Normal distribution under some regularity conditions. Finding a limiting distribution requires us to first understand the mean and norm of these quadratic terms.
+
+\begin{lemma}\label{prop:mean1} Under Assumptions \ref{asmp:independence}-\ref{asmp:var} are met.  Then, for a balanced panel with $n$ individuals observed $T$ time periods,
+
+\begin{align*}
+\E(W_{n,OLS} \mid \bXn\ \bZn) &= \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{\bWn,its}}{\q}
+\end{align*}
+$$\E(W_{n,GLS} \mid \bXn\ \bZn) = 1$$
+
+\begin{align*}
+\Var(W_{n,OLS} \mid \bXn\ \bZn) &=\\ 
+\Var(W_{n,GLS}\mid \bXn\ \bZn) &= \q^{-1}\sum_{s,t,u,v}\left(\E(\esf \mid \bWn)\sum_{i}P_{\Cnp\bWnp,ii,ts}^{*}P_{\Cnp\bWnp,ii,uv}^{*}\right) \\
+&\quad\quad\quad-\q^{-1}\left(\sum_{i}\left(\sum_{t,s}P_{\Cnp\bWnp,ii,tt}^{*}P_{\Cnp\bWnp,ii,ss}^{*}+2\sum_{t,s}P_{\Cnp\bWnp,ii,ts}^{2*}\right) \right)+ 2 \\
+\end{align*}
+
+\end{lemma}
+
+
+
+In the next section we develop asymptotic theory for the infeasible GLS estimator. This motivates questions on what needs to be estimated in order to generate a feasible test. The test statistics we are trying to motivate take the form,
+
+
 
 
 \section{GLS F-test}
 
-We develop two GLS hypothesis tests for when the number of restrictions grows with the sample size. While infeasible these tests motivate seperate paths to generate feasible tests. In practice both are very similar to each other, one being a traditional F-test with GLS terms, and the second a centered Wald test. In both cases the arguments are largely identical, and that we can generate pivotal test statistics that converge to a standard Normal distribution.
+We develop two GLS hypothesis tests for when the number of restrictions grows with the sample size. While infeasible these tests motivate seperate paths to generate feasible tests. In practice both are very similar to each other, one being a traditional F-test with GLS terms, and the second a centered Wald test. In both cases the arguments are largely identical, and that we can generate pivotal test statistics that converge to a standard Normal distribution. 
 
 \begin{theorem}\label{thrm:Fnorm}
 Let Assumptions \ref{asmp:independence}-\ref{asmp:moments} hold and $ \E(\bei\bep \mid \bX\ \bZ) = \Sigma$ is known. Then,
@@ -809,7 +878,7 @@ $$\E(F_{n} \mid \bWn) = 1$$
 \end{lemma}
 
 \begin{proof}[Proof of Proposition \ref{prop:mean1}]
-The numerator and denominator are independent as $A_{n}(I_{nT}- P_{\C\bWn}) = 0$, 
+I first prove results for the GLS Wald statistic, $W_{n,GLS}$. The numerator and denominator are independent as.
 
 \small
 \begin{align*} \Cnp\bWnp&(\bWnp\SnInv\bWn)^{-1}R_{n}'(R_{n}(\bWnp\SnInv\bWn)^{-1}R_{n}')^{-1}R_{n}(\bWnp\SnInv\bWn)^{-1}\bWnp\Cnp(I_{nT}-\Cn\PSW\Cn) \\
