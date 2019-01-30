@@ -39,6 +39,9 @@ Second <- function(sigmasq,t,a){
   apply(indices,1,function(x){a.fast.single(sigmasq,t,x[1],x[2],MA)})
 }
 
+snd.boot.est <- apply(snd, MARGIN = 1, function(x) { snd.boot.ind(reg.null$residuals,t,x[1],x[2])})
+frth.boot.est <- apply(indices, MARGIN = 1, function(x) { frth.boot.ind(reg.null$residuals,t,x[1],x[2],x[3],x[4])})
+
 
 # indexing accepting functions
 snd.boot.ind <- function(x,t,s,u){
@@ -140,8 +143,16 @@ Fourth.Recover <- function(ols.null,Snd,ar,t,s,u,v){
 }
 
 EasyVar <- function(mu,sig,n,t){
-  var <- sum(mu)*(n/t^2)+sum(sig^2)*(3*n/t)
+  var <- sum(mu)*(n/t^2)+2*sum(sig^2)*(3*n/t)
 }
+
+EasyVar2 <- function(mu,sig,n,t){
+  Omega <- matrix(sig,ncol = t,nrow = t)
+  Omega.2 <- crossprod(Omega)
+  
+  var <- sum(mu)*(n/t^2)+2*sum(Omega.2)*n*(n-1)/(2*t^2)+4*sum(Omega)*n*(n-1)/(2*t^2)
+}
+
 
 all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   ar <- NA
@@ -184,7 +195,7 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   Omega.ar <- sigma.est.null*array(VarCov(t,ar))
   
   # second moments group
-  Omega.group <- rowMeans(replicate(100,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
+  Omega.gr <- rowMeans(replicate(100,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
   
   # calculate fourth moments
   frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
@@ -194,14 +205,25 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   
   
   # fourth moments group
-  frth.group <- apply(frth.indices,1,rowMeans(replicate(100,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])}))))
+  frth.gr <- rowMeans(replicate(100,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
+  
   
   # calculate test statistics
   nobs <- length(Y)
   nreg <- ncol(W.alt)
   nrst <- nreg - ncol(W.null)
   
-  # GLS ar
+  # GLS
+  C.gls <- diag(n) %x% chol(solve(sigma.est.null*VarCov(t,a)))
+  
+  P.alt.gls <- P(C.gls%*%W.alt)
+  P.null.gls <- P(C.gls%*%W.null)
+  Y.gls <- crossprod(C.gls,Y)
+  
+  gls.null.gls <- Y.gls - crossprod(P.null.gls, Y.gls)
+  gls.alt.gls  <- Y.gls - crossprod(P.alt.gls,  Y.gls)
+  
+  # FGLS ar
   C.ar.fgls <- diag(n) %x% chol(solve(sigma.est.null*VarCov(t,ar)))
   
   P.alt.ar <- P(C.ar.fgls%*%W.alt)
@@ -214,11 +236,11 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
 
   
   # GLS gr
-  C.group <- diag(n) %x% chol(solve(matrix(Omega.group,nrow = t, ncol = t,byrow = T)))
+  C.gr <- diag(n) %x% chol(solve(matrix(Omega.gr,nrow = t, ncol = t,byrow = T)))
   
-  P.alt.gr <- P(C.group%*%W.alt)
-  P.null.gr <- P(C.group%*%W.null)
-  Y.gr <- crossprod(C.group,Y)
+  P.alt.gr <- P(C.gr%*%W.alt)
+  P.null.gr <- P(C.gr%*%W.null)
+  Y.gr <- crossprod(C.gr,Y)
   gls.null.gr <- Y.gr - crossprod(P.null.gr, Y.gr)
   gls.alt.gr  <- Y.gr - crossprod(P.alt.gr,  Y.gr)
   
@@ -226,18 +248,20 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   # compute final test statistics
   Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-sum(Omega.ar)/t)
   
-  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-sum(Omega.group)/t)
+  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-sum(Omega.gr)/t)
   
-  Wald.gls.ar <- nrst^(1/2)*(drop(((crossprod(gls.null.ar) - crossprod(gls.alt.ar))/nrst)))
+  Wald.gls <- nrst^(1/2)*(drop(((crossprod(gls.null.gls) - crossprod(gls.alt.gls))/nrst))-1)
   
-  Wald.gls.gr <- nrst^(1/2)*(drop(((crossprod(gls.null.gr) - crossprod(gls.alt.gr))/nrst)))
+  Wald.gls.ar <- nrst^(1/2)*(drop(((crossprod(gls.null.ar) - crossprod(gls.alt.ar))/nrst))-1)
+  
+  Wald.gls.gr <- nrst^(1/2)*(drop(((crossprod(gls.null.gr) - crossprod(gls.alt.gr))/nrst))-1)
   
   # compute variances
   
   # ols.ar
-  ols.ar.var <- 2+EasyVar(frth.ar,omega.ar,n,t)
+  ols.ar.var <- 2+EasyVar2(frth.ar,Omega.ar,n,t)/nrst
   # ols.gr
-  ols.gr.var <- 2+EasyVar(frth.gr,omega.gr,n,t)
+  ols.gr.var <- 2+EasyVar2(frth.gr,Omega.gr,n,t)/nrst
   # gls.ar
   #gls.ar.var <- 2+
   # gls.gr
@@ -245,16 +269,26 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
 
 
   #return(c(r.prob= pnorm(F.test,lower.tail = FALSE)))
-  return(c(mean(Omega.true-Omega.group),mean((Omega.true-Omega.group)^2),mean(Omega.true-Omega.ar),mean((Omega.true-Omega.ar)^2),Wald.ols.ar,Wald.ols.ar/ols.ar.var,Wald.ols.gr/ols.gr.var))
+  return(c(sum((Omega.true-Omega.gr)^2),sum((Omega.true-Omega.ar)^2),Wald.gls,Wald.gls.ar,Wald.gls.gr,Wald.ols.ar,Wald.ols.gr))
 }
 
-n <- 500
+n <- 250
 t <- 3
 a <- 0.3
 re <- re2
 W.alt <- diag(n) %x% rep.int(1,t)
 W.null <- matrix(1,nrow = n*t, ncol = 1)
-test <- replicate(1,all.stats.complete(n,t,a,W.alt,W.null,re))
+test <- replicate(250,all.stats.complete(n,t,a,W.alt,W.null,re))
+
+plot(density(test[1,]),main = "Snd moment MSE")
+lines(density(test[2,]),col=2)
+
+plot(density(test[3,]),main = "[F]GLS Wald Comparison")
+lines(density(test[4,]),col = 2)
+lines(density(test[5,]),col = 3)
+
+plot(density(test[6,]),main = "OLS Wald Comparison")
+lines(density(test[7,]),col = 2)
 
 mcdesign <- expand.grid(n = c(250),
                         t = 3,
@@ -281,49 +315,6 @@ domc <- function(mcdesign, nsim, size = 0.025) {
 nsim <- 10
 
 mc.test <- domc(mcdesign,nsim)
-
-########### OLD ???
-
-n <- 250
-t <- 3
-a <- 0
-
-re <- function(n){rt(n,12)}
-snd <- mean(re(10000000)^2)
-C.gls <- diag(n) %x% chol(solve(snd*VarCov(t,a)))
-
-#re <- rnorm
-W.alt <- diag(n) %x% rep(1,t)
-W.null <- matrix(1,nrow = n*t)
-P.alt <- P(C.gls%*%W.alt)
-P.null <- P(C.gls%*%W.null)
-
-nsim <- 1000
-gls <- replicate(nsim,{
-  Y <- dataGen(n,t,a,re)[,1]
-  Y <- crossprod(t(C.gls),Y)
-  all.stats.base(Y,t,W.alt,P.alt,W.null.P.null)
-  
-})
-
-fgls <- replicate(nsim,{
-  ar <- NA
-  
-  while(is.na(ar)){
-    Y <- dataGen(n,t,a,re)[,1]
-    ar <- a.est(Y,t,W.null,W.alt)
-  }
-  
-  C.fgls <- diag(n) %x% chol(solve(VarCov(t,ar)))
-  
-  Y <- dataGen(n,t,ar,re)[,1]
-  P.alt <- P(C.fgls%*%W.alt)
-  P.null <- P(C.fgls%*%W.null)
-  Y <- crossprod(t(C.fgls),Y)
-  
-  return(c(ar-a,all.stats.base(Y,t,W.alt,P.alt,W.null.P.null)))
-  
-})
 
 
 #################
@@ -534,9 +525,7 @@ F.boot.fgls <- function(Y,t,W.alt,W.null){
   snd <- expand.grid(c(1:t),c(1:t))
   indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
   
-  snd.boot.est <- apply(snd, MARGIN = 1, function(x) { snd.boot.ind(reg.null$residuals,t,x[1],x[2])})
-  frth.boot.est <- apply(indices, MARGIN = 1, function(x) { frth.boot.ind(reg.null$residuals,t,x[1],x[2],x[3],x[4])})
-  
+
   C <- diag(n) %x% chol(solve(matrix(snd.boot.est,nrow = t, ncol = t)))
   
   P.null <- P(C%*%W.null)

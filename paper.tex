@@ -312,14 +312,17 @@ Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally 
 $$\E(W_{n,GLS} \mid \bXn\ \bZn) = 1$$
 
 \begin{align*}
-\Var(W_{n,OLS} \mid \bXn\ \bZn) &=\\ 
+\Var(W_{n,OLS} \mid \bXn\ \bZn) &= \q^{-1}\sum_{tsuv}\mu_{tsuv}\sum_{i}P_{\bWnp,ii,ts}P_{\bWnp,ii,uv} \\
+&\quad\quad\quad+\q^{-1}2\sum_{t,s}\sigma_{tt}^{2}\sigma_{ss}^{2}\sum_{i,j< i}P_{\bWnp,ii,tt}P_{\bWnp,ii,ss}+\q^{-1}4\sum_{t,s}\sigma_{t,s}^{4}\sum_{i,j < i}P_{\bWnp,ii,ts}P_{\bWnp,jj,ts} \\ 
 \Var(W_{n,GLS}\mid \bXn\ \bZn) &= \q^{-1}\sum_{s,t,u,v}\left(\E(\esf \mid \bWn)\sum_{i}P_{\Cnp\bWnp,ii,ts}^{*}P_{\Cnp\bWnp,ii,uv}^{*}\right) \\
 &\quad\quad\quad-\q^{-1}\left(\sum_{i}\left(\sum_{t,s}P_{\Cnp\bWnp,ii,tt}^{*}P_{\Cnp\bWnp,ii,ss}^{*}+2\sum_{t,s}P_{\Cnp\bWnp,ii,ts}^{2*}\right) \right)+ 2 \\
 \end{align*}
-
 \end{lemma}
 
+The two test statistics are very similar to each other. The each requires explicit estimation of all cross-product second and fourth moments for the symmetric error process across individual. However, the regular estimates for $\sigma_{t,s}$ and $\mu_{t,s,u,v}$ take the form,
 
+\begin{align*} \hat\sigma_{t,s} = 
+\end{align*}
 
 In the next section we develop asymptotic theory for the infeasible GLS estimator. This motivates questions on what needs to be estimated in order to generate a feasible test. The test statistics we are trying to motivate take the form,
 
