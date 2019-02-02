@@ -4,6 +4,7 @@ require(aod)
 require(lmtest)
 require(sandwich)
 require(matrixcalc)
+#detach("package:ggmap",unload = TRUE)
 
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
 
@@ -38,10 +39,6 @@ Second <- function(sigmasq,t,a){
   
   apply(indices,1,function(x){a.fast.single(sigmasq,t,x[1],x[2],MA)})
 }
-
-snd.boot.est <- apply(snd, MARGIN = 1, function(x) { snd.boot.ind(reg.null$residuals,t,x[1],x[2])})
-frth.boot.est <- apply(indices, MARGIN = 1, function(x) { frth.boot.ind(reg.null$residuals,t,x[1],x[2],x[3],x[4])})
-
 
 # indexing accepting functions
 snd.boot.ind <- function(x,t,s,u){
@@ -233,8 +230,6 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   gls.null.ar <- Y.ar - crossprod(P.null.ar, Y.ar)
   gls.alt.ar  <- Y.ar - crossprod(P.alt.ar,  Y.ar)
   
-
-  
   # GLS gr
   C.gr <- diag(n) %x% chol(solve(matrix(Omega.gr,nrow = t, ncol = t,byrow = T)))
   
@@ -278,17 +273,75 @@ a <- 0.3
 re <- re2
 W.alt <- diag(n) %x% rep.int(1,t)
 W.null <- matrix(1,nrow = n*t, ncol = 1)
-test <- replicate(250,all.stats.complete(n,t,a,W.alt,W.null,re))
+sim.250 <- replicate(1000,all.stats.complete(n,t,a,W.alt,W.null,re))
 
-plot(density(test[1,]),main = "Snd moment MSE")
-lines(density(test[2,]),col=2)
 
-plot(density(test[3,]),main = "[F]GLS Wald Comparison")
-lines(density(test[4,]),col = 2)
-lines(density(test[5,]),col = 3)
+png("SSESubsampleSEcondMomentsGR250.png")
+plot(density(sim.250[1,]),main = "Sum of Square Errors Second Moments for Subsample Estimator \n n = 250, t= 3, a = 0.3, er = cent exp")
+dev.out()
 
-plot(density(test[6,]),main = "OLS Wald Comparison")
-lines(density(test[7,]),col = 2)
+png("SSESubsampleSEcondMomentsAR250.png")
+plot(density(sim.250[2,]),main = "Sum of Square Errors Second Moments for Structural Estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
+dev.out()
+
+png("AsymDist250-3-3-waldgls.png")
+plot(density(sim.250[3,]),main = "Asymp Distribution GLS\n n = 250, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+
+png("AsymDist250-3-3-waldfglsar.png")
+plot(density(sim.250[4,]),main = "Asymp Distribution FGLS structural\n n = 250, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+png("AsymDist250-3-3-waldfglsgr.png")
+plot(density(sim.250[5,]),main = "Asymp Distribution FGLS group estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+png("AsymDist250-3-3-waldfolsar.png")
+plot(density(sim.250[6,]),main = "Asymp Distribution OLS structural\n n = 250, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+png("AsymDist250-3-3-waldfolsgr.png")
+plot(density(sim.250[7,]),main = "Asymp Distribution OLS group estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+n <- 500
+t <- 3
+a <- 0.3
+re <- re2
+W.alt <- diag(n) %x% rep.int(1,t)
+W.null <- matrix(1,nrow = n*t, ncol = 1)
+sim.250 <- replicate(1000,all.stats.complete(n,t,a,W.alt,W.null,re))
+
+png("SSESubsampleSEcondMomentsGR500.png")
+plot(density(test[1,]),main = "Sum of Square Errors Second Moments for Subsample Estimator\n n = 500, t= 3, a = 0.3, er = cent exp")
+dev.out()
+
+png("SSESubsampleSEcondMomentsAR500.png")
+plot(density(test[2,]),main = "Sum of Square Errors Second Moments for Structural Estimator\n n = 500, t= 3, a = 0.3, er = cent exp")
+dev.out()
+
+png("AsymDist500-3-3-waldgls.png")
+plot(density(test[3,]),main = "Asymp Distribution GLS\n n = 500, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+
+png("AsymDist500-3-3-waldfglsar.png")
+plot(density(test[4,]),main = "Asymp Distribution FGLS structural\n n = 500, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+png("AsymDist500-3-3-waldfglsgr.png")
+plot(density(test[5,]),main = "Asymp Distribution FGLS group estimator\n n = 500, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+png("AsymDist500-3-3-waldfolsar.png")
+plot(density(test[6,]),main = "Asymp Distribution OLS structural\n n = 500, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+png("AsymDist500-3-3-waldfolsgr.png")
+plot(density(test[6,]),main = "Asymp Distribution OLS group estimator\n n = 500, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
 
 mcdesign <- expand.grid(n = c(250),
                         t = 3,
