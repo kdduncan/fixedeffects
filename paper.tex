@@ -185,7 +185,7 @@
 \maketitle
 
 \begin{abstract}
-I develop a joint test over fixed effects in large $n$ small $T$ panel data models with symmetric serial correlation among individuals. This enables joint hypothesis tests over inconsistent fixed effects estimates, including the traditional varying intercept model as well as models with individual specific slope coefficients. I establish two different set of assumptions where a feasible GLS-style test exists. The first assumption requires that individual errors follow a stationary $\ARp$ process. Under this assumption all second and fourth cross product moments can be consistently estimated, while allowing for both a completely unconstrained joint hypothesis to be imposed on the data and covariates with individual specific slopes to vary across individuals and time. The second assumption is the presence of a known grouping structure of individuals such that there are at least two people in each group, and that the covariate values are shared among all individuals in that group. This set of assumptions enable estimation of a completely unconstrained variance-covariance matrix and higher moments for individuals. I apply both of our assumptions to testing several questions in the teacher value added literature [to be added].
+I develop a joint test over fixed effects in large $n$ small $T$ panel data models with symmetric serial correlation among individuals. This enables joint hypothesis tests over inconsistent fixed effects estimates, including the traditional varying intercept model as well as models with individual specific slope coefficients. I establish two different set of assumptions where a feasible tests exist. The first assumption requires that individual errors follow a stationary $\ARp$ process. Under this assumption all second and fourth cross product moments can be consistently estimated, while allowing for both a completely unconstrained joint hypothesis to be imposed on the data and covariates to vary across individuals and time with individual specific slopes. The second set of assumptions requires the presence of a known group structure of individuals such that there are at least two people in each group, and that the covariate values are shared among all individuals in that group. This set of assumptions enable estimation of a completely unconstrained variance-covariance matrix and higher cross product moments for individuals. I apply both sets of assumptions to testing several questions in the teacher value added literature [to be added].
 \end{abstract}
 
 \pagebreak
@@ -313,18 +313,20 @@ $$\E(W_{n,GLS} \mid \bXn\ \bZn) = 1$$
 
 \begin{align*}
 \Var(W_{n,OLS} \mid \bXn\ \bZn) &= \q^{-1}\sum_{tsuv}\mu_{tsuv}\sum_{i}P_{\bWnp,ii,ts}P_{\bWnp,ii,uv} \\
-&\quad\quad\quad+\q^{-1}2\sum_{t,s}\sigma_{tt}^{2}\sigma_{ss}^{2}\sum_{i,j< i}P_{\bWnp,ii,tt}P_{\bWnp,ii,ss}+\q^{-1}4\sum_{t,s}\sigma_{t,s}^{4}\sum_{i,j < i}P_{\bWnp,ii,ts}P_{\bWnp,jj,ts} \\ 
+&\quad\quad\quad+\q^{-1}2\sum_{tsuv}\sigma_{ts}\sigma_{uv}\sum_{i,j < i}P_{\bWnp,ii,ts}P_{\bWnp,jj,uv} \\
+& \quad\quad\quad+\q^{-1}2\sum_{tsuv}\sigma_{tu}\sigma_{sv}\sum_{i,j < i}P_{\bWnp,ij,ts}P_{\bWnp,ij,uv} \\
+&  \quad\quad\quad+\q^{-1}2\sum_{tsuv}\sigma_{tv}\sigma_{su}\sum_{i,j < i}P_{\bWnp,ij,ts}P_{\bWnp,ji,uv} \\ 
 \Var(W_{n,GLS}\mid \bXn\ \bZn) &= \q^{-1}\sum_{s,t,u,v}\left(\E(\esf \mid \bWn)\sum_{i}P_{\Cnp\bWnp,ii,ts}^{*}P_{\Cnp\bWnp,ii,uv}^{*}\right) \\
-&\quad\quad\quad-\q^{-1}\left(\sum_{i}\left(\sum_{t,s}P_{\Cnp\bWnp,ii,tt}^{*}P_{\Cnp\bWnp,ii,ss}^{*}+2\sum_{t,s}P_{\Cnp\bWnp,ii,ts}^{2*}\right) \right)+ 2 \\
+&\quad\quad\quad-\q^{-1}\left(\sum_{i}\left(2\sum_{t,s}P_{\Cnp\bWnp,ii,ts}^{2*}\right) \right)+ 2 \\
 \end{align*}
 \end{lemma}
 
-The two test statistics are very similar to each other. The each requires explicit estimation of all cross-product second and fourth moments for the symmetric error process across individual. However, the regular estimates for $\sigma_{t,s}$ and $\mu_{t,s,u,v}$ take the form,
+The two test statistics are very similar to each other. The each requires explicit estimation of all cross-product second and fourth moments for the symmetric error process across individual. Note that the tests rely on the true population parameters $\sigma_{t,s}$ and $\mu_{tsuv}$ for all pairs of $t,s,u,v$. This differs from much of the traditional fixed effects literature where it is sufficient to rely on the moments from the within-transformed OLS residuals (\cite{SnW:08}. This transformation does not recover the population term, and instead of subject to asymptotic bias. For example, assume that $\z = 1$ for all $i$ and $t$. This corresponds to the regular additive fixed effects model, such that $\hat \epsilon_{it} = \y-\xp\hat \beta^{FE}-\zp\hat \g = \xp(\hat \beta^{FE}-\hat \beta)+\ddot{\epsilon_{it}}$ by Lemma \ref{lem:errconv}. Then, as $n \to \infty$, the regular population estimator
 
-\begin{align*} \hat\sigma_{t,s} = 
+\begin{align*} \hat\sigma_{t,s} = \frac{1}{n}\sum_{i}\hat\epsilon_{it}\hat\epsilon_{is} \to^{p}\sigma_{ts}(1-\frac{1}{T}\E(\ben\epsilon_{it})-\frac{1}{T}\E(\ben\epsilon_{is})+\frac{1}{T^2}\E(\ben\benp)+o_{p}(1)
 \end{align*}
 
-In the next section we develop asymptotic theory for the infeasible GLS estimator. This motivates questions on what needs to be estimated in order to generate a feasible test. The test statistics we are trying to motivate take the form,
+The next secton we develop asymptotic theory for the infeasible OLS and GLS estimators. Section \ref{sec:feas} deals with developing assumptions under which the true population moments can be recovered for a feasible implementation of theese tests.
 
 
 
@@ -388,7 +390,7 @@ Let the assumptions hold. Then,
 In the following sections we talk about specific hypothesis and error process assumptions that allow researchers to generate feasible statistics.
 
 
-\section{Generating a Feasible Test}
+\section{Generating a Feasible Test} \label{sec:feas}
 
 The above proposed tests are infeasible. Researchers do not know $\Sigma$ or the fourth moments of the error process. Traditional estimation of these terms lead to biased moments under fixed effects due to first stage estimation error. As a motivating example, consider the panel data model with just varying intercepts.
 

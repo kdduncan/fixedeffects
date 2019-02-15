@@ -147,7 +147,7 @@ EasyVar2 <- function(mu,sig,n,t){
   Omega <- matrix(sig,ncol = t,nrow = t)
   Omega.2 <- crossprod(Omega)
   
-  var <- sum(mu)*n/t^4+2*sum(Omega.2)*(n-1)/(2*t^2)+4*sum(Omega)*(n-1)/(2*t^2)
+  var <- sum(mu)*n/t^2+4*sum(Omega)*(n-1)/(2*t^2)
 }
 
 
