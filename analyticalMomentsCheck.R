@@ -1,0 +1,202 @@
+set.seed(50014)
+setwd("~/papers/fixedeffects")
+sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
+
+
+n <- 11000
+t <- 3
+a <- 0
+re <- function(n){rexp(n)-1}
+
+snd.indices <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))
+frth.indices <- unique(t(apply(expand.grid(c(1:t),c(1:t),c(1:t),c(1:t)),1,sort)))
+#names(frth.indices) <- c("t","s","u","v")
+#frth.indices$diffts <- abs(frth.indices$t-frth.indices$s)+1
+#frth.indices$diffuv <- abs(frth.indices$u-frth.indices$v)+1
+#frth.indices$difftu <- abs(frth.indices$t-frth.indices$u)+1
+#frth.indices$diffsv <- abs(frth.indices$s-frth.indices$v)+1
+#frth.indices$difftv <- abs(frth.indices$t-frth.indices$v)+1
+#frth.indices$diffsu <- abs(frth.indices$s-frth.indices$u)+1
+
+
+MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+
+a.fast.single <- function(sigmasq,t,s,u,MA){
+  diff <- abs(s-u)
+  
+  return(sigmasq*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)]))
+}
+
+
+## Fourth.2 is objectively closer, but still off
+
+Fourth.2 <- function(t,s,u,v,Snd,Frth,ar){
+  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
+  # now we order t,s,u,v from largest to smallest
+  order <- sort(c(t,s,u,v))
+  
+  difftv <- abs(order[1]-order[4])
+  diffsv <- abs(order[2]-order[4])
+  diffuv <- abs(order[3]-order[4])
+  
+  diffts <- abs(order[1]-order[2])
+  difftu <- abs(order[1]-order[3])
+  diffuv <- abs(order[3]-order[4])
+  diffsv <- abs(order[2]-order[4])
+  diffsu <- abs(order[2]-order[3])
+  
+  return((Frth-3*Snd^2)*sum(MA[(1+difftv):length(MA)]
+                            *MA[(1+diffsv):(length(MA)-abs(order[2]-order[1]))]
+                            *MA[(1+diffuv):(length(MA)-abs(order[3]-order[1]))]
+                            *MA[1:(length(MA)-difftv)])
+         +Snd^2*(sum(MA[(1+difftv):length(MA)]*MA[1:(length(MA)-difftv)])
+                 *sum(MA[(1+diffsu):length(MA)]*MA[1:(length(MA)-diffsu)])
+                 +sum(MA[(1+diffts):length(MA)]*MA[1:(length(MA)-diffts)])
+                 *sum(MA[(1+diffuv):length(MA)]*MA[1:(length(MA)-diffuv)])
+                 +sum(MA[(1+difftu):length(MA)]*MA[1:(length(MA)-difftu)])
+                 *sum(MA[(1+diffsv):length(MA)]*MA[1:(length(MA)-diffsv)])))
+}
+
+ARsndmom <- function(t,s,ARsim){
+  order <- sort(c(t,s))
+  
+  seq1 <- ARsim[1:(length(ARsim)-4)]
+  seq2 <- ARsim[(1+abs(order[1]-order[2])):(length(ARsim)+abs(order[1]-order[2])-4)]
+  
+  return(mean(seq1*seq2))
+}
+
+ARsnddatmom <- function(n,p,t,s,ARdatsim){
+  order <- sort(c(t,s))
+  
+  seq1 <- seq(1,n*p,by=p)
+  seq2 <- seq(1+abs(order[1]-order[2]),n*p,by=p)
+  
+  ar1 <- ARdatsim[seq1]
+  ar2 <- ARdatsim[seq2]
+  
+  mean(ar1*ar2)
+}
+
+ARmom <- function(t,s,u,v,ARsim){
+  order <- sort(c(t,s,u,v))
+  
+  seq1 <- ARsim[1:(length(ARsim)-4)]
+  seq2 <- ARsim[(1+abs(order[1]-order[2])):(length(ARsim)+abs(order[1]-order[2])-4)]
+  seq3 <- ARsim[(1+abs(order[1]-order[3])):(length(ARsim)+abs(order[1]-order[3])-4)]
+  seq4 <- ARsim[(1+abs(order[1]-order[4])):(length(ARsim)+abs(order[1]-order[4])-4)]
+  
+  return(mean(seq1*seq2*seq3*seq4))
+}
+
+ARdatmom <- function(n,p,t,s,u,v,ARdatsim){
+  order <- sort(c(t,s,u,v))
+  
+  seq1 <- seq(1,n*p,by=p)
+  seq2 <- seq(1+abs(order[1]-order[2]),n*p,by=p)
+  seq3 <- seq(1+abs(order[1]-order[3]),n*p,by=p)
+  seq4 <- seq(1+abs(order[1]-order[4]),n*p,by=p)
+  
+  ar1 <- ARdatsim[seq1]
+  ar2 <- ARdatsim[seq2]
+  ar3 <- ARdatsim[seq3]
+  ar4 <- ARdatsim[seq4]
+  
+  mean(ar1*ar2*ar3*ar4)
+}
+
+
+
+mcdesign <- expand.grid(n = c(250,500),
+                        t = 3,
+                        e = c("rt","re2"),
+                        edf = c(8),
+                        a = c(0,.5),
+                        stringsAsFactors = FALSE)
+mcdesign$edf <- ifelse(mcdesign$e != "rt", NA, mcdesign$edf)
+mcdesign <- unique(mcdesign)
+row.names(mcdesign) <- seq_along(mcdesign$n)
+
+
+
+
+domc <- function(mcdesign, nsim, snd.indices,frth.indices) {
+  do.call(rbind, lapply(seq_along(mcdesign$n), function(i) {
+    simavg <- rowMeans(with(mcdesign[i,], replicate(nsim, {
+      re <- eval(parse(text = if (is.na(edf)) {e} else {paste("function(n)", e, "(n,", edf, ")")}))
+      errormom(n,t,a,re,snd.indices,frth.indices)
+    })))
+    data.frame(mcdesign[i,],data.frame(t(simavg)))
+  }))}
+
+errormom <- function(n,t,a,re,snd.indices,frth.indices){
+  innovt <- re(1000)
+  innovrslt <- re(10000)
+  
+  sigma.innov <- mean(c(innovrslt,innovt)^2)
+  mu.innov <- mean(c(innovrslt,innovt)^4)
+  
+  ARsim <- if (a == 0) {
+    innovrslt
+  } else{
+    arima.sim(n = 10000, list(ar = a), innov = innovrslt, n.start = 1000, start.innov = innovt)
+  }
+  
+  Y <- dataGen(n,t,a,re)[,1]
+  
+  snd.rslt.mat.indv <- apply(snd.indices,1,function(x){ARsnddatmom(n,t,x[1],x[2],Y)})
+  snd.rslt.mat.ar<- apply(snd.indices,1,function(x){ARsndmom(x[1],x[2],ARsim)})
+  
+  frth.rslt.mat.indv <- apply(frth.indices,1,function(x){ARdatmom(n,t,x[1],x[2],x[3],x[4],Y)})
+  frth.rslt.mat.ar <- apply(frth.indices,1,function(x){ARmom(x[1],x[2],x[3],x[4],ARsim)})
+
+  return(c("sigma.innov" = sigma.innov, "mu.innov" = mu.innov,
+           "snd.rslt.mat.indv" = snd.rslt.mat.indv, "snd.rslt.mat.ar"=snd.rslt.mat.ar,
+           "frth.rslt.mat.indv" = frth.rslt.mat.indv, "frth.rslt.mat.ar"=frth.rslt.mat.ar))
+}
+
+
+
+nsim <- 1000
+mcrslt <- domc(mcdesign, nsim, snd.indices, frth.indices)
+
+
+mcdesign.target <- expand.grid(n = c(250,500),
+                               t = 3,
+                               e = c("rt","re2"),
+                               edf = c(8),
+                               a = c(0,.5),
+                               stringsAsFactors = FALSE)
+mcdesign.target$edf <- ifelse(mcdesign.target$e != "rt", NA, mcdesign.target$edf)
+mcdesign.target <- unique(mcdesign.target)
+row.names(mcdesign.target) <- seq_along(mcdesign.target$n)
+
+mcdesign.target$snd.true <- c(8/6,8/6,1,1,8/6,8/6,1,1)
+mcdesign.target$mu.true <- c(8,8,9,9,8,8,9,9)
+
+target <- matrix(0,ncol = 2*(dim(snd.indices)[1]+dim(frth.indices)[1]),nrow = dim(mcdesign)[1])
+for(i in 1:dim(mcdesign.target)[1]){
+  target[i,] <- c(apply(snd.indices,1,function(x){a.fast.single(mcdesign.target[i,6],mcdesign.target[i,2],x[1],x[2],MA = c(1,ARMAtoMA(ar = mcdesign.target[i,5], lag.max = 3000)))}),
+                  apply(snd.indices,1,function(x){a.fast.single(mcdesign.target[i,6],mcdesign.target[i,2],x[1],x[2],MA = c(1,ARMAtoMA(ar = mcdesign.target[i,5], lag.max = 3000)))}),
+  apply(frth.indices,1,function(x){(Fourth.2(x[1],x[2],x[3],x[4],mcdesign.target[i,6],mcdesign.target[i,7],mcdesign.target[i,5]))}),
+  apply(frth.indices,1,function(x){(Fourth.2(x[1],x[2],x[3],x[4],mcdesign.target[i,6],mcdesign.target[i,7],mcdesign.target[i,5]))}))
+  
+}
+target <- data.frame(target)
+
+mcdesign.target <- cbind(mcdesign.target,target)
+
+
+mcdesign.final <- mcrslt
+mcdesign.final[6:49] <- mcdesign.final[6:49]-mcdesign.target[6:49]
+
+mcdesign.final$snd.ar.sum <- rowSums(mcdesign.final[c(match("snd.rslt.mat.ar1",colnames(mcdesign.final)):match("snd.rslt.mat.ar6",colnames(mcdesign.final)))])
+mcdesign.final$snd.indv.sum <- rowSums(mcdesign.final[c(match("snd.rslt.mat.indv1",colnames(mcdesign.final)):match("snd.rslt.mat.indv6",colnames(mcdesign.final)))])
+
+mcdesign.final$frth.ar.sum   <- rowSums(mcdesign.final[c(match("frth.rslt.mat.ar1",colnames(mcdesign.final)):match("frth.rslt.mat.ar15",colnames(mcdesign.final)))])
+mcdesign.final$frth.indv.sum <- rowSums(mcdesign.final[c(match("frth.rslt.mat.indv1",colnames(mcdesign.final)):match("frth.rslt.mat.indv15",colnames(mcdesign.final)))])
+
+
+report <- mcdesign.final[names(mcdesign.final) %in% c("n","t","a","re","edf","sigma.innov","mu.innov","snd.ar.sum","snd.indv.sum","frth.ar.sum","frth.indv.sum")]
+
+save.image("ARMomentsCorrect.Rdata")
