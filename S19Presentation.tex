@@ -1,0 +1,454 @@
+\documentclass{beamer}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsthm}
+
+\setbeamertemplate{theorems}[numbered]
+
+\newtheorem{assumption}{Assumption}
+
+\newtheorem{claim}{Claim}[section]
+
+\newtheorem{proposition}{Proposition}[section]
+
+
+\DeclareMathOperator{\E}{E}
+\DeclareMathOperator{\Var}{Var} 
+\DeclareMathOperator{\Cov}{Cov} 
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\rank}{Rank}
+
+% final commands in paper
+\newcommand{\ARp}{AR(p)}
+
+
+\newcommand{\e}{\epsilon_{it}}
+\newcommand{\ejs}{\epsilon_{js}}
+\newcommand{\bei}{\boldsymbol{\epsilon}_{i}}
+\newcommand{\ben}{\boldsymbol{\epsilon}}
+\newcommand{\dben}{\ddot{\mathbf{\epsilon}}}
+
+\newcommand{\y}{y_{it}}
+\newcommand{\dYn}{\ddot{\mathbf{Y}}}
+\newcommand{\bYi}{\mathbf{Y}_{i}}
+\newcommand{\bYn}{\mathbf{Y}}
+
+\newcommand{\x}{x_{it}}
+\newcommand{\xp}{x_{it}^{\prime}}
+\newcommand{\xh}{x_{ith}}
+\newcommand{\dx}{\ddot{x}_{it}}
+\newcommand{\dxp}{\ddot{x}_{it}^{\prime}}
+\newcommand{\bXi}{\mathbf{X}_{i}}
+\newcommand{\bXip}{\mathbf{X}_{i}^{\prime}}
+\newcommand{\dXi}{\ddot{\mathbf{X}}_{i}}
+\newcommand{\dXip}{\ddot{\mathbf{X}}_{i}^{\prime}}
+\newcommand{\bXn}{\mathbf{X}}
+\newcommand{\bXnp}{\mathbf{X}^{\prime}}
+\newcommand{\Mxi}{\mathbf{M}_{\mathbf{X}_{i}}}
+\newcommand{\Mxn}{\mathbf{M}_{\mathbf{X}_{n}}}
+\newcommand{\dXn}{\ddot{\mathbf{X}}_{n}}
+\newcommand{\dXnp}{\ddot{\mathbf{X}}_{n}^{\prime}}
+
+\newcommand{\zp}{z_{it}^{\prime}}
+\newcommand{\z}{z_{it}}
+\newcommand{\bZi}{\mathbf{Z}_{i}}
+\newcommand{\bZip}{\mathbf{Z}_{i}^{\prime}}
+\newcommand{\dZi}{\ddot{\mathbf{Z}}_{i}}
+\newcommand{\dZip}{\ddot{\mathbf{Z}}_{i}^{\prime}}
+\newcommand{\bZn}{\mathbf{Z}}
+\newcommand{\bZnp}{\mathbf{Z}^{\prime}}
+\newcommand{\dZn}{\ddot{\mathbf{Z}}_{n}}
+\newcommand{\dZnp}{\ddot{\mathbf{Z}}_{n}^{\prime}}
+
+\newcommand{\Mzi}{\mathbf{M}_{\mathbf{Z}_{i}}}
+\newcommand{\Mzn}{\mathbf{M}_{\mathbf{Z}_{n}}}
+
+\newcommand{\bWn}{\mathbf{W}}
+\newcommand{\bWnp}{\mathbf{W}^{\prime}}
+
+\newcommand{\bb}{\beta}
+\newcommand{\g}{\gamma_{i}}
+\newcommand{\gj}{\gamma_{j}}
+\newcommand{\bg}{\boldsymbol{\gamma}_{n}}
+
+\newcommand{\Rn}{R_{n}}
+\newcommand{\R}{R_{n}}
+\newcommand{\Rp}{R_{n}^{\prime}}
+
+% working commands in paper
+\newcommand{\n}{\eta_{it}}
+\newcommand{\nj}{\eta_{i(t-j)}}
+
+\newcommand{\I}{I_{nT}}
+
+\newcommand{\ej}{\epsilon_{is}}
+\newcommand{\hef}{\hat \epsilon_{it}\hat \epsilon_{is}\hat \epsilon_{iu}\hat \epsilon_{iv}}
+\newcommand{\ef}{\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv}}
+\newcommand{\esf}{\epsilon_{it}^{*}\epsilon_{is}^{*}\epsilon_{iu}^{*}\epsilon_{iv}^{*}}
+\newcommand{\he}{\hat \epsilon_{it}}
+\newcommand{\hej}{\hat \epsilon_{is}}
+
+
+\newcommand{\bep}{\boldsymbol{\epsilon}_{i}^{\prime}}
+\newcommand{\bekp}{\boldsymbol{\epsilon}_{i,-k}^{\prime}}
+\newcommand{\bejp}{\boldsymbol{\epsilon}_{j}^{\prime}}
+
+\newcommand{\benp}{\boldsymbol{\epsilon}^{\prime}}
+\newcommand{\es}{\boldsymbol{\epsilon}^{*}}
+\newcommand{\esp}{\boldsymbol{\epsilon}^{*\prime}}
+
+\newcommand{\esi}{\boldsymbol{\epsilon}_{i}^{*}}
+\newcommand{\esit}{\epsilon_{it}^{*}}
+\newcommand{\esis}{\epsilon_{is}^{*}}
+\newcommand{\esip}{\boldsymbol{\epsilon}_{i}^{*\prime}}
+\newcommand{\esj}{\boldsymbol{\epsilon}_{j}^{*}}
+\newcommand{\esjs}{\epsilon_{js}^{*}}
+\newcommand{\esjp}{\boldsymbol{\epsilon}_{j}^{*\prime}}
+\newcommand{\esk}{\boldsymbol{\epsilon}_{k}^{*}}
+\newcommand{\eskp}{\boldsymbol{\epsilon}_{k}^{*\prime}}
+\newcommand{\esl}{\boldsymbol{\epsilon}_{l}^{*}}
+\newcommand{\eslp}{\boldsymbol{\epsilon}_{l}^{*\prime}}
+
+
+
+
+
+
+
+\newcommand{\dX}{\ddot{X}_{i}}
+\newcommand{\bX}{X_{i}}
+\newcommand{\bXj}{X_{j}}
+\newcommand{\bXp}{X_{i}^{\prime}}
+
+
+
+\newcommand{\zj}{z_{i(t+j)}}
+\newcommand{\zs}{z_{is}}
+\newcommand{\zh}{z_{ith}}
+\newcommand{\bZ}{Z_{i}}
+\newcommand{\bZj}{Z_{j}}
+\newcommand{\bZp}{Z_{i}^{\prime}}
+\newcommand{\bPZ}{z_{it}^{\prime}(Z_{i}^{\prime} Z_{i})^{-1}Z_{i}^{\prime}}
+
+
+
+
+\newcommand{\PSW}{\bWnp(\bWnp\SnInv\bWn)^{-1}\bWn}
+
+
+
+\newcommand{\A}{\Cnp\bWnp(\bWnp\SnInv\bWn)^{-1}\R'(\R(\bWnp\SnInv\bWn)^{-1}\R')^{-1}\R(\bWnp\SnInv\bWn)^{-1}\bWn\Cn}
+\newcommand{\B}{\Cnp\PSW\Cn}
+\newcommand{\dn}{\left(\frac{n(T-L)-K}{(n(T-L)-K-2)}\right)^{2}\frac{\q+n(T-L)-K-2}{n(T-L)-K-4}-1}
+
+\newcommand{\tn}{\theta_{n}}
+\newcommand{\Sn}{I_{n} \otimes \Gamma(\alpha)}
+\newcommand{\SnInv}{\Sigma^{-1}}
+\newcommand{\C}{C}
+\newcommand{\Cnp}{C^{-1\prime}}
+\newcommand{\Cn}{C^{-1}}
+\newcommand{\q}{q}
+
+\newcommand{\Ps}{P^{*}}
+\newcommand{\Psiitt}{P_{ii,tt}^{*}}
+\newcommand{\Psiiss}{P_{ii,ss}^{*}}
+\newcommand{\Psiits}{P_{ii,ts}^{*}}
+\newcommand{\PsiitsS}{P_{ii,ts}^{*2}}
+
+\newcommand{\Fn}{\frac{\esp P_{\Cnp\bWnp}^{*}\es/\q}{\esp P_{\Cnp\bWnp}\es/(n(T-L)-K)}}
+
+\newcommand{\FAn}{\frac{\esp  P_{\Cnp\bWnp}^{*} \es/\q}{\esp P_{\Cnp\bWnp} \es/(n(T-L)-K)}}
+
+
+\begin{document}
+
+\begin{frame}
+
+\title{Technical Problems in Hypothesis Tests for Fixed Effects}
+\author{Kevin D. Duncan}
+\maketitle
+
+\end{frame}
+
+\begin{frame}
+\frametitle{The Data Generating Process}
+
+Assume the data comes from the following data generating process, 
+\begin{align}\label{eq:data} &\y = \xp\bb+\zp\g+\e;\quad i = 1,...,n;\ t = 1,...,T \\ 
+&\E(\bei\bep \mid \bXi\ \bZi\ \g) = \Omega\quad \forall i \\
+&\E(\e \ejs \mid \bXi\ \bZi\ \bXj\ \bZj\ \g\ \gj) = 0 \quad  \forall j \neq i;\ \forall t,s = 1,...,T
+\end{align}
+
+When $z_{it} = 1$ or $z_{it}' = (1,t)'$, this is the additive fixed effects model, or FE model with individual varying intercept and time trends. This setup is common in the CRC literature, where the emphasis is on estimation of $\overline \g$. 
+
+\end{frame}
+
+\begin{frame}
+\frametitle{What we are trying to do}
+
+Want to test linear hypotheses of the form
+
+\begin{equation}\label{eq:h0} H_{0}: \Rn[\bb\ \gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]^{\prime} = r_{n} \end{equation}
+
+Usually this takes the form 
+
+$$\Rn = \begin{array}{cc} 0*I_{K} & 0 \\ 0 & I_{n}\end{array}$$
+
+and $r_{n}$ is a vector of $0$'s. With outside information (r.e. model restrictions, latent panel structure, etc), we can typically make $r_{n}$ non-zero, but generally $\Rn$ takes the above form. Alternatively written as
+
+$$H_{0}: \g = 0 \forall i$$
+
+
+\end{frame}
+
+\begin{frame}
+\frametitle{How to do this?}
+
+Simple procedure
+
+\begin{itemize}
+\item Estimate \ref{eq:data} by OLS, generate unrestricted residuals $\hat{\epsilon}_{OLS,it}$
+\item Estimate \ref{eq:data} by OLS with restrictions \ref{eq:h0}, generate restricted residuals $\hat{\epsilon}_{OLS,it,0}$
+\item Generate test statistic
+\end{itemize}
+\begin{align*} W_{n,OLS} &= \frac{1}{\q}\left[\sum_{i=1}^{n}\sum_{t=1}^{T} \hat{\epsilon}_{OLS,it}^{2}-\hat{\epsilon}_{OLS,it,0}^{2}\right] \end{align*}
+
+\begin{itemize}
+\item This is just a normalized wald test.
+\item You can also create a (F)GLS version, but both require estimation of the same underlying population moments.
+\end{itemize}
+\end{frame}
+
+\begin{frame}
+\frametitle{Why is this interesting?}
+
+\begin{itemize}
+\item Consistent estimation of $\gamma_{i}$ isn't possible.
+\item Still want to know asymptotic properties of $W_{n,OLS}$
+\item Can use growing number of restrictions in $R$ to act as a central limit theorem
+\item Allows for very general inference over \textit{inconsistently estimated} fixed effects. Applications in teacher value added, regional \& spatial economics, etc.
+\end{itemize}
+
+So now we need to look at what the asymptotic distribution of $W_{n,OLS}$ is.
+\end{frame}
+
+
+\begin{frame}
+\frametitle{Some Assumptions}
+\begin{assumption}\label{asmp:independence}
+$\{(\bXi\ \bZi),\ \bei\}$ are iid across $i$. $\E(\bei \mid \bXi\ \bZi\ \g) = 0$. 
+\end{assumption}
+
+\begin{assumption}\label{asmp:moments}
+$\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\dXip\dXi]) = K,\quad \rank(\bZp\bZ) = L$ with probability $1$ and there exists a $\Delta$ such that $\E[\xh^{4}] \leq \Delta < \infty$, and $z_{ith}^{4} \leq \Delta < \infty$ with probability 1. $\E(|\e|^{4+r}) < \infty$ 
+\end{assumption}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Some More Assumptions}
+
+
+
+\begin{assumption}\label{asmp:var}
+
+\begin{align*} \E(\bei\bep \mid \bXi\ \bZi\ \g)&=   \Omega \\
+\E(\ben \benp \mid \bXn\ \bZn\ \bg) &= \Sigma = I_{n} \otimes \Omega \\
+\end{align*}
+
+Where
+
+\begin{align*}
+\E(\epsilon_{it}\epsilon_{is} \mid \bXi\ \bZi\ \g) &= \sigma_{t,s} \\
+\E(\ef \mid \bXi\ \bZi\ \g)&= \mu_{stuv}\end{align*}
+
+\end{assumption}
+
+
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{So lets create a centered statistic}
+
+
+\begin{lemma}\label{prop:mean1} 
+
+Under Assumptions \ref{asmp:independence}-\ref{asmp:var} are met.  Then, for a balanced panel with $n$ individuals observed $T$ time periods,
+
+\begin{align*}
+\E(W_{n,OLS} \mid \bXn\ \bZn) &= \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{\bWn,its}}{\q}
+\end{align*}
+
+\begin{align*}
+\Var(W_{n,OLS} \mid \bXn\ \bZn) &= \q^{-1}\sum_{tsuv}\mu_{tsuv}\sum_{i}P_{\bWnp,ii,ts}P_{\bWnp,ii,uv} \\
+&\quad\quad\quad+\q^{-1}2\sum_{t,s}\sigma_{tt}^{2}\sigma_{ss}^{2}\sum_{i,j< i}P_{\bWnp,ii,tt}P_{\bWnp,ii,ss} \\
+&\quad\quad\quad+\q^{-1}4\sum_{t,s}\sigma_{t,s}^{4}\sum_{i,j < i}P_{\bWnp,ii,ts}P_{\bWnp,jj,ts} \\
+\end{align*}
+\end{lemma}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{lets break it down even more}
+
+Need consistent estimates for
+
+$$\mu_{tsuv} = \E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bXn\ \bZn)$$
+
+and
+
+$$\sigma_{ts} = \E(\epsilon_{it}\epsilon_{is} \mid \bXn\ \bZn)$$
+
+There are two sets of assumptions that are consistent both with our assumptions, and give feasible estimates of these moments for all $t,s,u,v$.
+
+\end{frame}
+
+\begin{frame}
+
+\begin{assumption}\label{asmp:uninverstible}
+Let the data be generated by Equation (\ref{eq:data}). We then make the following assumptions,
+
+\begin{enumerate}[(a)]
+\item $\{\bX,, \bei\}_{i=1}^{n}$ are i.i.d. $\bZ$ is non-stochastic and shared across everyone in the sample.
+\item For all $n$, there exist a number of groups $G_{n}$, where $g_{i}$ denotes the group assignment of individual $i$, such that group size is denoted $n_{g}$. As $n \to \infty$, $\sum_{g}n_{g} \to \infty$.
+\end{enumerate}
+\end{assumption}
+
+We are now interested in the hypothesis
+
+$$H_{0} \g = \gamma_{g} \forall i, g_{i} = g$$
+
+This implies that for any $i, j$ such that $g_{i} - g_{j}$,
+
+$$(y_{it}-x_{it}\beta)-(y_{jt}-x_{jt}) =^{H_{0}} \epsilon_{it}-\epsilon_{jt}$$
+\end{frame}
+
+\begin{frame}
+
+\begin{assumption}\label{asmp:errors}
+$\e = \e^{-\prime}\alpha+\eta_{it}$ where $\eta_{it}$ is strictly stationary in $t$ for each $i$, $\E[\eta_{it}^{2}] = \sigma_{\eta}^{2},\ \E(\eta_{it}^{4}) = \mu_{4,\eta}, \ \E[\eta_{it}\eta_{i\tau}] = 0$ for all $t \neq \tau$, $\E(\eta_{it}^{4+r}) < \infty$ for some $r > 0$, and the roots of $1-\alpha_{1}\xi-\alpha_{2}\xi^{2}-\dots-\alpha_{p}\xi^{p} = 0$ have modulus greater than 1. We also have $T > p/2$ such that
+
+$$\E(\bei \mid \bX\ \bZ) = 0,\ \E(\bei\bep \mid \bX\ \bZ)  = \Gamma(\alpha)$$
+
+and $MA(\infty)$ representation,
+
+$$\e = \sum_{d=0}^{\infty}\psi_{d}\eta_{i(t-d)}$$
+\end{assumption}
+
+\end{frame}
+
+\begin{frame}
+\frametitle{A variety of DGP/hypotheses agree with both of these assumptions}
+
+For simplicitly, assume we just have the model,
+
+$$y_{it} = \g + \epsilon_{it}; n = 1,\dots,N; t = 3$$
+
+We draw error processes from a variety of $AR(1)$ stationary error processes.
+
+Focus on the Hypothesis $H_{0}: \g = 0 \forall i$
+
+\end{frame}
+
+\begin{frame}
+\frametitle{Analytic Second and Fourth Cross Product Moments for AR Processes}
+
+Let the $MA(\infty)$ representation of the $AR(1)$ process be denoted
+
+$$\epsilon_{it} = \sum_{d=0}^{\infty}\eta_{i(t-d)}\psi_{d}$$
+
+Then
+
+
+\end{frame}
+
+\begin{frame}
+
+\begin{lemma}
+For any $t,s,u,v \in \{1,\dots,T\}$, wlog assume $t \geq s \geq u \geq v$ such that $s = t-j, u = t-k, v = t-l$.
+
+\begin{equation}\label{eq:sndtrue} \sigma_{ts} = \sigma_{\eta}^{2}\sum_{d}\psi_{d+j}\psi_{d}\end{equation}
+
+\begin{align*}\label{eq:mutrue} \mu_{tsuv} &=  (\mu_{4,\eta}-3\sigma_{\eta}^{4})\sum_{d=0}^{\infty}\psi_{d+|l|}\psi_{d+|l-j|}\psi_{d+|l-k|}\psi_{d} \\
+&\quad+\sigma_{\eta}^{4}\sum_{d=0}^{\infty}\sum_{c =0}^{\infty}\psi_{d+|k|}\psi_{c+|l-j|}\psi_{c}\psi_{d} \\
+&\quad+\sigma_{\eta}^{4}\sum_{d=0}^{\infty}\sum_{c =0}^{\infty}\psi_{c+|j|}\psi_{d+|k-i|}\psi_{c}\psi_{d} \\
+&\quad+\sigma_{\eta}^{4}\sum_{d=0}^{\infty}\sum_{b=0}^{\infty}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \end{align*}
+
+\end{lemma}
+\end{frame}
+
+\begin{frame}
+\frametitle{But... this doesn't seem to hold?}
+
+Let $\eta_{n} \sim Exp(1)-1$. Then $E(\eta_{n}) = 0$, $\sigma_{\eta} =1$, $\mu_{4,\eta} = 9$
+
+Now we either draw $\alpha \in \{0,.5\}$. I.e. homoskedastic, or positively serial correlation.
+
+$t = 3$ is chosen to be the smallest feasible $t$. At $t = 2$ the OLS residuals for each individual are exactly opposite of each other. This leads to naturally weird properties.
+
+Leads to 6 unique second moments, and 15 unique cross product fourth moments.
+\end{frame}
+
+\begin{frame}
+\frametitle{What sort of results do we get?}
+
+For $\alpha = 0$, $nsim = 5000$
+
+
+\end{frame}
+
+
+\begin{frame}
+\frametitle{With Positive Serial Correlation}
+
+now let $\alpha = 0.5$, again $nsim = 5000$.
+
+\end{frame}
+
+\begin{frame}
+\frametitle{What do I get?}
+
+\tiny
+% latex table generated in R 3.4.2 by xtable 1.8-3 package
+% Fri Nov 02 08:15:23 2018
+\begin{table}[ht]
+\centering
+\begin{minipage}{\textwidth}
+  \caption[Component Parts]%
+  {Performance of Component Parts Across Monte Carlo Design\footnote{1000 Simulations for each row. For high values of $\alpha$ the estimator can fail to find under particular draws. As a result, the program will create a new monte carlo pull until a valid estimate is generated for a given data set.}}
+
+  \label{table:mcsub}
+  \resizebox{\linewidth}{!}{% Resize table to fit within \linewidth horizontally
+\begin{tabular}{rrlrrrrrrrrrrrr}
+  \hline
+ & n & e & edf & a & a.mean & a.var & \multicolumn{1}{p{1cm}}{\centering snd sub \\mean} & \multicolumn{1}{p{1cm}}{\centering snd sub \\var} & \multicolumn{1}{p{1cm}}{\centering snd analytic \\mean} & \multicolumn{1}{p{1cm}}{\centering snd analytic \\var} & \multicolumn{1}{p{1cm}}{\centering frth sub \\mean} & \multicolumn{1}{p{1cm}}{\centering frth sub \\var} &\multicolumn{1}{p{1cm}}{\centering frth analytic \\mean} & \multicolumn{1}{p{1cm}}{\centering frth analytic \\var} \\ 
+  \hline
+1 & 250.00 & rt & 8.00 & -0.10 & 0.00 & 0.01 & -0.01 & 0.03 & -0.02 & 0.01 & 0.05 & 8.55 & 0.12 & 5.31 \\ 
+  2 & 1000.00 & rt & 8.00 & -0.10 & -0.00 & 0.00 & 0.00 & 0.01 & -0.02 & 0.00 & -0.40 & 3.84 & -0.45 & 2.87 \\ 
+  3 & 250.00 &  re2 &  & -0.10 & 0.00 & 0.02 & -0.00 & 0.02 & -0.00 & 0.01 & -0.20 & 13.88 & -0.11 & 7.76 \\ 
+  4 & 1000.00 & re2 &  & -0.10 & -0.00 & 0.01 & 0.00 & 0.01 & -0.01 & 0.00 & -0.04 & 4.81 & -0.12 & 2.80 \\ 
+  5 & 250.00 &  rt & 25.00 & -0.10 & 0.00 & 0.01 & -0.01 & 0.02 & -0.02 & 0.01 & -0.06 & 0.91 & -0.04 & 0.44 \\ 
+  6 & 1000.00 & rt & 25.00 & -0.10 & -0.00 & 0.00 & 0.01 & 0.00 & -0.01 & 0.00 & 0.01 & 0.23 & -0.04 & 0.10 \\ 
+  7 & 250.00 & rt & 8.00 & 0.50 & 0.00 & 0.02 & 0.05 & 0.05 & 0.64 & 0.61 & -0.60 & 21.62 & 14.05 & 1415.64 \\ 
+  8 & 1000.00 & rt & 8.00 & 0.50 & 0.00 & 0.00 & -0.02 & 0.01 & 0.57 & 0.42 & -0.65 & 5.68 & 6.61 & 97.77 \\ 
+  9 & 250.00 & re2 &  & 0.50 & 0.01 & 0.02 & -0.02 & 0.04 & 0.43 & 0.31 & 0.85 & 27.25 & 12.35 & 1272.36 \\ 
+  10 & 1000.00 & re2 &  & 0.50 & 0.00 & 0.01 & 0.03 & 0.01 & 0.46 & 0.28 & -0.08 & 6.26 & 4.91 & 59.18 \\ 
+  11 & 250.00 & rt & 25.00 & 0.50 & 0.00 & 0.02 & 0.05 & 0.03 & 0.53 & 0.41 & 0.03 & 3.05 & 10.35 & 2900.41 \\ 
+  12 & 1000.00 & rt & 25.00 & 0.50 & 0.00 & 0.00 & -0.00 & 0.01 & 0.47 & 0.28 & -0.10 & 0.79 & 4.37 & 37.70 \\ 
+  13 & 250.00 & rt & 8.00 & 0.80 & -0.02 & 0.01 & -0.07 & 0.21 & 2.37 & 6.43 & 1.34 & 264.83 & 789.46 & 16977550.76 \\ 
+  14 & 1000.00 & rt & 8.00 & 0.80 & -0.00 & 0.00 & 0.21 & 0.10 & 2.77 & 8.03 & 0.41 & 69.40 & 184.26 & 692336.17 \\ 
+  15 & 250.00 & re2 &  & 0.80 & -0.02 & 0.01 & -0.12 & 0.16 & 1.72 & 3.55 & -3.31 & 242.40 & 509.90 & 6856951.24 \\ 
+  16 & 1000.00 & re2 &  & 0.80 & -0.00 & 0.00 & 0.02 & 0.04 & 1.93 & 3.96 & 2.45 & 58.72 & 142.55 & 474678.79 \\ 
+  17 & 250.00 &  rt & 25.00 & 0.80 & -0.02 & 0.01 & -0.04 & 0.14 & 1.98 & 4.48 & -3.04 & 90.79 & 550.24 & 8561856.31 \\ 
+  18 & 1000.00 & rt & 25.00 & 0.80 & -0.00 & 0.00 & 0.04 & 0.03 & 2.13 & 4.76 & 0.31 & 20.51 & 112.65 & 95179.37 \\ 
+   \hline
+\end{tabular}}
+      \end{minipage}
+\end{table}
+n
+
+\end{frame}
+\end{document}
