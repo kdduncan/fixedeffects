@@ -209,7 +209,7 @@ My main application is testing competing teacher value added models. Often estim
 
 Historically these inconsistent parameters were treated as 'nuisance parameters' (\cite{Nic:81}) and swept away by the common within transformation, first differencing, or with a specific focus on trying to estimate average marginal effects. Instead this paper refocuses efforts to test hypotheses on these inconsistent estimates. Joint hypotheses of this form lead to a non-negligible number of regressors relative to the number of observations. \cite{BoB:95} study the behavior of ANOVA tests when the number of levels increases with the sample size. \cite{AnP:04} extend this framework to allow for heteroskedasticity, non-normality with fixed effects (\cite{Bat:04})). For regression models, \cite{Cal:11} develops an F test for non-normal but homoskedastic data under this asymptotic framework. Equivalently, \cite{Ana:12} explores the behavior of the F, LM, and LR tests with homoskedastic Gaussian errors.
 
-Creating valid tests in large $n$ small $T$ panels formalizes the source of persistent estimation error in model residuals that leads to biased estimates of population moments. \cite{Swa:70} develops tests for random coefficient models, \cite{PnY:08} and \cite{BnW:13} extends this to a more general class of large $n,T$ panels. \cite{OnY:06} and \cite{OnY:14} develop F-tests over additive individual intercepts for both homoskedastic and GARCH error processes. Though not related in methodology, recent work has empowered researchers to explore latent panel structure in large $n,t$ panels using augmented LASSO methods (\cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16}). This allowsfor  joint estimation of group assignment and group-specific fixed slopes. My structure allows for researchers with large $n$ small $T$ panels to test joint hypotheses over latent panel structure.
+Creating valid tests in large $n$ small $T$ panels formalizes the source of persistent estimation error in model residuals that leads to biased estimates of population moments. \cite{Swa:70} develops tests for random coefficient models, \cite{PnY:08} and \cite{BnW:13} extends this to a more general class of large $n,T$ panels. \cite{OnY:06} and \cite{OnY:14} develop F-tests over additive individual intercepts for both homoskedastic and GARCH error processes. Though not related in methodology, recent work has empowered researchers to explore latent panel structure in large $n,t$ panels using augmented LASSO methods (\cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16}). This allows for  joint estimation of group assignment and group-specific fixed slopes. My structure allows for researchers with large $n$ small $T$ panels to test joint hypotheses over latent panel structure.
 
 A large portion of this paper is dedicated to finding assumptions under which researchers are able to consistently estimate population moments. \cite{Han:07} develops bias correction methods for FGLS estimation for panel data when errors follow a stationary $\ARp$ process under both fixed and increasing $T$ panels. \cite{HaK:08} show consistent estimation of a non-stationary variance covariance matrix for panels with additive unobserved heterogeneity. One of method I develop takes the differences in individual errors under a known grouping structure to estimate population moments. This technique has been used elsewhere, but most notably in matching estimators \cite{HanNSund:12}. \cite{CJN:16} discuss general issues in estimation of general variance-covariance matrices without symmetry across individuals when the number of parameters is growing. 
 
@@ -219,7 +219,7 @@ The paper proceeds in the following manner. Section 2 outlines notation and assu
 
 \section{Assumptions \& Notation}
 
-This section deescribes the estimated equation, what hypothesis researchers are interested in testing, and a baseline set of assumptions required to establish the asymptotic behavior for an \textit{infeasible} generalized least squares F and centered Wald tests. Stacking Equation (\ref{eq:data}) across time periods, each individual's data generating process follows the equation,
+This section describes the estimated equation, what hypothesis researchers are interested in testing, and a baseline set of assumptions required to establish the asymptotic behavior for an \textit{infeasible} generalized least squares F and centered Wald tests. Stacking Equation (\ref{eq:data}) across time periods, each individual's data generating process follows the equation,
 
 \begin{equation*} \bYi = \bXip\bb+\bZip\g+\bei; i = 1,\dots,n \end{equation*}
 
@@ -261,7 +261,7 @@ Such that $\es = \Cn\ben$ is an $nT \times 1$ vector, with $\esit$ defined to be
 \begin{split}\label{eq:Wgls} W_{n,GLS} &=  \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T} \hat{\epsilon}_{GLS,it}^{2}-\hat{\epsilon}_{GLS,it,0}^{2}]\end{split}\end{align}
 
 
-These two tests are very similar. The first is similar to the regular Wald test, using the residual sum of squares from an unconstrainted OLS regression of equation (\ref{eq:stacked}), and after imposing (\ref{eq:null}). The second test uses the residual sum of squares from the GLS regression (\ref{eq:gls}). The two tests are very similar, and require estimation of the same underlying componenets. To carry out this analysis, I next impose a standard assumption of independence across individuals.
+These two tests are very similar. The first is similar to the regular Wald test, using the residual sum of squares from an unconstrained OLS regression of equation (\ref{eq:stacked}), and after imposing (\ref{eq:null}). The second test uses the residual sum of squares from the GLS regression (\ref{eq:gls}). The two tests are very similar, and require estimation of the same underlying components. To carry out this analysis, I next impose a standard assumption of independence across individuals.
 
 \begin{assumption}\label{asmp:independence}
 $\{(\bXi\ \bZi),\ \bei\}$ are iid across $i$. $\E(\bei \mid \bXi\ \bZi\ \g) = 0$. 
@@ -283,9 +283,9 @@ With $\E(\epsilon_{it}\epsilon_{is} \mid \bXi\ \bZi\ \g) = \sigma_{t,s}$
 $$\E(\ef \mid \bXi\ \bZi\ \g) = \mu_{stuv}$$
 \end{assumption}
 
-This assumption has two parts. The first is that the variance-covariance matrix is symmetric across individuals in the sample. To prove the behavior of the infeasible test as asymptotically valid we do not need to impose further structure on the second moments, and can allow for it to be unconstrainted. The second is dealing with the serial correlation present in the higher moments. Throughout the paper I will refer to $\E(\ef \mid \bXi\ \bZi\ \g)$ as the frouth cross-product moments. Under stronger parametric assumptions the exact behavior of this term is known\footnote{When $\bei \sim N(0,V)$, Isserlis' Theorem states that $\E[\ef \mid \bXi\ \bZi\ \g) = \E[\epsilon_{it}\epsilon_{is}\mid \bXi\ \bZi \g]\E[\epsilon_{iu}\epsilon_{iv}\mid \bXi\ \bZi \g]+\E[\epsilon_{it}\epsilon_{iu}\mid \bXi\ \bZi \g]\E[\epsilon_{is}\epsilon_{iv}\mid \bXi\ \bZi \g]+\E[\epsilon_{it}\epsilon_{iv}\mid \bXi\ \bZi \g]\E[\epsilon_{is}\epsilon_{iu}\mid \bXi\ \bZi \g]$.}, however throughout we allow this to be quite general.
+This assumption has two parts. The first is that the variance-covariance matrix is symmetric across individuals in the sample. To prove the behavior of the infeasible test as asymptotically valid we do not need to impose further structure on the second moments, and can allow for it to be unconstrained. The second is dealing with the serial correlation present in the higher moments. Throughout the paper I will refer to $\E(\ef \mid \bXi\ \bZi\ \g)$ as the fourth cross-product moments. Under stronger parametric assumptions the exact behavior of this term is known\footnote{When $\bei \sim N(0,V)$, Isserlis' Theorem states that $\E[\ef \mid \bXi\ \bZi\ \g) = \E[\epsilon_{it}\epsilon_{is}\mid \bXi\ \bZi \g]\E[\epsilon_{iu}\epsilon_{iv}\mid \bXi\ \bZi \g]+\E[\epsilon_{it}\epsilon_{iu}\mid \bXi\ \bZi \g]\E[\epsilon_{is}\epsilon_{iv}\mid \bXi\ \bZi \g]+\E[\epsilon_{it}\epsilon_{iv}\mid \bXi\ \bZi \g]\E[\epsilon_{is}\epsilon_{iu}\mid \bXi\ \bZi \g]$.}, however throughout we allow this to be quite general.
 
-Two immediate reults come out of these assumptions. The first is the traditional asymptotic normality for the fixed effects estimator for $\beta$, and the second is that under the Frisch-Waugh-Lovell theorem that the residual sum of squares for model (\ref{eq:stacked}) are the same as within-transformed regression. These results hold under the GLS transformation as well.
+Two immediate results come out of these assumptions. The first is the traditional asymptotic normality for the fixed effects estimator for $\beta$, and the second is that under the Frisch-Waugh-Lovell theorem that the residual sum of squares for model (\ref{eq:stacked}) are the same as within-transformed regression. These results hold under the GLS transformation as well.
 
 \begin{lemma}\label{lem:errconv}
 Let $\hat \beta$ be the ordinary least squares estimate of $\beta$. Then if the assumptions hold, $\hat \beta - \beta \to^{p} 0$ and $\sqrt{N}(\hat \beta - \beta) \to^{d} N(0,\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1}\ddot{X}_{i}^{\prime}\Omega\ddot{X}_{i}\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1})$.
@@ -299,7 +299,7 @@ Moreover,
 $$\hat{\bYn} - \bYn = \hat{\dYn} - \ddot{\bYn} = (1-\mathbf{P}_{\dXn})\dben = \mathbf{M}_{\dXn}\mathbf{M}_{\bZn}\ben$$
 \end{lemma}
 
-The equivalency between the residuals for either Dummy OLS and the Within-Transformed holds under the GLS transformation in equation (\ref{eq:gls}).  Using the above Lemma, we can also express statistics (\ref{eq:Wols}) and (\ref{eq:Wgls}) as the difference in the residual sum of squares, which generates quadratic forms,
+The equivalence between the residuals for either Dummy OLS and the Within-Transformed holds under the GLS transformation in equation (\ref{eq:gls}).  Using the above Lemma, we can also express statistics (\ref{eq:Wols}) and (\ref{eq:Wgls}) as the difference in the residual sum of squares, which generates quadratic forms,
 
 \begin{align*} W_{n,OLS} &= \frac{1}{\q}(\R[\bb\ \bg] - r_{n} )^{\prime}(\bWnp\hat \Sigma^{-1} \bWn)(\R[\bb\ \bg] - r_{n} ) \\  \\
 &=^{H_{0}} \frac{1}{\q}\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben \\
@@ -308,7 +308,7 @@ W_{n,GLS} &=  \frac{1}{\q}(\R[\bb\ \bg] - r_{n} )^{\prime}(\bWnp\Sigma\bWn)(\R[\
 
 Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally proofs of this quadratic term converges to a $\chi_{K}^{2}$ distribution have used the fact that, $\sqrt{n}R(\hat \theta-\theta) \to^{d} N(0,R(Q^{-1})R^{\prime})$ for some positive definite $Q$. Under this setup, the sum of squares of independent standard Normal variables is distributed as $\chi_{K}^{2}$. Under my asymptotic framework only a share of the variables converge to a standard normal distribution, and remaining terms contain persistent squared estimation error. The main driver of our results is letting $\q \to \infty$ as $n$ increases. Imposing a growing joint hypothesis under the null acts as a central limit theorem. Thus the test statistics can be shown to converges to a Normal distribution under some regularity conditions. Finding a limiting distribution requires us to first understand the mean and norm of these quadratic terms.
 
-\begin{lemma}\label{prop:mean1} Under Assumptions \ref{asmp:independence}-\ref{asmp:var} are met.  Then, for a balanced panel with $n$ individuals observed $T$ time periods,
+\begin{lemma}\label{prop:mean} Under Assumptions \ref{asmp:independence}-\ref{asmp:var} are met.  Then, for a balanced panel with $n$ individuals observed $T$ time periods,
 
 \begin{align*}
 \E(W_{n,OLS} \mid \bXn\ \bZn) &= \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{\bWn,its}}{\q}
@@ -355,14 +355,11 @@ Under this fixed $T$ framework, with "general" regularity conditions, the estima
 
 \end{example}
 
-The next secton we develop asymptotic theory for the infeasible OLS and GLS estimators. Section \ref{sec:feas} deals with developing assumptions under which the true population moments can be recovered for a feasible implementation of theese tests.
-
-
-
+The next section we develop asymptotic theory for the infeasible OLS and GLS estimators. Section \ref{sec:feas} deals with developing assumptions under which the true population moments can be recovered for a feasible implementation of these tests.
 
 \section{GLS F-test}
 
-We develop two GLS hypothesis tests for when the number of restrictions grows with the sample size. While infeasible these tests motivate seperate paths to generate feasible tests. In practice both are very similar to each other, one being a traditional F-test with GLS terms, and the second a centered Wald test. In both cases the arguments are largely identical, and that we can generate pivotal test statistics that converge to a standard Normal distribution. 
+We develop two GLS hypothesis tests for when the number of restrictions grows with the sample size. While infeasible these tests motivate separate paths to generate feasible tests. In practice both are very similar to each other, one being a traditional F-test with GLS terms, and the second a centered Wald test. In both cases the arguments are largely identical, and that we can generate pivotal test statistics that converge to a standard Normal distribution. 
 
 \begin{theorem}\label{thrm:Fnorm}
 Let Assumptions \ref{asmp:independence}-\ref{asmp:moments} hold and $ \E(\bei\bep \mid \bX\ \bZ) = \Sigma$ is known. Then,
@@ -386,10 +383,9 @@ K_{stuv} &= \E(\esf \mid \bWn)\sum_{i}P_{ii,ts}^{*}P_{ii,uv}^{*}\end{align*}
 \end{theorem}
 
 
-[Prelim note: There is a difference between this theorem and equation (\ref{eq:Wgls}) which is that I am dividing by $\sum_{i,t}\hat \epsilon_{it,GLS}$. In large samples the denominator converges to $1$, so we can instead directly compute a centered Wald statistic. I've yet to fully update the variance term for this change, and it remains an issue throughout the draft. Similarly, proofs for Eq (\ref{eq:Wols}) are currently ommitted. Both will appear in simulation results later.]
+[Prelim note: There is a difference between this theorem and equation (\ref{eq:Wgls}) which is that I am dividing by $\sum_{i,t}\hat \epsilon_{it,GLS}$. In large samples the denominator converges to $1$, so we can instead directly compute a centered Wald statistic. I've yet to fully update the variance term for this change, and it remains an issue throughout the draft. Similarly, proofs for Equation (\ref{eq:Wols}) are currently omitted. Both will appear in simulation results later.]
 
-This theorem follows as $\nu_{F}^{2}$ is the variance of the quadratic form that makes up the numerator.  As in (\cite{Cal:11}), the regular F or Wald tests will only be asymptotically valid if the leading two terms converge to zero, that is,
-$$\q^{-1}\sum_{s,t,u,v}\left(\E(\esf \mid \bWn)\sum_{i}P_{\Cnp\bWnp,ii,ts}^{*}P_{\Cnp\bWnp,ii,uv}^{*}\right)-\q^{-1}\left(\sum_{i}\left(\sum_{t,s}P_{\Cnp\bWnp,ii,tt}^{*}P_{\Cnp\bWnp,ii,ss}^{*}+2\sum_{t,s}P_{\Cnp\bWnp,ii,ts}^{2*}\right) \right) \to^{p} 0$$
+This theorem follows as $\nu_{F}^{2}$ is the variance of the quadratic form that makes up the numerator.  As in (\cite{Cal:11}), the regular F or Wald tests will only be asymptotically valid if the leading two terms converge to zero. [Prelim note: I'm not sure if it's worth working on this for too long. But the basic example would be to show that under multivariate-normality that this holds for the GLS estimator (I think), and the exact F-test can be used for critical values. As I move into more exotic DGP's, this can break down.]
 
 
 \section{Generating a Feasible Test} \label{sec:feas}
@@ -435,7 +431,7 @@ Let the data be generated by Equation (\ref{eq:data}). We then make the followin
 \end{enumerate}
 \end{assumption}
 
-Most of these assumptions are standard. The first describes the errors as being mean zero, with the same variance-covariance matrix for all individuals, and sufficiently large enough moments for our application. The second imposes independence across individuals, and reiterates that $\bZ$ is shared across everyone in the sample. The third and fourth are common assumptions in the fixed effect literature to ensure the appropriate law of large number limits exist. The last requirement allows for either researchers to impose a fixed number of groups, and asssume $\min_{g} n_{g} \to \infty$, or to let $G_{n} \to \infty$ as long as $\min_{g} n_{g} \geq 2$. 
+Most of these assumptions are standard. The first describes the errors as being mean zero, with the same variance-covariance matrix for all individuals, and sufficiently large enough moments for our application. The second imposes independence across individuals, and reiterates that $\bZ$ is shared across everyone in the sample. The third and fourth are common assumptions in the fixed effect literature to ensure the appropriate law of large number limits exist. The last requirement allows for either researchers to impose a fixed number of groups, and assume $\min_{g} n_{g} \to \infty$, or to let $G_{n} \to \infty$ as long as $\min_{g} n_{g} \geq 2$. 
 
 Now we can think of the null as assuming the individual's DGP is the equation,
 
@@ -449,36 +445,30 @@ That is, for all individual, their individual varying regressors are actually th
 
 \begin{equation} \hat \zeta_{i_{1},i_{2},t} = y_{i_{1}t} - x_{i_{1}t}^{\prime}\hat \beta - (y_{i_{2}t}-x_{i_{2}t}^{\prime}\beta) \end{equation}
 
-Now, subsampling without replacement implies that $\hat \zeta$ are iid under assumptions \ref{asmp:uninverstible}.
+Now, sub-sampling without replacement implies that $\hat \zeta$ are iid under assumptions \ref{asmp:uninverstible}.
 
 \begin{proposition}\label{prop:subsample}
-Let assumptions \ref{asmp:uninverstible} hold. Define $\zeta_{t} = \{\zeta_{i_{1},i_{2},t}\}_{i=1}^{\lfloor n/2 \rfloor}$ to be a subsample with replacement. Then,
+Let assumptions \ref{asmp:uninverstible} hold. Define $\zeta_{t} = \{\zeta_{i_{1},i_{2},t}\}_{i=1}^{\lfloor n/2 \rfloor}$ to be a subsample without replacement. Then,
 
 \begin{equation}\left( \lfloor n/2 \rfloor\right)^{-1}\sum_{i=1}^{\lfloor n/2 \rfloor}\hat\zeta_{i_{1},i_{2},t}\hat \zeta_{i_{1},i_{2},s} \to^{p} \sigma_{t,s} \end{equation}
 
 \begin{equation}\left( \lfloor n/2 \rfloor\right)^{-1}\sum_{i=1}^{\lfloor n/2 \rfloor}\hat\zeta_{i_{1},i_{2},t}\hat \zeta_{i_{1},i_{2},s}\hat\zeta_{i_{1},i_{2},u}\hat \zeta_{i_{1},i_{2},v}  \to^{p} 2(\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)+ \sigma_{t,s}\sigma_{u,v}+\sigma_{t,u}\sigma_{s,v}+\sigma_{t,v}\sigma_{s,u})\end{equation}
 
-
 \end{proposition}
-
-\begin{proof}[Proof of Proposition \ref{prop:subsample}]
-
-By construction,
-
-$$ \hat\zeta_{i_{1},i_{2},t}\hat \zeta_{i_{1},i_{2},s} = \epsilon_{i_{1}}^{2}+\epsilon_{i_{2}}^{2} $$
-
-\end{proof}
 
 Under Proposition \ref{prop:subsample} we can generate consistent estimators for $\Sigma$ and $\E(\esf \mid \bWn)$
 
 [To Be Added. This requires showing that when I replace all the above with $\hat\ $'s nothing weird happens.]
 
-\subsection{General $R$, Varying $\bZ$}
+Moreover, since the draws for the grouping is independent, we can draw sequences of independent pairs in order to further refine this estimator. This is similar to a bootstrap, but the initial procedure is done without replacement versus with. For our empirical section, we implement this estimator with $100$ repeated independent pairing sequences.
+
+\subsection{General  \texorpdfstring{$R$}{R}, Varying  \texorpdfstring{$\bZ$}{Zi}}
+
 The above method meets with the main uses of fixed effects, and the resulting hypotheses researchers are interested in. However in many cases researchers may face time varying regressors within each individual. Under this condition the previous results do not hold, since
 
 \begin{equation} \hat \zeta_{i_{1},i_{2},t} = y_{i_{1}t} -y_{i_{2}t}- (x_{i_{1}t}-x_{i_{2}t})^{\prime}\hat \beta-(z_{i_{1}t}-z_{i_{2}t})^{\prime}\hat\gamma_{g}\end{equation}
 
-Under the null $\hat \gamma_{g} \to^{p} \gamma_{g}$ if $\min_{g} n_{g} \to \infty$. This is met in fixed $G$ asymptotics, but if the researcher further believes that the number of groups increases with the sample size will not hold. The following assumption califies the structural assumption on the error's data generating process.
+Under the null $\hat \gamma_{g} \to^{p} \gamma_{g}$ if $\min_{g} n_{g} \to \infty$. This is met in fixed $G$ asymptotics, but if the researcher further believes that the number of groups increases with the sample size will not hold. The following assumption clarifies the structural assumption on the error's data generating process.
 
 \begin{assumption}\label{asmp:errors}
 $\e = \e^{-\prime}\alpha+\eta_{it}$ where $\eta_{it}$ is strictly stationary in $t$ for each $i$, $\E[\eta_{it}^{2}] = \sigma_{\eta}^{2},\ \E(\eta_{it}^{4}) = \mu_{4,\eta}, \ \E[\eta_{it}\eta_{i\tau}] = 0$ for all $t \neq \tau$, $\E(\eta_{it}^{4+r}) < \infty$ for some $r > 0$, and the roots of $1-\alpha_{1}\xi-\alpha_{2}\xi^{2}-\dots-\alpha_{p}\xi^{p} = 0$ have modulus greater than 1. We also have $T > p/2$ such that
@@ -490,7 +480,7 @@ and $MA(\infty)$ representation,
 $$\e = \sum_{d=0}^{\infty}\psi_{d}\eta_{i(t-d)}$$
 \end{assumption}
 
-This assumption states that the errors follow a mean zero $AR(p)$ process, where the innovation process has $4+r$ moments. This assumption effectively states that the individual error process is "block homogeneous" in time.  The stationarity assumption guarantees the existance of an invertible $MA(\infty)$ representation of each individual's error process with absolutely summable coefficients. The following Lemma shows that the $AR(p)$'s covariances can be represented as a function of $\alpha$ and $\sigma_{\eta}^{2}$, and the cross-product fourth moments as a function of $\alpha,\ \sigma_{\eta}^{2},\ \mu_{4,\eta}$. 
+This assumption states that the errors follow a mean zero $AR(p)$ process, where the innovation process has $4+r$ moments. This assumption effectively states that the individual error process is "block homogeneous" in time.  The stationarity assumption guarantees the existence of an invertible $MA(\infty)$ representation of each individual's error process with absolutely summable coefficients. The following Lemma shows that the $AR(p)$'s covariances can be represented as a function of $\alpha$ and $\sigma_{\eta}^{2}$, and the cross-product fourth moments as a function of $\alpha,\ \sigma_{\eta}^{2},\ \mu_{4,\eta}$. 
 
 
 \begin{lemma}\label{prop:cpfm}
@@ -507,7 +497,7 @@ and
 &\quad+\sigma_{\eta}^{4}\sum_{d=0}^{\infty}\sum_{b \neq d}^{\infty}\psi_{b+|i|}\psi_{b}\psi_{d+|k-j|}\psi_{d} \end{align*}
 \end{lemma}
 
-This Lemma shows that creating a feasible versions of Theorem \ref{thrm:Fnorm} requires creating a consistent estimator for $\alpha$, $\sigma_{\eta}^{2}$, and $\mu_{4,\eta}$. The three estimators proceed in similar, but slightly different methods. In all three cases we generate a first stage estimator where we explicitly take into account for the role of first stage estimation error, due to not having large $T$ asymptotics within each individual. Using this asymptotic expansion, we can correct for this bias to recover the population parameter of interest. We first generate a consisent estimator for $\alpha$ that requires no knowledge of the innovation distribution. This is the same estimator suggested in \cite{Han:07}, and our change in the design matrix leads to a mostly notational change in their proofs (see Technical Appendix).
+This Lemma shows that creating a feasible versions of Theorem \ref{thrm:Fnorm} requires creating a consistent estimator for $\alpha$, $\sigma_{\eta}^{2}$, and $\mu_{4,\eta}$. The three estimators proceed in similar, but slightly different methods. In all three cases we generate a first stage estimator where we explicitly take into account for the role of first stage estimation error, due to not having large $T$ asymptotics within each individual. Using this asymptotic expansion, we can correct for this bias to recover the population parameter of interest. We first generate a consistent estimator for $\alpha$ that requires no knowledge of the innovation distribution. This is the same estimator suggested in \cite{Han:07}, and our change in the design matrix leads to a mostly notational change in their proofs (see Technical Appendix).
  Define the OLS estimator for $\alpha$ to be,
 
 \begin{equation} \hat \alpha = \left(\frac{1}{n(T-p)}\sum_{i=1}^{n}\sum_{t=p+1}^{T}\hat{\epsilon}_{it}^{-}\hat{\epsilon}_{it}^{-\prime}\right)^{-1}\left(\frac{1}{n(T-p)}\sum_{i}\sum_{t=p+1}^{T}\hat \epsilon_{it}^{-}\hat \epsilon_{it}\right) \end{equation}
@@ -545,7 +535,7 @@ $$\ddot{\mu_{it}} = \ddot{\epsilon}_{it}-\ddot{\epsilon}_{it}^{-\prime}\alpha_{T
 
 The above proposition shows shows the proposed method generates a consistent estimation of $\alpha$ without any distributional assumptions on the innovation process outside of the usual exclusion restrictions for OLS. Most importantly it requires that the polynomial lag degree of $\alpha$ is known precisely by the researcher. 
 
-We now show that under Assumption \ref{asmp:errors} we can estimate $\Sigma$ and $\E(\esf \mid \bWn)$ through estimation of $\sigma_{\eta}^{2}$ and $\mu_{4,\eta}$. These estimators work by constructing composite errors that recover the innovation plus some nuissance terms we want to remove from the expected value in sufficiently large sample.
+We now show that under Assumption \ref{asmp:errors} we can estimate $\Sigma$ and $\E(\esf \mid \bWn)$ through estimation of $\sigma_{\eta}^{2}$ and $\mu_{4,\eta}$. These estimators work by constructing composite errors that recover the innovation plus some nuisance terms we want to remove from the expected value in sufficiently large sample.
 
 Note that
 
@@ -584,17 +574,40 @@ These estimators both follow standard procedures and arguments in the literature
 
 \section{Monte Carlo}
 
-This section compares our two methods to each other when both are feasible. We estimate models of the form
+This section compares our two methods to each other when both are feasible. 
+
+I first provide Monte Carlo evidence that Lemma \ref{lem:erranalytic} is correct in Table \ref{tab:lemerran}. This is to check that the expression for the fourth moments is correct. Data is drawn from two sources, I either draw directly from an $AR(1)$ process with parameter $a$ that has a burn in of $1000$ periods and a draw of $10000$. Columns calculated using this method are denoted ".ar.". The second method recreates a panel with $n$ individuals with $t$ time periods, and calculates all second and fourth cross product moments. Columns using this method are denoted '.indv.". This better represents how my sample is done. Asymptotically all estimates should be the same between the two methods, and ensure that the panel data generating function I wrote works as intended.
+
+I take the mean difference between the sample innovation processes second and fourth moments to their true values in columns sigma.innov and mu.innov respectively. I then calculate all unique second and fourth cross product moments using both the '.ar.' and '.indv.' methods, and then calculate the total mean error in each column. Currently this is done with 1000 simulations for each row. For reference, the second moment of the Student's t-distribution (denoted rt) with 8 degrees of freedom is 8/6, and the fourth moment is 8. The centered exponential distribution (denoted re) has variance of 1, and fourth moment of 8.\footnote{Usually these are expressed in terms of excess kurtosis, but since the raw moments appear in my test statistic, I tend to report those values instead.}
+
+\begin{table}
+\caption{Verification of Lemma \ref{lem:erranalytic}}
+\begin{tabular}{ccccccccccc}
+  n &t & dist & edf&  a & sigma.innov  &  mu.innov  &  snd.ar.sum  & snd.indv.sum & frth.ar.sum & frth.indv.sum \\
+  \hline
+ 250 &3 &rt & 8& 0.0 & 0.0006666692 & 0.04320793 & 0.0048008307 &-0.0089339876 &  0.1561580 & -0.1157353\\
+ 500 &3 &rt &  8& 0.0 & 0.0009460892 & 0.09668527 & 0.0015257145& -0.0003052253 &  0.2714698 &-0.3562674 \\
+ 250 &3 &re& NA& 0.0 &-0.0010507308 &-0.03681347 &-0.0044253251 &-0.0409681523  &-0.1698573 & -0.9245863\\
+ 500 &3 & re& NA& 0.0 &-0.0014467846 &-0.04773592 &-0.0029843601 & 0.0140731601 & -0.1600662& 0.3637025\\
+ 250 &3 & rt & 8& 0.5 & 0.0006030620 &-0.01338317 &-0.0032190118  &0.0209597549 & -0.1276685 & 1.2501550\\
+ 500 &3 & rt & 8& 0.5 &-0.0002940331 &-0.07004805 &-0.0003692341  &0.0091787952 & -0.4698096 &0.1516936\\
+ 250 &3 & NA& 0.5 &-0.0004597375 &-0.04517766 &-0.0039958334 &-0.0075412543 & -0.2701743 & 0.8794044\\
+ 500 &3&  NA& 0.5 & 0.0002254799 & 0.02067541 & 0.0011892611 & 0.0159095453 &  0.1600038 &  0.3479310
+ \end{tabular}
+ \label{tab:lemerran}
+\end{table}
+
+Overall, the raw estimates are very close. With low $n$ appropriately targeting the full vector of fourth moments can still be subject to considerable bias. Even without any serial correlation, the exponential distribution with only $250$ individuals over 1000 draws is still mean off by quite a bit. Equivalent and equal sized errors are found on the Student's t-distribution with 8 degrees of freedom with only $250$ individuals in the sample.
+
+For our actual test statistics, I estimate models of the form
 
 $$y_{it} = \gamma_{i} + \epsilon_{it}$$
 
 and test the null $\gamma_{i} = 0, \forall i$, and $\epsilon_{it}$ follows a covariance-stationary $AR(p)$ process. This allows us to sample $AR(p)$ structures of different length, coefficient signs, and innovation structures. This format also allows us to compare the test behavior when varying the sample size, $n$. Under this framework we assume all individuals are in the same group, and that group coefficient should be zero. The error process is covariance stationary, and thus Assumptions \ref{asmp:uninverstible} and \ref{asmp:errors} are satisfied.
 
-Table ... provides evidence of the performance for our estimator for $\alpha$, and comparisons between our two estimators for the covariance and cross product fourth moments. We let $n$ be either small, with $n = 250$, or large, with $n = 1000$. We fix $t = 3$. This is done for a few reasons, at $t = 2$, the model is not identified. For each individual $\hat \epsilon_{i1} = - \hat \epsilon_{i2}$. At $t = 3$, there are $6$ moments needed to be estimated in $\Sigma$, and $15$ unique cross product fourth moments. When $t$ increases to say, $5$, the number of unique second moments becomes $15$, and the cross product fourth moments rise to $70$. Thus this keeps the estimation dimensionality as small as possible.
+Table \ref{table:mcsub} provides evidence of the performance for our estimator for $\alpha$, and comparisons between our two estimators for the covariance and cross product fourth moments. We let $n$ be either small, with $n = 250$, or large, with $n = 1000$. We fix $t = 3$. This is done for a few reasons, at $t = 2$, the model is not identified. For each individual $\hat \epsilon_{i1} = - \hat \epsilon_{i2}$. At $t = 3$, there are $6$ moments needed to be estimated in $\Sigma$, and $15$ unique cross product fourth moments. When $t$ increases to say, $5$, the number of unique second moments becomes $15$, and the cross product fourth moments rise to $70$. Thus this keeps the estimation dimensionality as small as possible.
 
-Our errors are drawn from an $AR(1)$ process, where $\alpha \in \{-.1,.5,.8\}$ and with innovations drawn from a student $t$ distribution with $8$ or $25$ degrees of freedom, or a centered exponential distribution. These values of $\alpha$ show cover situations when $\alpha$ is negative, slow to zero, close to 1, and in between. The varying innovation processes cover situations where the underlying process has very fat tails, to approximately normal.
-
-For each value we report the mean and variance relative to the true parameter. We reduce the dimensionality of the reported statistic for the second and cross product fourth moments by summing across all the values. 
+Our errors are drawn from an $AR(1)$ process, where $\alpha \in \{-.1,.5,.8\}$ and with innovations drawn from a student $t$ distribution with $8$ or $25$ degrees of freedom, or a centered exponential distribution. These values of $\alpha$ show cover situations when $\alpha$ is negative, slow to zero, close to 1, and in between. The varying innovation processes cover situations where the underlying process has very fat tails, to approximately normal. For each value we report the mean and variance relative to the true parameter. As above, I reduce the dimensionality of the reported statistic for the second and cross product fourth moments by summing across all the values. 
 
 \pagebreak
 \begin{landscape}
@@ -604,9 +617,9 @@ For each value we report the mean and variance relative to the true parameter. W
 \centering
 \begin{minipage}{\textwidth}
   \caption[Component Parts]%
-  {Performance of Component Parts Across Monte Carlo Design\footnote{1000 Simulations for each row. For high values of $\alpha$ the estimator can fail to find under particular draws. As a result, the program will create a new monte carlo pull until a valid estimate is generated for a given data set.}}
+  {Performance of Component Parts Across Monte Carlo Design\footnote{1000 Simulations for each row. For high values of $\alpha$ the estimator can fail to find under particular draws. As a result, the program will create a new Monte Carlo pull until a valid estimate is generated for a given data set.}}
 
-  \label{table:mcsub}
+  
 \begin{tabular}{rrrlrrrrrrrrrrrr}
   \hline
  & n & t & e & edf & a & a.mean & a.var & \multicolumn{1}{p{1cm}}{\centering snd sub \\mean} & \multicolumn{1}{p{1cm}}{\centering snd sub \\var} & \multicolumn{1}{p{1cm}}{\centering snd analytic \\mean} & \multicolumn{1}{p{1cm}}{\centering snd analytic \\var} & \multicolumn{1}{p{1cm}}{\centering frth sub \\mean} & \multicolumn{1}{p{1cm}}{\centering frth sub \\var} &\multicolumn{1}{p{1cm}}{\centering frth analytic \\mean} & \multicolumn{1}{p{1cm}}{\centering frth analytic \\var} \\ 
@@ -631,62 +644,95 @@ For each value we report the mean and variance relative to the true parameter. W
   18 & 1000.00 & 3.00 & rt & 25.00 & 0.80 & -0.00 & 0.00 & 0.04 & 0.03 & 2.13 & 4.76 & 0.31 & 20.51 & 112.65 & 95179.37 \\ 
    \hline
 \end{tabular}
+\label{table:mcsub}
       \end{minipage}
 \end{table}
 \end{landscape}
 \pagebreak
 
-   t   e edf    a snd.error snd.est.true    snd.re frth.error frth.est.true    mu.re
-1  3  rt   8 -0.1 1.3317903    1.3321065 1.3334173   7.991401      7.967638 8.003971
-2  3 re2  NA -0.1 1.0010686    1.0010915 0.9998112   9.075237      9.067200 8.984314
-3  3  rt  25 -0.1 1.0869095    1.0870023 1.0871452   3.870585      3.871900 3.881414
-4  3  rt   8  0.0 1.3335714    1.3340694 1.3333460   8.002719      8.007382 7.985921
-5  3 re2  NA  0.0 1.0012345    1.0011829 0.9998249   8.985952      8.982450 9.015960
-6  3  rt  25  0.0 1.0861355    1.0865008 1.0866994   3.874321      3.873602 3.881602
-7  3  rt   8  0.5 1.3331222    1.3326016 1.3333475   8.034337      8.005518 7.999286
-8  3 re2  NA  0.5 0.9997293    0.9995652 0.9997858   8.981353      8.996757 9.006890
-9  3  rt  25  0.5 1.0872682    1.0873270 1.0873708   3.888106      3.883753 3.881831
-10 3  rt   8  0.8 1.3325926    1.3329775 1.3328294   7.917182      7.936389 7.986550
-11 3 re2  NA  0.8 0.9988294    0.9992415 1.0008382   9.023001      9.023298 9.006200
-12 3  rt  25  0.8 1.0869229    1.0865693 1.0866605   3.875962      3.874400 3.882136
 
-Why are the second and fourth moments for the analytic expressions getting so much worse? This seems to imply I'm miscalculating something, particularly with how (surprisingly) well the subsampling method seems to work. Getting these later ones pinned down is super important due to how this case arises more in the teacher VA
+OVerall, the sub-sampling method appears to work great in estimating the underlying population moments. Comparably, the analytical moments appear catastrophically off. [prelim note: The high values of the second and fourth moments for the analytic expression is what incentivized me to make Table \ref{tab:lemerran} to make sure my expressions were correct when making the analytic corrections. This led to a small change in how I calculate things, but I haven't returned to them due to time constraints.]
+
 
 \subsection{Test Statistics Behavior}
 
-\begin{center}
-\includegraphics[width=0.5\textwidth]{secondMomentsCompar.png}
-\end{center}
+[Prelim note: The run time of the following is quite long. So I am using this as an intermediate step to do a full size/power of closely related tests. The range of tests I am looking to implement varies quite a bit.]
 
-\begin{center}
-\includegraphics[width=0.5\textwidth]{fourthMomentsfix.jpg}
-\end{center}
+In this section I compare a series of closely related tests to \ref{eq:Wols} and \ref{eq:Wgls} using either the analytical moments calculations, or the group subsampling method. I simulate over 5000 draws, and use the very non-normal and censored exponential distribution.
 
-\subsection{Test Statistic Size and Power}
+Figures \ref{fig:SSEsndAR250} and \ref{fig:SSEsndGR250} compare the sum of square errors in estimating the second moments between the grouping subsample and analytical expressions. Under the chosen data generating process, the sub-sampling method does particularly well.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth]{SSESubsampleSEcondMomentsAR250.png}
+\caption{Sum of Square Errors Second Moments for AR Estimator}
+\label{fig:SSEsndAR250}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth]{SSESubsampleSEcondMomentsGR250.png}
+\caption{Sum of Square Errors Second Moments for GR Estimator}
+\label{fig:SSEsndGR250}
+\end{figure}
+
+Figures \ref{fig:AsymDist250Waldgls}-\ref{fig:SSEsndGR250} show sample distributions for the case when $n = 250, t = 3, a = 0.3$ and the innovations follow a centered exponential distribution. Surprisingly the Wald GLS does not behave accordingly at all, and seems to mirror the underlying innovation distribution directly. The feasible GLS implementations seem to exhibit general skewness, however in both the case of the FLGS grouping Wald, and the OLS analytical Wald, this skewness is in the opposite direction of the exponential distribution. The Wald OLS test statistic with the grouping estimator performs particularly well.
+
+A final note is that the variance for the grouping estimator based statistics is significantly less than the analytical one. Again, this fact surprises me, since I figured the parametric assumptions would have given additional identification power to these parameters. The high level of underlying non-linearities in the estimators, and the multiple steps required to get the final output, probably contributes to these underlying efficiency losses.
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldgls.png}
+\caption{Asymptotic Distribution of Wald GLS}
+\label{fig:AsymDist250Waldgls}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldfglsar.png}
+\caption{Asymptotic Distribution of Wald FGLS with AR Correction}
+\label{fig:AsymDist250Waldglsar}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldfglsgr.png}
+\caption{Asymptotic Distribution of Wald FGLS with GR Correction}
+\label{fig:AsymDist250Waldglsgr}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldfolsar.png}
+\caption{Asymptotic Distribution of Wald OLS with AR Correction}
+\label{fig:AsymDist250Waldolsar}
+\end{figure}
+
+\begin{figure}
+\centering
+\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldfolsgr.png}
+\caption{Asymptotic Distribution of Wald OLS with GR Correction}
+\label{fig:AsymDist250Waldolsgr}
+\end{figure}
+
+
 
 \section{Teacher Value Added}
+
 [Work in progress. To be added later]
 
 \section{Conclusion}
+
+This paper develops joint hypothesis tests over fixed effects for large $n$ small $T$ panels. We show the existence of feasible tests under two sets of assumptions. The first assumes a known grouping structure, where the regressors with individual varying coefficients are the same for each individual in each group. Researchers in this framework are interested in tests for the individual fixed effects being equal to the group fixed effect. The second set of assumptions allows for covariates with individual varying fixed effects, and a set of linear restrictions that can also vary at the individual level.
+
+I show that the underlying methods require to create feasible versions of my tests behave well to be used in a general setting even with only moderate number of observations, and that in most cases that the estimator using a known grouping structure outperforms the version leveraging parametric assumptions on the error process.
+
+Formal size and power tests of the tests still need to be carried out, and for the most recent iterations I am working on the asymptotic variance to normalize the tests to be standard normal. I also plan on adding in an application towards teacher value added subject to getting the data.
 
 \bibliography{bibliography}
 
 \pagebreak
 \section{Technical Appendix}
-
-
-
-
-\begin{lemma}\label{lem:crossprod}
-Let the assumptions hold. Then,
-
-\begin{equation} \E(\esf \mid \bWn) = \sum_{e,d,f,g}\E(\epsilon_{ie}\epsilon_{id}\epsilon_{if}\epsilon_{ig} \mid \bWn)C_{i(T-1)+t,e}C_{i(T-1)+s,d}C_{i(T-1)+u,f}C_{i(T-1)+v,g} \end{equation}
-\end{lemma}
-
-
-
-In the following sections we talk about specific hypothesis and error process assumptions that allow researchers to generate feasible statistics.
-
 
 \subsection{Fixed Effect Estimation Lemmas}
 
@@ -743,7 +789,7 @@ Define $\tilde{e}_{it}$ to be the residual from least squares regression, i.e. $
 These Lemma's are useful for establishing some of the results, but are not a direct interest of the paper.
 
 \begin{proof}[Proof of Lemma \ref{prop:cpfm}]
-Since $Y_{t}$ is a covariance stationary pth-order autoregressiove process, there exists a $MA(\infty)$ representation of the form,
+Since $Y_{t}$ is a covariance stationary pth-order autoregressive process, there exists a $MA(\infty)$ representation of the form,
 
 \begin{equation}\e = \alpha(L)\eta_{it} \end{equation}
 
@@ -1151,7 +1197,7 @@ If the Assumptions hold then $\hat \alpha \to^{p} \alpha_{T}(\alpha)$, where
 \end{proposition}
 
 \begin{proof}[Proof of Proposition \ref{}]
-Immeediate from Lemma ... and Lemma ...
+Immediate from Lemma ... and Lemma ...
 \end{proof}
 
 An important point needs to be made here. Estimation of $\alpha_{T}(\alpha)$ does not depend on $\sigma_{\eta}^{2}$.
@@ -1179,7 +1225,7 @@ Again, the proof is almost identical to Hansen (2004) Lemma  1.8.3.
 Denote $\E^{*}$ to be the conditional expectation given $\bX$ and $\bZ$. Then the results follow from the Khinchin Law of Large Numbers, repeated application of the triangle and Cauchy-Schwarz inequalities since,
 
 \begin{itemize}
-\item $\left[ \sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime} \right]_{k,j}$ is idd across individuals under Assumption \ref{asmp:independence}.
+\item $\left[ \sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime} \right]_{k,j}$ is i.i.d across individuals under Assumption \ref{asmp:independence}.
 
 \item $\E^{*}[\epsilon_{(t-k)}\epsilon_{i(t-j)}] < \infty$ for all $k, j$.
 

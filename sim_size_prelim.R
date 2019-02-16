@@ -1,5 +1,5 @@
 set.seed(50014)
-setwd("~/papers/fixedeffects")
+setwd("~/papers/fixedeffects_reset")
 require(aod)
 require(lmtest)
 require(sandwich)
@@ -369,35 +369,35 @@ W.alt <- diag(n) %x% rep.int(1,t)
 W.null <- matrix(1,nrow = n*t, ncol = 1)
 
 
-sim.250 <- as.data.frame(t(replicate(100,all.stats.complete(n,t,a,W.alt,W.null,re))))
+sim.250.2 <- as.data.frame(t(replicate(1000,all.stats.complete(n,t,a,W.alt,W.null,re))))
 
 png("SSESubsampleSEcondMomentsGR250.png")
-plot(density(sim.250[1,]),main = "Sum of Square Errors Second Moments for Subsample Estimator \n n = 250, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.250$Omega.gr.sse),main = "Sum of Square Errors Second Moments for Subsample Estimator \n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
 
 png("SSESubsampleSEcondMomentsAR250.png")
-plot(density(sim.250[2,]),main = "Sum of Square Errors Second Moments for Structural Estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.250$Omega.ar.sse),main = "Sum of Square Errors Second Moments for Structural Estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
 
 png("AsymDist250-3-3-waldgls.png")
-plot(density(sim.250[3,]),main = "Asymp Distribution GLS\n n = 250, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.250$Wald.gls),main = "Asymp Distribution GLS\n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
 
 
 png("AsymDist250-3-3-waldfglsar.png")
-plot(density(sim.250[4,]),main = "Asymp Distribution FGLS structural\n n = 250, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.250$Wald.fgls.ar),main = "Asymp Distribution FGLS structural\n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
 
 png("AsymDist250-3-3-waldfglsgr.png")
-plot(density(sim.250[5,]),main = "Asymp Distribution FGLS group estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.250$Wald.fgls.gr),main = "Asymp Distribution FGLS group estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
 
 png("AsymDist250-3-3-waldfolsar.png")
-plot(density(sim.250[6,]),main = "Asymp Distribution OLS structural\n n = 250, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.250$Wald.ols.ar),main = "Asymp Distribution OLS structural\n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
 
 png("AsymDist250-3-3-waldfolsgr.png")
-plot(density(sim.250[7,]),main = "Asymp Distribution OLS group estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.250$Wald.ols.gr),main = "Asymp Distribution OLS group estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
 
 n <- 500
