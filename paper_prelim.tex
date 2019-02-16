@@ -574,13 +574,27 @@ These estimators both follow standard procedures and arguments in the literature
 
 \section{Monte Carlo}
 
-This section compares our two methods to each other when both are feasible. 
-
-I first provide Monte Carlo evidence that Lemma \ref{lem:erranalytic} is correct in Table \ref{tab:lemerran}. This is to check that the expression for the fourth moments is correct. Data is drawn from two sources, I either draw directly from an $AR(1)$ process with parameter $a$ that has a burn in of $1000$ periods and a draw of $10000$. Columns calculated using this method are denoted ".ar.". The second method recreates a panel with $n$ individuals with $t$ time periods, and calculates all second and fourth cross product moments. Columns using this method are denoted '.indv.". This better represents how my sample is done. Asymptotically all estimates should be the same between the two methods, and ensure that the panel data generating function I wrote works as intended.
+This section compares various feasible implementations of our test statistics under conditions where both the grouping assumptions and the parametric assumptions of the error process are valid. I first provide Monte Carlo evidence that Lemma \ref{lem:erranalytic} is correct in Table \ref{tab:lemerran}. This is to check that the expression for the fourth moments is correct. Data is drawn from two sources, I either draw directly from an $AR(1)$ process with parameter $a$ that has a burn in of $1000$ periods and a draw of $10000$. Columns calculated using this method are denoted ".ar.". The second method recreates a panel with $n$ individuals with $t$ time periods, and calculates all second and fourth cross product moments. Columns using this method are denoted '.indv.". This better represents how my sample is done. Asymptotically all estimates should be the same between the two methods, and ensure that the panel data generating function I wrote works as intended.
 
 I take the mean difference between the sample innovation processes second and fourth moments to their true values in columns sigma.innov and mu.innov respectively. I then calculate all unique second and fourth cross product moments using both the '.ar.' and '.indv.' methods, and then calculate the total mean error in each column. Currently this is done with 1000 simulations for each row. For reference, the second moment of the Student's t-distribution (denoted rt) with 8 degrees of freedom is 8/6, and the fourth moment is 8. The centered exponential distribution (denoted re) has variance of 1, and fourth moment of 8.\footnote{Usually these are expressed in terms of excess kurtosis, but since the raw moments appear in my test statistic, I tend to report those values instead.}
 
+Overall, the raw estimates are very close. With low $n$ appropriately targeting the full vector of fourth moments can still be subject to considerable bias. Even without any serial correlation, the exponential distribution with only $250$ individuals over 1000 draws is still mean off by quite a bit. Equivalent and equal sized errors are found on the Student's t-distribution with 8 degrees of freedom with only $250$ individuals in the sample.
+
+For our actual test statistics, I estimate models of the form
+
+$$y_{it} = \gamma_{i} + \epsilon_{it}$$
+
+and test the null $\gamma_{i} = 0, \forall i$, and $\epsilon_{it}$ follows a covariance-stationary $AR(p)$ process. This allows us to sample $AR(p)$ structures of different length, coefficient signs, and innovation structures. This format also allows us to compare the test behavior when varying the sample size, $n$. Under this framework we assume all individuals are in the same group, and that group coefficient should be zero. The error process is covariance stationary, and thus Assumptions \ref{asmp:uninverstible} and \ref{asmp:errors} are satisfied.
+
+Table \ref{table:mcsub} provides evidence of the performance for our estimator for $\alpha$, and comparisons between our two estimators for the covariance and cross product fourth moments. We let $n$ be either small, with $n = 250$, or large, with $n = 1000$. We fix $t = 3$. This is done for a few reasons, at $t = 2$, the model is not identified. For each individual $\hat \epsilon_{i1} = - \hat \epsilon_{i2}$. At $t = 3$, there are $6$ moments needed to be estimated in $\Sigma$, and $15$ unique cross product fourth moments. When $t$ increases to say, $5$, the number of unique second moments becomes $15$, and the cross product fourth moments rise to $70$. Thus this keeps the estimation dimensionality as small as possible.
+
+Our errors are drawn from an $AR(1)$ process, where $\alpha \in \{-.1,.5,.8\}$ and with innovations drawn from a student $t$ distribution with $8$ or $25$ degrees of freedom, or a centered exponential distribution. These values of $\alpha$ show cover situations when $\alpha$ is negative, slow to zero, close to 1, and in between. The varying innovation processes cover situations where the underlying process has very fat tails, to approximately normal. For each value we report the mean and variance relative to the true parameter. As above, I reduce the dimensionality of the reported statistic for the second and cross product fourth moments by summing across all the values. 
+
+\pagebreak
+\begin{landscape}
+
 \begin{table}
+\centering
 \caption{Verification of Lemma \ref{lem:erranalytic}}
 \begin{tabular}{ccccccccccc}
   n &t & dist & edf&  a & sigma.innov  &  mu.innov  &  snd.ar.sum  & snd.indv.sum & frth.ar.sum & frth.indv.sum \\
@@ -597,25 +611,12 @@ I take the mean difference between the sample innovation processes second and fo
  \label{tab:lemerran}
 \end{table}
 
-Overall, the raw estimates are very close. With low $n$ appropriately targeting the full vector of fourth moments can still be subject to considerable bias. Even without any serial correlation, the exponential distribution with only $250$ individuals over 1000 draws is still mean off by quite a bit. Equivalent and equal sized errors are found on the Student's t-distribution with 8 degrees of freedom with only $250$ individuals in the sample.
-
-For our actual test statistics, I estimate models of the form
-
-$$y_{it} = \gamma_{i} + \epsilon_{it}$$
-
-and test the null $\gamma_{i} = 0, \forall i$, and $\epsilon_{it}$ follows a covariance-stationary $AR(p)$ process. This allows us to sample $AR(p)$ structures of different length, coefficient signs, and innovation structures. This format also allows us to compare the test behavior when varying the sample size, $n$. Under this framework we assume all individuals are in the same group, and that group coefficient should be zero. The error process is covariance stationary, and thus Assumptions \ref{asmp:uninverstible} and \ref{asmp:errors} are satisfied.
-
-Table \ref{table:mcsub} provides evidence of the performance for our estimator for $\alpha$, and comparisons between our two estimators for the covariance and cross product fourth moments. We let $n$ be either small, with $n = 250$, or large, with $n = 1000$. We fix $t = 3$. This is done for a few reasons, at $t = 2$, the model is not identified. For each individual $\hat \epsilon_{i1} = - \hat \epsilon_{i2}$. At $t = 3$, there are $6$ moments needed to be estimated in $\Sigma$, and $15$ unique cross product fourth moments. When $t$ increases to say, $5$, the number of unique second moments becomes $15$, and the cross product fourth moments rise to $70$. Thus this keeps the estimation dimensionality as small as possible.
-
-Our errors are drawn from an $AR(1)$ process, where $\alpha \in \{-.1,.5,.8\}$ and with innovations drawn from a student $t$ distribution with $8$ or $25$ degrees of freedom, or a centered exponential distribution. These values of $\alpha$ show cover situations when $\alpha$ is negative, slow to zero, close to 1, and in between. The varying innovation processes cover situations where the underlying process has very fat tails, to approximately normal. For each value we report the mean and variance relative to the true parameter. As above, I reduce the dimensionality of the reported statistic for the second and cross product fourth moments by summing across all the values. 
-
-\pagebreak
-\begin{landscape}
 % latex table generated in R 3.4.2 by xtable 1.8-3 package
 % Fri Nov 02 08:15:23 2018
 \begin{table}[ht]
 \centering
 \begin{minipage}{\textwidth}
+\centering
   \caption[Component Parts]%
   {Performance of Component Parts Across Monte Carlo Design\footnote{1000 Simulations for each row. For high values of $\alpha$ the estimator can fail to find under particular draws. As a result, the program will create a new Monte Carlo pull until a valid estimate is generated for a given data set.}}
 
@@ -735,9 +736,6 @@ Formal size and power tests of the tests still need to be carried out, and for t
 \section{Technical Appendix}
 
 \subsection{Fixed Effect Estimation Lemmas}
-
-These Lemma's help establish the convergence in probability of the fixed effect estimator. It then helps establish other properties of a "cleaned" estimator that takes $\hat \beta = \beta$ as given, that is useful in establishing many of the results.
-
 
 \begin{proof}[Proof of Lemma \ref{lem:errconv}]
 The proof is almost identical to Hansen (2004) Lemma 1.8.1 except that the $Z_{i}$'s are allowed to vary across individuals.
@@ -1073,12 +1071,7 @@ With
 
 The final inequality follows as $\tr(\zp(\bZp\bZ)^{-1}\z) < \tr(\bZ(\bZp\bZ)^{-1}\bZp) = L$ and $\tr(\bep \bZ(\bZp\bZ)^{-1}\bZp\bei) \leq \tr(\bep\bei)$.
 
-\end{proof}
-
-
-\begin{proof}[Proof of Lemma \ref{lem:fourthmoment}]
-
-Define, $P_{ts} = \phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}^{\prime}$
+For the second set of error corrections, Define $P_{ts} = \phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}z_{is}^{\prime}$
 \begin{align*}
 \E[(\phi(L)\hat \epsilon_{it})^{4} \mid \bWn] &= \E((\eta_{it}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei )(\eta_{it}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei )^{\prime} \times \\
 &\quad\quad(\eta_{it}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei )(\eta_{it}-\phi(L)z_{it}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei )^{\prime}  \mid \bWn) \\
@@ -1125,7 +1118,15 @@ As above, we can now generate the expectations of each term. Let $\psi_{-j} = 0,
 &\quad\quad\quad+\sum_{s,u,v,w}\pi_{2,suvw}P_{ts}P_{tu}P_{tv}P_{tw})
 \end{align*}
 
-Similarly, as above, we know...
+Similarly, as above, we know the results follow follow from the Khintchine's LLN as,
+
+\begin{itemize}
+\item $\phi(L)\ddot{\epsilon}_{it}\phi(L')\ddot{\epsilon}_{it}\phi(L'')\ddot{\epsilon}_{it}\phi(L''')\ddot{\epsilon}_{it}$ are iid across individuals by Assumption \ref{asmp:independence}
+\item $\E\mid \n \n \mid < \infty$
+\item $\E(| z_{it}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei \eta_{it} | \mid \bWn) < \left(\E( |z_{it}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei|^{2} \bWn)\E(|\eta_{it}^{2}| \mid \bWn) \right)^{1/2} $
+\item $\E(|z_{it}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei\bei^{\prime}Z_{i}(Z_{i}^{\prime}Z_{i})^{-1}z_{it} | \mid \bWn) \leq \left(\E( |z_{it}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei|^{2} \bWn)\E( |z_{it}^{\prime}(Z_{i}^{\prime}Z_{i})^{-1}Z_{i}^{\prime}\bei|^{2} \bWn)\right)^{1/2}$
+\end{itemize}
+
 
 
 
@@ -1141,9 +1142,9 @@ Then, we can calculate the terms
 
 As a result, we get the following system of equations,
 
-\begin{align*} \left[\begin{array}{cc} 1 & 0 \\ 0 & 1/\omega_{1} \end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} w_{2} & w_{3} \\ 0 & 1 \end{array}\right]\left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right] \\
-\left[\begin{array}{cc} 1/\omega_{2} & -\omega_{3}/\omega_{2} \\ 0 & 1 \end{array}\right]\left[\begin{array}{cc} 1 & 0 \\ 0 & 1/\omega_{1} \end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right]\\
-\left[ \begin{array}{cc} 1/\omega_{2} & -\omega_{3}/(\omega_{1}\omega_{2}) \\ 0 & 1/\omega_{1}\end{array}\right]\left[\begin{array}{cc} (nT)^{-1}\sum_{i,t}\hat \epsilon^{4} \\ (nT)^{-1}\sum_{i,t}\hat \epsilon^{2} \end{array}\right] &= \left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right]\\
+\begin{align*} \left[\begin{array}{cc} 1 & 0 \\ 0 & 1/\omega_{1} \end{array}\right]\left[\begin{array}{cc} (n(T-p))^{-1}\sum_{i,t>p}\hat \epsilon^{4} \\ (n(T-p))^{-1}\sum_{i,t>p}\hat \epsilon^{2} \end{array}\right] &\to^{p} \left[\begin{array}{cc} w_{2} & w_{3} \\ 0 & 1 \end{array}\right]\left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right] \\
+\left[\begin{array}{cc} 1/\omega_{2} & -\omega_{3}/\omega_{2} \\ 0 & 1 \end{array}\right]\left[\begin{array}{cc} 1 & 0 \\ 0 & 1/\omega_{1} \end{array}\right]\left[\begin{array}{cc} (n(T-p))^{-1}\sum_{i,t>p}\hat \epsilon^{4} \\ (n(T-p))^{-1}\sum_{i,t>p}\hat \epsilon^{2} \end{array}\right] &\to^{p} \left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right]\\
+\left[ \begin{array}{cc} 1/\omega_{2} & -\omega_{3}/(\omega_{1}\omega_{2}) \\ 0 & 1/\omega_{1}\end{array}\right]\left[\begin{array}{cc} (n(T-p))^{-1}\sum_{i,t>p}\hat \epsilon^{4} \\ (n(T-p))^{-1}\sum_{i,t>p}\hat \epsilon^{2} \end{array}\right] &\to^{p} \left[\begin{array}{cc} \mu_{4} \\ \sigma^{4} \end{array} \right]\\
 \end{align*}
 
 \end{proof}
@@ -1156,7 +1157,7 @@ Under our Assumptions,
 
 \begin{align*}
 N^{-1}\sum_{i}\frac{1}{T-p}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime} &= \E(\sum_{t=p+1}^{T}\ddot{\epsilon}_{it}^{-}\ddot{\epsilon}_{it}^{-\prime}) = (T-p)(\Gamma_{p}(\alpha) + \frac{1}{T-p}\Delta_{\Gamma}(\alpha))\\
-N^{-1}\sum_{i}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it} &= \E(\sum_{t=p+1}^{T}\ddot{\epsilon}_{it}^{-}\ddot{\epsilon}_{it}) = (T-p)(\A(\alpha) + \frac{1}{T-p}A_{\Gamma}(\alpha))\\
+N^{-1}\sum_{i}\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it} &= (T-p)(A(\alpha) + \frac{1}{T-p}A_{\Gamma}(\alpha))\\
 \end{align*}
 
 where $\Gamma_{p}(\alpha) + \frac{1}{T-p}\Delta_{\Gamma}(\alpha)$ is a $p \times p $ matrix with $k,j$ element
@@ -1195,14 +1196,6 @@ If the Assumptions hold then $\hat \alpha \to^{p} \alpha_{T}(\alpha)$, where
 
 \begin{equation*} \alpha_{T}(\alpha) = \E\left[\ddot{e}_{it}^{-}\ddot{e}_{it}^{-\prime} \right]\E\left[\sum_{t=p+1}^{T}\ddot{e}_{it}^{-}\ddot{e}_{it} \right] = (\Gamma_{p}(\alpha)+\frac{1}{T-p}\Delta_{\Gamma}(\alpha))^{-1}(A(\alpha)+\frac{1}{T-p}\alpha_{A}(\alpha))\end{equation*}
 \end{proposition}
-
-\begin{proof}[Proof of Proposition \ref{}]
-Immediate from Lemma ... and Lemma ...
-\end{proof}
-
-An important point needs to be made here. Estimation of $\alpha_{T}(\alpha)$ does not depend on $\sigma_{\eta}^{2}$.
-
-
 
 \begin{proof}[Proof of Lemma \ref{lem:erranalytic}]
 
