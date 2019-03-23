@@ -146,9 +146,10 @@ F.gls.nomom <- function(Y,w.null,W.alt,P.alt,P.null,C,a){
   
   return(sqrt(nrst/stat.var)*drop(((crossprod(e.null) - crossprod(e.alt))/nrst) / (crossprod(e.alt)/(nobs-nreg))-1))
 }
-F.fgls <- function(err.ols,t,ar,W.null,W.alt,P.alt){
+
+F.fgls <- function(Y,err.ols,t,ar,W.null,W.alt,P.alt){
   
-  nobs <- length(Y)
+  nobs <- length(err.ols)
   n <- nobs/t
   nreg <- ncol(W.alt)
   nrst <- nreg - ncol(W.null)
@@ -226,6 +227,54 @@ EasyVar2 <- function(mu,sig,n,t){
   var <- sum(mu)*n/t^2+4*sum(Omega)*(n-1)/(2*t^2)
 }
 
+n <- 1000
+t <- 3
+a <- 0
+re <- function(n){rt(n,8)}
+W.alt <- diag(n) %x% rep.int(1,t)
+W.null <- matrix(1,nrow = n*t, ncol = 1)
+
+nsim <- 500
+sigma.er <- c(1:nsim)
+mu.er<- c(1:nsim)
+P.alt <- P(W.alt)
+P.null <- P(W.null)
+
+for(i in 1:nsim){
+  ar <- NA
+  
+  # create a data set where you can invert to solve for $\alpha$
+  # solve for $\alpha$ using AR assumptions
+  while(is.na(ar)){
+    Y <- dataGen(n,t,a,re)[,1]
+    ar <- a.est(Y,t,W.null,W.alt)
+  }
+  
+  
+
+  # estimate null and alt equations for OLS
+  ols.alt <- Y - crossprod(P.alt,Y)
+  ols.null <- Y - crossprod(P.null, Y)
+  
+  # estimate the variance under the alt??
+  #omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
+  #arP <- ols.null[seq(t,n*t,by = t)] - ar*ols.null[seq(1,(n*t-t+1),by = t)]
+  
+  #sigma.est.correction <- SecondErrEstimation(arP,omega[1])
+  #mu.est.correction <- FourthErrEstimation(arP,sigma.est.correction,omega[1],omega[2],omega[3])
+  
+  sigma.est.null <- mean(ols.null^2)*(1-ar^2)
+  mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
+  
+  sigma.true <- mean(re(1000000)^2)
+  mu.true <- mean(re(1000000)^4)
+  
+  sigma.er[i] <- sigma.est.null - sigma.true
+  mu.er[i] <- mu.est.null - mu.true 
+  
+}
+
+
 
 all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   ar <- NA
@@ -236,6 +285,7 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
     Y <- dataGen(n,t,a,re)[,1]
     ar <- a.est(Y,t,W.null,W.alt)
   }
+  
   
   P.alt <- P(W.alt)
   P.null <- P(W.null)
@@ -261,14 +311,14 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   snd.index <- expand.grid(c(1:t),c(1:t))
   
   MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
-  sigma.true <- mean(re(1000000)^2)
+  
   Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
   
   # second moment ar
   Omega.ar <- sigma.est.null*array(VarCov(t,ar))
   
   # second moments group
-  Omega.gr <- rowMeans(replicate(100,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
+  Omega.gr <- rowMeans(replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
   
   # calculate fourth moments
   frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
@@ -320,11 +370,11 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   
   
   # compute final test statistics
-  Wald.ols.raw <-nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-sum(Omega.true)/t)
+  Wald.ols.raw <-nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.true)/t)-1)
   
-  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-sum(Omega.ar)/t)
+  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.ar)/t)-1)
   
-  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-sum(Omega.gr)/t)
+  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.gr)/t)-1)
   
   Wald.gls <- nrst^(1/2)*(drop(((crossprod(gls.null.gls) - crossprod(gls.alt.gls))/nrst))-1)
   
@@ -332,9 +382,11 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   
   Wald.gls.gr <- nrst^(1/2)*(drop(((crossprod(gls.null.gr) - crossprod(gls.alt.gr))/nrst))-1)
   
-  F <- F.fgls(ols.null,t,ar,W.null,W.alt,P.alt)
+  F <- F.fgls(Y,ols.null,t,ar,W.null,W.alt,P.alt)
   # compute variances
   
+  #Sigma <- Omega.true %x% diag(n)
+  sum.true <- nrst^(1/2)*((nrst)^{-1}*t(Y)%*%P.alt%*%Y/(sum(Omega.true)/t)-1)
   # ols.ar
   ols.ar.var <- 2+EasyVar2(frth.ar,Omega.ar,n,t)/nrst
   # ols.gr
@@ -355,21 +407,16 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   
   #return(c(r.prob= pnorm(F.test,lower.tail = FALSE)))
   
-  return(c("F.fgls" = F,"Wald.gls" = Wald.gls, "Wald.fgls.ar" = Wald.gls.ar,"Wald.fgls.gr" = Wald.gls.gr,
+  return(c("Sum.true" = sum.true,"F.fgls" = F,"Wald.gls" = Wald.gls, "Wald.fgls.ar" = Wald.gls.ar,"Wald.fgls.gr" = Wald.gls.gr,
            "Wald.ols.ar" = Wald.ols.ar, "Wald.ols.gr" = Wald.ols.gr,"Wald.ols.raw" = Wald.ols.raw,
            "Wald.ols.ar.norm"=Wald.ols.ar/sqrt(ols.ar.var),"Wald.ols.gr.norm"=Wald.ols.gr/sqrt(ols.ar.var),
            "Wald.ols.raw.norm" = Wald.ols.raw/ols.true.var))
 }
 
-n <- 250
-t <- 3
-a <- 0.3
-re <- function(n){rt(n,8)}
-W.alt <- diag(n) %x% rep.int(1,t)
-W.null <- matrix(1,nrow = n*t, ncol = 1)
 
 
-sim.250.2 <- as.data.frame(t(replicate(1000,all.stats.complete(n,t,a,W.alt,W.null,re))))
+
+sim.250.2 <- as.data.frame(t(replicate(2500,all.stats.complete(n,t,a,W.alt,W.null,re))))
 
 png("SSESubsampleSEcondMomentsGR250.png")
 plot(density(sim.250$Omega.gr.sse),main = "Sum of Square Errors Second Moments for Subsample Estimator \n n = 250, t= 3, a = 0.3, er = cent exp")
@@ -377,6 +424,10 @@ dev.off()
 
 png("SSESubsampleSEcondMomentsAR250.png")
 plot(density(sim.250$Omega.ar.sse),main = "Sum of Square Errors Second Moments for Structural Estimator\n n = 250, t= 3, a = 0.3, er = cent exp")
+dev.off()
+
+png("AsymDist250-3-3-Ffgls.png")
+plot(density(sim.250$F.fgls),main = "Asymp Distribution F FGLS\n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
 
 png("AsymDist250-3-3-waldgls.png")
@@ -406,39 +457,44 @@ a <- 0.3
 re <-  function(n){rt(n,8)}
 W.alt <- diag(n) %x% rep.int(1,t)
 W.null <- matrix(1,nrow = n*t, ncol = 1)
-sim.500 <- replicate(1000,all.stats.complete(n,t,a,W.alt,W.null,re))
+sim.500 <- replicate(2500,all.stats.complete(n,t,a,W.alt,W.null,re))
+sim.500 <- as.data.frame(t(sim.500))
 
-png("SSESubsampleSEcondMomentsGR500.png")
-plot(density(sim.500[1,]),main = "Sum of Square Errors Second Moments for Subsample Estimator\n n = 500, t= 3, a = 0.3, er = cent exp")
-dev.off()
+#png("SSESubsampleSEcondMomentsGR500.png")
+#plot(density(sim.500$[1,]),main = "Sum of Square Errors Second Moments for Subsample Estimator\n n = 500, t= 3, a = 0.3, er =  rt(8)")
+#dev.off()
 
-png("SSESubsampleSEcondMomentsAR500.png")
-plot(density(sim.500[2,]),main = "Sum of Square Errors Second Moments for Structural Estimator\n n = 500, t= 3, a = 0.3, er = cent exp")
-dev.off()
+#png("SSESubsampleSEcondMomentsAR500.png")
+#plot(density(sim.500[2,]),main = "Sum of Square Errors Second Moments for Structural Estimator\n n = 500, t= 3, a = 0.3, er =  rt(8)")
+#dev.off()
 
 png("AsymDist500-3-3-waldgls.png")
-plot(density(sim.500[3,]),main = "Asymp Distribution GLS\n n = 500, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.500$Wald.gls),main = "Asymp Distribution GLS\n n = 500, t= 3, a = 0.3, er = rt(8)")
 dev.off()
 
 
 png("AsymDist500-3-3-waldfglsar.png")
-plot(density(sim.500[4,]),main = "Asymp Distribution FGLS structural\n n = 500, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.500$Wald.fgls.ar),main = "Asymp Distribution FGLS structural\n n = 500, t= 3, a = 0.3, er = rt(8)")
 dev.off()
 
 png("AsymDist500-3-3-waldfglsgr.png")
-plot(density(sim.500[5,]),main = "Asymp Distribution FGLS group estimator\n n = 500, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.500$Wald.fgls.gr),main = "Asymp Distribution FGLS group estimator\n n = 500, t= 3, a = 0.3, er = rt(8)")
 dev.off()
 
 png("AsymDist500-3-3-waldfolsar.png")
-plot(density(sim.500[6,]),main = "Asymp Distribution OLS structural\n n = 500, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.500$Wald.ols.ar),main = "Asymp Distribution OLS structural\n n = 500, t= 3, a = 0.3, er = rt(8)")
 dev.off()
 
 png("AsymDist500-3-3-waldfolsgr.png")
-plot(density(sim.500[7,]),main = "Asymp Distribution OLS group estimator\n n = 500, t= 3, a = 0.3, er = cent exp")
+plot(density(sim.500$Wald.ols.gr),main = "Asymp Distribution OLS group estimator\n n = 500, t= 3, a = 0.3, er = rt(8)")
+dev.off()
+
+png("AsymDist500-3-3-Ffgls.png")
+plot(density(sim.500$F.fgls),main = "Asymp Distribution OLS group estimator\n n = 500, t= 3, a = 0.3, er = rt(8)")
 dev.off()
 
 save.image(file="rt.Rdata")
-save(sim.250,file = "sim_250_rt_all.Rdata")
+save(sim.500,file = "sim_500_rt_all.Rdata")
 
 mcdesign <- expand.grid(n = c(250),
                         t = 3,

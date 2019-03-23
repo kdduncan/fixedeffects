@@ -3,21 +3,13 @@ setwd("~/papers/fixedeffects")
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
 
 
-n <- 11000
+n <- 500
 t <- 3
 a <- 0
 re <- function(n){rexp(n)-1}
 
 snd.indices <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))
 frth.indices <- unique(t(apply(expand.grid(c(1:t),c(1:t),c(1:t),c(1:t)),1,sort)))
-#names(frth.indices) <- c("t","s","u","v")
-#frth.indices$diffts <- abs(frth.indices$t-frth.indices$s)+1
-#frth.indices$diffuv <- abs(frth.indices$u-frth.indices$v)+1
-#frth.indices$difftu <- abs(frth.indices$t-frth.indices$u)+1
-#frth.indices$diffsv <- abs(frth.indices$s-frth.indices$v)+1
-#frth.indices$difftv <- abs(frth.indices$t-frth.indices$v)+1
-#frth.indices$diffsu <- abs(frth.indices$s-frth.indices$u)+1
-
 
 MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
 
@@ -139,7 +131,7 @@ errormom <- function(n,t,a,re,snd.indices,frth.indices){
   ARsim <- if (a == 0) {
     innovrslt
   } else{
-    arima.sim(n = 10000, list(ar = a), innov = innovrslt, n.start = 1000, start.innov = innovt)
+    arima.sim(n = 10000, list(ar = a), innov = re(10000), n.start = 1000, start.innov = re(1000))
   }
   
   Y <- dataGen(n,t,a,re)[,1]
@@ -157,7 +149,7 @@ errormom <- function(n,t,a,re,snd.indices,frth.indices){
 
 
 
-nsim <- 1000
+nsim <- 5000
 mcrslt <- domc(mcdesign, nsim, snd.indices, frth.indices)
 
 
@@ -197,6 +189,6 @@ mcdesign.final$frth.ar.sum   <- rowSums(mcdesign.final[c(match("frth.rslt.mat.ar
 mcdesign.final$frth.indv.sum <- rowSums(mcdesign.final[c(match("frth.rslt.mat.indv1",colnames(mcdesign.final)):match("frth.rslt.mat.indv15",colnames(mcdesign.final)))])
 
 
-report <- mcdesign.final[names(mcdesign.final) %in% c("n","t","a","re","edf","sigma.innov","mu.innov","snd.ar.sum","snd.indv.sum","frth.ar.sum","frth.indv.sum")]
+report.2 <- mcdesign.final[names(mcdesign.final) %in% c("n","t","a","re","edf","sigma.innov","mu.innov","snd.ar.sum","snd.indv.sum","frth.ar.sum","frth.indv.sum")]
 
 save.image("ARMomentsCorrect.Rdata")
