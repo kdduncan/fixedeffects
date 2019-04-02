@@ -1,4 +1,4 @@
-set.seed(50014)
+
 setwd("~/papers/fixedeffects")
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
 
@@ -6,7 +6,7 @@ sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=T
 n <- 500
 t <- 3
 a <- 0
-re <- function(n){rexp(n)-1}
+re2 <- function(n){rexp(n)-1}
 
 snd.indices <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))
 frth.indices <- unique(t(apply(expand.grid(c(1:t),c(1:t),c(1:t),c(1:t)),1,sort)))
@@ -149,7 +149,7 @@ errormom <- function(n,t,a,re,snd.indices,frth.indices){
 
 
 
-nsim <- 5000
+nsim <- 1000
 mcrslt <- domc(mcdesign, nsim, snd.indices, frth.indices)
 
 
@@ -189,6 +189,6 @@ mcdesign.final$frth.ar.sum   <- rowSums(mcdesign.final[c(match("frth.rslt.mat.ar
 mcdesign.final$frth.indv.sum <- rowSums(mcdesign.final[c(match("frth.rslt.mat.indv1",colnames(mcdesign.final)):match("frth.rslt.mat.indv15",colnames(mcdesign.final)))])
 
 
-report.2 <- mcdesign.final[names(mcdesign.final) %in% c("n","t","a","re","edf","sigma.innov","mu.innov","snd.ar.sum","snd.indv.sum","frth.ar.sum","frth.indv.sum")]
+report.3 <- mcdesign.final[names(mcdesign.final) %in% c("n","t","a","re","edf","sigma.innov","mu.innov","snd.ar.sum","snd.indv.sum","frth.ar.sum","frth.indv.sum")]
 
-save.image("ARMomentsCorrect.Rdata")
+save.image("ARMomentsCorrect2.Rdata")
