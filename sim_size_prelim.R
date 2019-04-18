@@ -275,7 +275,106 @@ for(i in 1:nsim){
 }
 
 
-
+ols.stats <- function(n,t,a,W.alt,W.null,re){
+  ar <- NA
+  
+  # create a data set where you can invert to solve for $\alpha$
+  # solve for $\alpha$ using AR assumptions
+  while(is.na(ar)){
+    Y <- dataGen(n,t,a,re)[,1]
+    ar <- a.est(Y,t,W.null,W.alt)
+  }
+  
+  
+  P.alt <- P(W.alt)
+  P.null <- P(W.null)
+  # estimate null and alt equations for OLS
+  ols.alt <- Y - crossprod(P.alt,Y)
+  ols.null <- Y - crossprod(P.null, Y)
+  
+  # estimate the variance under the alt??
+  #omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
+  #arP <- ols.null[seq(t,n*t,by = t)] - ar*ols.null[seq(1,(n*t-t+1),by = t)]
+  
+  #sigma.est.correction <- SecondErrEstimation(arP,omega[1])
+  #mu.est.correction <- FourthErrEstimation(arP,sigma.est.correction,omega[1],omega[2],omega[3])
+  
+  sigma.est.null <- mean(ols.null^2)*(1-ar^2)
+  mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
+  
+  sigma.true <- mean(re(1000000)^2)
+  mu.true <- mean(re(1000000)^4)
+  
+  
+  # Estimate Second Moments
+  snd.index <- expand.grid(c(1:t),c(1:t))
+  
+  MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+  
+  Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
+  
+  # second moment ar
+  Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+  
+  # second moments group
+  Omega.gr <- rowMeans(replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
+  
+  # calculate fourth moments
+  frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+  
+  mu.true <- mean(re(1000000)^4)
+  frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+  
+  # Fourth moments ar
+  frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
+  
+  
+  # fourth moments group
+  frth.gr <- rowMeans(replicate(100,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
+  
+  
+  # calculate test statistics
+  nobs <- length(Y)
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  
+  # compute final test statistics
+  Wald.ols.raw <-nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.true)/t)-1)
+  
+  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.ar)/t)-1)
+  
+  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.gr)/t)-1)
+  
+  # compute variances
+  
+  #Sigma <- Omega.true %x% diag(n)
+  sum.true <- nrst^(1/2)*((nrst)^{-1}*t(Y)%*%P.alt%*%Y/(sum(Omega.true)/t)-1)
+  # ols.ar
+  ols.ar.var <- 2+EasyVar2(frth.ar,Omega.ar,n,t)/nrst
+  # ols.gr
+  ols.gr.var <- 2+EasyVar2(frth.gr,Omega.gr,n,t)/nrst
+  
+  ols.true.var <- 2+EasyVar2(frth.true,Omega.true,n,t)/nrst
+  # gls.ar
+  #gls.ar.var <- 2+
+  # gls.gr
+  #gls.gr.var <- 2
+  
+  
+  Omega.gr.er <- Omega.true-Omega.gr
+  Omega.ar.er <- Omega.true-Omega.ar
+  Frth.gr.er <- frth.true-frth.gr
+  Frth.ar.er <- frth.true-frth.ar
+  
+  
+  #return(c(r.prob= pnorm(F.test,lower.tail = FALSE)))
+  
+  return(c("Sum.true" = sum.true,"Wald.ols.ar" = Wald.ols.ar,
+           "Wald.ols.gr" = Wald.ols.gr,"Wald.ols.raw" = Wald.ols.raw,
+           "Wald.ols.ar.norm"=Wald.ols.ar/sqrt(ols.ar.var),"Wald.ols.gr.norm"=Wald.ols.gr/sqrt(ols.ar.var),
+           "Wald.ols.raw.norm" = Wald.ols.raw/ols.true.var))
+  
+}
 all.stats.complete <- function(n,t,a,W.alt,W.null,re){
   ar <- NA
   
@@ -414,10 +513,26 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
 }
 
 
+n <- 1000
+t <- 3
+a <- 0.5
+re <- function(n){rt(n,8)}
+W.alt <- diag(n) %x% rep.int(1,t)
+W.null <- matrix(1,nrow = n*t, ncol = 1)
+
+nsim <- 500
+sigma.er <- c(1:nsim)
+mu.er<- c(1:nsim)
+P.alt <- P(W.alt)
+P.null <- P(W.null)
+
+ols.mc <- as.data.frame(t(replicate(2000,ols.stats(n,t,a,W.alt,W.null,re))))
+
+save.image(file="olsHist.Rdata")
 
 
-sim.250.2 <- as.data.frame(t(replicate(2500,all.stats.complete(n,t,a,W.alt,W.null,re))))
 
+#####
 png("SSESubsampleSEcondMomentsGR250.png")
 plot(density(sim.250$Omega.gr.sse),main = "Sum of Square Errors Second Moments for Subsample Estimator \n n = 250, t= 3, a = 0.3, er = cent exp")
 dev.off()
