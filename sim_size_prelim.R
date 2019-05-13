@@ -102,82 +102,6 @@ a.fast.single <- function(sigmasq,t,s,u,MA){
 }
 
 
-F.gls <- function(Y,t,W.null,W.alt,P.alt,P.null,C,a,glsVar){
-  
-  nobs <- length(Y)
-  nreg <- ncol(W.alt)
-  nrst <- nreg - ncol(W.null)
-  d <- nrst/(nobs-nreg)
-  
-  Y.star <- C%*%Y
-  X.star.null <- crossprod(P.null, C%*%Y)
-  X.star.alt <- crossprod(P.alt,  C%*%Y)
-  e.null <- (Y.star - X.star.null)
-  e.alt  <- (Y.star - X.star.alt)
-  
-  return(sqrt(nrst/glsVar)*drop(((crossprod(e.null) - crossprod(e.alt))/nrst) / (crossprod(e.alt)/(nobs-nreg))-1))
-}
-F.gls.nomom <- function(Y,w.null,W.alt,P.alt,P.null,C,a){
-  nobs <- length(Y)
-  n <- nobs/t
-  nreg <- ncol(W.alt)
-  nrst <- nreg - ncol(W.null)
-  d <- nrst/(nobs-nreg)
-  
-  ar <- a
-  
-  omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
-  
-  err.ols <- Y-crossprod(P.alt,Y)
-  arP <- err.ols[-seq(1,(n*t-t+1),by = t)] - ar*err.ols[-seq(t,(n*t),by = t)]
-  
-  Snd <- SecondErrEstimation(arP,omega[1])
-  Frth <- FourthErrEstimation(arP,Snd,omega[1],omega[2],omega[3])
-  
-  Y.star <- C%*%Y
-  X.star.null <- crossprod(P.null, C%*%Y)
-  X.star.alt <- crossprod(P.alt,  C%*%Y)
-  e.null <- (Y.star - X.star.null)
-  e.alt  <- (Y.star - X.star.alt)
-  
-  P.alt <- P(C%*%W.alt)
-  P.null <- P(C%*%W.null)
-  stat.var <- StatVar(n,t,a,nrst,d,C,W.alt,P.alt,P.null,Snd,Frth)
-  
-  return(sqrt(nrst/stat.var)*drop(((crossprod(e.null) - crossprod(e.alt))/nrst) / (crossprod(e.alt)/(nobs-nreg))-1))
-}
-
-F.fgls <- function(Y,err.ols,t,ar,W.null,W.alt,P.alt){
-  
-  nobs <- length(err.ols)
-  n <- nobs/t
-  nreg <- ncol(W.alt)
-  nrst <- nreg - ncol(W.null)
-  d <- nrst/(nobs-nreg)
-  
-  # construct OLS estimator for $\alpha$
-  
-  omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
-  
-  arP <- err.ols[-seq(1,(n*t-t+1),by = t)] - ar*err.ols[-seq(t,(n*t),by = t)]
-  
-  Snd <- SecondErrEstimation(arP,omega[1])
-  Frth <- FourthErrEstimation(arP,Snd,omega[1],omega[2],omega[3])
-  C <- diag(n) %x% chol(solve(Snd*VarCov(t,ar)))
-  
-  P.null <- P(C%*%W.null)
-  P.alt <- P(C%*%W.alt)
-  Y.star <- C%*%Y
-  X.star.null <- crossprod(P.null, C%*%Y)
-  X.star.alt <- crossprod(P.alt,  C%*%Y)
-  e.null <- (Y.star - X.star.null)
-  e.alt  <- (Y.star - X.star.alt)
-  
-  fgls.var <- StatVar(n,t,ar,nrst,d,C,W.alt,P.alt,P.null,Snd, Frth)
-  
-  return(sqrt(nrst/fgls.var)*drop(((crossprod(e.null) - crossprod(e.alt))/nrst) / (crossprod(e.alt)/(nobs-nreg))-1))
-}
-
 re2 <- function(n) rexp(n) - 1
 
 
@@ -216,31 +140,46 @@ Fourth.Recover <- function(ols.null,Snd,ar,t,s,u,v){
   return(mu)
 }
 
-EasyVar <- function(mu,sig,n,t){
-  var <- sum(mu)*(n/t^2)+2*sum(sig^2)*(3*n/t)
-}
-
-EasyVar2 <- function(mu,sig,n,t){
-  Omega <- matrix(sig,ncol = t,nrow = t)
-  Omega.2 <- crossprod(Omega)
+DoubleSum <- function(sig){
   
-  var <- sum(mu)*n/t^2+4*sum(Omega)*(n-1)/(2*t^2)
+  len <- sqrt(length(sig))
+  sig <- matrix(sig,nrow = len, ncol = len)
+  frth.index <- expand.grid(c(1:len),c(1:len),c(1:len),c(1:len))
+  frth.index$sum <- 0
+  
+  for(i in 1:dim(frth.index)[1]){
+        frth.index$sum[i] <- (sig[frth.index[i,1],frth.index[i,2]]*sig[frth.index[i,3],frth.index[i,4]]
+                            +sig[frth.index[i,1],frth.index[i,3]]*sig[frth.index[i,2],frth.index[i,4]]
+                      +sig[frth.index[i,1],frth.index[i,4]]*sig[frth.index[i,2],frth.index[i,3]] )
+  }
+  dubsum <- 0
+  for(t in 1:len){
+    for(s in 1:len){
+      for(u in 1:len){
+        for(v in 1:len){
+          dubsum <- dubsum + sig[t,s]*sig[u,v]+sig[t,u]*sig[s,v]+sig[t,v]*sig[s,u] 
+        }
+      }
+    }
+  }
+  return(frth.index$sum)
 }
 
-n <- 1000
-t <- 3
-a <- 0
-re <- function(n){rt(n,8)}
-W.alt <- diag(n) %x% rep.int(1,t)
-W.null <- matrix(1,nrow = n*t, ncol = 1)
 
-nsim <- 500
-sigma.er <- c(1:nsim)
-mu.er<- c(1:nsim)
-P.alt <- P(W.alt)
-P.null <- P(W.null)
+EasyVar <- function(mu,sig,n,t,P.star){
+  #Omega <- matrix(sig,ncol = t,nrow = t)
+  #Omega.2 <- crossprod(Omega)
+  
+  frth.index <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+  frth.index$mu <- mu
+  frth.index$doubleSum <- DoubleSum(sig)
+  frth.index$crossP <- apply(frth.index[,1:4],MARGIN = 1, function(x){P.star[x[1],x[2]]*P.star[x[3],x[4]]})
+  
+  1/n^2*((n*sum((frth.index$mu-frth.index$doubleSum)*frth.index$crossP)+sum(frth.index$doubleSum*P.star[4,1]*n^2))/(sum(sig)/t)^2)
+}
 
-for(i in 1:nsim){
+
+ols.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){
   ar <- NA
   
   # create a data set where you can invert to solve for $\alpha$
@@ -250,44 +189,6 @@ for(i in 1:nsim){
     ar <- a.est(Y,t,W.null,W.alt)
   }
   
-  
-
-  # estimate null and alt equations for OLS
-  ols.alt <- Y - crossprod(P.alt,Y)
-  ols.null <- Y - crossprod(P.null, Y)
-  
-  # estimate the variance under the alt??
-  #omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
-  #arP <- ols.null[seq(t,n*t,by = t)] - ar*ols.null[seq(1,(n*t-t+1),by = t)]
-  
-  #sigma.est.correction <- SecondErrEstimation(arP,omega[1])
-  #mu.est.correction <- FourthErrEstimation(arP,sigma.est.correction,omega[1],omega[2],omega[3])
-  
-  sigma.est.null <- mean(ols.null^2)*(1-ar^2)
-  mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
-  
-  sigma.true <- mean(re(1000000)^2)
-  mu.true <- mean(re(1000000)^4)
-  
-  sigma.er[i] <- sigma.est.null - sigma.true
-  mu.er[i] <- mu.est.null - mu.true 
-  
-}
-
-
-ols.stats <- function(n,t,a,W.alt,W.null,re){
-  ar <- NA
-  
-  # create a data set where you can invert to solve for $\alpha$
-  # solve for $\alpha$ using AR assumptions
-  while(is.na(ar)){
-    Y <- dataGen(n,t,a,re)[,1]
-    ar <- a.est(Y,t,W.null,W.alt)
-  }
-  
-  
-  P.alt <- P(W.alt)
-  P.null <- P(W.null)
   # estimate null and alt equations for OLS
   ols.alt <- Y - crossprod(P.alt,Y)
   ols.null <- Y - crossprod(P.null, Y)
@@ -314,10 +215,10 @@ ols.stats <- function(n,t,a,W.alt,W.null,re){
   Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
   
   # second moment ar
-  Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+  #Omega.ar <- sigma.est.null*array(VarCov(t,ar))
   
   # second moments group
-  Omega.gr <- rowMeans(replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
+  #Omega.gr <- rowMeans(replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
   
   # calculate fourth moments
   frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
@@ -326,11 +227,11 @@ ols.stats <- function(n,t,a,W.alt,W.null,re){
   frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
   
   # Fourth moments ar
-  frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
+  #frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
   
   
   # fourth moments group
-  frth.gr <- rowMeans(replicate(100,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
+  #frth.gr <- rowMeans(replicate(100,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
   
   
   # calculate test statistics
@@ -339,40 +240,38 @@ ols.stats <- function(n,t,a,W.alt,W.null,re){
   nrst <- nreg - ncol(W.null)
   
   # compute final test statistics
-  Wald.ols.raw <-nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.true)/t)-1)
+  Wald.ols.raw <-nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(1/(n*(t-1))*crossprod(ols.alt))-1)
+
   
-  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.ar)/t)-1)
+  #Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.ar)/t)-1)
   
-  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.gr)/t)-1)
+  #Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.gr)/t)-1)
   
   # compute variances
   
   #Sigma <- Omega.true %x% diag(n)
-  sum.true <- nrst^(1/2)*((nrst)^{-1}*t(Y)%*%P.alt%*%Y/(sum(Omega.true)/t)-1)
+  #sum.true <- nrst^(1/2)*((nrst)^{-1}*t(Y)%*%P.alt%*%Y/(sum(Omega.true)/t)-1)
   # ols.ar
-  ols.ar.var <- 2+EasyVar2(frth.ar,Omega.ar,n,t)/nrst
+  #ols.ar.var <- EasyVar2(frth.ar,Omega.ar,n,t)/nrst
   # ols.gr
-  ols.gr.var <- 2+EasyVar2(frth.gr,Omega.gr,n,t)/nrst
+  #ols.gr.var <- EasyVar2(frth.gr,Omega.gr,n,t)/nrst
   
-  ols.true.var <- 2+EasyVar2(frth.true,Omega.true,n,t)/nrst
+  #ols.true.var <- EasyVar2(frth.true,Omega.true,n,t)/nrst
   # gls.ar
   #gls.ar.var <- 2+
   # gls.gr
   #gls.gr.var <- 2
   
   
-  Omega.gr.er <- Omega.true-Omega.gr
-  Omega.ar.er <- Omega.true-Omega.ar
-  Frth.gr.er <- frth.true-frth.gr
-  Frth.ar.er <- frth.true-frth.ar
+  #Omega.gr.er <- Omega.true-Omega.gr
+  #Omega.ar.er <- Omega.true-Omega.ar
+  #Frth.gr.er <- frth.true-frth.gr
+  #Frth.ar.er <- frth.true-frth.ar
   
   
   #return(c(r.prob= pnorm(F.test,lower.tail = FALSE)))
   
-  return(c("Sum.true" = sum.true,"Wald.ols.ar" = Wald.ols.ar,
-           "Wald.ols.gr" = Wald.ols.gr,"Wald.ols.raw" = Wald.ols.raw,
-           "Wald.ols.ar.norm"=Wald.ols.ar/sqrt(ols.ar.var),"Wald.ols.gr.norm"=Wald.ols.gr/sqrt(ols.ar.var),
-           "Wald.ols.raw.norm" = Wald.ols.raw/ols.true.var))
+  return(c(Wald.ols.raw))
   
 }
 all.stats.complete <- function(n,t,a,W.alt,W.null,re){
@@ -511,22 +410,73 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
            "Wald.ols.ar.norm"=Wald.ols.ar/sqrt(ols.ar.var),"Wald.ols.gr.norm"=Wald.ols.gr/sqrt(ols.ar.var),
            "Wald.ols.raw.norm" = Wald.ols.raw/ols.true.var))
 }
+SSConvTest <- function(n,t,a,re,P.null,P.alt){
+  
+  Y <- dataGen(n,t,a,re)[,1]
+  # Estimate Second Moments
+  snd.index <- expand.grid(c(1:t),c(1:t))
+  
+  sigma.true <- mean(re(1000000)^2)
+  
+  MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+  
+  Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
+  
+  
+  # estimate null and alt equations for OLS
+  ols.alt <- Y - crossprod(P.alt,Y)
+  ols.null <- Y - crossprod(P.null, Y)
+  
+  return(c("mSSU" = 1/(n*(t-1))*crossprod(ols.alt)-sum(Omega.true)/t,"mSSR" = 1/(n*t)*crossprod(ols.null),"mdiff" = 1/n*(crossprod(ols.null)-crossprod(ols.alt)),"test.st" =  n^(1/2)*(1/n*(crossprod(ols.null)-crossprod(ols.alt))/(1/(n*(t-1))*crossprod(ols.alt))-1)))
+  
+}
 
-
-n <- 1000
+n <- 500
 t <- 3
-a <- 0.5
-re <- function(n){rt(n,8)}
+a <- 0
+re <- rnorm
+#re <- function(n){rt(n,8)}
 W.alt <- diag(n) %x% rep.int(1,t)
 W.null <- matrix(1,nrow = n*t, ncol = 1)
-
-nsim <- 500
-sigma.er <- c(1:nsim)
-mu.er<- c(1:nsim)
 P.alt <- P(W.alt)
 P.null <- P(W.null)
+P.star <- P.null-1/(t-1)*(diag(n*t)-P.alt)
 
-ols.mc <- as.data.frame(t(replicate(2000,ols.stats(n,t,a,W.alt,W.null,re))))
+# Estimate Second Moments
+snd.index <- expand.grid(c(1:t),c(1:t))
+
+MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+sigma.true <- mean(re(1000000)^2)
+mu.true <- mean(re(1000000)^4)
+Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
+frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+
+
+frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+
+EasyVar(frth.true,Omega.true,n,t,P.star)
+
+## MC
+nsim <- 1000
+
+SSconv <- as.data.frame(t(replicate(nsim,SSConvTest(n,t,a,re,P.null,P.alt))))
+ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,W.null,re))))
+
+
+
+#frth.true - DoubleSum(Omega.true)
+
+
+
+R <- diag(n)
+P.star <- t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt))%*%solve(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)%*%solve(diag(n) %x% matrix(Omega.true,nrow = t,ncol = t))%*%t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)))%*%R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)
+
+
+test <- 1/n^(3/2)*diag(n) %x% matrix(Omega.true,nrow = t,ncol = t)%*%P.star
+
+### MC
+
+unlist(ols.mc)
 
 save.image(file="olsHist.Rdata")
 
@@ -881,3 +831,77 @@ wald.fgls.robust <- function(Y,t,a,nrst,W.alt,W.null){
   return(sqrt(n/stat.var)^{-1}*(W/n-1))
 }
 
+F.gls <- function(Y,t,W.null,W.alt,P.alt,P.null,C,a,glsVar){
+  
+  nobs <- length(Y)
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  d <- nrst/(nobs-nreg)
+  
+  Y.star <- C%*%Y
+  X.star.null <- crossprod(P.null, C%*%Y)
+  X.star.alt <- crossprod(P.alt,  C%*%Y)
+  e.null <- (Y.star - X.star.null)
+  e.alt  <- (Y.star - X.star.alt)
+  
+  return(sqrt(nrst/glsVar)*drop(((crossprod(e.null) - crossprod(e.alt))/nrst) / (crossprod(e.alt)/(nobs-nreg))-1))
+}
+F.gls.nomom <- function(Y,w.null,W.alt,P.alt,P.null,C,a){
+  nobs <- length(Y)
+  n <- nobs/t
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  d <- nrst/(nobs-nreg)
+  
+  ar <- a
+  
+  omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
+  
+  err.ols <- Y-crossprod(P.alt,Y)
+  arP <- err.ols[-seq(1,(n*t-t+1),by = t)] - ar*err.ols[-seq(t,(n*t),by = t)]
+  
+  Snd <- SecondErrEstimation(arP,omega[1])
+  Frth <- FourthErrEstimation(arP,Snd,omega[1],omega[2],omega[3])
+  
+  Y.star <- C%*%Y
+  X.star.null <- crossprod(P.null, C%*%Y)
+  X.star.alt <- crossprod(P.alt,  C%*%Y)
+  e.null <- (Y.star - X.star.null)
+  e.alt  <- (Y.star - X.star.alt)
+  
+  P.alt <- P(C%*%W.alt)
+  P.null <- P(C%*%W.null)
+  stat.var <- StatVar(n,t,a,nrst,d,C,W.alt,P.alt,P.null,Snd,Frth)
+  
+  return(sqrt(nrst/stat.var)*drop(((crossprod(e.null) - crossprod(e.alt))/nrst) / (crossprod(e.alt)/(nobs-nreg))-1))
+}
+F.fgls <- function(Y,err.ols,t,ar,W.null,W.alt,P.alt){
+  
+  nobs <- length(err.ols)
+  n <- nobs/t
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  d <- nrst/(nobs-nreg)
+  
+  # construct OLS estimator for $\alpha$
+  
+  omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
+  
+  arP <- err.ols[-seq(1,(n*t-t+1),by = t)] - ar*err.ols[-seq(t,(n*t),by = t)]
+  
+  Snd <- SecondErrEstimation(arP,omega[1])
+  Frth <- FourthErrEstimation(arP,Snd,omega[1],omega[2],omega[3])
+  C <- diag(n) %x% chol(solve(Snd*VarCov(t,ar)))
+  
+  P.null <- P(C%*%W.null)
+  P.alt <- P(C%*%W.alt)
+  Y.star <- C%*%Y
+  X.star.null <- crossprod(P.null, C%*%Y)
+  X.star.alt <- crossprod(P.alt,  C%*%Y)
+  e.null <- (Y.star - X.star.null)
+  e.alt  <- (Y.star - X.star.alt)
+  
+  fgls.var <- StatVar(n,t,ar,nrst,d,C,W.alt,P.alt,P.null,Snd, Frth)
+  
+  return(sqrt(nrst/fgls.var)*drop(((crossprod(e.null) - crossprod(e.alt))/nrst) / (crossprod(e.alt)/(nobs-nreg))-1))
+}
