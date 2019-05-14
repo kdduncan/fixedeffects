@@ -308,10 +308,10 @@ Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally 
 
 
 \begin{align*}
-\Var(W_{n,OLS} \mid \bXn\ \bZn) &= \q^{-1}\sum_{tsuv}\mu_{tsuv}\sum_{i}P_{\bWnp,ii,ts}P_{\bWnp,ii,uv} \\
-&\quad\quad\quad+\q^{-1}2\sum_{tsuv}\sigma_{ts}\sigma_{uv}\sum_{i,j < i}P_{\bWnp,ii,ts}P_{\bWnp,jj,uv} \\
-& \quad\quad\quad+\q^{-1}2\sum_{tsuv}\sigma_{tu}\sigma_{sv}\sum_{i,j < i}P_{\bWnp,ij,ts}P_{\bWnp,ij,uv} \\
-&  \quad\quad\quad+\q^{-1}2\sum_{tsuv}\sigma_{tv}\sigma_{su}\sum_{i,j < i}P_{\bWnp,ij,ts}P_{\bWnp,ji,uv}\\
+\Var(W_{n,OLS} \mid \bXn\ \bZn) &= \q^{-2}\sum_{tsuv}\mu_{tsuv}\sum_{i}P_{\bWnp,ii,ts}P_{\bWnp,ii,uv} \\
+&\quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{ts}\sigma_{uv}\sum_{i,j \neq i}P_{\bWnp,ii,ts}P_{\bWnp,jj,uv} \\
+& \quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{tu}\sigma_{sv}\sum_{i,j \neq i}P_{\bWnp,ij,ts}P_{\bWnp,ij,uv} \\
+&  \quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{tv}\sigma_{su}\sum_{i,j \neq i}P_{\bWnp,ij,ts}P_{\bWnp,ji,uv}\\
 \end{align*}
 \end{lemma}
 
