@@ -315,6 +315,14 @@ Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally 
 \end{align*}
 \end{lemma}
 
+These formula lead to a proposed general F-test. This takes the common form
+
+\begin{equation*} F_{n,OLS} = \frac{RSS-USS}{USS}\end{equation*}
+
+This arises as
+
+$$\E(USS \mid \bXn\ \bZn) = \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{\bWn,its}}{\q}$$
+
 The two test statistics are very similar to each other. The each requires explicit estimation of all cross-product second and fourth moments for the symmetric error process across individual. Note that the tests rely on the true population parameters $\sigma_{t,s}$ and $\mu_{tsuv}$ for all pairs of $t,s,u,v$. This differs from much of the traditional fixed effects literature where it is sufficient to rely on the moments from the within-transformed OLS residuals (\cite{SnW:08}. This transformation does not recover the population term, and instead of subject to asymptotic bias. See Example (\ref{ex:feinc}).
 
 \begin{example}\label{ex:feinc}

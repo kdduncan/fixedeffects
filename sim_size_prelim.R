@@ -482,26 +482,6 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
            "Wald.ols.ar.norm"=Wald.ols.ar/sqrt(ols.ar.var),"Wald.ols.gr.norm"=Wald.ols.gr/sqrt(ols.ar.var),
            "Wald.ols.raw.norm" = Wald.ols.raw/ols.true.var))
 }
-SSConvTest <- function(n,t,a,re,P.null,P.alt){
-  
-  Y <- dataGen(n,t,a,re)[,1]
-  # Estimate Second Moments
-  snd.index <- expand.grid(c(1:t),c(1:t))
-  
-  sigma.true <- mean(re(1000000)^2)
-  
-  MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
-  
-  Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
-  
-  
-  # estimate null and alt equations for OLS
-  ols.alt <- Y - crossprod(P.alt,Y)
-  ols.null <- Y - crossprod(P.null, Y)
-  
-  return(c("mSSU" = 1/(n*(t-1))*crossprod(ols.alt)-sum(Omega.true)/t,"mSSR" = 1/(n*t)*crossprod(ols.null),"mdiff" = 1/n*(crossprod(ols.null)-crossprod(ols.alt)),"test.st" =  n^(1/2)*(1/n*(crossprod(ols.null)-crossprod(ols.alt))/(1/(n*(t-1))*crossprod(ols.alt))-1)))
-  
-}
 
 n <- 500
 t <- 3
@@ -528,7 +508,7 @@ frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2
 EasyVar(frth.true,Omega.true,n,t,P.star)
 FastVar(frth.true,Omega.true,n,t,P.null)
 ## MC
-nsim <- 1000
+nsim <- 100
 
 
 a <- 0
@@ -539,7 +519,7 @@ Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t
 frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
 frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
 
-R <- diag(n)
+R <- rep(1,n)
 left <- t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt))
 Omega.mat <- diag(n) %x%matrix(Omega.true,nrow = t,ncol = t)
 mid <- solve(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)%*%(diag(n) %x% matrix(Omega.true,nrow = t,ncol = t))%*%W.alt%*%t(R%*%solve(t(W.alt)%*%W.alt)))
@@ -555,9 +535,6 @@ var(n^(1/2)*unlist(ols.nonnorm.mc))
 EasyVar(frth.true,Omega.true,n,t,P.star)
 FastVar(frth.true,Omega.true,n,t,P.star)
 
-EasyVar(frth.true,Omega.true,n,t,P.alt)
-FastVar(frth.true,Omega.true,n,t,P.alt)
-
 var(unlist(ols.nonnorm.mc))
 var(n^(1/2)*unlist(ols.nonnorm.mc))
 
@@ -571,7 +548,7 @@ Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t
 frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
 frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
 
-R <- diag(n)
+R <- rep(1,n)
 left <- t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt))
 mid <- solve(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)%*%(diag(n) %x% matrix(Omega.true,nrow = t,ncol = t))%*%W.alt%*%t(R%*%solve(t(W.alt)%*%W.alt)))
 right <- R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)
@@ -582,7 +559,6 @@ FastVar(frth.true,Omega.true,n,t,P.null)
 var(unlist(ols.nonnorm.mc.2))
 var(n^(1/2)*unlist(ols.nonnorm.mc.2))
 
-SSconv <- as.data.frame(t(replicate(nsim,SSConvTest(n,t,a,re,P.null,P.alt))))
 ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,W.null,re))))
 ols.mc.2 <- as.data.frame(t(replicate(nsim,ols.stats(n,t,.5,W.alt,P.alt,P.null,W.null,re))))
 
