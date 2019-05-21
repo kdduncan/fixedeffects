@@ -147,6 +147,8 @@ OwnPSum <- function(Omega.true,i,n,p,t,s,u,v,P.star){
     sum <- sum +P.star[p*(i-1)+t,p*(i-1)+s]*P.star[p*(j-1)+u,p*(j-1)+v]
   }
   
+  sum <- sum - P.star[p*(i-1)+t,p*(i-1)+s]*P.star[p*(i-1)+u,p*(i-1)+v]
+  
   sum
 }
 
@@ -157,10 +159,13 @@ CrossPSum <- function(Omega.true,i,n,p,t,s,u,v,P.star){
     sum <- sum +P.star[p*(i-1)+t,p*(j-1)+s]*P.star[p*(i-1)+u,p*(j-1)+v]
   }
   
+  sum <- sum - P.star[p*(i-1)+t,p*(i-1)+s]*P.star[p*(i-1)+u,p*(i-1)+v]
+  
+  
   sum
 }
 
-DoubleSum <- function(sig){
+DoubleSum <- function(sig,P.star){
   
   len <- sqrt(length(sig))
   sig <- matrix(sig,nrow = len, ncol = len)
@@ -172,16 +177,22 @@ DoubleSum <- function(sig){
                             +sig[frth.index[i,1],frth.index[i,3]]*sig[frth.index[i,2],frth.index[i,4]]*n*CrossPSum(Omega.true,1,n,t,frth.index[i,1],frth.index[i,3],frth.index[i,2],frth.index[i,4],P.star)
                       +sig[frth.index[i,1],frth.index[i,4]]*sig[frth.index[i,2],frth.index[i,3]])*n*CrossPSum(Omega.true,1,n,t,frth.index[i,1],frth.index[i,4],frth.index[i,2],frth.index[i,3],P.star)
   }
+  
+  frth.index$sum
 }
 
+FastVar <- function(mu,sig,n,t,P.star){
+
+ 1/n^2*(sum(mu)*1/t^2+sum(DoubleSum(sig,P.star))) 
+}
 
 EasyVar <- function(mu,sig,n,t,P.star){
   frth.index <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
   frth.index$mu <- mu
-  frth.index$doubleSum <- DoubleSum(sig)
+  frth.index$doubleSum <- DoubleSum(sig,P.star)
   frth.index$crossP <- apply(frth.index[,1:4],MARGIN = 1, function(x){P.star[x[1],x[2]]*P.star[x[3],x[4]]})
   
-  1/n*((sum(frth.index$mu*n*frth.index$crossP)+sum(frth.index$doubleSum))/(sum(sig)/t)^2)
+  1/n^2*((sum(frth.index$mu*n*frth.index$crossP)+sum(frth.index$doubleSum)))
 }
 
 
@@ -194,6 +205,8 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){
     Y <- dataGen(n,t,a,re)[,1]
     ar <- a.est(Y,t,W.null,W.alt)
   }
+  
+  P.star <- P.null-1/(t-1)*(diag(n*t)-P.alt)
   
   # estimate null and alt equations for OLS
   ols.alt <- Y - crossprod(P.alt,Y)
@@ -221,10 +234,10 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){
   Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
   
   # second moment ar
-  #Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+  Omega.ar <- sigma.est.null*array(VarCov(t,ar))
   
   # second moments group
-  #Omega.gr <- rowMeans(replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
+  Omega.gr <- rowMeans(replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
   
   # calculate fourth moments
   frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
@@ -233,11 +246,11 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){
   frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
   
   # Fourth moments ar
-  #frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
+  frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
   
   
   # fourth moments group
-  #frth.gr <- rowMeans(replicate(100,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
+  frth.gr <- rowMeans(replicate(1,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
   
   
   # calculate test statistics
@@ -246,13 +259,18 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){
   nrst <- nreg - ncol(W.null)
   
   # compute final test statistics
-  Wald.ols.raw <-nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(1/(n*(t-1))*crossprod(ols.alt))-1)
+  Wald.ols.raw <-(nrst/EasyVar(frth.true,Omega.true,n,t,P.star))^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.true)/t)-1)
 
+  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.ar)/t)-1)
   
-  #Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.ar)/t)-1)
+  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.gr)/t)-1)
   
-  #Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.gr)/t)-1)
+  ar.var <-EasyVar(frth.ar,Omega.ar,n,t,P.star)
+  gr.var <-EasyVar(frth.gr,Omega.gr,n,t,P.star)
   
+  Wald.ar.norm <-  (nrst/ar.var)^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.ar)/t)-1)
+  
+  Wald.gr.norm <-  (nrst/gr.var)^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/(sum(Omega.gr)/t)-1)
   # compute variances
   
   #Sigma <- Omega.true %x% diag(n)
@@ -277,7 +295,7 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){
   
   #return(c(r.prob= pnorm(F.test,lower.tail = FALSE)))
   
-  return(c(Wald.ols.raw))
+  return(c("Wald.ols.raw" = Wald.ols.raw,"Wald.ols.ar" = Wald.ols.ar,"Wald.ols.gr" = Wald.ols.gr,"ar.norm" = Wald.ar.norm,"gr.norm" = Wald.gr.norm))
   
 }
 ols.nonnorm.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){
@@ -317,11 +335,14 @@ ols.nonnorm.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){
   nreg <- ncol(W.alt)
   nrst <- nreg - ncol(W.null)
   
-  # compute final test statistics
-  Wald.ols.raw <-nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-sum(Omega.true)/t)
-  Wald.ols.norn <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-sum(Omega.true)/t)/sqrt(EasyVar(frth.true,Omega.true,n,t,P.alt))
   
-  return(c("Wald.ols.raw" = Wald.ols.raw, "Wald.ols.norm" = Wald.ols.norn))
+  P.star <- P.null-1/(t-1)*(diag(n*t)-P.alt)
+  
+  
+  # compute final test statistics
+  Wald.ols.raw <-(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst)))
+  
+  return(c("Wald.ols.raw" = Wald.ols.raw))
   
 }
 
@@ -484,7 +505,7 @@ SSConvTest <- function(n,t,a,re,P.null,P.alt){
 
 n <- 500
 t <- 3
-a <- 0
+
 re <- rnorm
 #re <- function(n){rt(n,8)}
 W.alt <- diag(n) %x% rep.int(1,t)
@@ -496,31 +517,82 @@ P.star <- P.null-1/(t-1)*(diag(n*t)-P.alt)
 # Estimate Second Moments
 snd.index <- expand.grid(c(1:t),c(1:t))
 
+a <- 0
 MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
 sigma.true <- mean(re(1000000)^2)
 mu.true <- mean(re(1000000)^4)
 Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
 frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
-
-
 frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
 
 EasyVar(frth.true,Omega.true,n,t,P.star)
-
+FastVar(frth.true,Omega.true,n,t,P.null)
 ## MC
-nsim <- 500
+nsim <- 1000
+
+
+a <- 0
+MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+sigma.true <- mean(re(1000000)^2)
+mu.true <- mean(re(1000000)^4)
+Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
+frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+
+R <- diag(n)
+left <- t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt))
+Omega.mat <- diag(n) %x%matrix(Omega.true,nrow = t,ncol = t)
+mid <- solve(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)%*%(diag(n) %x% matrix(Omega.true,nrow = t,ncol = t))%*%W.alt%*%t(R%*%solve(t(W.alt)%*%W.alt)))
+right <- R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)
+P.star <- left%*%mid%*%right
+
+
+ols.nonnorm.mc <- as.data.frame(t(replicate(nsim,ols.nonnorm.stats(n,t,a,W.alt,P.alt,P.null,W.null,re))))
+var(unlist(ols.nonnorm.mc))
+var(n^(1/2)*unlist(ols.nonnorm.mc))
+
+
+EasyVar(frth.true,Omega.true,n,t,P.star)
+FastVar(frth.true,Omega.true,n,t,P.star)
+
+EasyVar(frth.true,Omega.true,n,t,P.alt)
+FastVar(frth.true,Omega.true,n,t,P.alt)
+
+var(unlist(ols.nonnorm.mc))
+var(n^(1/2)*unlist(ols.nonnorm.mc))
+
+ols.nonnorm.mc.2 <- as.data.frame(t(replicate(nsim,ols.nonnorm.stats(n,t,0.5,W.alt,P.alt,P.null,W.null,re))))
+
+a <- 0.5
+MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+sigma.true <- mean(re(1000000)^2)
+mu.true <- mean(re(1000000)^4)
+Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
+frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+
+R <- diag(n)
+left <- t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt))
+mid <- solve(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)%*%(diag(n) %x% matrix(Omega.true,nrow = t,ncol = t))%*%W.alt%*%t(R%*%solve(t(W.alt)%*%W.alt)))
+right <- R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)
+P.star <- left%*%mid%*%right
+
+EasyVar(frth.true,Omega.true,n,t,P.star)
+FastVar(frth.true,Omega.true,n,t,P.null)
+var(unlist(ols.nonnorm.mc.2))
+var(n^(1/2)*unlist(ols.nonnorm.mc.2))
 
 SSconv <- as.data.frame(t(replicate(nsim,SSConvTest(n,t,a,re,P.null,P.alt))))
-ols.mc <- as.data.frame(t(replicate(nsim,ols.nonnorm.stats(n,t,a,W.alt,P.alt,P.null,W.null,re))))
+ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,W.null,re))))
+ols.mc.2 <- as.data.frame(t(replicate(nsim,ols.stats(n,t,.5,W.alt,P.alt,P.null,W.null,re))))
 
+save.image(file="olsHist.Rdata")
 
 
 #frth.true - DoubleSum(Omega.true)
 
 
 
-R <- diag(n)
-P.star <- t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt))%*%solve(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)%*%solve(diag(n) %x% matrix(Omega.true,nrow = t,ncol = t))%*%t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)))%*%R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)
 
 
 test <- 1/n^(3/2)*diag(n) %x% matrix(Omega.true,nrow = t,ncol = t)%*%P.star
@@ -529,7 +601,6 @@ test <- 1/n^(3/2)*diag(n) %x% matrix(Omega.true,nrow = t,ncol = t)%*%P.star
 
 unlist(ols.mc)
 
-save.image(file="olsHist.Rdata")
 
 
 
