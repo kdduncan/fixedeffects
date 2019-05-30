@@ -156,29 +156,80 @@ CrossPSum <- function(Omega.true,i,n,p,t,s,u,v,P.star){
   
   sum <- 0
   for(j in 1:n){
-    sum <- sum +P.star[p*(i-1)+t,p*(j-1)+s]*P.star[p*(i-1)+u,p*(j-1)+v]
+    sum <- sum +P.star[u*(i-1)+t,p*(j-1)+s]*P.star[p*(i-1)+u,p*(j-1)+v]
   }
   
   sum <- sum - P.star[p*(i-1)+t,p*(i-1)+s]*P.star[p*(i-1)+u,p*(i-1)+v]
   
   
   sum
-}
+}P.star
 
-DoubleSum <- function(sig,P.star){
+DoubleSum <- function(sig,t,P.star){
   
   len <- sqrt(length(sig))
-  sig <- matrix(sig,nrow = len, ncol = len)
+  Omega.mat <- matrix(sig,nrow = len, ncol = len)
   frth.index <- expand.grid(c(1:len),c(1:len),c(1:len),c(1:len))
   frth.index$sum <- 0
   
   for(i in 1:dim(frth.index)[1]){
-        frth.index$sum[i] <- (sig[frth.index[i,1],frth.index[i,2]]*sig[frth.index[i,3],frth.index[i,4]]*n*OwnPSum(Omega.true,1,n,t,frth.index[i,1],frth.index[i,2],frth.index[i,3],frth.index[i,4],P.star)
-                            +sig[frth.index[i,1],frth.index[i,3]]*sig[frth.index[i,2],frth.index[i,4]]*n*CrossPSum(Omega.true,1,n,t,frth.index[i,1],frth.index[i,3],frth.index[i,2],frth.index[i,4],P.star)
-                      +sig[frth.index[i,1],frth.index[i,4]]*sig[frth.index[i,2],frth.index[i,3]])*n*CrossPSum(Omega.true,1,n,t,frth.index[i,1],frth.index[i,4],frth.index[i,2],frth.index[i,3],P.star)
+        frth.index$sum[i] <- (Omega.mat[frth.index[i,1],frth.index[i,2]]*Omega.mat[frth.index[i,3],frth.index[i,4]]*n*OwnPSum(sig,1,n,t,frth.index[i,1],frth.index[i,2],frth.index[i,3],frth.index[i,4],P.star)
+                             +Omega.mat[frth.index[i,1],frth.index[i,3]]*Omega.mat[frth.index[i,2],frth.index[i,4]]*n*CrossPSum(sig,1,n,t,frth.index[i,1],frth.index[i,3],frth.index[i,2],frth.index[i,4],P.star)
+                             +Omega.mat[frth.index[i,1],frth.index[i,4]]*Omega.mat[frth.index[i,2],frth.index[i,3]]*n*CrossPSum(sig,1,n,t,frth.index[i,1],frth.index[i,4],frth.index[i,2],frth.index[i,3],P.star))
   }
   
   frth.index$sum
+}
+
+Inside <- function(i,j,t,){
+  
+}
+SlowOffDiag <- function(mu,sig,n,t,P.star){
+  sum <- 0
+  Omega <- matrix(sig,nrow = t,ncol = t)
+  
+  for(i in 1:n){
+    for(j in 1:n){
+      for(s in 1:t){
+        for(u in 1:t){
+          for(v in 1:t){
+            for(w in 1:t){
+              tmp <- (P.star[i*(t-1)+s,j*(t-1)+u]*P.star[i*(t-1)+v,j*(t-1)+w])
+              #+P.star[i*(t-1)+s,j*(t-1)+v]*P.star[i*(t-1)+u,j*(t-1)+w]+P.star[i*(t-1)+s,j*(t-1)+w]*P.star[i*(t-1)+u,j*(t-1)+v])
+              #tmp <- (Omega[s,u]*Omega[v,w]*P.star[i*(t-1)+s,j*(t-1)+u]*P.star[i*(t-1)+v,j*(t-1)+w]
+              #+Omega[s,v]*Omega[u,w]*P.star[i*(t-1)+s,j*(t-1)+v]*P.star[i*(t-1)+u,j*(t-1)+w]
+              #+Omega[s,w]*Omega[u,v]*P.star[i*(t-1)+s,j*(t-1)+w]*P.star[i*(t-1)+u,j*(t-1)+v])
+              
+              sum <- sum +ifelse(j != i,tmp,0)
+            }
+          }
+        }
+      }
+    }
+  }
+  
+  sum
+}
+
+SlowOffDiag <- function(mu,sig,n,t,P.star){
+  sum <- 0
+  Omega <- matrix(sig,nrow = t,ncol = t)
+  
+  for(i in 1:(n*t)){
+    for(j in 1:(n*t)){
+      for(k in 1:(n*t)){
+        tmp <- (P.star[i,j]*P.star[j,k])
+        #tmp <- (Omega[s,u]*Omega[v,w]*P.star[i*(t-1)+s,j*(t-1)+u]*P.star[i*(t-1)+v,j*(t-1)+w]
+        #+Omega[s,v]*Omega[u,w]*P.star[i*(t-1)+s,j*(t-1)+v]*P.star[i*(t-1)+u,j*(t-1)+w]
+        #+Omega[s,w]*Omega[u,v]*P.star[i*(t-1)+s,j*(t-1)+w]*P.star[i*(t-1)+u,j*(t-1)+v])
+        
+        sum <- sum + tmp #ifelse(j != i,tmp,0)        
+      }
+
+        }
+      }
+  
+  sum
 }
 
 FastVar <- function(mu,sig,n,t,P.star){
@@ -483,7 +534,7 @@ all.stats.complete <- function(n,t,a,W.alt,W.null,re){
            "Wald.ols.raw.norm" = Wald.ols.raw/ols.true.var))
 }
 
-n <- 500
+n <- 100
 t <- 3
 
 re <- rnorm
@@ -492,23 +543,16 @@ W.alt <- diag(n) %x% rep.int(1,t)
 W.null <- matrix(1,nrow = n*t, ncol = 1)
 P.alt <- P(W.alt)
 P.null <- P(W.null)
-P.star <- P.null-1/(t-1)*(diag(n*t)-P.alt)
+#P.star <- P.null-1/(t-1)*(diag(n*t)-P.alt)
+
+P.star <- P.alt-P.null
 
 # Estimate Second Moments
 snd.index <- expand.grid(c(1:t),c(1:t))
-
-a <- 0
-MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
-sigma.true <- mean(re(1000000)^2)
-mu.true <- mean(re(1000000)^4)
-Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
 frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
-frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
 
-EasyVar(frth.true,Omega.true,n,t,P.star)
-FastVar(frth.true,Omega.true,n,t,P.null)
 ## MC
-nsim <- 100
+nsim <- 5000
 
 
 a <- 0
@@ -516,7 +560,7 @@ MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
 sigma.true <- mean(re(1000000)^2)
 mu.true <- mean(re(1000000)^4)
 Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA)})
-frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+
 frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
 
 R <- rep(1,n)
@@ -524,19 +568,37 @@ left <- t(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt))
 Omega.mat <- diag(n) %x%matrix(Omega.true,nrow = t,ncol = t)
 mid <- solve(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)%*%(diag(n) %x% matrix(Omega.true,nrow = t,ncol = t))%*%W.alt%*%t(R%*%solve(t(W.alt)%*%W.alt)))
 right <- R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)
-P.star <- left%*%mid%*%right
+P.wich <- left%*%mid%*%right
 
-
-ols.nonnorm.mc <- as.data.frame(t(replicate(nsim,ols.nonnorm.stats(n,t,a,W.alt,P.alt,P.null,W.null,re))))
-var(unlist(ols.nonnorm.mc))
-var(n^(1/2)*unlist(ols.nonnorm.mc))
-
+EasyVar(frth.true,Omega.true,n,t,P.null)
+n*EasyVar(frth.true,Omega.true,n,t,P.null)
 
 EasyVar(frth.true,Omega.true,n,t,P.star)
+n*EasyVar(frth.true,Omega.true,n,t,P.star)
+
+EasyVar(frth.true,Omega.true,n,t,P.wich)
+n*EasyVar(frth.true,Omega.true,n,t,P.wich)
+
+FastVar(frth.true,Omega.true,n,t,P.null)
+n*FastVar(frth.true,Omega.true,n,t,P.null)
+
 FastVar(frth.true,Omega.true,n,t,P.star)
+n*FastVar(frth.true,Omega.true,n,t,P.star)
+
+FastVar(frth.true,Omega.true,n,t,P.wich)
+n*FastVar(frth.true,Omega.true,n,t,P.wich)
+
+OwnPSum(Omega.true,1,n,t,1,1,1,1,P.null)
+
+CrossPSum(Omega.true,1,n,t,1,1,1,1,P.null)
+  
+  
+ols.nonnorm.mc <- as.data.frame(t(replicate(nsim,ols.nonnorm.stats(n,t,a,W.alt,P.alt,P.null,W.null,re))))
 
 var(unlist(ols.nonnorm.mc))
 var(n^(1/2)*unlist(ols.nonnorm.mc))
+
+
 
 ols.nonnorm.mc.2 <- as.data.frame(t(replicate(nsim,ols.nonnorm.stats(n,t,0.5,W.alt,P.alt,P.null,W.null,re))))
 
@@ -554,7 +616,7 @@ mid <- solve(R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)%*%(diag(n) %x% matrix(Omega.
 right <- R%*%solve(t(W.alt)%*%W.alt)%*%t(W.alt)
 P.star <- left%*%mid%*%right
 
-EasyVar(frth.true,Omega.true,n,t,P.star)
+EasyVar(frth.true,Omega.true,n,t,P.null)
 FastVar(frth.true,Omega.true,n,t,P.null)
 var(unlist(ols.nonnorm.mc.2))
 var(n^(1/2)*unlist(ols.nonnorm.mc.2))
