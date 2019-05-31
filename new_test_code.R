@@ -104,7 +104,6 @@ frth.boot.ind <- function(x,t,s,u,v,w){
   return(frth.pooled)
 }
 
-
 DubSum <- function(n,t,s,u,v,w,P.star){
   sum <- 0
   for(i in 1:n){
@@ -230,9 +229,9 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   
   Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.gr.target)
   
-  tr.var <- VarEst(n,t,frth.indices,frth.true,Omega.true,P.star)
-  ar.var <- VarEst(n,t,frth.indices,frth.ar,Omega.ar,P.star)
-  gr.var <- VarEst(n,t,frth.indices,frth.gr,Omega.ar,P.star)
+  tr.var <- n*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star)
+  ar.var <- n*VarEst(n,t,frth.indices,frth.ar,Omega.ar,P.star)
+  gr.var <- n*VarEst(n,t,frth.indices,frth.gr,Omega.ar,P.star)
   
   Wald.tr.norm <- 1/tr.var^(1/2)*Wald.ols.tr
   Wald.ar.norm <- 1/ar.var^(1/2)*Wald.ols.ar
@@ -244,7 +243,7 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
 }
 
 
-nsim <- 5000
+nsim <- 100
 
 n <- 500
 t <- 3
