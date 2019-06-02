@@ -243,7 +243,7 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
 }
 
 
-nsim <- 100
+nsim <- 1000
 
 n <- 500
 t <- 3
