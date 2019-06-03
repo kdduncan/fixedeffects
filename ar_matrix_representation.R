@@ -50,3 +50,24 @@ Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t
 Omega.ar <- sigma.est.null*array(VarCov(t,ar))
 
 sigma.est.null.mat <- 1/(n*t)*t(ols.null)%*%(diag(n*t)*(1-ar^2))%*%ols.null
+
+Sigma.ar <-  diag(n) %x% matrix(Omega.ar,nrow=t,ncol=t)
+
+mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
+MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
+
+P.corr.fin <- matrix(0,nrow=n*t,ncol=n*t)
+for(i in 1:dim(snd.index)[1]){
+  diff <- abs(snd.index[i,1]-snd.index[i,2])
+  
+  tmp.ind.1 <- seq(snd.index[i,1],n*t,by=t)
+  tmp.ind.2 <- seq(snd.index[i,2],n*t,by=t)
+  tmp.sum <- sum(P.star[cbind(tmp.ind.1,tmp.ind.2)])
+  
+  P.corr.fin <- P.corr.fin + (diag(n*t)*(1-ar^2))*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])*tmp.sum
+}
+
+
+test.ar <- 1/(nrst*n*t)*t(ols.null)%*%P.corr.fin%*%ols.null
+mean.ar.target
+# exactsies!

@@ -2,7 +2,6 @@
 n <- 500
 t <- 3
 a <- 0.5
-#re <- rnorm
 re <- function(n){rt(n,8)}
 
 W.alt <- diag(n) %x% rep.int(1,t)
@@ -27,17 +26,8 @@ nrst <- nreg - ncol(W.null)
 ols.alt <- Y - crossprod(P.alt,Y)
 ols.null <- Y - crossprod(P.null, Y)
 
-# estimate the variance under the alt??
-#omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
-#arP <- ols.null[seq(t,n*t,by = t)] - ar*ols.null[seq(1,(n*t-t+1),by = t)]
-
-#sigma.est.correction <- SecondErrEstimation(arP,omega[1])
-#mu.est.correction <- FourthErrEstimation(arP,sigma.est.correction,omega[1],omega[2],omega[3])
-
 sigma.est.null <- mean(ols.null^2)*(1-ar^2)
 mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
-
-
 
 # Estimate Second Moments
 snd.index <- expand.grid(c(1:t),c(1:t))
@@ -50,39 +40,66 @@ Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t
 Omega.ar <- sigma.est.null*array(VarCov(t,ar))
 
 # snd.boot.ind
-s <- 1
-u <- 1
-# t is how the t dimension
-# \sigma_{s,u} is the term you want to estimate
-
-# genera id pairs. Have to be iid, so sample the length without replacement
-ids <- matrix(sample(c(1:(length(ols.null)/t)),length(ols.null)/t, replace = FALSE),ncol =2)
-pair.s <- (ols.null[t*(ids[,1]-1)+s]-ols.null[t*(ids[,2]-1)+s])
-pair.u <- (ols.null[t*(ids[,1]-1)+u]-ols.null[t*(ids[,2]-1)+u])
-
-length(ids[,1])^{-1}*sum(ols.null[t*(ids[,1]-1)+s]*ols.null[t*(ids[,1]-1)+u])
-length(ids[,1])^{-1}*sum(ols.null[t*(ids[,2]-1)+s]*ols.null[t*(ids[,2]-1)+u])
-length(ids[,1])^{-1}*sum(ols.null[t*(ids[,1]-1)+s]*ols.null[t*(ids[,2]-1)+u])
-length(ids[,1])^{-1}*sum(ols.null[t*(ids[,2]-1)+s]*ols.null[t*(ids[,1]-1)+u])
-
-x.p <- cbind(pair.s,pair.u)
-
-rslt <- (length(ids))^{-1}*sum(apply(x.p,MARGIN = 1, ind.mse.pair))
-mat.k.1 <- matrix(0,nrow = n*t,ncol = n*t)
-mat.k.2 <- matrix(0,nrow=n*t,ncol = n*t)
-for(i in 1:dim(ids)[1]){
-  tmp.1 <- t*(ids[i,1]-1)+s
-  tmp.2 <- t*(ids[i,2]-1)+u
-
-  tmp.3 <- t*(ids[i,2]-1)+s
-  tmp.4 <- t*(ids[i,1]-1)+u
+snd.boot.mat <- function(x,t,s,u){
   
-  mat.k.1[cbind(tmp.1,tmp.2)] <- 1
-  mat.k.2[cbind(tmp.3,tmp.4)] <- 1
+  # t is how the t dimension
+  # \sigma_{s,u} is the term you want to estimate
+  
+  # genera id pairs. Have to be iid, so sample the length without replacement
+  ids <- matrix(sample(c(1:(length(x)/t)),length(x)/t, replace = FALSE),ncol =2)
+  pair.s <- (x[t*(ids[,1]-1)+s]-x[t*(ids[,2]-1)+s])
+  pair.u <- (x[t*(ids[,1]-1)+u]-x[t*(ids[,2]-1)+u])
+  
+  length(ids[,1])^{-1}*sum(x[t*(ids[,1]-1)+s]*x[t*(ids[,1]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,2]-1)+s]*x[t*(ids[,2]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,1]-1)+s]*x[t*(ids[,2]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,2]-1)+s]*x[t*(ids[,1]-1)+u])
+  
+  x.p <- cbind(pair.s,pair.u)
+  
+  mat.k.1 <- matrix(0,nrow = n*t,ncol = n*t)
+  mat.k.2 <- matrix(0,nrow=n*t,ncol = n*t)
+  for(i in 1:dim(ids)[1]){
+    tmp.1 <- t*(ids[i,1]-1)+s
+    tmp.2 <- t*(ids[i,2]-1)+u
+    
+    tmp.3 <- t*(ids[i,2]-1)+s
+    tmp.4 <- t*(ids[i,1]-1)+u
+    
+    mat.k.1[cbind(tmp.1,tmp.2)] <- 1
+    mat.k.2[cbind(tmp.3,tmp.4)] <- 1
+  }
+  A <- matrix(0,nrow = n*t,ncol = n*t)
+  seq.1 <- seq(s,n*t,by = t)
+  seq.2 <- seq(u,n*t,by=t)
+  A[cbind(seq.1,seq.2)] <- 1
+  
+  P.mid <- (A-(mat.k.1+mat.k.2))
+  P.corr <- t(diag(n*t)-P.null)%*%(A-(mat.k.1+mat.k.2))%*%(diag(n*t)-P.null)
+  return(list("rslt" = (length(ids))^{-1}*t(x)%*%P.mid%*%x,"P" = P.mid,"P.corr" = P.corr)) 
 }
-A <- matrix(0,nrow = n*t,ncol = n*t)
-seq.1 <- seq(s,n*t,by = t)
-seq.2 <- seq(u,n*t,by=t)
-A[cbind(seq.1,seq.2)] <- 1
 
-rslt.mat <- (length(ids))^{-1}*t(ols.null)%*%(A-(mat.k.1+mat.k.2))%*%ols.null
+Omega.gr.mat <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
+
+P.corr.fin <- matrix(0,nrow=n*t,ncol=n*t)
+for(i in 1:dim(snd.index)[1]){
+  tmp.ind.1 <- seq(snd.index[i,1],n*t,by=t)
+  tmp.ind.2 <- seq(snd.index[i,2],n*t,by=t)
+  tmp.sum <- sum(P.star[cbind(tmp.ind.1,tmp.ind.2)])
+  
+  P.corr.fin <- P.corr.fin + Omega.gr.mat[[i]]$P*tmp.sum
+}
+
+test <- 1/(nrst*n)*t(ols.null)%*%P.corr.fin%*%ols.null
+
+nsim <- 1000
+targets <- c(1:nsim)
+for(i in 1:nsim){
+  Omega.gr <- rowMeans(replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
+  Sigma.gr <-  diag(n)%x% matrix(Omega.gr,nrow=t,ncol=t)
+  
+  targets[i] <- sum(diag(Sigma.gr%*%(P.star)/nrst))
+}
+
+hist(targets-as.vector(test))
+
