@@ -185,7 +185,7 @@
 \maketitle
 
 \begin{abstract}
-I develop a joint test over fixed effects in large $n$ small $T$ panel data models with symmetric serial correlation among individuals. This enables joint hypothesis tests over inconsistent fixed effects estimates, including the traditional varying intercept model as well as models with individual specific slope coefficients. I establish two different set of assumptions where a feasible tests exist. The first assumption requires that individual errors follow a stationary $\ARp$ process. Under this assumption all second and fourth cross product moments can be consistently estimated, while allowing for both a completely unconstrained joint hypothesis to be imposed on the data and covariates to vary across individuals and time with individual specific slopes. The second set of assumptions requires the presence of a known group structure of individuals such that there are at least two people in each group, and that the covariate values are shared among all individuals in that group. This set of assumptions enable estimation of a completely unconstrained variance-covariance matrix and higher cross product moments for individuals. I apply both sets of assumptions to testing several questions in the teacher value added literature [to be added].
+I develop a joint test over fixed effects in large $n$ small $T$ panel data models with symmetric serial correlation among individuals. This enables joint hypothesis tests over inconsistent fixed effects estimates, including the traditional varying intercept model as well as models with individual specific slope coefficients. I establish two different set of assumptions where a feasible tests exist. The first assumption requires that individual errors follow a stationary $\ARp$ process. Under this assumption all second and fourth cross product moments can be consistently estimated, while allowing for both a completely unconstrained joint hypothesis to be imposed on the data and covariates to vary across individuals and time with individual specific slopes. The second set of assumptions requires the presence of a known group structure of individuals such that there are at least two people in each group, and that the covariate values are shared among all individuals in that group. This set of assumptions enable estimation of a completely unconstrained variance-covariance matrix and higher cross product moments for individuals.
 \end{abstract}
 
 \pagebreak
@@ -315,15 +315,7 @@ Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally 
 \end{align*}
 \end{lemma}
 
-These formula lead to a proposed general F-test. This takes the common form
-
-\begin{equation*} F_{n,OLS} = \frac{RSS-USS}{USS}\end{equation*}
-
-This arises as
-
-$$\E(USS \mid \bXn\ \bZn) = \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{\bWn,its}}{\q}$$
-
-The two test statistics are very similar to each other. The each requires explicit estimation of all cross-product second and fourth moments for the symmetric error process across individual. Note that the tests rely on the true population parameters $\sigma_{t,s}$ and $\mu_{tsuv}$ for all pairs of $t,s,u,v$. This differs from much of the traditional fixed effects literature where it is sufficient to rely on the moments from the within-transformed OLS residuals (\cite{SnW:08}. This transformation does not recover the population term, and instead of subject to asymptotic bias. See Example (\ref{ex:feinc}).
+This test statistic requires explicit estimation of all cross-product second and fourth moments for the symmetric error process across individual. Note that the tests rely on the true population parameters $\sigma_{t,s}$ and $\mu_{tsuv}$ for all pairs of $t,s,u,v$. This differs from much of the traditional fixed effects literature where it is sufficient to rely on the moments from the within-transformed OLS residuals (\cite{SnW:08}. This transformation does not recover the population term, and instead of subject to asymptotic bias. See Example (\ref{ex:feinc}).
 
 \begin{example}\label{ex:feinc}
 Consider the panel data model with just varying intercepts.
