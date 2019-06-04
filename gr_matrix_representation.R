@@ -81,25 +81,22 @@ snd.boot.mat <- function(x,t,s,u){
 
 Omega.gr.mat <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
 
+P.corr.we <- matrix(0,nrow=n*t,ncol=n*t)
 P.corr.fin <- matrix(0,nrow=n*t,ncol=n*t)
 for(i in 1:dim(snd.index)[1]){
   tmp.ind.1 <- seq(snd.index[i,1],n*t,by=t)
   tmp.ind.2 <- seq(snd.index[i,2],n*t,by=t)
   tmp.sum <- sum(P.star[cbind(tmp.ind.1,tmp.ind.2)])
   
-  P.corr.fin <- P.corr.fin + Omega.gr.mat[[i]]$P*tmp.sum
+  P.corr.we <- P.corr.we + Omega.gr.mat[[i]]$P*tmp.sum
+  P.corr.fin <- P.corr.fin <- Omega.gr.mat[[i]]$P.corr*tmp.sum
 }
 
-test <- 1/(nrst*n)*t(ols.null)%*%P.corr.fin%*%ols.null
+test <- 1/(nrst*n)*t(ols.null)%*%P.corr.we%*%ols.null
+test.2 <- 1/(nrst*n)*t(Y)%*%t(diag(n*t)-P.null)%*%P.corr.we%*%(diag(n*t)-P.null)%*%Y
+Omega.gr <- sapply(Omega.gr.mat, "[[", 1)
+Sigma.gr <-  diag(n)%x%  matrix(Omega.gr,nrow=t,ncol=t)
+mean.gr.target <- sum(diag(Sigma.gr%*%(P.star)/nrst))
+#exacties!
 
-nsim <- 1000
-targets <- c(1:nsim)
-for(i in 1:nsim){
-  Omega.gr <- rowMeans(replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.ind(ols.null,t,x[1],x[2])})))
-  Sigma.gr <-  diag(n)%x% matrix(Omega.gr,nrow=t,ncol=t)
-  
-  targets[i] <- sum(diag(Sigma.gr%*%(P.star)/nrst))
-}
-
-hist(targets-as.vector(test))
 

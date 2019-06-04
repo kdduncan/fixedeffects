@@ -54,6 +54,7 @@ sigma.est.null.mat <- 1/(n*t)*t(ols.null)%*%(diag(n*t)*(1-ar^2))%*%ols.null
 Sigma.ar <-  diag(n) %x% matrix(Omega.ar,nrow=t,ncol=t)
 
 mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
+
 MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
 
 P.corr.fin <- matrix(0,nrow=n*t,ncol=n*t)
