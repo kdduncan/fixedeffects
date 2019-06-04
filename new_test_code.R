@@ -151,6 +151,45 @@ VarEst <- function(n,t,frth.indices,frth.true,Omega.true,P.star){
   1/n^2*sum
 }
 
+snd.boot.mat <- function(x,t,s,u){
+  
+  # t is how the t dimension
+  # \sigma_{s,u} is the term you want to estimate
+  
+  # genera id pairs. Have to be iid, so sample the length without replacement
+  ids <- matrix(sample(c(1:(length(x)/t)),length(x)/t, replace = FALSE),ncol =2)
+  pair.s <- (x[t*(ids[,1]-1)+s]-x[t*(ids[,2]-1)+s])
+  pair.u <- (x[t*(ids[,1]-1)+u]-x[t*(ids[,2]-1)+u])
+  
+  length(ids[,1])^{-1}*sum(x[t*(ids[,1]-1)+s]*x[t*(ids[,1]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,2]-1)+s]*x[t*(ids[,2]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,1]-1)+s]*x[t*(ids[,2]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,2]-1)+s]*x[t*(ids[,1]-1)+u])
+  
+  x.p <- cbind(pair.s,pair.u)
+  
+  mat.k.1 <- matrix(0,nrow = n*t,ncol = n*t)
+  mat.k.2 <- matrix(0,nrow=n*t,ncol = n*t)
+  for(i in 1:dim(ids)[1]){
+    tmp.1 <- t*(ids[i,1]-1)+s
+    tmp.2 <- t*(ids[i,2]-1)+u
+    
+    tmp.3 <- t*(ids[i,2]-1)+s
+    tmp.4 <- t*(ids[i,1]-1)+u
+    
+    mat.k.1[cbind(tmp.1,tmp.2)] <- 1
+    mat.k.2[cbind(tmp.3,tmp.4)] <- 1
+  }
+  A <- matrix(0,nrow = n*t,ncol = n*t)
+  seq.1 <- seq(s,n*t,by = t)
+  seq.2 <- seq(u,n*t,by=t)
+  A[cbind(seq.1,seq.2)] <- 1
+  
+  P.mid <- (A-(mat.k.1+mat.k.2))
+  P.corr <- t(diag(n*t)-P.null)%*%(A-(mat.k.1+mat.k.2))%*%(diag(n*t)-P.null)
+  return(list("rslt" = (length(ids))^{-1}*t(x)%*%P.mid%*%x,"P" = P.mid,"P.corr" = P.corr)) 
+}
+
 
 ## General Test Case
 
@@ -221,6 +260,22 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   mean.gr.target <- sum(diag(Sigma.gr%*%(P.star)/nrst))
   
 
+  Omega.gr.mat <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
+  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
+  P.gr.corr.fin <- matrix(0,nrow=n*t,ncol=n*t)
+  P.ar.corr.fin <- matrix(0,nrow=n*t,ncol=n*t)
+  for(i in 1:dim(snd.index)[1]){
+    diff <- abs(snd.index[i,1]-snd.index[i,2])
+    
+    tmp.ind.1 <- seq(snd.index[i,1],n*t,by=t)
+    tmp.ind.2 <- seq(snd.index[i,2],n*t,by=t)
+    tmp.sum <- sum(P.star[cbind(tmp.ind.1,tmp.ind.2)])
+    
+    P.ar.corr.fin <- P.gr.corr.fin + (diag(n*t)*(1-ar^2))*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])*tmp.sum
+    P.gr.corr.fin <- P.ar.corr.fin + Omega.gr.mat[[i]]$P.corr*tmp.sum
+  }
+  P.gr.corr.fin <- P.gr.corr.fin/(nrst*n)
+  P.ar.corr.fin <-    t(diag(n*t)-P.null)%*%P.ar.corr.fin%*%(diag(n*t)-P.null)/(nrst*n*t)
   
   # compute final test statistics
   Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.tr.target)
@@ -230,8 +285,8 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.gr.target)
   
   tr.var <- n*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star)
-  ar.var <- n*VarEst(n,t,frth.indices,frth.ar,Omega.ar,P.star)
-  gr.var <- n*VarEst(n,t,frth.indices,frth.gr,Omega.ar,P.star)
+  ar.var <- n*VarEst(n,t,frth.indices,frth.ar,Omega.ar,P.star-P.ar.corr.fin)
+  gr.var <- n*VarEst(n,t,frth.indices,frth.gr,Omega.ar,P.star-P.gr.corr.fin)
   
   Wald.tr.norm <- 1/tr.var^(1/2)*Wald.ols.tr
   Wald.ar.norm <- 1/ar.var^(1/2)*Wald.ols.ar
@@ -243,7 +298,7 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
 }
 
 
-nsim <- 1000
+nsim <- 500
 
 n <- 500
 t <- 3
@@ -345,3 +400,8 @@ var(mean.diff)
 varEst <- VarEst(n,t,frth.indices,frth.true,Omega.mat,P.star)
 
 n*varEst
+
+
+## matrux reoresebtatuib
+
+
