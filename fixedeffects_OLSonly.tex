@@ -253,7 +253,7 @@ $$\Rn = \begin{array}{cc} 0*I_{K} & 0 \\ 0 & I_{n}\end{array}$$
 
 where $r_{n}$ is a vector of $0$'s. With outside information (r.e. model restrictions, latent panel structure, etc), we can typically make $r_{n}$ non-zero. We are now interested in studying the asymptotic behavior of the following Wald test,
 
-\begin{align}\begin{split}\label{eq:Wols} W_{n,OLS} &= \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T} \hat{\epsilon}_{OLS,it}^{2}-\hat{\epsilon}_{OLS,it,0}^{2}] \end{split}\end{align}
+\begin{align}\begin{split}\label{eq:Wols} W_{n,OLS} &= \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T}\hat{\epsilon}_{OLS,it,0}^{2}-\hat{\epsilon}_{OLS,it}^{2}] \end{split}\end{align}
 
 This test is similar to the regular Wald test, using the residual sum of squares from an unconstrained OLS regression of equation (\ref{eq:stacked}), and after imposing (\ref{eq:null}). Feasible implementation requires estimation of the all cross product fourth and second moments. To carry out this analysis, I next impose a standard assumption of independence across individuals.
 
@@ -284,26 +284,24 @@ Two immediate results come out of these assumptions. The first is the traditiona
 \begin{lemma}\label{lem:errconv}
 Let $\hat \beta$ be the ordinary least squares estimate of $\beta$. Then if the assumptions hold, $\hat \beta - \beta \to^{p} 0$ and $\sqrt{N}(\hat \beta - \beta) \to^{d} N(0,\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1}\ddot{X}_{i}^{\prime}\Omega\ddot{X}_{i}\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1})$.
 
-Similarly, under equation (\ref{eq:gls}),
-
-$$\sqrt{N}(\hat \beta_{GLS} - \beta) \to N(0,\E(\ddot{X}_{i}^{\prime}\Omega\ddot{X}_{i})^{-1})$$
-
 Moreover,
 
 $$\hat{\bYn} - \bYn = \hat{\dYn} - \ddot{\bYn} = (1-\mathbf{P}_{\dXn})\dben = \mathbf{M}_{\dXn}\mathbf{M}_{\bZn}\ben$$
 \end{lemma}
 
-The equivalence between the residuals for either Dummy OLS and the Within-Transformed holds under the GLS transformation in equation (\ref{eq:gls}).  Using the above Lemma, we can also express statistics (\ref{eq:Wols}) and (\ref{eq:Wgls}) as the difference in the residual sum of squares, which generates quadratic forms,
+Using the above Lemma, we can also express the statistics (\ref{eq:Wols}) as the difference in the residual sum of squares, which generates quadratic forms,
 
 \begin{align*} W_{n,OLS} &= \frac{1}{\q}(\R[\bb\ \bg] - r_{n} )^{\prime}(\bWnp\hat \Sigma^{-1} \bWn)(\R[\bb\ \bg] - r_{n} ) \\  \\
-&=^{H_{0}} \frac{1}{\q}\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben \end{align*}
+&=^{H_{0}} \frac{1}{\q}\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben \\
+&= \frac{1}{\q}\benp(P.null-P.alt)\ben \end{align*}
 
 Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally proofs of this quadratic term converges to a $\chi_{K}^{2}$ distribution have used the fact that, $\sqrt{n}R(\hat \theta-\theta) \to^{d} N(0,R(Q^{-1})R^{\prime})$ for some positive definite $Q$. Under this setup, the sum of squares of independent standard Normal variables is distributed as $\chi_{K}^{2}$. Under my asymptotic framework only a share of the variables converge to a standard normal distribution, and remaining terms contain persistent squared estimation error. The main driver of our results is letting $\q \to \infty$ as $n$ increases. Imposing a growing joint hypothesis under the null acts as a central limit theorem. Thus the test statistics can be shown to converges to a Normal distribution under some regularity conditions. Finding a limiting distribution requires us to first understand the mean and norm of these quadratic terms.
 
 \begin{lemma}\label{prop:mean} Under Assumptions \ref{asmp:independence}-\ref{asmp:var} are met.  Then, for a balanced panel with $n$ individuals observed $T$ time periods,
 
 \begin{align*}
-\E(W_{n,OLS} \mid \bXn\ \bZn) &= \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{\bWn,its}}{\q}
+\E(W_{n,OLS} \mid \bXn\ \bZn) &= \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{\bWn,its}}{\q}\\
+&= tr(\E(\Sigma P_{\bWn}))
 \end{align*}
 
 

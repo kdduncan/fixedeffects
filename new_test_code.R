@@ -428,8 +428,93 @@ ols.stats.nonorm <-function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   
   return(c("Wald.ols.ar" = Wald.ols.ar.mat,"Wald.ols.gr" = Wald.ols.gr.mat))
 }
+ 
+
+ols.stats.2 <-function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
+  ar <- NA
   
-nsim <- 100
+  while(is.na(ar)){
+    Y <- dataGen(n,t,a,re)[,1]
+    ar <- a.est(Y,t,W.null,W.alt)
+  }
+  
+  # calculate test statistics
+  nobs <- length(Y)
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  
+  # estimate null and alt equations for OLS
+  ols.alt <- Y - crossprod(P.alt,Y)
+  ols.null <- Y - crossprod(P.null, Y)
+  
+  sigma.est.null <- mean(ols.null^2)*(1-ar^2)
+  mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
+  
+  # Estimate Second Moments
+  snd.index <- expand.grid(c(1:t),c(1:t))
+  
+  sigma.true <- mean(re(1000000)^2)
+  MA.true <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+  Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA.true)})
+  
+  # second moment ar
+  Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+  
+  # second moments group
+  Omega.gr.all <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
+  Omega.gr <- sapply(Omega.gr.all, "[[", 1)
+  
+  # calculate fourth moments
+  frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+  
+  mu.true <- mean(re(1000000)^4)
+  #frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+  
+  # Fourth moments ar
+  frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
+  
+  # fourth moments group
+  frth.gr <- rowMeans(replicate(1,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
+  
+  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
+  
+  P.ar.corr.we <- matrix(0,nrow=n*t,ncol=n*t)
+  P.gr.corr.we <-  matrix(0,nrow=n*t,ncol=n*t)
+  for(i in 1:dim(snd.index)[1]){
+    diff <- abs(snd.index[i,1]-snd.index[i,2])
+    
+    tmp.ind.1 <- seq(snd.index[i,1],n*t,by=t)
+    tmp.ind.2 <- seq(snd.index[i,2],n*t,by=t)
+    tmp.sum <- sum(P.star[cbind(tmp.ind.1,tmp.ind.2)])
+    
+    P.ar.corr.we <-  P.ar.corr.we + (diag(n*t)*(1-ar^2))*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])*tmp.sum
+    
+    P.gr.corr.we <- P.gr.corr.we+Omega.gr.all[[i]]$P*tmp.sum
+  }
+  P.gr.corr.we <- P.gr.corr.we
+  P.gr.corr.fin <- t(diag(n*t)-P.null)%*%P.gr.corr.we%*%(diag(n*t)-P.null)
+  
+  P.ar.corr.we <- P.ar.corr.we
+  P.ar.corr.fin <- t(diag(n*t)-P.null)%*%P.ar.corr.we%*%(diag(n*t)-P.null)
+  
+  # compute final test statistics
+  #Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.tr.target)
+  #Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.ar.target)
+  #Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.gr.target)
+  
+  Wald.ols.ar.mat <- nrst^(1/2)*t(Y)%*%(P.ar.corr.fin/(n*t))%*%Y/nrst
+  Wald.ols.gr.mat <- nrst^(1/2)*t(Y)%*%(P.star-P.gr.corr.fin/(n))%*%Y/nrst
+  
+  ar.var <- nrst*matVarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
+  gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin/(n))/nrst)
+  
+  Wald.ols.ar.norm <- 1/ar.var^(1/2)*Wald.ols.ar.mat
+  Wald.ols.gr.norm <- 1/gr.var^(1/2)*Wald.ols.gr.mat
+  
+  return(c("Wald.ols.ar" = Wald.ols.ar.mat,"Wald.ols.gr" = Wald.ols.gr.mat,"Wald.ar.norm"=Wald.ols.ar.norm,"Wald.gr.norm"= Wald.ols.gr.norm))
+}
+
+nsim <- 200
 
 n <- 500
 t <- 3
@@ -441,11 +526,13 @@ W.alt <- diag(n) %x% rep.int(1,t)
 W.null <- matrix(1,nrow = n*t, ncol = 1)
 P.alt <- P(W.alt)
 P.null <- P(W.null)
-P.star <- P.alt - P.null
+P.star <- P.null-P.alt
 
 #ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 
-ols.mc.nonorm <- as.data.frame(t(replicate(nsim,ols.stats.nonorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
+#ols.mc.nonorm <- as.data.frame(t(replicate(nsim,ols.stats.nonorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
+ols.mc.2 <- as.data.frame(t(replicate(nsim,ols.stats.2(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
+
 
 var(ols.mc.nonorm$Wald.ols.gr)
 
@@ -568,6 +655,9 @@ Wald.ols.gr-Wald.ols.gr.mat
 tr.var <- nrst*matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
 ar.var <- nrst*matVarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
 gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin/(n))/nrst)
+# why is this working here but not at home??
+
+ar.var/t
 
 #tr.var.og <- nrst*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
 #ar.var.og <- nrst*VarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
