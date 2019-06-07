@@ -526,15 +526,15 @@ W.alt <- diag(n) %x% rep.int(1,t)
 W.null <- matrix(1,nrow = n*t, ncol = 1)
 P.alt <- P(W.alt)
 P.null <- P(W.null)
-P.star <- P.null-P.alt
+P.star <- P.alt-P.null
 
 #ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 
 #ols.mc.nonorm <- as.data.frame(t(replicate(nsim,ols.stats.nonorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 ols.mc.2 <- as.data.frame(t(replicate(nsim,ols.stats.2(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 
-
-var(ols.mc.nonorm$Wald.ols.gr)
+var(ols.mc.2$Wald.ols.gr)
+var(ols.mc.2$Wald.gr.norm)
 
 par(mfrow=c(1,2))
 hist(ols.mc$Wald.ols.tr)
@@ -640,9 +640,9 @@ P.ar.corr.we <- P.ar.corr.we
 P.ar.corr.fin <- t(diag(n*t)-P.null)%*%P.ar.corr.we%*%(diag(n*t)-P.null)
 
 # compute final test statistics
-Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.tr.target)
-Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.ar.target)
-Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))-mean.gr.target)
+Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/nrst))-mean.tr.target)
+Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/nrst))-mean.ar.target)
+Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/nrst))-mean.gr.target)
 
 Wald.ols.tr.mat <- nrst^(1/2)*(t(Y)%*%(P.star)%*%Y/nrst-mean.tr.target)
 Wald.ols.ar.mat <- nrst^(1/2)*t(Y)%*%(P.star-P.ar.corr.fin/(n*t))%*%Y/nrst
@@ -653,11 +653,11 @@ Wald.ols.ar-Wald.ols.ar.mat
 Wald.ols.gr-Wald.ols.gr.mat
 
 tr.var <- nrst*matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
-ar.var <- nrst*matVarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
-gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin/(n))/nrst)
+ar.var <- nrst*matVarEst(n,t,frth.indices,frth.true,Omega.true,(P.star/nrst-P.ar.corr.fin/(nrst*n*t)))
+gr.var <- nrst*matVarEst(n,t,frth.indices,frth.true,Omega.true,(P.star-P.gr.corr.fin/(n))/nrst)
 # why is this working here but not at home??
 
-ar.var/t
+gr.var
 
 #tr.var.og <- nrst*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
 #ar.var.og <- nrst*VarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
