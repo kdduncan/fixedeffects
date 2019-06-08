@@ -282,9 +282,7 @@ This assumption has two parts. The first is that the variance-covariance matrix 
 Two immediate results come out of these assumptions. The first is the traditional asymptotic normality for the fixed effects estimator for $\beta$, and the second is that under the Frisch-Waugh-Lovell theorem that the residual sum of squares for model (\ref{eq:stacked}) are the same as within-transformed regression. These results hold under the GLS transformation as well.
 
 \begin{lemma}\label{lem:errconv}
-Let $\hat \beta$ be the ordinary least squares estimate of $\beta$. Then if the assumptions hold, $\hat \beta - \beta \to^{p} 0$ and $\sqrt{N}(\hat \beta - \beta) \to^{d} N(0,\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1}\ddot{X}_{i}^{\prime}\Omega\ddot{X}_{i}\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1})$.
-
-Moreover,
+Let $\hat \beta$ be the ordinary least squares estimate of $\beta$. Then if the assumptions hold, $\hat \beta - \beta \to^{p} 0$ and $\sqrt{N}(\hat \beta - \beta) \to^{d} N(0,\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1}\ddot{X}_{i}^{\prime}\Omega\ddot{X}_{i}\E(\ddot{X}_{i}^{\prime}\ddot{X}_{i})^{-1})$. Moreover,
 
 $$\hat{\bYn} - \bYn = \hat{\dYn} - \ddot{\bYn} = (1-\mathbf{P}_{\dXn})\dben = \mathbf{M}_{\dXn}\mathbf{M}_{\bZn}\ben$$
 \end{lemma}
