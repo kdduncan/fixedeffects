@@ -434,9 +434,9 @@ ols.stats.2 <-function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   return(c("Wald.ols.ar" = Wald.ols.ar.mat,"Wald.ols.gr" = Wald.ols.gr.mat,"Wald.ar.norm"=Wald.ols.ar.norm,"Wald.gr.norm"= Wald.ols.gr.norm))
 }
 
-nsim <- 200
+nsim <- 50
 
-n <- 500
+n <- 1000
 t <- 3
 a <- 0.5
 #re <- rnorm
@@ -447,6 +447,9 @@ W.null <- matrix(1,nrow = n*t, ncol = 1)
 P.alt <- P(W.alt)
 P.null <- P(W.null)
 P.star <- P.alt-P.null
+R <- diag(n)
+P.star.star <- t(R%*%solve(crossprod(W.alt))%*%t(W.alt))%*%solve(R%*%solve(crossprod(W.alt))%*%t(R))%*%(R%*%solve(crossprod(W.alt))%*%t(W.alt))
+P.star - P.star.star
 
 #ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 
@@ -574,16 +577,12 @@ Wald.ols.gr-Wald.ols.gr.mat
 nrst*mean.ar.target-t(Y)%*%P.ar.corr.fin%*%Y
 nrst*mean.gr.target-t(Y)%*%P.gr.corr.fin%*%Y
 
-Omega.ar
-Omega.gr-Omega
-
 
 tr.var <- nrst*matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
 ar.var <- nrst*matVarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin)/(nrst))
 gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin)/nrst)
 # why is this working here but not at home??
 
-gr.var
 
 #tr.var.og <- nrst*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
 #ar.var.og <- nrst*VarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
@@ -599,6 +598,14 @@ gr.var
 #tr.var-tr.var.og
 #ar.var-ar.var.og
 #gr.var-gr.var.og
+
+Omega.ar-Omega.true
+Omega.gr-Omega.true
+
+frth.ar - frth.true
+frth.gr - frth.true
+frth.ar-frth.gr
+
 
 val <- 1:dim(frth.indices)[1]
 for(i in 1:dim(frth.indices)[1]){

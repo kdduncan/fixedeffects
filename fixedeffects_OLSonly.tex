@@ -249,7 +249,7 @@ The joint hypothesis of interest takes the form,
 
 Where $\R$ is a $q_{n} \times (K+nL)$ matrix, and $r_{n}$ is $q_{n} \times 1$. Usually the tests I have in mind take the form 
 
-$$\Rn = \begin{array}{cc} 0*I_{K} & 0 \\ 0 & I_{n}\end{array}$$
+$$\Rn = \left[ \begin{array}{cc} 0_{k,n} & I_{n}\end{array} \right]\quad r_{n} = [0 \dots 0]^{\prime} $$
 
 where $r_{n}$ is a vector of $0$'s. With outside information (r.e. model restrictions, latent panel structure, etc), we can typically make $r_{n}$ non-zero. We are now interested in studying the asymptotic behavior of the following Wald test,
 
