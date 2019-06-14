@@ -447,17 +447,17 @@ W.null <- matrix(1,nrow = n*t, ncol = 1)
 P.alt <- P(W.alt)
 P.null <- P(W.null)
 P.star <- P.alt-P.null
-R <- diag(n)
-P.star.star <- t(R%*%solve(crossprod(W.alt))%*%t(W.alt))%*%solve(R%*%solve(crossprod(W.alt))%*%t(R))%*%(R%*%solve(crossprod(W.alt))%*%t(W.alt))
-P.star - P.star.star
+#R <- diag(n)
+#P.star.star <- t(R%*%solve(crossprod(W.alt))%*%t(W.alt))%*%solve(R%*%solve(crossprod(W.alt))%*%t(R))%*%(R%*%solve(crossprod(W.alt))%*%t(W.alt))
+#P.star - P.star.star
 
 #ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 
 #ols.mc.nonorm <- as.data.frame(t(replicate(nsim,ols.stats.nonorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
-ols.mc.2 <- as.data.frame(t(replicate(nsim,ols.stats.2(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
+#ols.mc.2 <- as.data.frame(t(replicate(nsim,ols.stats.2(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 
-var(ols.mc.2$Wald.ols.gr)
-var(ols.mc.2$Wald.gr.norm)
+#var(ols.mc.2$Wald.ols.gr)
+#var(ols.mc.2$Wald.gr.norm)
 
 
 #################
@@ -554,11 +554,7 @@ P.ar.corr.fin <- t(diag(n*t)-P.null)%*%P.ar.corr.we%*%(diag(n*t)-P.null)
 Omega.gr.diff <- sapply(Omega.gr.all, "[[", 3)- sapply(Omega.gr.all, "[[", 1)
 
 # my omega's are very close here
-Omega.gr.diff
-Omega.ar.diff-Omega.ar
 
-frth.true-frth.ar
-frth.true-frth.gr
 
 # compute final test statistics
 Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/nrst))-mean.tr.target)
@@ -569,13 +565,10 @@ Wald.ols.tr.mat <- nrst^(1/2)*(t(Y)%*%(P.star)%*%Y/nrst-mean.tr.target)
 Wald.ols.ar.mat <- nrst^(1/2)*t(Y)%*%(P.star-P.ar.corr.fin)%*%Y/nrst
 Wald.ols.gr.mat <- nrst^(1/2)*t(Y)%*%(P.star-P.gr.corr.fin)%*%Y/nrst
 
-Wald.ols.tr-Wald.ols.tr.mat
-Wald.ols.ar-Wald.ols.ar.mat
-Wald.ols.gr-Wald.ols.gr.mat
-
-
-nrst*mean.ar.target-t(Y)%*%P.ar.corr.fin%*%Y
-nrst*mean.gr.target-t(Y)%*%P.gr.corr.fin%*%Y
+dubSumCheck <- 1:dim(frth.indices)[1]
+for(i in 1:dim(frth.indices)[1]){
+  dubSumCheck[i] <- DubSum(n,t,frth.indices[i,1],frth.indices[i,2],frth.indices[i,3],frth.indices[i,4],(P.star-P.ar.corr.fin/(n*t))/nrst)-matDubSum(n,t,frth.indices[i,1],frth.indices[i,2],frth.indices[i,3],frth.indices[i,4],(P.star-P.ar.corr.fin/(n*t))/nrst)
+}
 
 
 tr.var <- nrst*matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
@@ -584,9 +577,9 @@ gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin
 # why is this working here but not at home??
 
 
-#tr.var.og <- nrst*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
-#ar.var.og <- nrst*VarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
-#gr.var.og <- nrst*VarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin/(n))/nrst)
+tr.var.og <- nrst*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
+ar.var.og <- nrst*VarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
+gr.var.og <- nrst*VarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin/(n))/nrst)
 
 # some of the error might be coming from higher moments estimation error?
 #mean(frth.true-frth.ar)
@@ -594,10 +587,9 @@ gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin
 #mean(Omega.true-Omega.ar)
 #mean(Omega.true-Omega.gr)
 
-
-#tr.var-tr.var.og
-#ar.var-ar.var.og
-#gr.var-gr.var.og
+Omega.gr.diff
+Omega.ar.diff-Omega.ar
+Omega.gr.diff-(Omega.ar.diff-Omega.ar)
 
 Omega.ar-Omega.true
 Omega.gr-Omega.true
@@ -607,9 +599,21 @@ frth.gr - frth.true
 frth.ar-frth.gr
 
 
-val <- 1:dim(frth.indices)[1]
-for(i in 1:dim(frth.indices)[1]){
-  val[i] <- DubSum(n,t,frth.indices[i,1],frth.indices[i,2],frth.indices[i,3],frth.indices[i,4],(P.star-P.ar.corr.fin/(n*t))/nrst)-matDubSum(n,t,frth.indices[i,1],frth.indices[i,2],frth.indices[i,3],frth.indices[i,4],(P.star-P.ar.corr.fin/(n*t))/nrst)
-}
-sum(val)
+
+Wald.ols.tr-Wald.ols.tr.mat
+Wald.ols.ar-Wald.ols.ar.mat
+Wald.ols.gr-Wald.ols.gr.mat
+
+
+nrst*mean.ar.target-t(Y)%*%P.ar.corr.fin%*%Y
+nrst*mean.gr.target-t(Y)%*%P.gr.corr.fin%*%Y
+
+
+tr.var-tr.var.og
+ar.var-ar.var.og
+gr.var-gr.var.og
+
+
+
+sum(dubSumCheck)
 
