@@ -404,18 +404,28 @@ That is, for all individual, their individual varying regressors are actually th
 
 Now, sub-sampling without replacement implies that $\hat \zeta$ are iid under assumptions \ref{asmp:uninverstible}.
 
+
 \begin{proposition}\label{prop:subsample}
-Let assumptions \ref{asmp:uninverstible} hold. Define $\zeta_{t} = \{\zeta_{i_{1},i_{2},t}\}_{i=1}^{\lfloor n/2 \rfloor}$ to be a subsample without replacement. Then,
+Let assumptions \ref{asmp:uninverstible} hold. For each $g,t$, pick two individuals without replacement. And define the term 
+\footnotesize
+$$\hat \zeta_{g,i_{1},i_{2},t} = y_{i_{1}gt}-x_{i_{1}t}^{\prime}\hat\beta^{FE}-y_{i_{2}gt}+x_{i_{2}t}^{\prime}\hat\beta^{FE}$$
+\small
+\begin{equation}\frac{1}{2}\left( \sum_{g}\lfloor n_{g}/2 \rfloor\right)^{-1}\sum_{g=1}^{G}\sum_{i_{1}=1}^{\lfloor n_{g}/2 \rfloor}\hat\zeta_{g,i_{1},i_{2},t}\hat \zeta_{g,i_{1},i_{2},s} \to^{p} \sigma_{t,s} \end{equation}
 
-\begin{equation}\left( \lfloor n/2 \rfloor\right)^{-1}\sum_{i=1}^{\lfloor n/2 \rfloor}\hat\zeta_{i_{1},i_{2},t}\hat \zeta_{i_{1},i_{2},s} \to^{p} \sigma_{t,s} \end{equation}
+\begin{align*}\frac{1}{2}\left( \sum_{g}\lfloor n_{g}/2 \rfloor\right)^{-1}\sum_{g=1}^{G}&\sum_{i_{1}=1}^{\lfloor n_{g}/2 \rfloor}\hat\zeta_{i_{1},i_{2},t}\hat \zeta_{i_{1},i_{2},s}\hat\zeta_{i_{1},i_{2},u}\hat \zeta_{i_{1},i_{2},v}  \\
+&\to^{p} 2(\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bZn\ \bXn)+ \sigma_{t,s}\sigma_{u,v} \\
+&\quad\quad\quad+\sigma_{t,u}\sigma_{s,v}+\sigma_{t,v}\sigma_{s,u})\end{align*}
+\normalsize
 
-\begin{equation}\left( \lfloor n/2 \rfloor\right)^{-1}\sum_{i=1}^{\lfloor n/2 \rfloor}\hat\zeta_{i_{1},i_{2},t}\hat \zeta_{i_{1},i_{2},s}\hat\zeta_{i_{1},i_{2},u}\hat \zeta_{i_{1},i_{2},v}  \to^{p} 2(\E(\epsilon_{it}\epsilon_{is}\epsilon_{iu}\epsilon_{iv} \mid \bWn)+ \sigma_{t,s}\sigma_{u,v}+\sigma_{t,u}\sigma_{s,v}+\sigma_{t,v}\sigma_{s,u})\end{equation}
+Moreover, 
 
+\begin{align*}\frac{1}{2}\left( \sum_{g}\lfloor n_{g}/2 \rfloor\right)^{-1}\sum_{g=1}^{G}\sum_{i_{1}=1}^{\lfloor n_{g}/2 \rfloor}\hat\zeta_{g,i_{1},i_{2},t}\hat \zeta_{g,i_{1},i_{2},s} &= \frac{1}{2}\left( \sum_{g}\lfloor n_{g}/2 \rfloor\right)^{-1} \epsilon^{\prime}[I_{ts,\sum_{g}\sum_{n_{g}}}+K_{ts,1}+K_{ts,2}]\epsilon\end{align*}
+
+Where $I_{ts,\sum_{g}\sum_{n_{g}}}$ is a diagonal matrix with 1's corresponding to observations that were picked in a particular sampling process. $K_{ts,1}$ is an upper diagonal matrix with $1$'s corresponding to each first matched pair, and $K_{ts,2}$ is a lower diagonal matrix with $1$'s corresponding to each second matched pair.u
 \end{proposition}
 
-Under Proposition \ref{prop:subsample} we can generate consistent estimators for $\Sigma$ and $\E(\esf \mid \bWn)$
 
-[To Be Added. This requires showing that when I replace all the above with $\hat\ $'s nothing weird happens.]
+Under Proposition \ref{prop:subsample} we can generate consistent estimators for $\Sigma$ and $\E(\esf \mid \bWn)$.
 
 Moreover, since the draws for the grouping is independent, we can draw sequences of independent pairs in order to further refine this estimator. This is similar to a bootstrap, but the initial procedure is done without replacement versus with. For our empirical section, we implement this estimator with $100$ repeated independent pairing sequences.
 
@@ -520,9 +530,10 @@ Let the assumptions hold. Define, $P_{Z_{i},st}^{L} = \hat \phi(L)P_{Z_{i},st} =
 &\quad\quad\quad-4\sum_{s,u,v}\hat\psi_{v-t}\hat\psi_{u-t}\hat\psi_{s-t}P_{Z_{i},ts}^{L}P_{Z_{i},tu}^{L}P_{Z_{i},tv}^{L}+\sum_{s,u,v,w}\hat\psi_{v-t}\hat\psi_{u-t}\hat\psi_{s-t}\hat\psi_{w-t}P_{Z_{i},ts}^{L}P_{Z_{i},tu}^{L}P_{Z_{i},tv}^{L}P_{Z_{i},tw}^{L})
 \end{align*}
 
+Moreover,
+\begin{align*} &(n(T-p))^{-1}\sum_{i}\sum_{t > p}\hat \phi(L)\hat{\epsilon}_{it}\hat \phi(L')\hat{\epsilon}_{it}/\omega_{1} = (n(T-p))^{-1}\epsilon^\prime(I_{n}-P_{\bWn}) I_{nT}(I_{n}-P_{\bWn}) \epsilon/\omega_{1} \end{align*}
+
 With $\hat\psi_{-j} = 0\ \forall\ j > 0$. Under the null, then we can use the residuals from the restricted model $\hat \epsilon_{0,it}$ and $P_{\Cnp\bWnp,ii,st}^{L}-P_{\Cnp\bWnp,ii,st}^{L*}$ replaces $P_{Z_{i},st}^{L}$
-
-
 \end{proposition}
 
 Proposition \ref{prop:2nd} implies that we can construct consistent estimators for $\sigma_{\eta}^{2}$ and $\mu_{\eta,4}$ using the asymptotic expansion around $y_{it}-x_{it}^{\prime}\hat \beta-z_{it}\hat \gamma_{i}-\hat \alpha (y_{i(t-1)}-x_{i(t-1)}^{\prime}\hat \beta-z_{i(t-1)}\hat \gamma_{i})$, in this case the second moment of the underlying $AR(p)$ process. Under both the alternative and null, we know an analytical correction exists. Again, we are careful here to denote that under the null $q$ can be increasing in a way to make the total number of regressors still be non-negligible to the sample size in the limit. Under this framework the correction will still be needed. As noted in \cite{Cal:11}, the null usually has fewer parameters and thus is the preferred method for estimating the sample moments.
@@ -530,10 +541,35 @@ Proposition \ref{prop:2nd} implies that we can construct consistent estimators f
 These estimators both follow standard procedures and arguments in the literature. A main concern is the amount of data required to generate actual convergence. Combining these results motivate a feasible GLS test statistic.
 
 The next section we develop asymptotic theory for the infeasible OLS and GLS estimators. Section \ref{sec:feas} deals with developing assumptions under which the true population moments can be recovered for a feasible implementation of these tests.
-
 \section{A Feasible Joint Hypothesis Test}
 
 We develop two GLS hypothesis tests for when the number of restrictions grows with the sample size. While infeasible these tests motivate separate paths to generate feasible tests. In practice both are very similar to each other, one being a traditional F-test with GLS terms, and the second a centered Wald test. In both cases the arguments are largely identical, and that we can generate pivotal test statistics that converge to a standard Normal distribution. 
+
+\begin{proposition}
+
+Under assumptions... and Proposition ...
+
+\begin{align*}\hat \Sigma_{ar} = \end{align*}
+
+Under assumptions... and Proposition ...
+
+\begin{align*}\hat \Sigma_{gr} = \end{align*}
+\end{proposition}
+
+Under this structure, we can reformulate our test statitics into
+
+$$\hat G_{n,ar,OLS} = \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T}\hat{\epsilon}_{OLS,it,0}^{2}-\hat{\epsilon}_{OLS,it}^{2}]/...$$
+
+$$\hat G_{n,gr,OLS} = \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T}\hat{\epsilon}_{OLS,it,0}^{2}-\hat{\epsilon}_{OLS,it}^{2}]/...$$
+
+Under this transformation these test statistics is now mean zero. This helps generate the following main result.
+
+\begin{theorem}
+Let Assumptions \ref{asmp:independence}-\ref{asmp:moments} hold and $ \E(\bei\bep \mid \bX\ \bZ) = \Sigma$ is known. Then,
+
+\begin{equation}\label{eq:asmpnorm} \frac{\q^{1/2}}{\nu_{n}}\left(\FAn - 1\right) \Rightarrow N(0,1) \end{equation}
+
+\end{theorem}
 
 \begin{theorem}\label{thrm:Fnorm}
 Let Assumptions \ref{asmp:independence}-\ref{asmp:moments} hold and $ \E(\bei\bep \mid \bX\ \bZ) = \Sigma$ is known. Then,
