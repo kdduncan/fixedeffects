@@ -219,11 +219,11 @@ The paper proceeds in the following manner. Section 2 outlines notation and assu
 
 \section{Assumptions \& Notation}
 
-This section describes the estimated equation, what hypothesis researchers are interested in testing, and a baseline set of assumptions required to establish the asymptotic behavior for an \textit{infeasible} generalized least squares F and centered Wald tests. Stacking Equation (\ref{eq:data}) across time periods, each individual's data generating process follows the equation,
+This section describes the estimated equation, what hypothesis researchers are interested in testing, and a baseline set of assumptions required to establish the asymptotic behavior for an \textit{infeasible} generalized least squares F and centered Wald tests. For any $B \times T$ matrix $b$ we define the usual within transformation to be, $\ddot b = (I_{T} -\bZ(\bZp\bZ)^{-1}\bZp)b$, and for any $B \times D$ matrix $A$ with individual terms denoted $A_{t}$, define $P_{A} = A(A'A)^{-1}A'$, such that $P_{A,ts} = A_{t}(A'A)^{-1}A_{s}^{\prime}$ is $1 \times 1$. Stacking Equation (\ref{eq:data}) across time periods, each individual's data generating process follows the equation,
 
-\begin{equation*} \bYi = \bXip\bb+\bZip\g+\bei; i = 1,\dots,n \end{equation*}
+\begin{equation*} \bYi = \bXi\bb+\bZi\g+\bei; i = 1,\dots,n \end{equation*}
 
-where $\bXip$ is a $T \times K$ vector of covariates whose coefficient is shared across all individuals, $\bZip$ is a $T \times L$ vector of covariates whose coefficient varies across individuals. We assume that for each individual's errors process is symmetric, such that $\E(\bei\bep \mid \bX\ \bZ\ \g) = \Omega$ for all individuals. Further stacking individual equations into a sample matrix representation we get,
+where $\bXi$ is a $T \times K$ vector of covariates whose coefficient is shared across all individuals, $\bZi$ is a $T \times L$ vector of covariates whose coefficient varies across individuals. We assume that for each individual's errors process is symmetric, such that $\E(\bei\bep \mid \bX\ \bZ\ \g) = \Omega$ for all individuals. Further stacking individual equations into a sample matrix representation we get,
 
 \begin{equation}\label{eq:stacked} \bYn = \bXn\bb+\bZn\bg+\ben \end{equation}
 
@@ -235,7 +235,7 @@ $$\bZn =  \left[ \begin{array}{cccc}
 \vdots &  & \ddots  & \vdots \\
 \mathbf{0} & \ldots & \ldots & \mathbf{Z}_{n} \end{array} \right]$$
 
-and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$. The natural estimators for $\bb$ and $\bg$ are,
+and $\bg = [\gamma_{1}\ \gamma_{2}\ \dots\ \gamma_{n}]$. The OLS estimators for $\bb$ and $\bg$ are,
 
 
 \begin{align*}
@@ -247,11 +247,11 @@ The joint hypothesis of interest takes the form,
 
 \begin{equation}\label{eq:null}H_{0}:\ \R[\bb\ \bg] = r_{n} \end{equation}
 
-Where $\R$ is a $q_{n} \times (K+nL)$ matrix, and $r_{n}$ is $q_{n} \times 1$. Usually the tests I have in mind take the form 
+Where $\R$ is a $q_{n} \times (K+nL)$ matrix, and $r_{n}$ is $q_{n} \times 1$. Usually the tests impose testing a single linear restriction for each fixed effect estimate in a sample, e.g.
 
-$$\Rn = \left[ \begin{array}{cc} 0_{k,n} & I_{n}\end{array} \right]\quad r_{n} = [0 \dots 0]^{\prime} $$
+$$\Rn = \left[ \begin{array}{cc} 0_{k,n} : & I_{n}\end{array} \right]\quad r_{n} = [0 \dots 0]^{\prime} $$
 
-where $r_{n}$ is a vector of $0$'s. With outside information (r.e. model restrictions, latent panel structure, etc), we can typically make $r_{n}$ non-zero. We are now interested in studying the asymptotic behavior of the following Wald test,
+With outside information (r.e. model restrictions, latent panel structure, etc), we can typically make $r_{n}$ non-zero, or allow for a more general set of linear restrictions imposed by $\Rn$. We are now interested in studying the asymptotic behavior of the following Wald test,
 
 \begin{align}\begin{split}\label{eq:Wols} W_{n,OLS} &= \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T}\hat{\epsilon}_{OLS,it,0}^{2}-\hat{\epsilon}_{OLS,it}^{2}] \end{split}\end{align}
 
@@ -261,7 +261,7 @@ This test is similar to the regular Wald test, using the residual sum of squares
 $\{(\bXi\ \bZi),\ \bei\}$ are iid across $i$. $\E(\bei \mid \bXi\ \bZi\ \g) = 0$. 
 \end{assumption}
 
-The imposed assumptions are standard in the fixed effects literature (see for example \cite{Wol:10} section 11.7.2). This assumption implies independence across individuals along with strict exogeneity of our regressors. This rules out dynamic panel settings. We do not restrict the relationships between $(\bX, \bZ, \g)$, leaving us in a "fixed-effects" or "Correlated Random Coefficients" effects setting. Compared to the later, we are not interested in estimating the population mean coefficients, and instead want to do inference over our in-sample fixed effects coefficients. For any $B \times T$ matrix $b$ we define the usual within transformation to be, $\ddot b = (I_{T} -\bZ(\bZp\bZ)^{-1}\bZp)b$, and for any $B \times D$ matrix $A$ with individual terms denoted $A_{t}$, define $P_{A} = A(A'A)^{-1}A'$, such that $P_{A,ts} = A_{t}(A'A)^{-1}A_{s}^{\prime}$ is $1 \times 1$. We next impose the traditional moment conditions,
+The imposed assumptions are standard in the fixed effects literature (see for example \cite{Wol:10} section 11.7.2). This assumption implies independence across individuals along with strict exogeneity of our regressors. This rules out dynamic panel settings. We do not restrict the relationships between $(\bX, \bZ, \g)$, leaving us in a "fixed-effects" or "Correlated Random Coefficients" effects setting. Compared to the later, we are not interested in estimating the population mean coefficients, and instead want to do inference over our in-sample fixed effects coefficients. We next impose the traditional moment conditions,
 
 \begin{assumption}\label{asmp:moments}
 $\rank(\sum_{t=1}^{T}\E[\dx\dxp]) = \rank(\E[\dXip\dXi]) = K,\quad \rank(\bZp\bZ) = L$ with probability $1$ and there exists a $\Delta$ such that $\E[\xh^{4}] \leq \Delta < \infty$, and $z_{ith}^{4} \leq \Delta < \infty$ with probability 1. $\E(|\e|^{4+r}) < \infty$ 
@@ -290,24 +290,23 @@ $$\hat{\bYn} - \bYn = \hat{\dYn} - \ddot{\bYn} = (1-\mathbf{P}_{\dXn})\dben = \m
 Using the above Lemma, we can also express the statistics (\ref{eq:Wols}) as the difference in the residual sum of squares, which generates quadratic forms,
 
 \begin{align*} W_{n,OLS} &= \frac{1}{\q}(\R[\bb\ \bg] - r_{n} )^{\prime}(\bWnp\hat \Sigma^{-1} \bWn)(\R[\bb\ \bg] - r_{n} ) \\  \\
-&=^{H_{0}} \frac{1}{\q}\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben \\
-&= \frac{1}{\q}\benp(P.null-P.alt)\ben \end{align*}
+&=^{H_{0}} \frac{1}{\q}\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben \end{align*}
 
 Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally proofs of this quadratic term converges to a $\chi_{K}^{2}$ distribution have used the fact that, $\sqrt{n}R(\hat \theta-\theta) \to^{d} N(0,R(Q^{-1})R^{\prime})$ for some positive definite $Q$. Under this setup, the sum of squares of independent standard Normal variables is distributed as $\chi_{K}^{2}$. Under my asymptotic framework only a share of the variables converge to a standard normal distribution, and remaining terms contain persistent squared estimation error. The main driver of our results is letting $\q \to \infty$ as $n$ increases. Imposing a growing joint hypothesis under the null acts as a central limit theorem. Thus the test statistics can be shown to converges to a Normal distribution under some regularity conditions. Finding a limiting distribution requires us to first understand the mean and norm of these quadratic terms.
 
-\begin{lemma}\label{prop:mean} Under Assumptions \ref{asmp:independence}-\ref{asmp:var} are met.  Then, for a balanced panel with $n$ individuals observed $T$ time periods,
+\begin{lemma}\label{prop:mean} Under Assumptions \ref{asmp:independence}-\ref{asmp:var} are met. Define, $P_{n}^{*} = \bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp$. Then, for a balanced panel with $n$ individuals observed $T$ time periods,
 
 \begin{align*}
-\E(W_{n,OLS} \mid \bXn\ \bZn) &= \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{\bWn,its}}{\q}\\
-&= tr(\E(\Sigma P_{\bWn}))
+\E(W_{n,OLS} \mid \bXn\ \bZn) &= \sum_{t,s}\sigma_{t,s}\frac{\sum_{i}P_{n,its}^{*}}{\q}\\
+&= tr(\E(\Sigma P_{n}^{*}))
 \end{align*}
 
 
 \begin{align*}
-\Var(W_{n,OLS} \mid \bXn\ \bZn) &= \q^{-2}\sum_{tsuv}\mu_{tsuv}\sum_{i}P_{\bWnp,ii,ts}P_{\bWnp,ii,uv} \\
-&\quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{ts}\sigma_{uv}\sum_{i,j \neq i}P_{\bWnp,ii,ts}P_{\bWnp,jj,uv} \\
-& \quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{tu}\sigma_{sv}\sum_{i,j \neq i}P_{\bWnp,ij,ts}P_{\bWnp,ij,uv} \\
-&  \quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{tv}\sigma_{su}\sum_{i,j \neq i}P_{\bWnp,ij,ts}P_{\bWnp,ji,uv}\\
+\Var(W_{n,OLS} \mid \bXn\ \bZn) &= \q^{-2}\sum_{tsuv}\mu_{tsuv}\sum_{i}P_{n,ii,ts}^{*}P_{n,ii,uv}^{*} \\
+&\quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{ts}\sigma_{uv}\sum_{i,j \neq i}P_{n,ii,ts}^{*}P_{n,jj,uv}^{*} \\
+& \quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{tu}\sigma_{sv}\sum_{i,j \neq i}P_{n,ij,ts}^{*}P_{n,ij,uv}^{*} \\
+&  \quad\quad\quad+\q^{-2}\sum_{tsuv}\sigma_{tv}\sigma_{su}\sum_{i,j \neq i}P_{n,ij,ts}^{*}P_{n,ji,uv}^{*}
 \end{align*}
 \end{lemma}
 
