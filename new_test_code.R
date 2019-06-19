@@ -297,6 +297,7 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
 
   MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
 
+  
   P.ar.corr.we <- matrix(0,nrow=n*t,ncol=n*t)
   P.gr.corr.we <-  matrix(0,nrow=n*t,ncol=n*t)
   for(i in 1:dim(snd.index)[1]){
@@ -306,9 +307,9 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
     tmp.ind.2 <- seq(snd.index[i,2],n*t,by=t)
     tmp.sum <- sum(P.star[cbind(tmp.ind.1,tmp.ind.2)])
     
-    P.ar.corr.we <-  P.ar.corr.we + (diag(n*t)*(1-ar^2))*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])*tmp.sum
+    P.ar.corr.we <-  P.ar.corr.we + (1/(n*t))*(diag(n*t)*(1-ar^2))*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])*tmp.sum
     
-    P.gr.corr.we <- P.gr.corr.we+Omega.gr.all[[i]]$P*tmp.sum
+    P.gr.corr.we <- P.gr.corr.we+(1/n)*Omega.gr.all[[i]]$P*tmp.sum
   }
   P.gr.corr.we <- P.gr.corr.we
   P.gr.corr.fin <- t(diag(n*t)-P.null)%*%P.gr.corr.we%*%(diag(n*t)-P.null)
@@ -316,22 +317,21 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   P.ar.corr.we <- P.ar.corr.we
   P.ar.corr.fin <- t(diag(n*t)-P.null)%*%P.ar.corr.we%*%(diag(n*t)-P.null)
   
-  # compute final test statistics
-  Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/mean.tr.target-1)
-  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/mean.ar.target-1)
-  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null) - crossprod(ols.alt))/nrst))/mean.gr.target-1)
+  Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst*mean.tr.target)))-1)
+  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst*mean.ar.target)))-1)
+  Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst*mean.gr.target)))-1)
   
-  Wald.ols.tr.mat <- nrst^(1/2)*((t(Y)%*%(P.star)%*%Y/nrst-mean.tr.target)-1)
-  Wald.ols.ar.mat <- nrst^(1/2)*(t(Y)%*%(P.star/(P.ar.corr.fin/(n*t)))%*%Y/nrst-1)
-  Wald.ols.gr.mat <- nrst^(1/2)*(t(Y)%*%(P.star/(P.gr.corr.fin/(n)))%*%Y/nrst-1)
+  Wald.ols.tr.mat <- nrst^(1/2)*(t(Y)%*%(P.star)%*%Y/(nrst*mean.tr.target)-1)
+  Wald.ols.ar.mat <- nrst^(1/2)*(t(Y)%*%P.star%*%Y/(nrst*t(Y)%*%(P.ar.corr.fin/nrst)%*%Y)-1)
+  Wald.ols.gr.mat <- nrst^(1/2)*(t(Y)%*%P.star%*%Y/(nrst*t(Y)%*%(P.gr.corr.fin/nrst)%*%Y)-1)
   
   #Wald.ols.tr-Wald.ols.tr.mat
   #Wald.ols.ar-Wald.ols.ar.mat
   #Wald.ols.gr-Wald.ols.gr.mat
   
-  tr.var <- n*matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star)
-  ar.var <- n*matVarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t)))
-  gr.var <- n*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin/n))
+  tr.var <- nrst*matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star)/(nrst*mean.tr.target)^2
+  ar.var <- nrst*matVarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin))/(nrst*mean.ar.target)^2
+  gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin))/(nrst*mean.gr.target)^2
   
   #tr.var.og <- n*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star)
   #ar.var.og <- n*VarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t)))
@@ -345,7 +345,9 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   Wald.ar.norm <- 1/ar.var^(1/2)*Wald.ols.ar
   Wald.gr.norm <- 1/gr.var^(1/2)*Wald.ols.gr
   
-  return(c("Wald.ols.tr" = Wald.ols.tr,"Wald.ols.ar" = Wald.ols.ar,"Wald.ols.gr" = Wald.ols.gr,
+  return(c("Wald.ols.tr" = Wald.ols.tr, "wald.tr.mat" = Wald.ols.tr.mat,
+            "Wald.ols.ar" = Wald.ols.ar,"wald.ar.mat" = Wald.ols.ar.mat,
+           "Wald.ols.gr" = Wald.ols.gr,"wald.gr.mat" = Wald.ols.gr.mat,
            "Wald.tr.norm" = Wald.tr.norm,"Wald.ar.norm" = Wald.ar.norm,"Wald.gr.norm" = Wald.gr.norm))
   
 }
@@ -436,7 +438,7 @@ ols.stats.2 <-function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
 
 nsim <- 500
 
-n <- 250
+n <- 200
 t <- 3
 a <- 0.5
 #re <- rnorm
@@ -452,6 +454,18 @@ P.star <- P.alt-P.null
 #P.star - P.star.star
 
 ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
+
+var(ols.mc$Wald.ols.tr)
+var(ols.mc$wald.tr.mat)
+var(ols.mc$Wald.tr.norm)
+
+var(ols.mc$Wald.ols.ar)
+var(ols.mc$wald.ar.mat)
+var(ols.mc$Wald.ar.norm)
+
+var(ols.mc$Wald.ols.gr)
+var(ols.mc$wald.gr.mat)
+var(ols.mc$Wald.gr.norm)
 
 #ols.mc.nonorm <- as.data.frame(t(replicate(nsim,ols.stats.nonorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 #ols.mc.2 <- as.data.frame(t(replicate(nsim,ols.stats.2(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
@@ -557,14 +571,35 @@ Omega.gr.diff <- sapply(Omega.gr.all, "[[", 3)- sapply(Omega.gr.all, "[[", 1)
 
 
 # compute final test statistics
-Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/nrst))-mean.tr.target)
-Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/nrst))-mean.ar.target)
-Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/nrst))-mean.gr.target)
 
-Wald.ols.tr.mat <- nrst^(1/2)*(t(Y)%*%(P.star)%*%Y/nrst-mean.tr.target)
-Wald.ols.ar.mat <- nrst^(1/2)*t(Y)%*%(P.star-P.ar.corr.fin)%*%Y/nrst
-Wald.ols.gr.mat <- nrst^(1/2)*t(Y)%*%(P.star-P.gr.corr.fin)%*%Y/nrst
+Wald.ols.tr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst*mean.tr.target)))-1)
+Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst*mean.ar.target)))-1)
+Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst*mean.gr.target)))-1)
 
+Wald.ols.tr.mat <- nrst^(1/2)*(t(Y)%*%(P.star)%*%Y/(nrst*mean.tr.target)-1)
+Wald.ols.ar.mat <- nrst^(1/2)*(t(Y)%*%P.star%*%Y/(nrst*t(Y)%*%(P.ar.corr.fin/nrst)%*%Y)-1)
+Wald.ols.gr.mat <- nrst^(1/2)*(t(Y)%*%P.star%*%Y/(nrst*t(Y)%*%(P.gr.corr.fin/nrst)%*%Y)-1)
+
+Wald.ols.tr-Wald.ols.tr.mat
+Wald.ols.ar-Wald.ols.ar.mat
+Wald.ols.gr-Wald.ols.gr.mat
+
+tr.var <- nrst*matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star)/(nrst*mean.tr.target)^2
+ar.var <- nrst*matVarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin))/(nrst*mean.ar.target)^2
+gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin))/(nrst*mean.gr.target)^2
+
+tr.var
+var(ols.mc$Wald.ols.tr)
+
+ar.var
+var(ols.mc$Wald.ols.ar)
+
+gr.var
+var(ols.mc$Wald.ols.gr)
+
+
+var(ols.mc$Wald.ols.ar)
+var(ols.mc$Wald.ols.gr)
 dubSumCheck <- 1:dim(frth.indices)[1]
 for(i in 1:dim(frth.indices)[1]){
   dubSumCheck[i] <- DubSum(n,t,frth.indices[i,1],frth.indices[i,2],frth.indices[i,3],frth.indices[i,4],(P.star-P.ar.corr.fin/(n*t))/nrst)-matDubSum(n,t,frth.indices[i,1],frth.indices[i,2],frth.indices[i,3],frth.indices[i,4],(P.star-P.ar.corr.fin/(n*t))/nrst)
@@ -577,7 +612,7 @@ gr.var <- nrst*matVarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin
 # why is this working here but not at home??
 
 
-tr.var.og <- nrst*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)
+tr.var.og <- nrst*VarEst(n,t,frth.indices,frth.true,Omega.true,P.star)
 ar.var.og <- nrst*VarEst(n,t,frth.indices,frth.ar,Omega.ar,(P.star-P.ar.corr.fin/(n*t))/nrst)
 gr.var.og <- nrst*VarEst(n,t,frth.indices,frth.gr,Omega.gr,(P.star-P.gr.corr.fin/(n))/nrst)
 
