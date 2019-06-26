@@ -345,7 +345,8 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   Wald.ar.norm <- 1/ar.var^(1/2)*Wald.ols.ar
   Wald.gr.norm <- 1/gr.var^(1/2)*Wald.ols.gr
   
-  return(c("Wald.ols.tr" = Wald.ols.tr, "wald.tr.mat" = Wald.ols.tr.mat,
+  return(c("sigma.err" = sigma.true-sigma.est.null,"mu.err" = mu.true-mu.est.null, 
+            "Wald.ols.tr" = Wald.ols.tr, "wald.tr.mat" = Wald.ols.tr.mat,
             "Wald.ols.ar" = Wald.ols.ar,"wald.ar.mat" = Wald.ols.ar.mat,
            "Wald.ols.gr" = Wald.ols.gr,"wald.gr.mat" = Wald.ols.gr.mat,
            "Wald.tr.norm" = Wald.tr.norm,"Wald.ar.norm" = Wald.ar.norm,"Wald.gr.norm" = Wald.gr.norm))
@@ -438,7 +439,7 @@ ols.stats.2 <-function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
 
 nsim <- 500
 
-n <- 200
+n <- 1000
 t <- 3
 a <- 0.5
 #re <- rnorm
@@ -455,6 +456,7 @@ P.star <- P.alt-P.null
 
 ols.mc <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 
+colMeans(ols.mc)
 var(ols.mc$Wald.ols.tr)
 var(ols.mc$wald.tr.mat)
 var(ols.mc$Wald.tr.norm)
