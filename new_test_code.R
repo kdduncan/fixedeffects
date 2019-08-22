@@ -185,8 +185,7 @@ VarEst <- function(n,t,frth.indices,frth.true,Omega.true,P.star){
     seq4 <- seq(w,n*t,by = t)
     
     
-    mu.lead <- 
-      [i]*sum(P.star[cbind(seq1,seq2)]*P.star[cbind(seq3,seq4)])
+    mu.lead <- frth.true[i]*sum(P.star[cbind(seq1,seq2)]*P.star[cbind(seq3,seq4)])
     sigma.suvw.lead <- Omega.mat[s,u]*Omega.mat[v,w]*sum(P.star[cbind(seq1,seq2)]*P.star[cbind(seq3,seq4)])
     sigma.svuw.lead <- Omega.mat[s,v]*Omega.mat[w,u]*sum(P.star[cbind(seq1,seq3)]*P.star[cbind(seq2,seq4)])
     sigma.swuv.lead <- Omega.mat[s,w]*Omega.mat[u,v]*sum(P.star[cbind(seq1,seq4)]*P.star[cbind(seq2,seq3)])
@@ -274,6 +273,8 @@ matVarEstexact <- function(Y,n,t,frth.indices,frth.true,Omega.true,P.star){
     sigma.suvw.fa <- sigma.suvw.fa + Omega.mat[s,u]*Omega.mat[v,w]*(sum(apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[1]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[2]-1)+w]})))
     sigma.svuw.fa <- sigma.svuw.fa + Omega.mat[s,v]*Omega.mat[u,w]*(sum(apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[1]-1)+v,t*(x[2]-1)+w]})))
     sigma.swuv.fa <- sigma.swuv.fa + Omega.mat[s,w]*Omega.mat[u,v]*(sum(apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[1]-1)+w]})))
+    
+    mu.exact <- mu.exact+sum(Y[t*(ind1-1)+s]*Y[t*(ind1-1)+u]*Y[t*(ind1-1)+v]*Y[t*(ind1-1)+w]*P.star[t*(ind1-1)+s,t*(ind1-1)+u]*P.star[t*(ind1-1)+v,t*(ind1-1)+w])
     
     # Now want to check this matrix version against the true double sums (even these are off)
     for(i in 1:n){
@@ -370,6 +371,8 @@ matVarEst <- function(n,t,frth.indices,frth.true,Omega.true,P.star){
   sigma.svuw.fa <- 0
   sigma.swuv.fa <- 0
   
+  
+  
   for(k in 1:dim(frth.indices)[1]){
 
     s <-frth.indices[k,1]
@@ -381,9 +384,8 @@ matVarEst <- function(n,t,frth.indices,frth.true,Omega.true,P.star){
     ind2 <- seq(1,n,by = 1)
     
     ind <- expand(data.frame(ind1,ind2), ind1,ind2)
-    ind <- ind[ind$ind1 != ind$ind2,]
     
-    mu.fast <- mu.fast + frth.true[k]*(sum(P.star[t*(ind1-1)+s,t*(ind1-1)+u]*P.star[t*(ind1-1)+v,t*(ind1-1)+w]))
+    mu.fast <- mu.fast + (frth.true[k]-Omega.mat[s,u]*Omega.mat[v,w]-Omega.mat[s,v]*Omega.mat[u,w]-Omega.mat[s,w]*Omega.mat[u,v])*(sum(P.star[t*(ind1-1)+s,t*(ind1-1)+u]*P.star[t*(ind1-1)+v,t*(ind1-1)+w]))
 
     sigma.suvw.fa <-sigma.suvw.fa + Omega.mat[s,u]*Omega.mat[v,w]*(sum(apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[1]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[2]-1)+w]})))
     sigma.svuw.fa <-sigma.svuw.fa + Omega.mat[s,v]*Omega.mat[u,w]*(sum(apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[1]-1)+v,t*(x[2]-1)+w]})))
@@ -396,7 +398,32 @@ matVarEst <- function(n,t,frth.indices,frth.true,Omega.true,P.star){
   sum.fast
 }
 
-
+FastVarHomo <- function(t,mu,sig,P.star){
+  
+  ind1 <- seq(1,n,by = 1)
+  ind2 <- seq(1,n,by = 1)
+  
+  ind <- expand(data.frame(ind1,ind2), ind1,ind2)
+  
+  mu.1 <- 0
+  sig.1 <- 0
+  sig.2 <- 0
+  
+  for(s in 1:t){
+    tmp.mu <- (mu-3*sig^4)*(sum(P.star[t*(ind1-1)+s,t*(ind1-1)+s]*P.star[t*(ind1-1)+s,t*(ind1-1)+s]))
+    
+    mu.1 <- mu.1+tmp.mu
+    for(u in 1:t){
+      tmp.sig.1 <- sig^4*(sum(apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[1]-1)+s]*P.star[t*(x[2]-1)+u,t*(x[2]-1)+u]})))
+      tmp.sig.2 <- 2*sig^4*(sum(apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]})))
+      
+      sig.1 <- sig.1+tmp.sig.1
+      sig.2 <- sig.2+tmp.sig.2
+    }
+  }
+  
+  return(list("whole" = mu.1+sig.1+sig.2, "mu" = mu.1,"sig.1" = sig.1,"sig.2" = sig.2))
+}
 
 ## General Test Case
 
@@ -546,7 +573,6 @@ ols.stats <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   
 }
 
-
 ols.noNorm <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   ar <- NA
   
@@ -571,8 +597,8 @@ ols.noNorm <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   #sigma.est.correction <- SecondErrEstimation(arP,omega[1])
   #mu.est.correction <- FourthErrEstimation(arP,sigma.est.correction,omega[1],omega[2],omega[3])
   
-  sigma.est.null <- mean(ols.null^2)*(1-ar^2)
-  mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
+  sigma.est.null <- (n*t)/(n*t-1)*mean(ols.null^2)*(1-ar^2)
+  mu.est.null <- (n*t)/(n*t-3)*Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
   
   
   
@@ -624,13 +650,11 @@ ols.noNorm <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   
 }
 
-nsim <- 1000
+nsim <- 200
 
-n <- 250
+n <- 400
 t <- 3
 a <- 0
-#re <- re2
-#re <- function(n){rt(n,8)}
 re <- rnorm
 
 W.alt <- diag(n) %x% rep.int(1,t)
@@ -638,6 +662,7 @@ W.null <- matrix(1,nrow = n*t, ncol = 1)
 P.alt <- P(W.alt)
 P.null <- P(W.null)
 P.star <- P.alt-P.null
+
 start_time <- Sys.time()
 ols.mc <- as.data.frame(t(replicate(nsim,ols.noNorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 end_time <- Sys.time()
@@ -649,9 +674,98 @@ var(ols.mc$Wald.ols.tr)
 var(ols.mc$Wald.ols.ar)
 var(ols.mc$Wald.ols.gr)
 
-#var(ols.mc$Wald.tr.norm)
-#var(ols.mc$Wald.ar.norm)
-#var(ols.mc$Wald.gr.norm)
+Var.tr <- c(1:nsim)
+Var.ar <- c(1:nsim)
+Var.gr <- c(1:nsim)
+
+for(k in 1:nsim){
+  
+  ar <- NA
+  
+  while(is.na(ar)){
+    Y <- dataGen(n,t,a,re)[,1]
+    ar <- a.est(Y,t,W.null,W.alt)
+  }
+  
+  # calculate test statistics
+  
+  
+  # estimate null and alt equations for OLS
+  ols.alt <- Y - crossprod(P.alt,Y)
+  ols.null <- Y - crossprod(P.null, Y)
+  
+  nobs <- n*t
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  
+  snd.index <- expand.grid(c(1:t),c(1:t))
+  
+  sigma.true <- 1
+  MA.true <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+  Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA.true)})
+  
+  Omega.gr.all <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
+  
+  frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+  
+  mu.true <- 3
+  frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+  
+  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
+  
+  P.ar.we <- matrix(0,nrow=n*t,ncol=n*t)
+  
+  P.ar.corr.we <- matrix(0,nrow=n*t,ncol=n*t)
+  P.gr.corr.we <-  matrix(0,nrow=n*t,ncol=n*t)
+  
+  
+  for(i in 1:dim(snd.index)[1]){
+    
+    diff <- abs(snd.index[i,1]-snd.index[i,2])
+    
+    tmp.ind.1 <- seq(snd.index[i,1],n*t,by=t)
+    tmp.ind.2 <- seq(snd.index[i,2],n*t,by=t)
+    tmp.sum <- sum(P.star[cbind(tmp.ind.1,tmp.ind.2)])
+    
+    tmp.ar.mat <- matrix(0,nrow = n*t,ncol = n*t)
+    seq.1 <- seq(snd.index[i,1],n*t,by = t)
+    seq.2 <- seq(snd.index[i,2],n*t,by = t)
+    tmp.ar.mat[cbind(seq.1,seq.2)] <- (1/(n*t))*(1-a^2)*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])
+    
+    P.ar.we <- P.ar.we + tmp.ar.mat
+    
+    P.ar.corr.we <-  P.ar.corr.we + (1/(n*t))*(diag(n*t)*(1-ar^2))*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])*tmp.sum
+    P.gr.corr.we <- P.gr.corr.we+(1/n)*Omega.gr.all[[i]]$P*tmp.sum
+    
+  }
+  
+  P.gr.corr.we <- P.gr.corr.we
+  P.gr.corr.fin <- t(diag(n*t)-P.null)%*%P.gr.corr.we%*%(diag(n*t)-P.null)
+  P.ar.corr.we <- P.ar.corr.we
+  P.ar.corr.fin <- t(diag(n*t)-P.null)%*%P.ar.corr.we%*%(diag(n*t)-P.null)
+  
+  
+  ExactVar.Homo.tr <- FastVarHomo(t,3,1,P.star/nrst)
+  ExactVar.Homo.ar <- FastVarHomo(t,3,1,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst))
+  ExactVar.Homo.gr <- FastVarHomo(t,3,1,((P.star-P.gr.corr.fin)/nrst))
+  
+  Var.tr[k] <- nrst*(as.numeric(ExactVar.Homo.tr[1])-mean.tr.target^2)
+  Var.ar[k] <- nrst*(as.numeric(ExactVar.Homo.ar[1]))
+  Var.gr[k] <- nrst*(as.numeric(ExactVar.Homo.gr[1]))
+}
+
+Omega.tr.mat <- matrix(Omega.true,nrow=t,ncol=t)
+
+
+Sigma.tr <-  diag(n)%x% Omega.tr.mat
+mean.tr.target <- sum(diag(Sigma.tr%*%(P.star)/nrst))
+
+var(ols.mc$Wald.ols.tr)-nrst*(as.numeric(ExactVar.Homo.tr[1])-mean.tr.target^2)
+var(ols.mc$Wald.ols.ar)-nrst*(as.numeric(ExactVar.Homo.ar[1]))
+var(ols.mc$Wald.ols.gr)-nrst*(as.numeric(ExactVar.Homo.gr[1]))
+
+
+
 
 #####
 ar <- NA
@@ -662,60 +776,59 @@ while(is.na(ar)){
 }
 
 # calculate test statistics
-nobs <- length(Y)
-nreg <- ncol(W.alt)
-nrst <- nreg - ncol(W.null)
+
 
 # estimate null and alt equations for OLS
 ols.alt <- Y - crossprod(P.alt,Y)
 ols.null <- Y - crossprod(P.null, Y)
 
-sigma.est.null <- mean(ols.null^2)*(1-ar^2)
-mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
+sigma.est.null <- (n*t)/(n*t-1)*mean(ols.null^2)*(1-ar^2)
+mu.est.null <- (n*t)/(n*t-3)*Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
 
 
 # Estimate Second Moments
 snd.index <- expand.grid(c(1:t),c(1:t))
 
-sigma.true <- mean(re(1000000)^2)
+sigma.true <- 1
 MA.true <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
 Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA.true)})
 
 # second moment ar
-Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+#Omega.ar <- sigma.est.null*array(VarCov(t,ar))
 
 # second moments group
 Omega.gr.all <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
-Omega.gr <- sapply(Omega.gr.all, "[[", 1)
+#Omega.gr <- sapply(Omega.gr.all, "[[", 1)
 
 # calculate fourth moments
 frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
 
-mu.true <- mean(re(1000000)^4)
+mu.true <- 3
 frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
 
 # Fourth moments ar
-frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
+#frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
 
 # fourth moments group
-frth.gr <- rowMeans(replicate(1,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
+#frth.gr <- rowMeans(replicate(1,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
 
-Omega.tr.mat <- matrix(Omega.true,nrow=t,ncol=t)
-Omega.ar.mat <- matrix(Omega.ar,nrow=t,ncol=t)
-Omega.gr.mat <- matrix(Omega.gr,nrow=t,ncol=t)
+#Omega.tr.mat <- matrix(Omega.true,nrow=t,ncol=t)
+#Omega.ar.mat <- matrix(Omega.ar,nrow=t,ncol=t)
+#Omega.gr.mat <- matrix(Omega.gr,nrow=t,ncol=t)
 
-Sigma.tr <-  diag(n)%x% Omega.tr.mat
-Sigma.ar <-  diag(n)%x% Omega.ar.mat
-Sigma.gr <-  diag(n)%x% Omega.gr.mat
+#Sigma.tr <-  diag(n)%x% Omega.tr.mat
+#Sigma.ar <-  diag(n)%x% Omega.ar.mat
+#Sigma.gr <-  diag(n)%x% Omega.gr.mat
 
-mean.tr.target <- sum(diag(Sigma.tr%*%(P.star)/nrst))
-mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
-mean.gr.target <- sum(diag(Sigma.gr%*%(P.star)/nrst))
+#mean.tr.target <- sum(diag(Sigma.tr%*%(P.star)/nrst))
+#mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
+#mean.gr.target <- sum(diag(Sigma.gr%*%(P.star)/nrst))
 
 MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
 
 P.ar.we <- matrix(0,nrow=n*t,ncol=n*t)
 
+P.ar.corr.we <- matrix(0,nrow=n*t,ncol=n*t)
 P.gr.corr.we <-  matrix(0,nrow=n*t,ncol=n*t)
 
 
@@ -730,30 +843,47 @@ for(i in 1:dim(snd.index)[1]){
   tmp.ar.mat <- matrix(0,nrow = n*t,ncol = n*t)
   seq.1 <- seq(snd.index[i,1],n*t,by = t)
   seq.2 <- seq(snd.index[i,2],n*t,by = t)
-  tmp.ar.mat[cbind(seq.1,seq.2)] <- (1/(n*t))*(1-ar^2)*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])
-  
+  tmp.ar.mat[cbind(seq.1,seq.2)] <- (1/(n*t))*(1-a^2)*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])
+
   P.ar.we <- P.ar.we + tmp.ar.mat
   
+  P.ar.corr.we <-  P.ar.corr.we + (1/(n*t))*(diag(n*t)*(1-a^2))*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])*tmp.sum
   P.gr.corr.we <- P.gr.corr.we+(1/n)*Omega.gr.all[[i]]$P*tmp.sum
   
 }
 
 P.gr.corr.we <- P.gr.corr.we
 P.gr.corr.fin <- t(diag(n*t)-P.null)%*%P.gr.corr.we%*%(diag(n*t)-P.null)
+P.ar.corr.we <- P.ar.corr.we
+P.ar.corr.fin <- t(diag(n*t)-P.null)%*%P.ar.corr.we%*%(diag(n*t)-P.null)
 
 
 Wald.ols.tr.mat <- nrst^(1/2)*(t(Y)%*%(P.star/nrst)%*%Y-mean.tr.target)
 Wald.ols.ar.mat <- nrst^(1/2)*(t(Y)%*%((P.star/nrst)-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))/nrst)%*%(diag(n*t)-P.null))%*%Y)
+Wald.ols.ar.mat.2 <- nrst^(1/2)*(t(Y)%*%((P.star-P.ar.corr.fin)/nrst)%*%Y)
 Wald.ols.gr.mat <- nrst^(1/2)*(t(Y)%*%((P.star-P.gr.corr.fin)/nrst)%*%Y)
 
+Wald.ols.raw <- t(Y)%*%(P.star/nrst)%*%Y
+Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst))-mean.ar.target))
+Wald.ols.gr <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst))-mean.gr.target))
+#drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst))-Wald.ols.raw
+# correct
 
-ExactVar.tr <- nrst*(matVarEstexact(Y,n,t,frth.indices,frth.true,Omega.true,P.star/nrst))
-ExactVar.ar <- nrst*matVarEstexact(Y,n,t,frth.indices,frth.true,Omega.true,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst))
-ExactVar.gr <- nrst*matVarEstexact(Y,n,t,frth.indices,frth.true,Omega.true,((P.star-P.gr.corr.fin)/nrst))
+mean.ar.target-t(Y)%*%((P.ar.corr.fin)/nrst)%*%Y
+# off
 
-TmpVar.tr <- nrst*(matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-mean.tr.target^2)
-TmpVar.ar <- nrst*(matVarEst(n,t,frth.indices,frth.true,Omega.true,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst)))
-TmpVar.gr <- nrst*(matVarEst(n,t,frth.indices,frth.true,Omega.true,((P.star-P.gr.corr.fin)/nrst)))
+#mean.gr.target-t(Y)%*%((P.gr.corr.fin)/nrst)%*%Y
+# correct
+mean.ar.target-t(Y)%*%((P.ar.corr.fin)/nrst)%*%Y
+
+
+ExactVar.tr <- (matVarEstexact(Y,n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1^2)
+ExactVar.ar <- matVarEstexact(Y,n,t,frth.indices,frth.true,Omega.true,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst))
+ExactVar.gr <- matVarEstexact(Y,n,t,frth.indices,frth.true,Omega.true,((P.star-P.gr.corr.fin)/nrst))
+
+TmpVar.tr <- (matVarEst(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1^2)
+TmpVar.ar <- (matVarEst(n,t,frth.indices,frth.true,Omega.true,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst)))
+TmpVar.gr <- (matVarEst(n,t,frth.indices,frth.true,Omega.true,((P.star-P.gr.corr.fin)/nrst)))
 
 ExactVar.tr[3]-TmpVar.tr
 ExactVar.ar[3]-TmpVar.ar
@@ -763,15 +893,18 @@ var(ols.mc$Wald.ols.tr)-TmpVar.tr
 var(ols.mc$Wald.ols.ar)-TmpVar.ar
 var(ols.mc$Wald.ols.gr)-TmpVar.gr
 
-var(ols.mc$Wald.ols.tr)-ExactVar.tr[3]
-var(ols.mc$Wald.ols.ar)-ExactVar.ar[3]
-var(ols.mc$Wald.ols.gr)-ExactVar.gr[3]
+var(ols.mc$Wald.ols.tr)-nrst*ExactVar.tr[3]
+var(ols.mc$Wald.ols.ar)-nrst*ExactVar.ar[3]
+var(ols.mc$Wald.ols.gr)-nrst*ExactVar.gr[3]
 
 (Wald.ols.tr.mat)^2-ExactVar.tr[1]
 (Wald.ols.ar.mat)^2-ExactVar.ar[1]
 (Wald.ols.gr.mat)^2-ExactVar.gr[1]
 
+
 # mu.fa ~ (n-1)/(n*t)*(mu.true+3*sigma.true^2*(t-1))
 # sigma.suvw.fa ~ sigma.true^4*(n-1)^2/n < ExactVar.tr[10]
 # sigma.svuw.fa ~ sigma.true^4/n < ExactVar.tr[11]
 test.var <- (n-1)/(n*t)*(mu.true+3*sigma.true^2*(t-1))+sigma.true^4*(n-1)^2/n+2*sigma.true^4/n
+sum(P.star)
+sum(P.star^2)
