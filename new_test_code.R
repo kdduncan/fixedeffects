@@ -706,6 +706,14 @@ for(k in 1:nsim){
   
   Omega.gr.all <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
   
+  Omega.tr.mat <- matrix(Omega.true,nrow=t,ncol=t)
+  
+  Sigma.tr <-  diag(n)%x% Omega.tr.mat
+  #Sigma.ar <-  diag(n)%x% Omega.ar.mat
+  #Sigma.gr <-  diag(n)%x% Omega.gr.mat
+  
+  mean.tr.target <- sum(diag(Sigma.tr%*%(P.star)/nrst))
+  
   frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
   
   mu.true <- 3
@@ -746,12 +754,12 @@ for(k in 1:nsim){
   
   
   ExactVar.Homo.tr <- FastVarHomo(t,3,1,P.star/nrst)
-  ExactVar.Homo.ar <- FastVarHomo(t,3,1,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst))
-  ExactVar.Homo.gr <- FastVarHomo(t,3,1,((P.star-P.gr.corr.fin)/nrst))
+  ExactVar.Homo.ar <- FastVarHomo(t,3,1,(nrst^(1/2)*(P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst))
+  ExactVar.Homo.gr <- FastVarHomo(t,3,1,(nrst^(1/2)*(P.star-P.gr.corr.fin)/nrst))
   
   Var.tr[k] <- nrst*(as.numeric(ExactVar.Homo.tr[1])-mean.tr.target^2)
-  Var.ar[k] <- nrst*(as.numeric(ExactVar.Homo.ar[1]))
-  Var.gr[k] <- nrst*(as.numeric(ExactVar.Homo.gr[1]))
+  Var.ar[k] <- (as.numeric(ExactVar.Homo.ar[1]))
+  Var.gr[k] <- (as.numeric(ExactVar.Homo.gr[1]))
 }
 
 Omega.tr.mat <- matrix(Omega.true,nrow=t,ncol=t)
@@ -794,11 +802,11 @@ MA.true <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
 Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA.true)})
 
 # second moment ar
-#Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+Omega.ar <- sigma.est.null*array(VarCov(t,ar))
 
 # second moments group
 Omega.gr.all <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
-#Omega.gr <- sapply(Omega.gr.all, "[[", 1)
+Omega.gr <- sapply(Omega.gr.all, "[[", 1)
 
 # calculate fourth moments
 frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
@@ -812,17 +820,17 @@ frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2
 # fourth moments group
 #frth.gr <- rowMeans(replicate(1,apply(frth.indices, MARGIN = 1, function(x){frth.boot.ind(ols.null,t,x[1],x[2],x[3],x[4])})))
 
-#Omega.tr.mat <- matrix(Omega.true,nrow=t,ncol=t)
-#Omega.ar.mat <- matrix(Omega.ar,nrow=t,ncol=t)
-#Omega.gr.mat <- matrix(Omega.gr,nrow=t,ncol=t)
+Omega.tr.mat <- matrix(Omega.true,nrow=t,ncol=t)
+Omega.ar.mat <- matrix(Omega.ar,nrow=t,ncol=t)
+Omega.gr.mat <- matrix(Omega.gr,nrow=t,ncol=t)
 
-#Sigma.tr <-  diag(n)%x% Omega.tr.mat
-#Sigma.ar <-  diag(n)%x% Omega.ar.mat
-#Sigma.gr <-  diag(n)%x% Omega.gr.mat
+Sigma.tr <-  diag(n)%x% Omega.tr.mat
+Sigma.ar <-  diag(n)%x% Omega.ar.mat
+Sigma.gr <-  diag(n)%x% Omega.gr.mat
 
-#mean.tr.target <- sum(diag(Sigma.tr%*%(P.star)/nrst))
-#mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
-#mean.gr.target <- sum(diag(Sigma.gr%*%(P.star)/nrst))
+mean.tr.target <- sum(diag(Sigma.tr%*%(P.star)/nrst))
+mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
+mean.gr.target <- sum(diag(Sigma.gr%*%(P.star)/nrst))
 
 MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
 
