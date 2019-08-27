@@ -398,6 +398,35 @@ matVarEst <- function(n,t,frth.indices,frth.true,Omega.true,P.star){
   sum.fast
 }
 
+mu.var <- function(n,t,s,u,v,w,frth.est,omega.est,P.star){
+  rowNum <-  which(apply(frth.indices, 1, function(x) identical(x[1:4], c(s,u,v,w))))
+  
+  ind.seq <- 1:n
+  
+ (frth.est[rowNum]-omega.est[s,u]*omega.est[v,w]-omega.est[s,v]*omega.est[u,w]-omega.est[s,w]*omega.est[u,v])*sum(P.star[t*(i-1)+s,t*(i-1)+u]*P.star[t*(i-1)+v,t*(i-1)+w])
+}
+
+sigma.var <- function(n,t,s,u,v,w,omega.est,P.star){
+
+  ind1 <- seq(1,n,by = 1)
+  ind2 <- seq(1,n,by = 1)
+  
+  ind <- expand(data.frame(ind1,ind2), ind1,ind2)
+  
+  (omega.est[s,u]*omega.est[v,w]*sum(unlist((apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[1]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[2]-1)+w]}))))
+    +omega.est[s,v]*omega.est[u,w]*sum(unlist((apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[1]-1)+v,t*(x[2]-1)+w]}))))
+    +omega.est[s,w]*omega.est[v,w]*sum(unlist((apply(ind,1,function(x){P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[1]-1)+w]})))))
+}
+
+varest <- function(n,t,frth.indices,frth.est,omega.est,P.star){
+  
+  omega.est <- matrix(omega.est,ncol=t,nrow=t)
+  
+  sum(apply(frth.indices,1,function(x){mu.var(n,t,x[1],x[2],x[3],x[4],frth.est,omega.est,P.star)+sigma.var(n,t,x[1],x[2],x[3],x[4],omega.est,P.star)}))
+  
+}
+
+
 FastVarHomo <- function(t,mu,sig,P.star){
   
   ind1 <- seq(1,n,by = 1)
@@ -650,7 +679,7 @@ ols.noNorm <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   
 }
 
-nsim <- 200
+nsim <- 1000
 
 n <- 400
 t <- 3
@@ -884,6 +913,9 @@ mean.ar.target-t(Y)%*%((P.ar.corr.fin)/nrst)%*%Y
 # correct
 mean.ar.target-t(Y)%*%((P.ar.corr.fin)/nrst)%*%Y
 
+Var.tr <- nrst*(varest(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
+Var.ar <- nrst*varest(n,t,frth.indices,frth.true,Omega.true,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst))
+Var.gr <- nrst*varest(n,t,frth.indices,frth.true,Omega.true,((P.star-P.gr.corr.fin)/nrst))
 
 ExactVar.tr <- (matVarEstexact(Y,n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1^2)
 ExactVar.ar <- matVarEstexact(Y,n,t,frth.indices,frth.true,Omega.true,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst))
@@ -916,3 +948,5 @@ var(ols.mc$Wald.ols.gr)-nrst*ExactVar.gr[3]
 test.var <- (n-1)/(n*t)*(mu.true+3*sigma.true^2*(t-1))+sigma.true^4*(n-1)^2/n+2*sigma.true^4/n
 sum(P.star)
 sum(P.star^2)
+
+save.image("testCode.Rdata")
