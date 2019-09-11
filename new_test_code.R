@@ -1,7 +1,10 @@
 set.seed(50014)
 setwd("~/papers/fixedeffects_reset")
+load("testCode.Rdata")
 library(matrixcalc)
 library(tidyr)
+library(boot)
+library(plm)
 #detach("package:ggmap",unload = TRUE)
 
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
@@ -695,28 +698,220 @@ end_time <- Sys.time()
 
 end_time - start_time
 
-colMeans(ols.mc)
+
+mean(ols.mc$Wald.ols.tr)
 var(ols.mc$Wald.ols.tr)
+
+mean(ols.mc$Wald.ols.ar)
 var(ols.mc$Wald.ols.ar)
+
+mean(ols.mc$Wald.ols.gr)
 var(ols.mc$Wald.ols.gr)
 
-plot(density(ols.mc$Wald.ols.tr/Var.tr^(1/2)))
-lines(density(rnorm(10000000)),col=2)
-plot(density(ols.mc$Wald.ols.ar/var(ols.mc$Wald.ols.ar)^(1/2)))
-lines(density(rnorm(10000000)),col=2)
-plot(density(ols.mc$Wald.ols.gr/Var.gr^(1/2)))
-lines(density(rnorm(10000000)),col=2)
+#####
+
+own.boot <- function(data){
+  index <- sample(1:n,n,replace=T)
+  
+  dat.tmp <- matrix(0,nrow = n*t,ncol = 1)
+  for(i in 1:n){
+    dat.tmp[((t*(i-1))+1):(t*i),] <- as.matrix(data[data$i == index[i],]$Y)
+  }
+  
+  Y <- dat.tmp
+  
+  
+  ar <- a.est(Y,t,W.null,W.alt)
+  
+  nobs <- length(Y)
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  
+  # estimate null and alt equations for OLS
+  ols.alt <- Y - crossprod(P.alt,Y)
+  ols.null <- Y - crossprod(P.null, Y)
+  
+  # estimate the variance under the alt??
+  #omega <- OmegaCalcSymmetric(n,t,ar,P.alt)
+  #arP <- ols.null[seq(t,n*t,by = t)] - ar*ols.null[seq(1,(n*t-t+1),by = t)]
+  
+  #sigma.est.correction <- SecondErrEstimation(arP,omega[1])
+  #mu.est.correction <- FourthErrEstimation(arP,sigma.est.correction,omega[1],omega[2],omega[3])
+  
+  sigma.est.null <- mean(ols.null^2)*(1-ar^2)
+  mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
+  
+  Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+  
+  frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
+  
+  Omega.ar.mat <- matrix(Omega.ar,nrow=t,ncol=t)
+  
+  Sigma.ar <-  diag(n)%x% Omega.ar.mat
+  
+  mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
+  
+  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst))-mean.ar.target))
+  
+  
+  #MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
+  
+  
+  #P.ar.we <- matrix(0,nrow=n*t,ncol=n*t)
+  
+  #P.ar.corr.we <- matrix(0,nrow=n*t,ncol=n*t)
+  
+  #snd.index <- expand.grid(c(1:t),c(1:t))
+  #for(i in 1:dim(snd.index)[1]){
+  #  diff <- abs(snd.index[i,1]-snd.index[i,2])
+  #  
+  #  tmp.ind.1 <- seq(snd.index[i,1],n*t,by=t)
+  #  tmp.ind.2 <- seq(snd.index[i,2],n*t,by=t)
+  #  tmp.sum <- sum(P.star[cbind(tmp.ind.1,tmp.ind.2)])
+  #  
+  #  tmp.ar.mat <- matrix(0,nrow = n*t,ncol = n*t)
+  #  seq.1 <- seq(snd.index[i,1],n*t,by = t)
+  #  seq.2 <- seq(snd.index[i,2],n*t,by = t)
+  #  tmp.ar.mat[cbind(seq.1,seq.2)] <- (1/(n*t))*(1-ar^2)*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])
+  #  
+  #  P.ar.we <- P.ar.we + tmp.ar.mat
+  #  
+  #  P.ar.corr.we <-  P.ar.corr.we + (1/(n*t))*(diag(n*t)*(1-ar^2))*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)])*tmp.sum
+  #}
+  #P.ar.corr.we <- P.ar.corr.we
+  #P.ar.corr.fin <- t(diag(n*t)-P.null)%*%P.ar.corr.we%*%(diag(n*t)-P.null)
+  
+  #P.ar.fin <- t(diag(n*t)-P.null)%*%P.ar.we%*%(diag(n*t)-P.null)
+  
+  #Wald.ols.tr.mat <- nrst^(1/2)*(t(Y)%*%(P.star/nrst)%*%Y-mean.tr.target)
+  #Wald.ols.ar.mat <- nrst^(1/2)*(t(Y)%*%((P.star-P.ar.corr.fin)/nrst)%*%Y)
+  #Wald.ols.gr.mat <- nrst^(1/2)*(t(Y)%*%((P.star-P.gr.corr.fin)/nrst)%*%Y)
+  
+  
+  return(Wald.ols.ar^2)
+  
+}
+
+own.boot.far <- function(data,ar){
+  index <- sample(1:n,n,replace=T)
+  
+  dat.tmp <- matrix(0,nrow = n*t,ncol = 1)
+  for(i in 1:n){
+    dat.tmp[((t*(i-1))+1):(t*i),] <- as.matrix(data[data$i == index[i],]$Y)
+  }
+  
+  Y <- dat.tmp
+  
+  nobs <- length(Y)
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  
+  # estimate null and alt equations for OLS
+  ols.alt <- Y - crossprod(P.alt,Y)
+  ols.null <- Y - crossprod(P.null, Y)
+  
+  sigma.est.null <- mean(ols.null^2)*(1-ar^2)
+  mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
+  
+  Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+  
+  frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
+  
+  Omega.ar.mat <- matrix(Omega.ar,nrow=t,ncol=t)
+  
+  Sigma.ar <-  diag(n)%x% Omega.ar.mat
+  
+  mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
+  
+  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst))-mean.ar.target))
+  
+  return(Wald.ols.ar^2)
+  
+}
+
+own.boot.both <- function(data,ar.og,W.alt,W.null,P.alt,P.null,P.star){
+  frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+  
+  index <- sample(1:n,n/2,replace=T)
+  
+  dat.tmp <- matrix(0,nrow = n/2*t,ncol = 1)
+  for(i in 1:(n/2)){
+    dat.tmp[((t*(i-1))+1):(t*i),] <- as.matrix(data[data$i == index[i],]$Y)
+  }
+  
+  Y <- dat.tmp
+  
+  nobs <- length(Y)
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
+  
+  ar <- a.est(Y,t,W.null,W.alt)
+  
+  # estimate null and alt equations for OLS
+  ols.alt <- Y - crossprod(P.alt,Y)
+  ols.null <- Y - crossprod(P.null, Y)
+  
+  sigma.est.null <- mean(ols.null^2)*(1-ar^2)
+  mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
+  
+  sigma.est.null.og <- mean(ols.null^2)*(1-ar.og^2)
+  mu.est.null.og <- Fourth.Recover(ols.null,sigma.est.null,ar.og,1,1,1,1)
+  
+  Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+  Omega.ar.og <- sigma.est.null.og*array(VarCov(t,ar.og))
+  
+  frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
+  frth.ar.og <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null.og,mu.est.null.og,ar.og)))})
+  
+  Omega.ar.mat <- matrix(Omega.ar,nrow=t,ncol=t)
+  Omega.ar.mat.og <- matrix(Omega.ar.og,nrow=t,ncol=t)
+  
+  Sigma.ar <-  diag(n/2)%x% Omega.ar.mat
+  Sigma.ar.og <-  diag(n/2)%x% Omega.ar.mat.og
+  
+  mean.ar.target <- sum(diag(Sigma.ar%*%(P.star)/nrst))
+  
+  mean.ar.target.og <- sum(diag(Sigma.ar.og%*%(P.star)/nrst))
+  
+  Wald.ols.ar <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst))-mean.ar.target))
+  Wald.ols.ar.og <- nrst^(1/2)*(drop(((crossprod(ols.null)-crossprod(ols.alt))/(nrst))-mean.ar.target.og))
+  
+  
+  return(list("var.mean" = Wald.ols.ar, "var.var" = Wald.ols.ar^2, "ogar.mean" = Wald.ols.ar.og,"ogar.var" = Wald.ols.ar.og^2))
+}
 
 
+boot.sim <- function(nsim){
+  ar <- NA
+  
+  while(is.na(ar)){
+    Y <- dataGen(n,t,a,re)[,1]
+    ar <- a.est(Y,t,W.null,W.alt)
+  }
+  
+  data <- data.frame("i" = rep(1:n, each = t), "t" = rep(1:t,n),Y)
+  
+  W.alt <- diag(n/2) %x% rep.int(1,t)
+  W.null <- matrix(1,nrow = n/2*t, ncol = 1)
+  P.alt <- P(W.alt)
+  P.null <- P(W.null)
+  P.star <- P.alt-P.null
+  
+  boot.rslt <- replicate(nsim, own.boot.both(data,ar,W.alt,W.null,P.alt,P.null,P.star))
+  boot.rslt <- matrix(unlist(t(boot.rslt)),ncol = 4,nrow =nsim)
+  colMeans(boot.rslt)
+}
 
+nsim <- 100
+test <- list()
+
+
+for(i in 1:nsim){
+  test[[i]] <- boot.sim(nsim)
+}
+test.mat <- matrix(unlist(test),ncol = 4,nrow = 49,byrow = T)
 
 #####
-ar <- NA
-
-while(is.na(ar)){
-  Y <- dataGen(n,t,a,re)[,1]
-  ar <- a.est(Y,t,W.null,W.alt)
-}
 
 # calculate test statistics
 nobs <- length(Y)
@@ -830,29 +1025,5 @@ Var.gr <- nrst*varest(n,t,frth.indices,frth.true,Omega.true,((P.star-P.gr.corr.f
 Var.a <- nrst*varest(n,t,frth.indices,frth.true,Omega.true,((P.star-P.a.corr.fin)/nrst))
 Var.ar.ar <- nrst*varest(n,t,frth.indices,frth.ar,Omega.ar,((P.star-(diag(n*t)-P.null)%*%(diag(n*t)*sum(diag(P.ar.we%*%P.star))))%*%(diag(n*t)-P.null)/nrst))
 Var.gr.gr <- nrst*varest(n,t,frth.indices,frth.gr,Omega.gr,((P.star-P.gr.corr.fin)/nrst))
-
-#####
-#
-#####
-
-
-nsim <- 200
-
-n <- 200
-t <- 3
-a <- 0
-re <- rnorm
-
-W.alt <- diag(n) %x% rep.int(1,t)
-W.null <- matrix(1,nrow = n*t, ncol = 1)
-P.alt <- P(W.alt)
-P.null <- P(W.null)
-P.star <- P.alt-P.null
-
-start_time <- Sys.time()
-ols.mc.2 <- as.data.frame(t(replicate(nsim,ols.stats(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
-end_time <- Sys.time()
-
-end_time - start_time
 
 save.image("testCode.Rdata")
