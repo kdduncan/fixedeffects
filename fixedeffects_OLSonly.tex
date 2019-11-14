@@ -1,6 +1,5 @@
 \documentclass{article}
 
-
 \usepackage{amsfonts}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage[margin=1in]{geometry}
@@ -187,17 +186,19 @@
 
 \title{Linear hypothesis tests for fixed effects with serially correlated panels}
 \author{Kevin D. Duncan}
+\date{\today \\
+\textit{Very Preliminary, please do not cite}}
 \maketitle
 
 \begin{abstract}
-I develop a joint test over fixed effects in large $n$ small $T$ panel data models with symmetric serial correlation among individuals. This enables joint hypothesis tests over inconsistent fixed effects estimates, including the traditional varying intercept model as well as models with individual specific slope coefficients. I establish two different set of assumptions where a feasible tests exist. The first assumption requires that individual errors follow a stationary $\ARp$ process. Under this assumption all second and fourth cross product moments can be consistently estimated, while allowing for both a completely unconstrained joint hypothesis to be imposed on the data and covariates to vary across individuals and time with individual specific slopes. The second set of assumptions requires the presence of a known group structure of individuals such that there are at least two people in each group, and that the covariate values are shared among all individuals in that group. This set of assumptions enable estimation of a completely unconstrained variance-covariance matrix and higher cross product moments for individuals.
+I develop a joint hypothesis test over fixed effects in large $n$ small $T$ panel data models with symmetric serial correlation among individuals. This enables joint hypothesis tests over inconsistent fixed effects estimates, including the traditional varying intercept model as well as models with individual specific slope coefficients. I establish two different set of assumptions where a feasible tests exist. The first assumption requires that individual errors follow a stationary $\ARp$ process. Under this assumption all second and fourth cross product moments can be consistently estimated, while allowing for both individual specific hypothesis to be imposed on the data and covariates to vary across individuals and time with individual specific slopes. The second set of assumptions requires the presence of a known group structure of individuals such that there are at least two people in each group, and that the covariate values and coefficient slopes are shared among all individuals in that group. This set of assumptions enable estimation of a completely unconstrained variance-covariance matrix and higher cross product moments for individuals.
 \end{abstract}
 
 \pagebreak
 
 \section{Introduction}
 
-This paper develops a Wald test for joint hypotheses over fixed effect in large $n$ small $T$ panel data models when the error process features symmetric serial correlation among individuals in the sample. I prove the asymptotic behavior of both a Wald tests using either OLS or feasible GLS residuals under the assumptions of a known but unconstrained variance covariance matrix and an unspecified set of linear restrictions. I then show the existence of a feasible implementation under two different sets of assumptions. The first set of assumptions allow for a general set of linear hypotheses with individual and time varying covariates if the errors follow a stationary $\ARp$ process. The alternative assumptions allow for a non-stationary variance-covariance structure at the cost of a known group structure and shared covariate values across individuals when testing hypotheses of the form that all individuals in the group have the same group-varying coefficient.\footnote{Even here the test is indifferent to the source of knowledge on the group coefficient. This enables the test to be used with both fixed number of groups or growing number of groups, as long as the number of individuals per group is greater than 2.} I focus on the following panel data model;
+This paper develops a Wald test for joint hypotheses over fixed effect in large $n$ small $T$ panel data models when the error process features symmetric serial correlation among individuals in the sample. I prove the asymptotic behavior of both a Wald tests using either OLS residuals under the assumptions of a known but unconstrained variance covariance matrix and an unspecified set of linear restrictions. I then show the existence of a feasible implementation under two different sets of assumptions. The first set of assumptions allow for a general set of linear hypotheses with individual and time varying covariates if the errors follow a stationary $\ARp$ process. The alternative assumptions allow for a non-stationary variance-covariance structure at the cost of a known group structure and shared covariate values across individuals when testing hypotheses of the form that all individuals in the group have the same group-varying coefficient.\footnote{Even here the test is indifferent to the source of knowledge on the group coefficient. This enables the test to be used with both fixed number of groups or growing number of groups, as long as the number of individuals per group is greater than 2.} I focus on the following panel data model;
 
 \begin{align}\label{eq:data} &\y = \xp\bb+\zp\g+\e;\quad i = 1,...,n;\ t = 1,...,T \\ 
 &\E(\bei\bep \mid \bXi\ \bZi) = \Omega\quad \forall i \\
@@ -214,7 +215,7 @@ My main application is testing competing teacher value added models. Often estim
 
 Historically these inconsistent parameters were treated as 'nuisance parameters' (\cite{Nic:81}) and swept away by the common within transformation, first differencing, or with a specific focus on trying to estimate average marginal effects. Instead this paper refocuses efforts to test hypotheses on these inconsistent estimates. Joint hypotheses of this form lead to a non-negligible number of regressors relative to the number of observations. \cite{BoB:95} study the behavior of ANOVA tests when the number of levels increases with the sample size. \cite{AnP:04} extend this framework to allow for heteroskedasticity, non-normality with fixed effects (\cite{Bat:04})). For regression models, \cite{Cal:11} develops an F test for non-normal but homoskedastic data under this asymptotic framework. Equivalently, \cite{Ana:12} explores the behavior of the F, LM, and LR tests with homoskedastic Gaussian errors.
 
-Creating valid tests in large $n$ small $T$ panels formalizes the source of persistent estimation error in model residuals that leads to biased estimates of population moments. \cite{Swa:70} develops tests for random coefficient models, \cite{PnY:08} and \cite{BnW:13} extends this to a more general class of large $n,T$ panels. \cite{OnY:06} and \cite{OnY:14} develop F-tests over additive individual intercepts for both homoskedastic and GARCH error processes. Though not related in methodology, recent work has empowered researchers to explore latent panel structure in large $n,t$ panels using augmented LASSO methods (\cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16}). This allows for  joint estimation of group assignment and group-specific fixed slopes. My structure allows for researchers with large $n$ small $T$ panels to test joint hypotheses over latent panel structure.
+Creating valid tests in large $n$ small $T$ panels formalizes the source of persistent estimation error in model residuals that leads to biased estimates of population moments. \cite{Swa:70} develops tests for random coefficient models, \cite{PnY:08} and \cite{BnW:13} extends this to a more general class of large $n,T$ panels. \cite{OnY:06} and \cite{OnY:14} develop F-tests over additive individual intercepts for both homoskedastic and GARCH error processes. Though not related in methodology, recent work has empowered researchers to explore latent panel structure in large $n,T$ panels using augmented LASSO methods (\cite{PnM:99}, \cite{LnN:12} and \cite{SSP:16}). This allows for  joint estimation of group assignment and group-specific fixed slopes. My structure allows for researchers with large $n$ small $T$ panels to test joint hypotheses over latent panel structure.
 
 A large portion of this paper is dedicated to finding assumptions under which researchers are able to consistently estimate population moments. \cite{Han:07} develops bias correction methods for FGLS estimation for panel data when errors follow a stationary $\ARp$ process under both fixed and increasing $T$ panels. \cite{HaK:08} show consistent estimation of a non-stationary variance covariance matrix for panels with additive unobserved heterogeneity. One of method I develop takes the differences in individual errors under a known grouping structure to estimate population moments. This technique has been used elsewhere, but most notably in matching estimators \cite{HanNSund:12}. \cite{CJN:16} discuss general issues in estimation of general variance-covariance matrices without symmetry across individuals when the number of parameters is growing. 
 
@@ -295,7 +296,7 @@ $$\hat{\bYn} - \bYn = \hat{\dYn} - \ddot{\bYn} = (1-\mathbf{P}_{\dXn})\dben = \m
 Using the above Lemma, we can also express the statistics (\ref{eq:Wols}) as the difference in the residual sum of squares, which generates quadratic forms,
 
 \begin{align*} W_{n,OLS} &= \frac{1}{\q}(\R[\bb\ \bg] - r_{n} )^{\prime}(\bWnp\hat \Sigma^{-1} \bWn)(\R[\bb\ \bg] - r_{n} ) \\  \\
-&=^{H_{0}} \frac{1}{\q}\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben \end{align*}
+&=^{H_{0}} \frac{1}{\q}\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\Sigma^{-1}\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben \end{align*}
 
 Where $=^{H_{0}}$ denotes that the equality holds under the null. Traditionally proofs of this quadratic term converges to a $\chi_{K}^{2}$ distribution have used the fact that, $\sqrt{n}R(\hat \theta-\theta) \to^{d} N(0,R(Q^{-1})R^{\prime})$ for some positive definite $Q$. Under this setup, the sum of squares of independent standard Normal variables is distributed as $\chi_{K}^{2}$. Under my asymptotic framework only a share of the variables converge to a standard normal distribution, and remaining terms contain persistent squared estimation error. The main driver of our results is letting $\q \to \infty$ as $n$ increases. Imposing a growing joint hypothesis under the null acts as a central limit theorem. Thus the test statistics can be shown to converges to a Normal distribution under some regularity conditions. Finding a limiting distribution requires us to first understand the mean and norm of these quadratic terms.
 
@@ -543,38 +544,32 @@ With $\hat\psi_{-j} = 0\ \forall\ j > 0$. Under the null, then we can use the re
 
 Proposition \ref{prop:2nd} implies that we can construct consistent estimators for $\sigma_{\eta}^{2}$ and $\mu_{\eta,4}$ using the asymptotic expansion around $y_{it}-x_{it}^{\prime}\hat \beta-z_{it}\hat \gamma_{i}-\hat \alpha (y_{i(t-1)}-x_{i(t-1)}^{\prime}\hat \beta-z_{i(t-1)}\hat \gamma_{i})$, in this case the second moment of the underlying $AR(p)$ process. Under both the alternative and null, we know an analytical correction exists. Again, we are careful here to denote that under the null $q$ can be increasing in a way to make the total number of regressors still be non-negligible to the sample size in the limit. Under this framework the correction will still be needed. As noted in \cite{Cal:11}, the null usually has fewer parameters and thus is the preferred method for estimating the sample moments.
 
-These estimators both follow standard procedures and arguments in the literature. A main concern is the amount of data required to generate actual convergence. Combining these results motivate a feasible GLS test statistic.
+However this does not generate appropriate variance estimates. The estimate for the conditional mean becomes 
+
+\begin{align*}\tr (\hat \Sigma P_{n}^{*}) &= \sum_{s,u}\hat \sigma_{s,u}\sum_{i,j}P_{ij,su} \\
+&= \hat \sigma\sum_{s,u}\phi_{d}\phi_{d+|s-u|}\sum_{i,j}P_{ij,su} \\
+&= \epsilon^{\prime}[(I_{nt}-K_{nt})*(n*t)^{-1}\sum_{s,u}\sum_{d=0}^{\infty}\hat \phi_{d}\hat \phi_{d+|s-u|}\sum_{i,j}P_{ij,su} ]\epsilon \end{align*}
+
+Note here that $\hat phi_{d}$ is a function of $\epsilon$ for all $d$, thus $\E[\epsilon^{\prime}[(I_{nt}-K_{nt})*(n*t)^{-1}\sum_{s,u}\sum_{d=0}^{\infty}\hat \phi_{d}\hat \phi_{d+|s-u|}\sum_{i,j}P_{ij,su} ]\epsilon \mid X] \neq \E[tr(\epsilon^{\prime}\epsilon[(I_{nt}-K_{nt})*(n*t)^{-1}\sum_{s,u}\sum_{d=0}^{\infty}\hat \phi_{d}\hat \phi_{d+|s-u|}\sum_{i,j}P_{ij,su} \mid X]$. To estimate this term consistently a bootstrap procedure is carried out.
 
 The next section we develop asymptotic theory for the infeasible OLS and GLS estimators. Section \ref{sec:feas} deals with developing assumptions under which the true population moments can be recovered for a feasible implementation of these tests.
-\section{A Feasible Joint Hypothesis Test}
+
+
+
+\section{A Feasible Joint Hypothesis Test}\label{sec:feas}
 
 We develop two GLS hypothesis tests for when the number of restrictions grows with the sample size. While infeasible these tests motivate separate paths to generate feasible tests. In practice both are very similar to each other, one being a traditional F-test with GLS terms, and the second a centered Wald test. In both cases the arguments are largely identical, and that we can generate pivotal test statistics that converge to a standard Normal distribution. 
 
-\begin{proposition}
-
-Under assumptions... and Proposition ...
-
-\begin{align*}\hat \Sigma_{ar} = \end{align*}
-
-Under assumptions... and Proposition ...
-
-\begin{align*}\hat \Sigma_{gr} = \end{align*}
-\end{proposition}
-
 Under this structure, we can reformulate our test statitics into
 
-$$\hat G_{n,ar,OLS} = \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T}\hat{\epsilon}_{OLS,it,0}^{2}-\hat{\epsilon}_{OLS,it}^{2}]/...$$
+\begin{align*}\hat G_{ar} &=^{H_{0}} \frac{1}{\q}\frac{\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\Sigma^{-1}\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben}{\epsilon^{\prime}[(I_{nt}-K_{nt})*(n*t)^{-1}\sum_{s,u}\sum_{d=0}^{\infty}\hat \phi_{d}\hat \phi_{d+|s-u|}\sum_{i,j}P_{ij,su} ]\epsilon}-1 \\
+\end{align*}
 
-$$\hat G_{n,gr,OLS} = \frac{1}{\q}[\sum_{i=1}^{n}\sum_{t=1}^{T}\hat{\epsilon}_{OLS,it,0}^{2}-\hat{\epsilon}_{OLS,it}^{2}]/...$$
+\begin{align*}
+\hat G_{n,gr} &=^{H_{0}}  \frac{1}{\q}\frac{\benp\bWn(\bWnp\bWn)^{-1}\Rp [\R(\bWnp\Sigma^{-1}\bWn)^{-1}\Rp]^{-1}\R(\bWnp\bWn)^{-1}\bWnp\ben}{\frac{1}{2}\left( \sum_{g}\lfloor n_{g}/2 \rfloor\right)^{-1} \epsilon^{\prime}[I_{ts,\sum_{g}\sum_{n_{g}}}+K_{ts,1}+K_{ts,2}]\epsilon}-1
+\end{align*}
 
 Under this transformation these test statistics is now mean zero. This helps generate the following main result.
-
-\begin{theorem}
-Let Assumptions \ref{asmp:independence}-\ref{asmp:moments} hold and $ \E(\bei\bep \mid \bX\ \bZ) = \Sigma$ is known. Then,
-
-\begin{equation}\label{eq:asmpnorm} \frac{\q^{1/2}}{\nu_{n}}\left(\FAn - 1\right) \Rightarrow N(0,1) \end{equation}
-
-\end{theorem}
 
 \begin{theorem}\label{thrm:Fnorm}
 Let Assumptions \ref{asmp:independence}-\ref{asmp:moments} hold and $ \E(\bei\bep \mid \bX\ \bZ) = \Sigma$ is known. Then,
@@ -598,13 +593,8 @@ K_{stuv} &= \E(\esf \mid \bWn)\sum_{i}P_{ii,ts}^{*}P_{ii,uv}^{*}\end{align*}
 \end{theorem}
 
 
-[Prelim note: There is a difference between this theorem and equation (\ref{eq:Wgls}) which is that I am dividing by $\sum_{i,t}\hat \epsilon_{it,GLS}$. In large samples the denominator converges to $1$, so we can instead directly compute a centered Wald statistic. I've yet to fully update the variance term for this change, and it remains an issue throughout the draft. Similarly, proofs for Equation (\ref{eq:Wols}) are currently omitted. Both will appear in simulation results later.]
 
-This theorem follows as $\nu_{F}^{2}$ is the variance of the quadratic form that makes up the numerator.  As in (\cite{Cal:11}), the regular F or Wald tests will only be asymptotically valid if the leading two terms converge to zero. [Prelim note: I'm not sure if it's worth working on this for too long. But the basic example would be to show that under multivariate-normality that this holds for the GLS estimator (I think), and the exact F-test can be used for critical values. As I move into more exotic DGP's, this can break down.]
-
-
-\section{Generating a Feasible Test} \label{sec:feas}
-
+This theorem follows as $\nu_{F}^{2}$ is the variance of the quadratic form that makes up the numerator.  As in (\cite{Cal:11}), the regular F or Wald tests will only be asymptotically valid if the leading two terms converge to zero.
 
 \section{Monte Carlo}
 
@@ -686,54 +676,47 @@ Our errors are drawn from an $AR(1)$ process, where $\alpha \in \{-.1,.5,.8\}$ a
 \pagebreak
 
 
-OVerall, the sub-sampling method appears to work great in estimating the underlying population moments. Comparably, the analytical moments appear catastrophically off. [prelim note: The high values of the second and fourth moments for the analytic expression is what incentivized me to make Table \ref{tab:lemerran} to make sure my expressions were correct when making the analytic corrections. This led to a small change in how I calculate things, but I haven't returned to them due to time constraints.]
+OVerall, the sub-sampling method appears to work great in estimating the underlying population moments. Comparably, the analytical moments appear catastrophically off. 
 
 
 \subsection{Test Statistics Behavior}
 
-[Prelim note: The run time of the following is quite long. So I am using this as an intermediate step to do a full size/power of closely related tests. The range of tests I am looking to implement varies quite a bit.]
-
-In this section I compare a series of closely related tests to \ref{eq:Wols} and \ref{eq:Wgls} using either the analytical moments calculations, or the group subsampling method. I simulate over 5000 draws, and use the very non-normal and censored exponential distribution.
+In this section I compare a series of closely related tests to \ref{eq:Wols} using either the analytical moments calculations, or the group subsampling method. I simulate over 5000 draws, and use the very non-normal and censored exponential distribution.
 
 Figures \ref{fig:SSEsndAR250} and \ref{fig:SSEsndGR250} compare the sum of square errors in estimating the second moments between the grouping subsample and analytical expressions. Under the chosen data generating process, the sub-sampling method does particularly well.
 
 \begin{figure}
 \centering
-\includegraphics[width=0.5\textwidth]{SSESubsampleSEcondMomentsAR250.png}
+%\includegraphics[width=0.5\textwidth]{SSESubsampleSEcondMomentsAR250.png}
 \caption{Sum of Square Errors Second Moments for AR Estimator}
 \label{fig:SSEsndAR250}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=0.5\textwidth]{SSESubsampleSEcondMomentsGR250.png}
+%\includegraphics[width=0.5\textwidth]{SSESubsampleSEcondMomentsGR250.png}
 \caption{Sum of Square Errors Second Moments for GR Estimator}
 \label{fig:SSEsndGR250}
 \end{figure}
 
-Figures \ref{fig:AsymDist250Waldgls}-\ref{fig:SSEsndGR250} show sample distributions for the case when $n = 250, t = 3, a = 0.3$ and the innovations follow a centered exponential distribution. Surprisingly the Wald GLS does not behave accordingly at all, and seems to mirror the underlying innovation distribution directly. The feasible GLS implementations seem to exhibit general skewness, however in both the case of the FLGS grouping Wald, and the OLS analytical Wald, this skewness is in the opposite direction of the exponential distribution. The Wald OLS test statistic with the grouping estimator performs particularly well.
+Figure \ref{fig:SSEsndGR250} show sample distributions for the case when $n = 250, t = 3, a = 0.3$ and the innovations follow a centered exponential distribution. Surprisingly the Wald GLS does not behave accordingly at all, and seems to mirror the underlying innovation distribution directly. The feasible GLS implementations seem to exhibit general skewness, however in both the case of the FLGS grouping Wald, and the OLS analytical Wald, this skewness is in the opposite direction of the exponential distribution. The Wald OLS test statistic with the grouping estimator performs particularly well.
 
 A final note is that the variance for the grouping estimator based statistics is significantly less than the analytical one. Again, this fact surprises me, since I figured the parametric assumptions would have given additional identification power to these parameters. The high level of underlying non-linearities in the estimators, and the multiple steps required to get the final output, probably contributes to these underlying efficiency losses.
 
 \begin{figure}
 \centering
-\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldfolsar.png}
+%\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldfolsar.png}
 \caption{Asymptotic Distribution of Wald OLS with AR Correction}
 \label{fig:AsymDist250Waldolsar}
 \end{figure}
 
 \begin{figure}
 \centering
-\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldfolsgr.png}
+%\includegraphics[width=0.5\textwidth]{AsymDist250-3-3-waldfolsgr.png}
 \caption{Asymptotic Distribution of Wald OLS with GR Correction}
 \label{fig:AsymDist250Waldolsgr}
 \end{figure}
 
-
-
-\section{Teacher Value Added}
-
-[Work in progress. To be added later]
 
 \section{Conclusion}
 

@@ -1,6 +1,7 @@
 set.seed(2019)
 setwd("~/papers/fixedeffects_reset")
 load("testCode.Rdata")
+library(parallel)
 library(matrixcalc)
 library(tidyr)
 library(boot)
@@ -8,6 +9,9 @@ library(plm)
 #detach("package:ggmap",unload = TRUE)
 
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
+
+no_cores <- detectCores()-1
+
 
 a.est <- function(Y,t,W.null,W.alt){
   n <- length(Y)/t
