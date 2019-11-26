@@ -1,4 +1,4 @@
-set.seed(50014)
+set.seed(2019)
 setwd("~/papers/fixedeffects_reset")
 require(aod)
 require(lmtest)
@@ -7,8 +7,6 @@ require(matrixcalc)
 #detach("package:ggmap",unload = TRUE)
 
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
-
-## additional functions
 
 ### General Functions ###
 ind.mse <- function(x){
@@ -20,11 +18,7 @@ ind.mse.pair <- function(x){
 ind.fourth <- function(x){
   return((x[1]-x[2])^{4})
 }
-inverse <- function (f, lower = -.99, upper = .99) {
-  function (y) uniroot((function (x) f(x) - y), lower = lower, upper = upper)[1]
-}
-expInverse <- inverse(function (x) ExpValueAR.input(x), -.99, .99)
-ExpValueAR.input <- ExpValueAR(t,Z)
+
 quickKron <- function(t,x){
   mat <- matrix(0,nrow = dim(z.mat)[2]*t,ncol = dim(z.mat)[2])
   for(i in 1:dim(z.mat)[2]){
@@ -32,7 +26,7 @@ quickKron <- function(t,x){
   }
   return(mat)
 }
-expInverse <- inverse(function (x) ExpValueAR.input(x), -.99, .99)
+
 Second <- function(sigmasq,t,a){
   indices <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))
   MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
@@ -41,104 +35,6 @@ Second <- function(sigmasq,t,a){
 }
 
 # indexing accepting functions
-snd.boot.ind <- function(x,t,s,u){
-  # t is how the t dimension
-  # \sigma_{s,u} is the term you want to estimate
-  
-  # genera id pairs. Have to be iid, so sample the length without replacement
-  ids <- matrix(sample(c(1:(length(x)/t)),length(x)/t, replace = FALSE),ncol =2)
-  pair.s <- (x[t*(ids[,1]-1)+s]-x[t*(ids[,2]-1)+s])
-  pair.u <- (x[t*(ids[,1]-1)+u]-x[t*(ids[,2]-1)+u])
-  
-  length(ids[,1])^{-1}*sum(x[t*(ids[,1]-1)+s]*x[t*(ids[,1]-1)+u])
-  length(ids[,1])^{-1}*sum(x[t*(ids[,2]-1)+s]*x[t*(ids[,2]-1)+u])
-  length(ids[,1])^{-1}*sum(x[t*(ids[,1]-1)+s]*x[t*(ids[,2]-1)+u])
-  length(ids[,1])^{-1}*sum(x[t*(ids[,2]-1)+s]*x[t*(ids[,1]-1)+u])
-
-  x.p <- cbind(pair.s,pair.u)
-  
-  return((length(ids))^{-1}*sum(apply(x.p,MARGIN = 1, ind.mse.pair)))
-}
-frth.boot.ind <- function(x,t,s,u,v,w){
-  
-  ids <- matrix(sample(c(1:(length(x)/t)),length(x)/t, replace = FALSE),ncol =2)
-  X.s <- x[t*(ids[,1]-1)+s]
-  X.u <- x[t*(ids[,1]-1)+u]
-  X.v <- x[t*(ids[,1]-1)+v]
-  X.w <- x[t*(ids[,1]-1)+w]
-  
-  Y.s <- x[t*(ids[,2]-1)+s]
-  Y.u <- x[t*(ids[,2]-1)+u]
-  Y.v <- x[t*(ids[,2]-1)+v]
-  Y.w <- x[t*(ids[,2]-1)+w]
-  
-  snd.su <- (length(ids))^{-1}*sum((X.s-Y.s)*(X.u-Y.u))
-  snd.vw <- (length(ids))^{-1}*sum((X.v-Y.v)*(X.w-Y.w))
-  snd.sv <- (length(ids))^{-1}*sum((X.s-Y.s)*(X.v-Y.v))
-  snd.uw <- (length(ids))^{-1}*sum((X.u-Y.u)*(X.w-Y.w))
-  snd.sw <- (length(ids))^{-1}*sum((X.s-Y.s)*(X.w-Y.w))
-  snd.uv <- (length(ids))^{-1}*sum((X.u-Y.u)*(X.v-Y.v))
-  
-  frth.pooled <- (floor(length(ids)))^{-1}*sum((X.s-Y.s)*(X.u-Y.u)*(X.v-Y.v)*(X.w-Y.w)-2*(snd.su*snd.vw+snd.sv*snd.uw+snd.sw*snd.uv))
-  
-  return(frth.pooled)
-}
-
-# note F.fgls can be the same for both the FGLS and GLS version
-a.est <- function(Y,t,W.null,W.alt){
-  n <- length(Y)/t
-  ols <- lm(Y ~ W.alt-1)
-  ARp <- data.frame(Lead = ols$residuals[-seq(1,(n*t-t+1),by = t)], Lag = ols$residuals[-seq(t,(n*t),by = t)])
-  a.coef <- lm(ARp$Lead ~ ARp$Lag-1)
-  ExpValueAR.input <- ExpValueAR(t,W.null)
-  expInverse <- inverse(function(x) ExpValueAR.input(x), lower = -.99, upper = .99)
-  return(tryCatch({as.numeric(expInverse(a.coef$coef[1]))},error=function(e){NA}))
-}
-
-a.fast.single <- function(sigmasq,t,s,u,MA){
-  diff <- abs(s-u)
-  
-  return(sigmasq*sum(MA[1:(length(MA)-diff)]*MA[(1+diff):length(MA)]))
-}
-
-
-re2 <- function(n) rexp(n) - 1
-
-
-Fourth.2 <- function(t,s,u,v,Snd,Frth,ar){
-  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
-  # now we order t,s,u,v from largest to smallest
-  order <- sort(c(t,s,u,v))
-  return((Frth-3*Snd^2)*sum(MA[(1+abs(order[1]-order[4])):length(MA)]
-                            *MA[(1+abs(order[2]-order[4])):(length(MA)-abs(order[2]-order[1]))]
-                            *MA[(1+abs(order[3]-order[4])):(length(MA)-abs(order[3]-order[1]))]
-                            *MA[1:(length(MA)-abs(order[1]-order[4]))])
-         +Snd^2*(sum(MA[(1+abs(order[4]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[4]-order[1]))])
-                 *sum(MA[(1+abs(order[3]-order[2])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[2]))])
-                 +sum(MA[(1+abs(order[2]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[2]-order[1]))])
-                 *sum(MA[(1+abs(order[3]-order[4])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[4]))])
-                 +sum(MA[(1+abs(order[3]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[1]))])
-                 *sum(MA[(1+abs(order[2]-order[4])):length(MA)]*MA[1:(length(MA)-abs(order[2]-order[4]))])))
-}
-
-Fourth.Recover <- function(ols.null,Snd,ar,t,s,u,v){
-  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
-  # now we order t,s,u,v from largest to smallest
-  order <- sort(c(t,s,u,v))
-  
-  A <- (sum(MA[(1+abs(order[4]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[4]-order[1]))])
-         *sum(MA[(1+abs(order[3]-order[2])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[2]))])
-         +sum(MA[(1+abs(order[2]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[2]-order[1]))])
-         *sum(MA[(1+abs(order[3]-order[4])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[4]))])
-         +sum(MA[(1+abs(order[3]-order[1])):length(MA)]*MA[1:(length(MA)-abs(order[3]-order[1]))])
-         *sum(MA[(1+abs(order[2]-order[4])):length(MA)]*MA[1:(length(MA)-abs(order[2]-order[4]))]))
-  B <- sum(MA[(1+abs(order[1]-order[4])):length(MA)]
-           *MA[(1+abs(order[2]-order[4])):(length(MA)-abs(order[2]-order[1]))]
-           *MA[(1+abs(order[3]-order[4])):(length(MA)-abs(order[3]-order[1]))]
-           *MA[1:(length(MA)-abs(order[1]-order[4]))])
-  mu <- mean(ols.null^4)/B+Snd^2*(3-A/B)
-  return(mu)
-}
 
 
 ols.stats <- function(n,t,a,W.alt,P.alt,P.null,W.null,re){

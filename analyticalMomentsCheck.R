@@ -2,12 +2,6 @@
 setwd("~/papers/fixedeffects")
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
 
-
-n <- 500
-t <- 3
-a <- 0
-re2 <- function(n){rexp(n)-1}
-
 snd.indices <- unique(t(apply(expand.grid(c(1:t),c(1:t)),1,sort)))
 frth.indices <- unique(t(apply(expand.grid(c(1:t),c(1:t),c(1:t),c(1:t)),1,sort)))
 
@@ -66,36 +60,6 @@ frth.boot.ind <- function(x,t,s,u,v,w){
   frth.pooled <- (floor(length(ids)))^{-1}*sum((X.s-Y.s)*(X.u-Y.u)*(X.v-Y.v)*(X.w-Y.w)-2*(snd.su*snd.vw+snd.sv*snd.uw+snd.sw*snd.uv))
   
   return(frth.pooled)
-}
-
-
-## Fourth.2 is objectively closer, but still off
-
-Fourth.2 <- function(t,s,u,v,Snd,Frth,ar){
-  MA <- c(1,ARMAtoMA(ar = ar, lag.max = 3000))
-  # now we order t,s,u,v from largest to smallest
-  order <- sort(c(t,s,u,v))
-  
-  difftv <- abs(order[1]-order[4])
-  diffsv <- abs(order[2]-order[4])
-  diffuv <- abs(order[3]-order[4])
-  
-  diffts <- abs(order[1]-order[2])
-  difftu <- abs(order[1]-order[3])
-  diffuv <- abs(order[3]-order[4])
-  diffsv <- abs(order[2]-order[4])
-  diffsu <- abs(order[2]-order[3])
-  
-  return((Frth-3*Snd^2)*sum(MA[(1+difftv):length(MA)]
-                            *MA[(1+diffsv):(length(MA)-abs(order[2]-order[1]))]
-                            *MA[(1+diffuv):(length(MA)-abs(order[3]-order[1]))]
-                            *MA[1:(length(MA)-difftv)])
-         +Snd^2*(sum(MA[(1+difftv):length(MA)]*MA[1:(length(MA)-difftv)])
-                 *sum(MA[(1+diffsu):length(MA)]*MA[1:(length(MA)-diffsu)])
-                 +sum(MA[(1+diffts):length(MA)]*MA[1:(length(MA)-diffts)])
-                 *sum(MA[(1+diffuv):length(MA)]*MA[1:(length(MA)-diffuv)])
-                 +sum(MA[(1+difftu):length(MA)]*MA[1:(length(MA)-difftu)])
-                 *sum(MA[(1+diffsv):length(MA)]*MA[1:(length(MA)-diffsv)])))
 }
 
 ARsndmom <- function(t,s,ARsim){
@@ -200,15 +164,15 @@ errormom <- function(n,t,a,re,snd.indices,frth.indices){
 
 
 
-nsim <- 1000
+nsim <- 5000
 mcrslt <- domc(mcdesign, nsim, snd.indices, frth.indices)
 ####
 
-mcdesign.target <- expand.grid(n = c(250,500),
-                               t = 3,
+mcdesign.target <- expand.grid(n = c(200,500),
+                               t = c(3,5),
                                e = c("rt","re2"),
                                edf = c(8),
-                               a = c(0,.5),
+                               a = c(-.1,.5,.9),
                                stringsAsFactors = FALSE)
 mcdesign.target$edf <- ifelse(mcdesign.target$e != "rt", NA, mcdesign.target$edf)
 mcdesign.target <- unique(mcdesign.target)
@@ -231,15 +195,15 @@ mcdesign.target <- cbind(mcdesign.target,target)
 
 
 mcdesign.final <- mcrslt
-mcdesign.final[6:49] <- mcdesign.final[6:49]-mcdesign.target[6:49]
+#mcdesign.final[6:49] <- mcdesign.final[6:49]-mcdesign.target[6:49]
 
-mcdesign.final$snd.ar.sum <- rowSums(mcdesign.final[c(match("snd.rslt.mat.ar1",colnames(mcdesign.final)):match("snd.rslt.mat.ar6",colnames(mcdesign.final)))])
-mcdesign.final$snd.indv.sum <- rowSums(mcdesign.final[c(match("snd.rslt.mat.indv1",colnames(mcdesign.final)):match("snd.rslt.mat.indv6",colnames(mcdesign.final)))])
+mcdesign.final$snd.ar.mean<- rowMeans(mcdesign.final[c(match("snd.rslt.mat.ar1",colnames(mcdesign.final)):match("snd.rslt.mat.ar6",colnames(mcdesign.final)))])
+mcdesign.final$snd.gr.mean <- rowMeans(mcdesign.final[c(match("snd.gr1",colnames(mcdesign.final)):match("snd.gr6",colnames(mcdesign.final)))])
 
-mcdesign.final$frth.ar.sum   <- rowSums(mcdesign.final[c(match("frth.rslt.mat.ar1",colnames(mcdesign.final)):match("frth.rslt.mat.ar15",colnames(mcdesign.final)))])
-mcdesign.final$frth.indv.sum <- rowSums(mcdesign.final[c(match("frth.rslt.mat.indv1",colnames(mcdesign.final)):match("frth.rslt.mat.indv15",colnames(mcdesign.final)))])
+mcdesign.final$frth.ar.mean   <- rowMeans(mcdesign.final[c(match("frth.rslt.mat.ar1",colnames(mcdesign.final)):match("frth.rslt.mat.ar15",colnames(mcdesign.final)))])
+mcdesign.final$frth.gr.mean <- rowMeans(mcdesign.final[c(match("frth.gr1",colnames(mcdesign.final)):match("frth.gr15",colnames(mcdesign.final)))])
 
 
-report.3 <- mcdesign.final[names(mcdesign.final) %in% c("n","t","a","re","edf","sigma.innov","mu.innov","snd.ar.sum","snd.indv.sum","frth.ar.sum","frth.indv.sum")]
+report.3 <- mcdesign.final[names(mcdesign.final) %in% c("n","t","a","re","edf","snd.ar.mean","snd.gr.mean","frth.ar.mean","frth.gr.mean")]
 
 save.image("ARMomentsCorrect2.Rdata")
