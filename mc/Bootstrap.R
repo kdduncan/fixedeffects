@@ -106,3 +106,24 @@ varest <- function(n,t,frth.indices,frth.est,omega.est,P.star){
   sum(apply(frth.indices,1,function(x){mu.var(n,t,x[1],x[2],x[3],x[4],frth.est,omega.est,P.star)+sigma.var(n,t,x[1],x[2],x[3],x[4],omega.est,P.star)}))
   
 }
+
+sigma.var.sym <- function(n,t,s,u,v,w,omega.est,P.star){
+  
+  ind1 <- rep(1,n)
+  ind2 <- seq(1,n,by = 1)
+  
+  ind <- cbind(ind1,ind2)
+  
+  (sum(apply(ind,1,function(x){ n*(omega.est[s,u]*omega.est[v,w]*P.star[t*(x[1]-1)+s,t*(x[1]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[2]-1)+w]
+                                 +omega.est[s,v]*omega.est[u,w]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[1]-1)+v,t*(x[2]-1)+w]
+                                 +omega.est[s,w]*omega.est[v,w]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[1]-1)+w]) })))
+}
+
+varest.sym <- function(n,t,frth.indices,frth.est,omega.est,P.star){
+  
+  omega.est <- matrix(omega.est,ncol=t,nrow=t)
+  
+  sum(apply(frth.indices,1,function(x){mu.var(n,t,x[1],x[2],x[3],x[4],frth.est,omega.est,P.star)+sigma.var.sym(n,t,x[1],x[2],x[3],x[4],omega.est,P.star)}))
+  
+}
+
