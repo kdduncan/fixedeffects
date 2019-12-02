@@ -119,11 +119,19 @@ sigma.var.sym <- function(n,t,s,u,v,w,omega.est,P.star){
                                  +omega.est[s,w]*omega.est[v,w]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[1]-1)+w]) })))
 }
 
+mu.var.sym <- function(n,t,s,u,v,w,frth.est,omega.est,P.star){
+  rowNum <-  which(apply(frth.indices, 1, function(x) identical(x[1:4], c(s,u,v,w))))
+  
+  ind.seq <- 1:n
+  
+  (frth.est[rowNum]-omega.est[s,u]*omega.est[v,w]-omega.est[s,v]*omega.est[u,w]-omega.est[s,w]*omega.est[u,v])*n*P.star[s,u]*P.star[v,w]
+}
+
 varest.sym <- function(n,t,frth.indices,frth.est,omega.est,P.star){
   
   omega.est <- matrix(omega.est,ncol=t,nrow=t)
   
-  sum(apply(frth.indices,1,function(x){mu.var(n,t,x[1],x[2],x[3],x[4],frth.est,omega.est,P.star)+sigma.var.sym(n,t,x[1],x[2],x[3],x[4],omega.est,P.star)}))
+  sum(apply(frth.indices,1,function(x){mu.var.sym(n,t,x[1],x[2],x[3],x[4],frth.est,omega.est,P.star)+sigma.var.sym(n,t,x[1],x[2],x[3],x[4],omega.est,P.star)}))
   
 }
 
