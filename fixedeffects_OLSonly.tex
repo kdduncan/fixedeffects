@@ -1,5 +1,6 @@
 \documentclass{article}
 
+% packages
 \usepackage{amsfonts}
 \usepackage{amsmath, amssymb, amsthm}
 \usepackage[margin=1in]{geometry}
@@ -8,20 +9,19 @@
 \usepackage{hyperref}
 \usepackage{graphicx}
 \usepackage{pdflscape}
-
+\usepackage[bottom]{footmisc}
 
 \usepackage{breakcites} % gets citations to wrap around page corners
 \usepackage[square,sort,comma,authoryear]{natbib}
 \bibliographystyle{plainnat}
+%\bibliographystyle{apalike}
 
 \usepackage{lscape}
-
 \usepackage[shortlabels]{enumitem}
-
 \usepackage[nottoc,notlot,notlof]{tocbibind}
 
 
-\bibliographystyle{apalike}
+
 
 
 \newtheorem{example}{Example}[section]
@@ -143,8 +143,6 @@
 \newcommand{\bXj}{X_{j}}
 \newcommand{\bXp}{X_{i}^{\prime}}
 
-
-
 \newcommand{\zj}{z_{i(t+j)}}
 \newcommand{\zs}{z_{is}}
 \newcommand{\zh}{z_{ith}}
@@ -184,10 +182,11 @@
 
 \begin{document}
 
-\title{Linear hypothesis tests for fixed effects with serially correlated panels}
-\author{Kevin D. Duncan}
+\title{Linear hypothesis tests over fixed effects with serially correlated panels}
+\author{Kevin D. Duncan\thanks{I would like to thank Gray Calhoun and Helle Bunzel for feedback on this paper.}}
 \date{\today \\
-\textit{Very Preliminary, please do not cite}}
+\textit{Very Preliminary, please do not cite} \\
+\small{\textit{Please see \url{http://kdduncan.github.io/papers.html} for the most current draft.}}}
 \maketitle
 
 \begin{abstract}
@@ -754,7 +753,7 @@ For asymptotic normality, we know by \ref{asmp:moments} $\ddot{X}_{i}^{\prime}\d
 
 \begin{align*}
 \E(||\ddot{X}_{i}^{\prime}) &= \E((\tr(\bXp\bX))^{2}-2\tr(\bXp\bX)\tr(\bXp\bZ(\bZp\bZ)^{-1}\bZp\bX)+(\tr(\bXp\bZ(\bZp\bZ)^{-1}\bZp\bX))^{2}) \\ 
-&\leq \E(2\tr(\bXpbX)^{2}) = 2 \E(||\bX||^{4})
+&\leq \E(2\tr(\bXp\bX)^{2}) = 2 \E(||\bX||^{4})
 \end{align*}
 
 where in the inequality follows from $\bXp\bX$, $\bXp\bZ(\bZp\bZ)^{-1}\bZp\bX$ and $I_{T} - \bZ(\bZp\bZ)^{-1}\bZ$ positive semi-definite. It then follows from the Lindberg-Levy CLT that $\frac{1}{\sqrt{N}}\sum_{i=1}^{N}\ddot{X}_{i}^{\prime}\ddot{\boldsymbol{\epsilon}}_{i} \to^{d} N(0,\Omega)$ since $\E(\ddot{X}_{i}^{\prime}\ddot{\boldsymbol{\epsilon}}_{i}\ddot{\boldsymbol{\epsilon}}_{i}^{\prime}\ddot{X}_{i}) = \E(\ddot{X}_{i}^{\prime}\bei\bep\ddot{X}_{i}) = \E(\ddot{X}_{i}^{\prime}\Gamma(\alpha)\ddot{X}_{i})$, from which $\sqrt{N}(\hat \beta - \beta) \to^{d} N(0,M^{-1}\Omega M^{-1})$ is obtained. 
@@ -769,7 +768,7 @@ $$\hat \alpha = \left(\frac{1}{N}\sum_{i=1}^{n}\sum_{t=p+1}^{T}\ddot{e}{it}^{-}\
 
 
 \begin{proof}[Proof of \ref{lem:olsanalytic}]
-Same as \cite{Ha:07}
+Same as \cite{Han:07}
 \end{proof}
 
 
