@@ -1,5 +1,6 @@
 set.seed(2019)
-setwd("~/papers/fixedeffects_reset")
+#setwd("~/papers/fixedeffects_reset")
+setwd("~/Documents/papers/fixedeffects")
 #load("testCode.Rdata")
 library(parallel)
 library(matrixcalc)
@@ -7,8 +8,15 @@ library(tidyr)
 library(prodlim)
 #detach("package:ggmap",unload = TRUE)
 
-sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
+sapply(list.files(pattern="[.]R$", path="./mc", full.names=TRUE), source)
 
+RepParallel <- function(n, expr, simplify = "array",...) {
+  answer <-
+    mclapply(integer(n), eval.parent(substitute(function(...) expr)),...)
+  if (!identical(simplify, FALSE) && length(answer)) 
+    return(simplify2array(answer, higher = (simplify == "array")))
+  else return(answer)
+}
 #no_cores <- detectCores()-1
 
 ## MC Design
@@ -51,20 +59,44 @@ nrst <- nreg - ncol(W.null)
 snd.index <- expand.grid(c(1:t),c(1:t))
 frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
 
+# temp.var <- replicate(100,{
+#   
+#   
+#   sigma.true <- mean(re(1000000)^2)
+#   mu.true <- mean(re(1000000)^4)
+#   MA.true <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+#   
+#   Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA.true)})
+#   frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+#  
+#   nrst*(varest.sym(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
+# })
 
-sigma.true <- mean(re(1000000)^2)
-mu.true <- mean(re(1000000)^4)
-MA.true <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+# on linux only
+numCores <- detectCores()-1
 
-Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA.true)})
-frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
 
-#Var.tr <- nrst*(varest(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
+
+temp.pal.var <- RepParallel(1000,{
+  
+  
+  sigma.true <- mean(re(1000000)^2)
+  mu.true <- mean(re(1000000)^4)
+  MA.true <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+  
+  Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA.true)})
+  frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+  
+  nrst*(varest.sym(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
+}, mc.cores = numCores)
+
+Var.tr <- mean(temp.pal.var)
 
 start_time <- Sys.time()
-Var.tr <- nrst*(varest.sym(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
-ols.noNorm.mc <- as.data.frame(t(replicate(nsim,ols.noNorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
-#ols.norm.mc <- as.data.frame(t(replicate(1000,ols.stats(n,t,a,Var.tr,W.alt,P.alt,P.null,P.star,W.null,re,W.alt.tmp,W.null.tmp,P.alt.tmp,P.null.tmp,P.star.tmp))))
+
+#ols.noNorm.mc <- as.data.frame(t(RepParallel(nsim,ols.noNorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re), mc.cores = numCores)))
+#ols.noNorm.mc <- as.data.frame(t(replicate(nsim,ols.noNorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
+ols.norm.mc <- as.data.frame(t(RepParallel(500,ols.stats(n,t,a,Var.tr,W.alt,P.alt,P.null,P.star,W.null,re,W.alt.tmp,W.null.tmp,P.alt.tmp,P.null.tmp,P.star.tmp), mc.cores = numCores)))
 
 
 end_time <- Sys.time()

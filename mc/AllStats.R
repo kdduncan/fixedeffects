@@ -1,10 +1,7 @@
 
 ols.noNorm <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
   
-  # required norm terms
-  nobs <- length(Y)
-  nreg <- ncol(W.alt)
-  nrst <- nreg - ncol(W.null)
+
   
   # generate data and ar.est
   
@@ -14,6 +11,11 @@ ols.noNorm <- function(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re){
     Y <- dataGen(n,t,a,re)[,1]
     ar <- a.est(Y,t,W.null,W.alt)
   }
+  
+  # required norm terms
+  nobs <- length(Y)
+  nreg <- ncol(W.alt)
+  nrst <- nreg - ncol(W.null)
   
   # calculate relevant moments
   # need sigma_gr mu_gr
@@ -127,7 +129,7 @@ ols.stats <- function(n,t,a,Var.tr,W.alt,P.alt,P.null,P.star,W.null,re,W.alt.tmp
   P.ar.corr.we <- P.ar.corr.we
   P.ar.corr.fin <- t(diag(n*t)-P.null)%*%P.ar.corr.we%*%(diag(n*t)-P.null)
   
-  Var.gr <- nrst*varest.nosig(n,t,frth.indices,frth.gr,Omega.gr,((P.star-P.gr.corr.fin)/nrst))
+  Var.gr <- nrst*varest.sym(n,t,frth.indices,frth.gr,Omega.gr,((P.star-P.gr.corr.fin)/nrst))
   
   
   snd.index <- expand.grid(c(1:t),c(1:t))

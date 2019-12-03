@@ -82,9 +82,9 @@ frth.boot.ind <- function(x,t,s,u,v,w){
 mu.var <- function(n,t,s,u,v,w,frth.indices,frth.est,omega.est,P.star){
   rowNum <-  which(apply(frth.indices, 1, function(x) identical(as.numeric(x[1:4]), c(s,u,v,w))))
 
-  ind.seq <- 1:n
+  i <- 1:n
   
-  (frth.est[rowNum]-omega.est[s,u]*omega.est[v,w]-omega.est[s,v]*omega.est[u,w]-omega.est[s,w]*omega.est[u,v])*sum(P.star[t*(i-1)+s,t*(i-1)+u]*P.star[t*(i-1)+v,t*(i-1)+w])
+  return((frth.est[rowNum]-omega.est[s,u]*omega.est[v,w]-omega.est[s,v]*omega.est[u,w]-omega.est[s,w]*omega.est[u,v])*sum(P.star[t*(i-1)+s,t*(i-1)+u]*P.star[t*(i-1)+v,t*(i-1)+w]))
 }
 
 sigma.var <- function(n,t,s,u,v,w,omega.est,P.star){
@@ -96,14 +96,14 @@ sigma.var <- function(n,t,s,u,v,w,omega.est,P.star){
   
   (sum(apply(ind,1,function(x){ (omega.est[s,u]*omega.est[v,w]*P.star[t*(x[1]-1)+s,t*(x[1]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[2]-1)+w]
                                  +omega.est[s,v]*omega.est[u,w]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[1]-1)+v,t*(x[2]-1)+w]
-                                 +omega.est[s,w]*omega.est[v,w]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[1]-1)+w]) })))
+                                   +omega.est[s,w]*omega.est[v,w]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[1]-1)+w]) })))
 }
 
 varest <- function(n,t,frth.indices,frth.est,omega.est,P.star){
   
   omega.est <- matrix(omega.est,ncol=t,nrow=t)
   
-  sum(apply(frth.indices,1,function(x){mu.var(n,t,x[1],x[2],x[3],x[4],frth.indices,frth.est,omega.est,P.star)+sigma.var(n,t,x[1],x[2],x[3],x[4],omega.est,P.star)}))
+  return(sum(apply(frth.indices,1,function(x){mu.var(n,t,x[1],x[2],x[3],x[4],frth.indices,frth.est,omega.est,P.star)+sigma.var(n,t,x[1],x[2],x[3],x[4],omega.est,P.star)})))
   
 }
 
@@ -115,8 +115,8 @@ sigma.var.sym <- function(n,t,s,u,v,w,omega.est,P.star){
   ind <- cbind(ind1,ind2)
   
   (sum(apply(ind,1,function(x){ n*(omega.est[s,u]*omega.est[v,w]*P.star[t*(x[1]-1)+s,t*(x[1]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[2]-1)+w]
-                                 +omega.est[s,v]*omega.est[u,w]*P.star[s,t+u]*P.star[v,t+w]
-                                 +omega.est[s,w]*omega.est[v,w]*P.star[s,t+u]*P.star[t+v,w]) })))
+                                   +omega.est[s,v]*omega.est[u,w]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[1]-1)+v,t*(x[2]-1)+w]
+                                   +omega.est[s,w]*omega.est[v,w]*P.star[t*(x[1]-1)+s,t*(x[2]-1)+u]*P.star[t*(x[2]-1)+v,t*(x[1]-1)+w]) })))
 }
 
 mu.var.sym <- function(n,t,s,u,v,w,frth.indices,frth.est,omega.est,P.star){
@@ -136,7 +136,3 @@ varest.sym <- function(n,t,frth.indices,frth.est,omega.est,P.star){
   sum(apply(frth.indices,1,function(x){mu.var.sym(n,t,x[1],x[2],x[3],x[4],frth.indices,frth.est,omega.est,P.star)+sigma.var.sym(n,t,x[1],x[2],x[3],x[4],omega.est,P.star)}))
   
 }
-
-sum(apply(frth.indices,1,function(x){mu.var.sym(n,t,x[1],x[2],x[3],x[4],frth.indices,frth.est,omega.est,P.star)}))
-    sum(apply(frth.indices,1,function(x){sigma.var.sym(n,t,x[1],x[2],x[3],x[4],omega.est,P.star/nrst)}))
-
