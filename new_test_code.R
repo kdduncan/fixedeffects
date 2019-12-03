@@ -4,7 +4,7 @@ setwd("~/papers/fixedeffects_reset")
 library(parallel)
 library(matrixcalc)
 library(tidyr)
-
+library(prodlim)
 #detach("package:ggmap",unload = TRUE)
 
 sapply(list.files(pattern="[.]R$", path="~/papers/fixedeffects/mc", full.names=TRUE), source)
@@ -60,12 +60,11 @@ Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t
 frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
 
 #Var.tr <- nrst*(varest(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
-Var.tr <- nrst*(varest.sym(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
 
 start_time <- Sys.time()
-#ols.noNorm.mc <- as.data.frame(t(replicate(nsim,ols.noNorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
-
-ols.norm.mc <- as.data.frame(t(replicate(1000,ols.stats(n,t,a,Var.tr,W.alt,P.alt,P.null,P.star,W.null,re,W.alt.tmp,W.null.tmp,P.alt.tmp,P.null.tmp,P.star.tmp))))
+Var.tr <- nrst*(varest.sym(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
+ols.noNorm.mc <- as.data.frame(t(replicate(nsim,ols.noNorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
+#ols.norm.mc <- as.data.frame(t(replicate(1000,ols.stats(n,t,a,Var.tr,W.alt,P.alt,P.null,P.star,W.null,re,W.alt.tmp,W.null.tmp,P.alt.tmp,P.null.tmp,P.star.tmp))))
 
 
 end_time <- Sys.time()
