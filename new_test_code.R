@@ -94,32 +94,48 @@ Var.tr <- mean(temp.pal.var)
 
 start_time <- Sys.time()
 
-#ols.noNorm.mc <- as.data.frame(t(RepParallel(nsim,ols.noNorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re), mc.cores = numCores)))
-#ols.noNorm.mc <- as.data.frame(t(replicate(nsim,ols.noNorm(n,t,a,W.alt,P.alt,P.null,P.star,W.null,re))))
 ols.norm.mc <- as.data.frame(t(RepParallel(500,ols.stats(n,t,a,Var.tr,W.alt,P.alt,P.null,P.star,W.null,re,W.alt.tmp,W.null.tmp,P.alt.tmp,P.null.tmp,P.star.tmp), mc.cores = numCores)))
-
 
 end_time <- Sys.time()
 
 end_time - start_time
 
-n.reps <- 1
-mc.pass.ar <- list()
-mc.est.ar <- list()
-for(i in 1:n.reps){
-  mc.pass.ar[[i]] <- boot.sim.pass.ar(500,n,t,a,re,W.null,W.alt)
-  mc.est.ar[[i]] <- boot.sim.est.ar(500,n,t,a,re,W.null,W.alt)
-}
 
+mean(ols.norm.mc$Wald.ols.tr)
+var(ols.norm.mc$Wald.ols.tr)
+var(ols.norm.mc$Wald.tr.norm)
 
-mean(ols.mc$Wald.ols.tr)
-var(ols.mc$Wald.ols.tr)
+mean(ols.norm.mc$Wald.ols.ar)
+var(ol.norms.mc$Wald.ols.ar)
+var(ols.norm.mc$Wald.ar.norm)
 
-mean(ols.mc$Wald.ols.ar)
-var(ols.mc$Wald.ols.ar)
-
-mean(ols.mc$Wald.ols.gr)
-var(ols.mc$Wald.ols.gr)
-
+mean(ols.norm.mc$Wald.ols.gr)
+var(ols.norm.mc$Wald.ols.gr)
+var(ols.norm.mc$Wald.gr.norm)
 
 save.image("testCode.Rdata")
+
+start_time.2 <- Sys.time()
+
+a <- 0.5
+
+temp.pal.var <- RepParallel(1000,{
+  
+  
+  sigma.true <- mean(re(1000000)^2)
+  mu.true <- mean(re(1000000)^4)
+  MA.true <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
+  
+  Omega.true <- apply(snd.index, MARGIN = 1,function(x){a.fast.single(sigma.true,t,x[1],x[2],MA.true)})
+  frth.true <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.true,mu.true,a)))})
+  
+  nrst*(varest.sym(n,t,frth.indices,frth.true,Omega.true,P.star/nrst)-1)
+}, mc.cores = numCores)
+
+Var.tr <- mean(temp.pal.var)
+
+ols.norm.mc.2 <- as.data.frame(t(RepParallel(500,ols.stats(n,t,a,Var.tr,W.alt,P.alt,P.null,P.star,W.null,re,W.alt.tmp,W.null.tmp,P.alt.tmp,P.null.tmp,P.star.tmp), mc.cores = numCores)))
+
+end_time.2 <- Sys.time()
+
+end_time.2 - start_time.2

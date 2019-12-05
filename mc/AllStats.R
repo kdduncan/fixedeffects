@@ -95,7 +95,7 @@ ols.stats <- function(n,t,a,Var.tr,W.alt,P.alt,P.null,P.star,W.null,re,W.alt.tmp
   
   #sigma.est.null <- SecondErrEstimation(arP,omega[1])
   #Omega.ar <- sigma.est.null*array(VarCov(t,ar))
-  Var.ar <- mean(unlist(replicate(100, own.boot.est.ar(data.frame("i" = rep(1:n, each = t),
+  Var.ar <- var(unlist(replicate(100, own.boot.est.ar(data.frame("i" = rep(1:n, each = t),
               "t" = rep(1:t,n),Y),W.alt.tmp,W.null.tmp,P.alt.tmp,P.null.tmp,P.star.tmp))),na.rm=T)
   
   Omega.gr.all <- replicate(1,apply(snd.index, MARGIN = 1, function(x) { snd.boot.mat(ols.null,t,x[1],x[2])}))
