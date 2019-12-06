@@ -1,7 +1,7 @@
 set.seed(2019)
 #setwd("~/papers/fixedeffects_reset")
 setwd("~/Documents/papers/fixedeffects")
-#load("testCode.Rdata")
+load("testCode.Rdata")
 library(parallel)
 library(matrixcalc)
 library(tidyr)
@@ -107,13 +107,18 @@ var(ols.norm.mc$Wald.tr.norm)
 
 mean(ols.norm.mc$Wald.ols.ar)
 var(ol.norms.mc$Wald.ols.ar)
-var(ols.norm.mc$Wald.ar.norm)
+var(ols.norm.mc$Wald.ar.norm,na.rm=T)
 
 mean(ols.norm.mc$Wald.ols.gr)
 var(ols.norm.mc$Wald.ols.gr)
 var(ols.norm.mc$Wald.gr.norm)
 
-save.image("testCode.Rdata")
+plot(density(rnorm(1000000)),ylim = range(0,.425))
+lines(density(ols.norm.mc$Wald.tr.norm),col=2)
+lines(density(ols.norm.mc$Wald.ar.norm),col=3)
+lines(density(ols.norm.mc$Wald.gr.norm),col=4)
+
+  save.image("testCode.Rdata")
 
 start_time.2 <- Sys.time()
 
