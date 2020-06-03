@@ -33,7 +33,7 @@ mcdesign <- unique(mcdesign)
 row.names(mcdesign) <- seq_along(mcdesign$n)
 ## General Test Case
 
-nsim <- 1000
+nsim <- 100
 
 n <- 400
 t <- 3
@@ -78,7 +78,7 @@ numCores <- detectCores()-1
 
 
 
-temp.pal.var <- RepParallel(1000,{
+temp.pal.var <- RepParallel(100,{
   
   
   sigma.true <- mean(re(1000000)^2)

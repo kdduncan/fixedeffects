@@ -1,19 +1,22 @@
 own.boot.est.ar <- function(data,W.alt,W.null,P.alt,P.null,P.star){
   
-  frth.indices <- expand.grid(c(1:t),c(1:t),c(1:t),c(1:t))
+  s <- max(data$s)
+  n <- max(data$i)
+  
+  frth.indices <- expand.grid(c(1:s),c(1:s),c(1:s),c(1:s))
   ar <- NA
   
   while(is.na(ar)){
     index <- sample(1:n,n/2,replace=T)
     
-    dat.tmp <- matrix(0,nrow = n/2*t,ncol = 1)
+    dat.tmp <- matrix(0,nrow = n/2*s,ncol = 1)
     for(i in 1:(n/2)){
-      dat.tmp[((t*(i-1))+1):(t*i),] <- as.matrix(data[data$i == index[i],]$Y)
+      dat.tmp[((s*(i-1))+1):(s*i),] <- as.matrix(data[data$i == index[i],]$Y)
     }
     
     Y <- dat.tmp
     
-    ar <- a.est(Y,t,W.null,W.alt)
+    ar <- a.est(Y,s,W.null,W.alt)
   }
   
   nobs <- length(Y)
@@ -28,11 +31,11 @@ own.boot.est.ar <- function(data,W.alt,W.null,P.alt,P.null,P.star){
   sigma.est.null <- mean(ols.null^2)*(1-ar^2)
   mu.est.null <- Fourth.Recover(ols.null,sigma.est.null,ar,1,1,1,1)
   
-  Omega.ar <- sigma.est.null*array(VarCov(t,ar))
+  Omega.ar <- sigma.est.null*array(VarCov(s,ar))
   
   #frth.ar <- apply(frth.indices,1,function(x){mean(replicate(1,Fourth.2(x[1],x[2],x[3],x[4],sigma.est.null,mu.est.null,ar)))})
   
-  Omega.ar.mat <- matrix(Omega.ar,nrow=t,ncol=t)
+  Omega.ar.mat <- matrix(Omega.ar,nrow=s,ncol=s)
   
   Sigma.ar <-  diag(n/2)%x% Omega.ar.mat
   

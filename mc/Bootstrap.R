@@ -22,7 +22,7 @@ ind.mse.pair <- function(x){
   return(x[1]*x[2])
 }
 
-snd.boot.mat <- function(x,t,s,u){
+snd.boot.mat <- function(x,n,t,s,u){
   
   # t is how the t dimension
   # \sigma_{s,u} is the term you want to estimate
