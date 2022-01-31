@@ -190,6 +190,7 @@
       
   save.image("smallDesign2.Rdata")
 
+  
 ## General Test Case
 
 nsim <- 1000

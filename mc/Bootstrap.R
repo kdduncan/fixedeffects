@@ -54,6 +54,41 @@ snd.boot.mat <- function(x,n,t,s,u){
   return(list("rslt" = (length(ids))^{-1}*t(x)%*%P.mid%*%x,"P" = P.mid,"sum" = (length(ids))^{-1}*sum(apply(x.p,MARGIN = 1, ind.mse.pair)))) 
 }
 
+
+snd.boot.mat.covar <- function(y,z,beta,n,t,s,u){
+  
+  x <- y-z%*%beta
+  
+  # t is how the t dimension
+  # \sigma_{s,u} is the term you want to estimate
+  
+  # genera id pairs. Have to be iid, so sample the length without replacement
+  ids <- matrix(sample(c(1:(length(x)/t)),length(x)/t, replace = FALSE),ncol =2)
+  pair.s <- (x[t*(ids[,1]-1)+s]-x[t*(ids[,2]-1)+s])
+  pair.u <- (x[t*(ids[,1]-1)+u]-x[t*(ids[,2]-1)+u])
+  
+  length(ids[,1])^{-1}*sum(x[t*(ids[,1]-1)+s]*x[t*(ids[,1]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,2]-1)+s]*x[t*(ids[,2]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,1]-1)+s]*x[t*(ids[,2]-1)+u])
+  length(ids[,1])^{-1}*sum(x[t*(ids[,2]-1)+s]*x[t*(ids[,1]-1)+u])
+  
+  x.p <- cbind(pair.s,pair.u)
+  
+  mat.k.1 <- matrix(0,nrow=n*t,ncol=n*t)
+  mat.k.2 <- matrix(0,nrow=n*t,ncol=n*t)
+  
+  mat.k.1[cbind(t*(ids[,1]-1)+s,t*(ids[,2]-1)+u)] <- 1
+  mat.k.2[cbind(t*(ids[,2]-1)+s,t*(ids[,1]-1)+u)] <- 1
+  
+  A <- matrix(0,nrow = n*t,ncol = n*t)
+  seq.1 <- seq(s,n*t,by = t)
+  seq.2 <- seq(u,n*t,by=t)
+  A[cbind(seq.1,seq.2)] <- 1
+  
+  P.mid <- (A-(mat.k.1+mat.k.2))
+  return(list("rslt" = (length(ids))^{-1}*t(x)%*%P.mid%*%x,"P" = P.mid,"sum" = (length(ids))^{-1}*sum(apply(x.p,MARGIN = 1, ind.mse.pair)))) 
+}
+
 frth.boot.ind <- function(x,t,s,u,v,w){
   
   ids <- matrix(sample(c(1:(length(x)/t)),length(x)/t, replace = FALSE),ncol =2)

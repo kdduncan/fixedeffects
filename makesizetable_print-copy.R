@@ -1,7 +1,8 @@
 library(stargazer)
 
 setwd("~/Documents/papers/fixedeffects")
-load("makesizetable.Rdata")
+load("LargeDesign.Rdata") 
+#load("mediumDesign3.Rdata") # version in paper
 
 MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists,alpha) {
   #MCSubFrame <- subset(MCSubFrame, k != 0.25 & n != 200)
@@ -9,7 +10,7 @@ MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists,alpha
   if (length(StatNames) != length(StatLabels))
     stop("StatNames and StatLabels must be the same length vectors")
 
-  MCSubFrame$dist <- ifelse(is.na(MCSubFrame$edf), "Normal", sprintf("$t(%d)$", MCSubFrame$edf))
+  MCSubFrame$dist <- ifelse(is.na(MCSubFrame$edf), "Exponential", sprintf("$t(%d)$", MCSubFrame$edf))
   
   ## awkard code that generates the latex code for our table.  This
   ## ensures that we have horizontal bars separating the degrees of
@@ -43,6 +44,6 @@ MakeTable <- function(MCSubFrame, StatNames, StatLabels = StatNames, dists,alpha
 
 StatNames <-c("Wald.tr.norm", "Wald.ar.norm", "Wald.gr.norm")
 StatLabels <-  c("$\\hat G_{tr}$", "$\\hat G_{ar}$", "$\\hat G_{gr}$")
-dists <- c("$t(8)$", "Normal")
+dists <- c("$t(8)$","$t(30)$", "Exponential")
 alpha <- c("0","0.5")
-cat(MakeTable(mc.small, StatNames, StatLabels, dists,alpha), file = "tables/size-table.tex")
+cat(MakeTable(mc.run, StatNames, StatLabels, dists,alpha), file = "tables/size-table-large1.tex")
