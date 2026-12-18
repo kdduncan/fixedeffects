@@ -165,3 +165,16 @@ deJongExtension.tex
 notes.tex
 paperDraft2Stripped.tex
 researchOverview.tex
+
+# Archived legacy drafts, scripts, and intermediate data
+/archive/
+
+# Lean 4 build cache and downloaded packages
+/lean/.lake/
+
+# R session / scratch artifacts
+.RData
+.Rhistory
+.Rproj.user/
+Rplots.pdf
+

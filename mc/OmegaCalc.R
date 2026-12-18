@@ -1,79 +1,98 @@
-OmegaCalc <- function(n,t,a,P.alt){
-  
-  # arZ is now the lagged projection matrix
-  aP.alt <- P.alt[,-seq(1,(n*t-t+1),by = t)]-a*P.alt[,-seq(t,(n*t),by = t)]
-  
-  
-  # trying to edit the code to not need these anymore
-  # / make more general
-  pPZi <- solve(rep(1,t)%*%rep(1,t))%*%rep(1,t)
-  PZi <- P(rep(1,t))
-  
-  # MA coefficients
-  MA <- c(1,ARMAtoMA(ar = a, lag.max = 3000))
-  
-  # \phi_{t} matrix
-  phiT <- toeplitz(MA[1:t])
-  phiT[lower.tri(phiT)] <- 0
-  
-  # 2nd Error Correct
-  # the correction is mean(arP^2)/(1+mid+th)
-  # for each i, we know the part of P.alt is ((i-1)*t+1):((i-1)*t+t),((i-1)*t+1):((i-1)*t+t)
-  # we can then construct projection matrices for each point
-  
-  snd.mid <- 0
-  snd.thrd <- matrix(0,t,t)
-  
-  om2.one <- 0
-  om2.two <-0
-  om2.three <- 0
-  
-  om3.two <- 0
-  om3.three <- 0
-  om3.four <- 0
-  om3.five <- 0
-  
-  i <- 1
-  aP.alt.sym <- aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*t+1):((i-1)*t+t)]
-  
-  snd.thrd <- sum(diag(VarCov(t,a)%*%aP.alt.sym%*%t(aP.alt.sym)))
-  for(k in 1:(t-length(a))){
-    for (i in 1:n){
-      snd.mid <- snd.mid+aP.alt[((i-1)*t+1):((i-1)*t+t),((i-1)*(t-1)+k)]%*%phiT[k+length(a),]
-      
-      for(s in 1:t){
-        om3.two <- sum(om3.two,ifelse(s >= k, aP.alt[((i-1)*t+s),((i-1)*(t-1)+k)]*MA[1+s-(k+length(a))],0),na.rm=T)
-        
-        for(u in 1:t){
-          om2.one <- om2.one + (aP.alt[((i-1)*t+s),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+u),((i-1)*(t-1)+k)]
-                                *(sum(MA[1:(length(MA)-abs(s-u))]*MA[(1+abs(s-u)):length(MA)])-ifelse(min(s,u)>=k+length(a),MA[1+s-(k+length(a))]*MA[1+u-(k+length(a))],0)))
-          om3.three <- sum(om3.three,ifelse(s >= k+length(a) & u >= k+length(a),aP.alt[((i-1)*t+s),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+u),((i-1)*(t-1)+k)]*MA[1+s-(k+length(a))]*MA[1+u-(k+length(a))],0),na.rm=T)
-          for(v in 1:t){
-            om2.two.one <- ifelse(s >= k+length(a),MA[1+s-(k+length(a))]*sum(MA[1:(length(MA)-abs(u-v))]*MA[(1+abs(u-v)):length(MA)]),0)-ifelse(s >= k+length(a) & u >= k+length(a) & v >= k+length(a),MA[1+s-(k+length(a))]*MA[1+u-(k+length(a))]*MA[1+v-(k+length(a))],0)
-            om2.two.two <- ifelse(u >= k+length(a),MA[1+u-(k+length(a))]*sum(MA[1:(length(MA)-abs(s-v))]*MA[(1+abs(s-v)):length(MA)]),0)-ifelse(s >= k+length(a) & u >= k+length(a) & v >= k+length(a),MA[1+s-(k+length(a))]*MA[1+u-(k+length(a))]*MA[1+v-(k+length(a))],0)
-            om2.two.three <- ifelse(v >= k+length(a),MA[1+v-(k+length(a))]*sum(MA[1:(length(MA)-abs(u-s))]*MA[(1+abs(u-s)):length(MA)]),0)-ifelse(s >= k+length(a) & u >= k+length(a) & v >= k+length(a),MA[1+s-(k+length(a))]*MA[1+u-(k+length(a))]*MA[1+v-(k+length(a))],0)
-            om2.two <- sum(om2.two,aP.alt[((i-1)*t+s),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+u),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+v),((i-1)*(t-1)+k)]*(om2.two.one + om2.two.two+om2.two.three),na.rm=T)
-            
-            om3.four <- sum(om3.four,ifelse(s >= k+length(a) & u >= k+length(a) & v >= k+length(a),aP.alt[((i-1)*t+s),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+u),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+v),((i-1)*(t-1)+k)]*MA[1+s-(k+length(a))]*MA[1+u-(k+length(a))]*MA[1+v-(k+length(a))],0),na.rm=T)
-            for(w in 1:t){
-              # currently I'm not summing these across n. This is PROBABLY the mistake.
-              om3.five <- om3.five +(FourthCrossMu(s,u,v,w,a)*aP.alt[((i-1)*t+s),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+u),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+v),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+w),((i-1)*(t-1)+k)])
-              om2.three <- om2.three + (FourthCrossSigma(s,v,u,w,a)
-                                        *aP.alt[((i-1)*t+s),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+u),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+v),((i-1)*(t-1)+k)]*aP.alt[((i-1)*t+w),((i-1)*(t-1)+k)])
-            }
-          }
-        }
-      }
+# Exact vectorized computation of bias-correction weights (omega1, omega2, omega3)
+# from Proposition 3.4 using innovation weights c_{i,t,m}(alpha).
+# Uses exact closed-form infinite tail sums for AR(1) (zero truncation error, O(T^2))
+# and fast vectorized MA(infinity) contraction for general AR(p).
+OmegaCalcBlock <- function(PZ_list, a, lag.max = 200L) {
+  a <- as.numeric(a)
+  p <- length(a)
+  if (is.matrix(PZ_list)) {
+    PZ_list <- list(PZ_list)
+  }
+  T_len <- nrow(PZ_list[[1L]])
+  Tp <- T_len - p
+  n_blocks <- length(PZ_list)
+
+  # Lag-polynomial matrix Phi: (T-p) x T
+  Phi <- matrix(0, nrow = Tp, ncol = T_len)
+  for (row in seq_len(Tp)) {
+    t_idx <- row + p
+    Phi[row, t_idx] <- 1
+    for (k in seq_len(p)) {
+      Phi[row, t_idx - k] <- -a[k]
     }
   }
-  
-  
-  # correction for second moment
-  omega1 <- (1-2/(n*(t-length(a)))*snd.mid+1/((t-length(a)))*snd.thrd)
 
-  omega2 <- 1/(n*(t-length(a)))*(6*om2.one-4*om2.two+om2.three)
+  # Exact closed-form AR(1) path: separates m in {1..T} from geometric tail m <= 0
+  if (p == 1L) {
+    ar1 <- a[1L]
+    # Psi_pos[s, m] = ar1^(s - m) for s >= m, 0 otherwise (T x T)
+    diff_sm <- outer(seq_len(T_len), seq_len(T_len), "-")
+    Psi_pos <- ifelse(diff_sm >= 0L, ar1^pmax(diff_sm, 0L), 0)
+    # Tail vector for m = 0: psi_{s - 0} = ar1^s; for m = -k (k >= 0): ar1^(s + k) = ar1^s * ar1^k
+    psi_tail0 <- ar1^(seq_len(T_len))
 
-  omega3 <- (1-1/(n*(t-length(a)))*4*om3.two+1/(n*(t-length(a)))*6*om3.three-1/(n*(t-length(a)))*4*om3.four+1/(n*(t-length(a)))*om3.five)
+    # Identity matrix E_pos[t-1, m] = 1{m == t} for t = 2..T ((T-1) x T)
+    E_pos <- matrix(0, nrow = Tp, ncol = T_len)
+    E_pos[cbind(seq_len(Tp), 2L:T_len)] <- 1
 
-  return(c(omega1,omega2,omega3))
+    inv_1a2 <- 1 / (1 - ar1^2)
+    inv_1a4 <- 1 / (1 - ar1^4)
+
+    w1_acc <- 0
+    w2_acc <- 0
+    w3_acc <- 0
+    for (i in seq_len(n_blocks)) {
+      PL <- Phi %*% PZ_list[[i]]
+      C_pos <- E_pos - PL %*% Psi_pos
+      v_tail <- as.numeric(-(PL %*% psi_tail0)) # m = 0 weights; tail m <= 0 is v_tail * ar1^k
+      w1 <- rowSums(C_pos^2) + (v_tail^2) * inv_1a2
+      w3 <- rowSums(C_pos^4) + (v_tail^4) * inv_1a4
+      w2 <- 3 * (w1^2 - w3)
+      w1_acc <- w1_acc + mean(w1)
+      w2_acc <- w2_acc + mean(w2)
+      w3_acc <- w3_acc + mean(w3)
+    }
+    return(c(omega1 = w1_acc / n_blocks, omega2 = w2_acc / n_blocks, omega3 = w3_acc / n_blocks))
+  }
+
+  # General AR(p): causal MA(infinity) weights psi_0, ..., psi_{lag.max}
+  psi <- if (all(a == 0)) c(1, rep(0, lag.max)) else c(1, stats::ARMAtoMA(ar = a, lag.max = lag.max))
+  M_tail <- max(0L, lag.max - T_len)
+  ncols <- T_len + M_tail
+  Psi_mat <- matrix(0, nrow = T_len, ncol = ncols)
+  for (s in seq_len(T_len)) {
+    lags <- s - T_len + seq_len(ncols) - 1L
+    valid <- which(lags >= 0L & lags < length(psi))
+    Psi_mat[s, valid] <- psi[lags[valid] + 1L]
+  }
+
+  E_mat <- matrix(0, nrow = Tp, ncol = ncols)
+  for (row in seq_len(Tp)) {
+    t_idx <- row + p
+    E_mat[row, T_len - t_idx + 1L] <- 1
+  }
+
+  w1_acc <- 0
+  w2_acc <- 0
+  w3_acc <- 0
+  for (i in seq_len(n_blocks)) {
+    PL <- Phi %*% PZ_list[[i]]
+    C_mat <- E_mat - PL %*% Psi_mat
+    w1 <- rowSums(C_mat^2)
+    w3 <- rowSums(C_mat^4)
+    w2 <- 3 * (w1^2 - w3)
+    w1_acc <- w1_acc + mean(w1)
+    w2_acc <- w2_acc + mean(w2)
+    w3_acc <- w3_acc + mean(w3)
+  }
+  c(omega1 = w1_acc / n_blocks, omega2 = w2_acc / n_blocks, omega3 = w3_acc / n_blocks)
+}
+
+# Backward-compatible wrapper accepting a full nT x nT projection matrix P.alt
+OmegaCalc <- function(n, t, a, P.alt, lag.max = 200L) {
+  PZ_list <- lapply(seq_len(n), function(i) {
+    idx <- ((i - 1L) * t + 1L):(i * t)
+    P.alt[idx, idx, drop = FALSE]
+  })
+  OmegaCalcBlock(PZ_list, a, lag.max = lag.max)
 }

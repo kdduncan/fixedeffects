@@ -1,1 +1,0 @@
-re2 <- function(n){rexp(n)-1}

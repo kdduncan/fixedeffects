@@ -1,0 +1,18 @@
+name = "fixedEffects"
+version = "0.1.0"
+keywords = ["math", "econometrics", "fixed-effects"]
+defaultTargets = ["FixedEffects"]
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "hansenEconometrics"
+git = "https://github.com/mostlyharmfuleconometrics/lean-hansen-econometrics.git"
+rev = "4d4f883d5cb2f21f1803cf961d7867d2f4369f76"
+
+[[lean_lib]]
+name = "FixedEffects"
